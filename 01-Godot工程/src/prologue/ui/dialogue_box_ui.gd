@@ -14,6 +14,7 @@ var _node_idx: int = 0
 var _choices: Array[Dictionary] = []
 var _selected_choice_id: String = ""
 var _full_text: String = ""
+var _display_text: String = ""
 var _shown_chars: float = 0.0
 var _typing_done: bool = false
 var _paused_for_modal: bool = false
@@ -196,9 +197,10 @@ func advance_or_skip() -> void:
 	if not _is_open or _paused_for_modal:
 		return
 	if not _typing_done:
-		_shown_chars = float(_full_text.length())
+		var shown_src: String = _display_text if _display_text != "" else _full_text
+		_shown_chars = float(shown_src.length())
 		_typing_done = true
-		_text_lbl.text = _full_text
+		_text_lbl.text = shown_src
 		_refresh_choices_visibility()
 		return
 	if _node_idx == _nodes.size() - 1 and not _choices.is_empty():
@@ -255,21 +257,24 @@ func _show_current_node() -> void:
 	_right_portrait.visible = (_right_portrait.texture != null)
 
 	_shown_chars = 0.0
+	_display_text = _full_text
 	_typing_done = (DisplayServer.get_name() == "headless" or chars_per_sec >= 999.0)
-	_text_lbl.text = _full_text if _typing_done else ""
+	_text_lbl.text = _display_text if _typing_done else ""
 	_refresh_choices_visibility()
 	_fit_box_to_text()
-	_play_line_voice(raw_speaker, pid)
+	_play_line_voice(raw_speaker, pid, bool(nd.get("bank_fallback", true)))
 	node_event_triggered.emit(nd)
 
 
-func _voice_for_node(raw_speaker: String, pid: String) -> AudioStream:
+func _voice_for_node(raw_speaker: String, pid: String, allow_bank: bool = true) -> AudioStream:
 	# 1. Per-line recording generated from dialogues.json: lines/<dialogue>_<node_index>.mp3
 	var line_path: String = "res://assets/prologue/voice/lines/%s_%d.mp3" % [_dialogue_id, _node_idx]
 	if _dialogue_id != "" and ResourceLoader.exists(line_path):
 		var s: AudioStream = load(line_path) as AudioStream
 		if s != null:
 			return s
+	if not allow_bank:
+		return null
 	# 2. Fallback: short fixed voice bank for this character (for lines added later or missings)
 	var bank_id: String = _voice_bank_id(raw_speaker, pid)
 	if bank_id != "":
@@ -292,14 +297,14 @@ func _voice_bank_id(raw_speaker: String, pid: String) -> String:
 	return ""
 
 
-func _play_line_voice(raw_speaker: String, pid: String) -> void:
+func _play_line_voice(raw_speaker: String, pid: String, allow_bank: bool = true) -> void:
 	_has_voice_line = false
 	if _voice_player == null:
 		return
 	_voice_player.stop()
 	if DisplayServer.get_name() == "headless":
 		return
-	var stream: AudioStream = _voice_for_node(raw_speaker, pid)
+	var stream: AudioStream = _voice_for_node(raw_speaker, pid, allow_bank)
 	if stream == null:
 		return
 	_has_voice_line = true
@@ -330,9 +335,16 @@ func _apply_box_fit(tok: int) -> void:
 
 	var font: Font = _text_lbl.get_theme_font("font")
 	var fs: int = _text_lbl.get_theme_font_size("font_size")
+	var wrapped: String = UiTheme.wrap_cjk_kinsoku(_full_text, font, fs, maxf(inner_w - 8.0, 180.0)) if font != null else _full_text
+	_display_text = wrapped
+	if _typing_done:
+		_text_lbl.text = _display_text
+	else:
+		var cur_count: int = mini(_display_text.length(), int(floor(_shown_chars)))
+		_text_lbl.text = _display_text.left(cur_count)
 	var text_h: float = 0.0
 	if font != null:
-		text_h = font.get_multiline_string_size(_full_text, HORIZONTAL_ALIGNMENT_LEFT, inner_w, fs).y
+		text_h = font.get_multiline_string_size(_display_text, HORIZONTAL_ALIGNMENT_LEFT, inner_w, fs).y
 		# Label includes line spacing; get_multiline_string_size may not. Reserve one line gap for safety.
 		text_h += float(maxi(0, _text_lbl.get_line_count() - 1)) * float(_text_lbl.get_theme_constant("line_spacing"))
 	else:
@@ -372,6 +384,8 @@ func _infer_portrait_id(speaker: String) -> String:
 		return "miao"
 	if speaker == "7" or speaker == "7 号":
 		return "seven"
+	if speaker.begins_with("林砚"):
+		return "linyan"
 	if speaker == "老板" or speaker == "情报商":
 		return "merchant"
 	if speaker == "孩子":
@@ -428,9 +442,10 @@ func _process(delta: float) -> void:
 		# Full-voice lines don't need the mechanical typewriter blip layered on top.
 		if not _has_voice_line:
 			blip_requested.emit()
-	var count: int = mini(_full_text.length(), int(floor(_shown_chars)))
-	_text_lbl.text = _full_text.left(count)
-	if count >= _full_text.length():
+	var src: String = _display_text if _display_text != "" else _full_text
+	var count: int = mini(src.length(), int(floor(_shown_chars)))
+	_text_lbl.text = src.left(count)
+	if count >= src.length():
 		_typing_done = true
 		_refresh_choices_visibility()
 

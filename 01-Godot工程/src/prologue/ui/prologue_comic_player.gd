@@ -70,6 +70,7 @@ var _finish_elapsed: float = 0.0
 var _bgm_gain: float = 0.0
 
 var _bg_alpha: float = 0.0
+var _bg_front_tint: Color = Color.WHITE
 var _title_alpha: float = 0.0
 var _ui_time: float = 0.0
 
@@ -220,6 +221,7 @@ func stop() -> void:
 	_data = {}
 	_tex_cache.clear()
 	_bg_alpha = 0.0
+	_bg_front_tint = Color.WHITE
 	_title_alpha = 0.0
 	_shot_elapsed = 0.0
 	_shot_duration = 6.0
@@ -378,18 +380,28 @@ func _build_ui() -> void:
 	_hint_label.name = "ContinueHint"
 	_hint_label.text = HINT_TEXT
 	_hint_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_hint_label.add_theme_font_override("font", _font_regular)
 	_hint_label.add_theme_color_override("font_color", COLOR_HINT)
 	_hint_label.add_theme_color_override("font_outline_color", COLOR_OUTLINE)
 	_hint_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.6))
+	var hint_pill: StyleBoxFlat = StyleBoxFlat.new()
+	hint_pill.bg_color = Color(0.06, 0.08, 0.11, 0.74)
+	hint_pill.border_color = Color(0.85, 0.78, 0.62, 0.36)
+	hint_pill.set_border_width_all(1)
+	hint_pill.set_corner_radius_all(8)
+	hint_pill.content_margin_left = 14.0
+	hint_pill.content_margin_right = 14.0
+	hint_pill.content_margin_top = 6.0
+	hint_pill.content_margin_bottom = 6.0
+	_hint_label.add_theme_stylebox_override("normal", hint_pill)
 	_hint_label.anchor_left = 1.0
 	_hint_label.anchor_top = 0.0
 	_hint_label.anchor_right = 1.0
 	_hint_label.anchor_bottom = 0.0
-	_hint_label.offset_left = -420.0
-	_hint_label.offset_top = 40.0
+	_hint_label.offset_left = -280.0
+	_hint_label.offset_top = 36.0
 	_hint_label.offset_right = -64.0
 	_hint_label.offset_bottom = 76.0
 	_hint_label.visible = false
@@ -460,11 +472,27 @@ func _refresh_layout() -> void:
 	_hint_label.add_theme_font_size_override("font_size", hint_size)
 	_hint_label.add_theme_constant_override("outline_size", maxi(2, int(roundf(float(hint_size) * 0.22))))
 	_hint_label.add_theme_constant_override("shadow_offset_y", maxi(1, int(roundf(float(hint_size) * 0.10))))
-	var hint_width: float = clampf(w * 0.28, 220.0, 400.0)
+	var hint_width: float = clampf(float(hint_size) * 11.2 + 28.0, 180.0, 320.0)
 	_hint_label.offset_left = -margin_x - hint_width
 	_hint_label.offset_right = -margin_x
 	_hint_label.offset_top = margin_y
-	_hint_label.offset_bottom = margin_y + roundf(float(hint_size) * 1.7)
+	_hint_label.offset_bottom = margin_y + roundf(float(hint_size) * 1.9 + 12.0)
+	if _current_text != "":
+		_apply_subtitle_text(_current_text)
+
+
+func _apply_subtitle_text(raw_text: String) -> void:
+	if _subtitle_label == null:
+		return
+	if _is_headless or size.x <= 100.0 or _font_regular == null:
+		_subtitle_label.text = raw_text
+		return
+	var w: float = maxf(size.x, 1.0)
+	var h: float = maxf(size.y, 1.0)
+	var margin_x: float = clampf(w * 0.055, 24.0, 140.0)
+	var line_size: int = int(clampf(roundf(h * 0.044), 20.0, 64.0))
+	var max_w: float = maxf(w - margin_x * 2.0 - 8.0, 200.0)
+	_subtitle_label.text = UiTheme.wrap_cjk_kinsoku(raw_text, _font_regular, line_size, max_w)
 
 
 func _read_data(data_path: String) -> Dictionary:
@@ -581,10 +609,26 @@ func _get_texture(path: String) -> Texture2D:
 	var texture: Texture2D = null
 	if ResourceLoader.exists(path):
 		texture = ResourceLoader.load(path) as Texture2D
+	elif FileAccess.file_exists(path):
+		var img: Image = Image.load_from_file(ProjectSettings.globalize_path(path))
+		if img != null and not img.is_empty():
+			texture = ImageTexture.create_from_image(img)
 	if texture == null:
 		push_warning("PrologueComicPlayer: 背景图无法加载: %s" % path)
 	_tex_cache[path] = texture
 	return texture
+
+
+func _resolve_scene_bg(scene: Dictionary) -> Dictionary:
+	var primary: String = str(scene.get("bg", ""))
+	if primary != "" and (ResourceLoader.exists(primary) or FileAccess.file_exists(primary)):
+		return { "path": primary, "tint": Color.WHITE }
+	var fallback: String = str(scene.get("bg_fallback", ""))
+	if fallback != "" and (ResourceLoader.exists(fallback) or FileAccess.file_exists(fallback)):
+		var tint_hex: String = str(scene.get("bg_fallback_tint", ""))
+		var tint_col: Color = Color.html(tint_hex) if tint_hex != "" else Color.WHITE
+		return { "path": fallback, "tint": tint_col }
+	return { "path": primary, "tint": Color.WHITE }
 
 
 func _begin_scene(index: int) -> void:
@@ -607,7 +651,8 @@ func _begin_scene(index: int) -> void:
 			_start_finish()
 		return
 
-	_begin_background(str(scene.get("bg", "")))
+	var resolved_bg: Dictionary = _resolve_scene_bg(scene)
+	_begin_background(str(resolved_bg.get("path", "")), resolved_bg.get("tint", Color.WHITE) as Color)
 	_shot = SHOT_PRESETS[index % SHOT_PRESETS.size()]
 	_shot_elapsed = 0.0
 	_shot_duration = 1.0
@@ -619,15 +664,16 @@ func _begin_scene(index: int) -> void:
 	_apply_shot()
 
 
-func _begin_background(path: String) -> void:
+func _begin_background(path: String, tint: Color = Color.WHITE) -> void:
 	var texture: Texture2D = _get_texture(path)
 	var new_front: TextureRect = _bg_back
 	var old_front: TextureRect = _bg_front
+	_bg_front_tint = tint
 	new_front.texture = texture
-	new_front.modulate = Color(1.0, 1.0, 1.0, 0.0)
+	new_front.modulate = Color(tint.r, tint.g, tint.b, 0.0)
 	new_front.z_index = 1
 	old_front.z_index = 0
-	old_front.modulate = Color(1.0, 1.0, 1.0, 1.0)
+	old_front.modulate.a = 1.0
 	_bg_front = new_front
 	_bg_back = old_front
 	_bg_alpha = 0.0
@@ -639,7 +685,7 @@ func _begin_line() -> void:
 	var voice_path: String = str(line.get("voice", ""))
 	var hold: float = maxf(float(line.get("hold", DEFAULT_HOLD)), 0.0)
 
-	_subtitle_label.text = text
+	_apply_subtitle_text(text)
 	# 字幕与语音同帧出现：不再做淡入，避免“声音已经起来、字还没出来”的错位。
 	_subtitle_label.modulate.a = 1.0
 
@@ -680,7 +726,8 @@ func _preload_upcoming_assets() -> void:
 	if next_voice != "":
 		_get_audio_stream(next_voice)
 	if _line_index + 1 >= _current_lines.size() and _scene_index + 1 < _scenes.size():
-		_get_texture(str(_scenes[_scene_index + 1].get("bg", "")))
+		var next_bg: Dictionary = _resolve_scene_bg(_scenes[_scene_index + 1])
+		_get_texture(str(next_bg.get("path", "")))
 
 
 func _peek_next_voice_path() -> String:
@@ -786,7 +833,7 @@ func _stop_audio() -> void:
 func _update_fades(delta: float) -> void:
 	if _bg_alpha < 1.0:
 		_bg_alpha = minf(1.0, _bg_alpha + delta / BG_FADE_TIME)
-		_bg_front.modulate.a = _bg_alpha
+		_bg_front.modulate = Color(_bg_front_tint.r, _bg_front_tint.g, _bg_front_tint.b, _bg_alpha)
 	if _title_alpha < 1.0:
 		_title_alpha = minf(1.0, _title_alpha + delta / TITLE_FADE_TIME)
 		_title_box.modulate.a = _title_alpha

@@ -24,6 +24,16 @@ var sandstorm_active: bool = false
 var sandstorm_period: int = 3
 # 尚未解锁的元素（例如电磁要等 S2 磁选机房解锁）
 var locked_elements: Array[String] = []
+# 尚未发布的后续章节元素（elements.json default_locked 且未通过 unlocked_elements 解锁），
+# 它们同时也在 locked_elements 里；单独记录以便「下一个元素」轮换跳过它们而不改变旧 4 系行为。
+var unreleased_elements: Array[String] = []
+# 回合末碾碎玩家护盾的百分比（Boss/战斗规则；默认 0 = 不影响任何现有战斗）
+var end_turn_shield_crush_pct: int = 0
+# 第三章比邻星 b 昼夜半场规则：按列分左(0..2)/右(3..5)两半场；永昼区辐射/热能受击 +30%，永夜区玩家回合末回血 200
+var day_night_zones: bool = false
+var day_side: String = "right" # "right" (cols 3..5) | "left" (cols 0..2)
+# 第四章 Tau Ceti e 碎环碰撞增幅百分比（默认 100；CH04 设 150 → 撞墙/撞人/撞障碍伤害 ×150%）
+var collision_bonus_pct: int = 100
 # 被敌人临时瘫痪的指定元素（例如播种机 A-7 的电磁脉冲只锁电磁）
 var element_locked_ids: Array[String] = []
 var element_locked_turns: int = 0
@@ -53,6 +63,12 @@ var next_cost_minus: int = 0
 var next_cost_scope_filter: String = ""
 var next_damage_bonus_pct: int = 0
 var next_damage_scope_filter: String = ""
+# 下 N 张指定元素牌伤害 +X%（高压罐：下 2 张气压牌 +40%）；回合开始清空
+var next_element_dmg_pct: int = 0
+var next_element_dmg_charges: int = 0
+var next_element_dmg_elem: String = ""
+# 气压相变「增压」：本回合气压牌击退/拉近 +N 格、对已位移目标 +X% 伤害
+var pressurize_active: bool = false
 
 # Capacitor
 var capacitor_turns: int = 0
@@ -102,6 +118,9 @@ var grav_light_used: bool = false
 var kinetic_refund_used: int = 0
 var last_target_uid: int = -1
 var tidal_lock_stacks: int = 0
+# 模块：高重反射（每回合首次在高重力星象下受击 -30%）/ 相位锚套件（每场首次范围伤害 -20%）
+var high_g_reflex_used: bool = false
+var phase_anchor_kit_used: bool = false
 
 var stats_collisions: int = 0
 var stats_reactions: int = 0
@@ -140,6 +159,14 @@ func tile_x(tile_idx: int) -> int:
 
 func tile_y(tile_idx: int) -> int:
 	return int(float(tile_idx - posmod(tile_idx, grid_width)) / float(grid_width))
+
+
+func is_tile_in_day_zone(tile_idx: int) -> bool:
+	if not day_night_zones or tile_idx < 0 or tile_idx >= grid_size:
+		return false
+	var col: int = tile_x(tile_idx)
+	var half: int = int(float(grid_width) * 0.5)
+	return (col >= half) if day_side == "right" else (col < half)
 
 
 func is_critical() -> bool:
@@ -356,6 +383,19 @@ func get_enemy_actions(e: Dictionary) -> Array:
 	if int(e.get("phase", 1)) >= 2 and not (p2.get("actions", []) as Array).is_empty():
 		return p2.get("actions", []) as Array
 	return edef.get("actions", []) as Array
+
+
+## 机械敌人判断：实例/定义上的 is_mechanical，或定义 tags 含 "mechanical"（污染只造成 50%）。
+func enemy_is_mechanical(e: Dictionary) -> bool:
+	if bool(e.get("is_mechanical", false)):
+		return true
+	var edef: Dictionary = gd.get_enemy(str(e.get("enemy_id", ""))) if gd != null else {}
+	if bool(edef.get("is_mechanical", false)):
+		return true
+	for tag_var: Variant in (edef.get("tags", []) as Array):
+		if str(tag_var) == "mechanical":
+			return true
+	return false
 
 
 ## 敌人弱点判断（支持主弱点 + weak_extra 多弱点）。

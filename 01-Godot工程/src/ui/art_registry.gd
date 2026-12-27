@@ -39,6 +39,19 @@ const CARD_ART_ALIASES: Dictionary = {
 	"forward_lunge": "rocket_punch",
 }
 
+const UNIT_ART_FALLBACKS: Dictionary = {}
+
+## 元素徽章图标（res://assets/icons/elem_<id>.png）。7 系图标已全部就位。
+const ELEMENT_ICON_IDS: Dictionary = {
+	"kinetic": "elem_kinetic",
+	"thermal": "elem_thermal",
+	"gravity": "elem_gravity",
+	"electromagnetic": "elem_electromagnetic",
+	"pressure": "elem_pressure",
+	"radiation": "elem_radiation",
+	"biochemical": "elem_biochemical",
+}
+
 static var _tex_cache: Dictionary[String, Texture2D] = {}
 static var _frame_layout_loaded: bool = false
 static var _frame_cavities: Dictionary[String, Rect2] = {}
@@ -119,9 +132,10 @@ static func _ensure_frame_layout_loaded() -> void:
 static func get_backdrop_for_encounter(gd: GameData, encounter_id: String, backdrop_override: String = "") -> Texture2D:
 	if backdrop_override != "":
 		var ov_path: String = backdrop_override if backdrop_override.begins_with("res://") else ("res://assets/prologue/battle_bg/%s.png" % backdrop_override)
-		var ov_tex: Texture2D = _load_tex(ov_path)
-		if ov_tex != null:
-			return ov_tex
+		if ResourceLoader.exists(ov_path) or FileAccess.file_exists(ov_path):
+			var ov_tex: Texture2D = _load_tex(ov_path)
+			if ov_tex != null:
+				return ov_tex
 	var edef: Dictionary = gd.get_encounter(encounter_id) if gd != null else {}
 	var zone: int = int(roundf(float(edef.get("zone", 1))))
 	var pool: String = str(edef.get("weather_pool", ""))
@@ -141,7 +155,14 @@ static func get_unit_texture(kind: String, def_id: String) -> Texture2D:
 		return _load_tex("res://assets/art/units/obstacle_%s.png" % def_id)
 	if kind == "summon":
 		return _load_tex("res://assets/art/units/summon_%s.png" % def_id)
-	return _load_tex("res://assets/art/units/%s.png" % def_id)
+	var unit_path: String = "res://assets/art/units/%s.png" % def_id
+	if ResourceLoader.exists(unit_path) or FileAccess.file_exists(unit_path):
+		var utex: Texture2D = _load_tex(unit_path)
+		if utex != null:
+			return utex
+	if UNIT_ART_FALLBACKS.has(def_id):
+		return _load_tex("res://assets/art/units/%s.png" % str(UNIT_ART_FALLBACKS[def_id]))
+	return null
 
 
 static func get_unit_meta(kind: String, def_id: String) -> Dictionary:
@@ -183,16 +204,19 @@ static func get_icon_texture(icon_id: String) -> Texture2D:
 
 
 static func get_element_icon(elem: String) -> Texture2D:
-	match elem:
-		"kinetic":
-			return get_icon_texture("elem_kinetic")
-		"thermal":
-			return get_icon_texture("elem_thermal")
-		"gravity":
-			return get_icon_texture("elem_gravity")
-		"electromagnetic":
-			return get_icon_texture("elem_electromagnetic")
-	return null
+	if not ELEMENT_ICON_IDS.has(elem):
+		return null
+	var icon_id: String = str(ELEMENT_ICON_IDS[elem])
+	var path: String = "res://assets/icons/%s.png" % icon_id
+	# 后续三系图标尚未合入时安静返回 null（不触发加载报错），由调用方矢量绘制兜底
+	if not ResourceLoader.exists(path) and not FileAccess.file_exists(path):
+		return null
+	return get_icon_texture(icon_id)
+
+
+## 元素图标是否已就位（无头测试/兜底渲染判断用）。
+static func has_element_icon(elem: String) -> bool:
+	return get_element_icon(elem) != null
 
 
 static func get_intent_icon(kind: String) -> Texture2D:
@@ -220,7 +244,7 @@ static func get_status_icon(status_key: String) -> Texture2D:
 			return get_icon_texture("stat_ep")
 		"overload", "overdrive":
 			return get_icon_texture("stat_overload")
-		"burn", "burn_mult_turn", "next_thermal_extra_turn", "fire", "lava":
+		"burn", "burn_mult_turn", "next_thermal_extra_turn", "fire", "lava", "thermal_fissure", "heat_stack":
 			return get_icon_texture("stat_burn")
 		"emp", "emp_vuln", "emp_field":
 			return get_icon_texture("stat_emp")
@@ -228,6 +252,16 @@ static func get_status_icon(status_key: String) -> Texture2D:
 			return get_icon_texture("stat_dodge")
 		"weak", "weaken", "vulnerable":
 			return get_icon_texture("stat_weak")
+		"pollution", "radiation_field":
+			return get_icon_texture("elem_radiation")
+		"rad_barrier":
+			return get_icon_texture("stat_shield")
+		"push_retaliate":
+			return get_icon_texture("stat_shield")
+		"debris_field":
+			return get_icon_texture("elem_kinetic")
+		"pressure_boost":
+			return get_icon_texture("stat_resist")
 		"stun":
 			return get_icon_texture("stat_emp")
 		"charge":

@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "tauceti_arrival",
+  "title": "Tau Ceti e · 碎环",
+  "subtitle": "序 · 岩尘横天",
+  "bgm": "res://assets/audio/bgm/main_bgm.ogg",
+  "source": "依据 CH03_CH05_BATCH1_BLUEPRINT.md §3.3（6 格真实动态漫分镜，0 回退）。",
+  "scenes": [
+    {
+      "bg": "res://assets/prologue/comic/tauceti_arrival/panel_01.png",
+      "lines": [
+        {
+          "text": "新历四百年，春。跃出天仓五外缘节点，类太阳恒星逆光下，一条十倍于太阳系的巨大碎屑盘横切星海。",
+          "voice": "res://assets/prologue/voice/comic/tauceti_01.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/tauceti_arrival/panel_02.png",
+      "lines": [
+        {
+          "text": "微米岩尘与碎砾接连擦过 K-7 外壳，火花沿着左舷炸开，警报红光瞬间拉满驾驶舱。",
+          "voice": "res://assets/prologue/voice/comic/tauceti_02.mp3",
+          "hold": 0.3,
+          "speaker": "418"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/tauceti_arrival/panel_03.png",
+      "lines": [
+        {
+          "text": "前方断裂的轨道残环里，一座旧人类轨道弹射站仍在空转，三台巨型偏转炮管斜指碎屑流。",
+          "voice": "res://assets/prologue/voice/comic/tauceti_03.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/tauceti_arrival/panel_04.png",
+      "lines": [
+        {
+          "text": "下方撞击平原布满新旧陨坑，被碎岩洞穿的旧圆顶旁，半埋着几代探索队留下的着陆架。",
+          "voice": "res://assets/prologue/voice/comic/tauceti_04.mp3",
+          "hold": 0.3,
+          "speaker": "林砚"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/tauceti_arrival/panel_05.png",
+      "lines": [
+        {
+          "text": "碎岩尘暴深处，一台编号 C-1 的巨型工业清道夫抬起回收机械爪，把整片残环视作待清废料。",
+          "voice": "res://assets/prologue/voice/comic/tauceti_05.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/tauceti_arrival/panel_06.png",
+      "lines": [
+        {
+          "text": "相位电池满载待命。先靠上旧弹射站清出下降通道，再下去拿第四段星图。",
+          "voice": "res://assets/prologue/voice/comic/tauceti_06.mp3",
+          "hold": 1.0,
+          "speaker": "418"
+        }
+      ]
+    }
+  ]
+}

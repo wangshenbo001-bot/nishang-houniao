@@ -129,6 +129,15 @@ func _draw_weather_glyph(c: Vector2, r: float, wid: String, col: Color) -> void:
 				pts2.append(Vector2(px, c.y + r * 0.28 + sin(u * PI * 2.0 + 1.2 + _anim_t * 1.6) * r * 0.24))
 			draw_polyline(pts1, Color("#34D399"), 1.8, true)
 			draw_polyline(pts2, Color("#F472B6"), 1.8, true)
+		"high_pressure", "hyper_pressure":
+			# 金星高压：黄铜压力表盘 + 指针压到红区
+			draw_arc(c, r * 0.92, PI * 0.80, PI * 2.20, 16, col, 1.8, true)
+			for gi: int in range(5):
+				var ga: float = PI * 0.80 + float(gi) * PI * 0.35
+				draw_line(c + Vector2(cos(ga), sin(ga)) * r * 0.62, c + Vector2(cos(ga), sin(ga)) * r * 0.90, col, 1.3, true)
+			var needle_a: float = PI * 1.95 + (sin(_anim_t * 3.0) * 0.06 if _is_current else 0.0)
+			draw_line(c, c + Vector2(cos(needle_a), sin(needle_a)) * r * 0.82, Color("#FF6B4A"), 1.8, true)
+			draw_circle(c, r * 0.16, col)
 		_:
 			# Calm 4-point celestial star
 			draw_colored_polygon(PackedVector2Array([

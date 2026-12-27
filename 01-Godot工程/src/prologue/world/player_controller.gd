@@ -24,8 +24,12 @@ var _dust_accum: float = 0.0
 var _step_accum: float = 0.0
 var _anim_ready: bool = false
 var _mouse_walk_active: bool = false
+var _mouse_walk_has_screen_pos: bool = false
+var _mouse_walk_screen_pos: Vector2 = Vector2.ZERO
 var _mouse_walk_test_override: bool = false
 var _mouse_walk_test_pos: Vector2 = Vector2.ZERO
+var _mouse_walk_screen_test_override: bool = false
+var _mouse_walk_screen_test_pos: Vector2 = Vector2.ZERO
 var _jump_cd: float = 0.0
 var _jump_tw: Tween = null
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -170,6 +174,16 @@ func set_mouse_walk_target_for_test(active: bool, world_pos: Vector2 = Vector2.Z
 	_mouse_walk_test_pos = world_pos
 
 
+func set_mouse_walk_screen_pos_for_test(active: bool, screen_pos: Vector2 = Vector2.ZERO) -> void:
+	_mouse_walk_screen_test_override = active
+	_mouse_walk_screen_test_pos = screen_pos
+
+
+## 将视口屏幕坐标（逻辑 1280x720 坐标，含 Camera2D 滚动偏移）换算到 2D 世界坐标。
+func screen_to_world(screen_pos: Vector2) -> Vector2:
+	return get_canvas_transform().affine_inverse() * screen_pos
+
+
 func _unhandled_input(ev: InputEvent) -> void:
 	if not mouse_walk_enabled or input_locked:
 		return
@@ -179,6 +193,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 			var ps: PrologueStateManager = get_node_or_null("/root/PrologueState") as PrologueStateManager
 			if ps == null or not ps.busy:
 				_mouse_walk_active = true
+				_mouse_walk_has_screen_pos = true
+				_mouse_walk_screen_pos = mb.position
 
 
 func _input(ev: InputEvent) -> void:
@@ -186,22 +202,35 @@ func _input(ev: InputEvent) -> void:
 		var mb: InputEventMouseButton = ev as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_LEFT and not mb.pressed:
 			_mouse_walk_active = false
+			_mouse_walk_has_screen_pos = false
+	elif ev is InputEventMouseMotion:
+		var mm: InputEventMouseMotion = ev as InputEventMouseMotion
+		if _mouse_walk_active:
+			_mouse_walk_has_screen_pos = true
+			_mouse_walk_screen_pos = mm.position
 
 
 func compute_move_direction(kb_dir: Vector2) -> Vector2:
 	if kb_dir.length_squared() > 0.001:
 		_mouse_walk_active = false
+		_mouse_walk_has_screen_pos = false
 		return kb_dir
 	if not mouse_walk_enabled:
 		return Vector2.ZERO
 	if _mouse_walk_test_override:
 		var diff_t: Vector2 = _mouse_walk_test_pos - global_position
 		return diff_t.normalized() if diff_t.length() > 14.0 else Vector2.ZERO
+	if _mouse_walk_screen_test_override:
+		var world_st: Vector2 = screen_to_world(_mouse_walk_screen_test_pos)
+		var diff_st: Vector2 = world_st - global_position
+		return diff_st.normalized() if diff_st.length() > 14.0 else Vector2.ZERO
 	if _mouse_walk_active:
 		if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			_mouse_walk_active = false
+			_mouse_walk_has_screen_pos = false
 			return Vector2.ZERO
-		var diff_m: Vector2 = get_global_mouse_position() - global_position
+		var world_target: Vector2 = screen_to_world(_mouse_walk_screen_pos) if _mouse_walk_has_screen_pos else get_global_mouse_position()
+		var diff_m: Vector2 = world_target - global_position
 		return diff_m.normalized() if diff_m.length() > 14.0 else Vector2.ZERO
 	return Vector2.ZERO
 

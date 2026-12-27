@@ -40,8 +40,8 @@ static func create_battle(
 	st.player_max_hp = int(battle_opts.get("player_max_hp", base_max_hp))
 	st.player_hp = clampi(int(battle_opts.get("player_hp", st.player_max_hp)), 1, st.player_max_hp)
 	st.ep_max = int(roundf(float(cfg.get("player_base_ep_max", 4))))
-	if st.has_module("entropy_expander"):
-		st.ep_max += 1
+	# 永久模块 EP 上限：统一累加 modules.json 的 ep_max_bonus（熵域扩容环 / 相位电池 / 共振电容 / 生物反应堆 / 相位沉井……）
+	st.ep_max += sum_module_ep_max_bonus(gd, st.modules)
 	st.ep = st.ep_max
 
 	var core: Dictionary = gd.get_starter_core(starter_core_id)
@@ -52,6 +52,9 @@ static func create_battle(
 	st.player_tile = int(roundf(float(enc.get("player_tile", cfg.get("player_start_tile", 7)))))
 	var wp_override: String = str(battle_opts.get("weather_pool_override", ""))
 	st.weather_pool_id = wp_override if wp_override != "" else str(enc.get("weather_pool", "zone_1"))
+	var start_w: String = str(battle_opts.get("start_weather", ""))
+	if start_w != "" and gd.weathers.has(start_w):
+		st.weather_queue.append(start_w)
 
 	var goal_dict: Dictionary = {}
 	var opt_obj: Variant = battle_opts.get("objective", null)
@@ -79,6 +82,25 @@ static func create_battle(
 	st.sandstorm_period = maxi(2, int(battle_opts.get("sandstorm_period", 3)))
 	for le_var: Variant in (battle_opts.get("locked_elements", []) as Array):
 		st.locked_elements.append(str(le_var))
+	# 后续章节元素（气压/辐射/生化）默认灰锁，只有 battle_opts.unlocked_elements 显式解锁才可切
+	var unlocked_opt: Array = battle_opts.get("unlocked_elements", []) as Array
+	for el_id: String in gd.element_order:
+		if not bool(gd.get_element(el_id).get("default_locked", false)):
+			continue
+		if unlocked_opt.has(el_id):
+			continue
+		st.unreleased_elements.append(el_id)
+		if not st.locked_elements.has(el_id):
+			st.locked_elements.append(el_id)
+	# 回合末压碎护盾（供旧锚 A-1 二阶段等 Boss 规则使用；默认 0）
+	st.end_turn_shield_crush_pct = clampi(int(battle_opts.get("end_turn_shield_crush_pct", 0)), 0, 100)
+	# 第三章比邻星 b 昼夜半场规则（默认 false）
+	st.day_night_zones = bool(battle_opts.get("day_night_zones", false))
+	st.day_side = str(battle_opts.get("day_side", "right"))
+	if st.day_side != "left" and st.day_side != "right":
+		st.day_side = "right"
+	# 第四章 Tau Ceti e 碎环碰撞增幅（默认 100；CH04 设 150）
+	st.collision_bonus_pct = maxi(100, int(battle_opts.get("collision_bonus_pct", 100)))
 
 	# Spawn enemies
 	for ent_raw: Variant in (enc.get("enemies", []) as Array):
@@ -165,6 +187,22 @@ static func create_battle(
 	return engine
 
 
+## 永久模块提供的 EP 上限总和（modules.json 每个模块的整数 ep_max_bonus，缺省 0）。
+static func sum_module_ep_max_bonus(gd: GameData, module_ids: Array[String]) -> int:
+	var total: int = 0
+	if gd == null:
+		return 0
+	for mid: String in module_ids:
+		var mdef: Dictionary = gd.get_module(mid)
+		total += maxi(0, int(roundf(float(mdef.get("ep_max_bonus", 0)))))
+	return total
+
+
+## 是否为本场尚未发布（后续章节、未解锁）的元素。
+func is_element_unreleased(elem: String) -> bool:
+	return state.unreleased_elements.has(elem)
+
+
 func _create_card_instance(card_id: String, mutations: Array[String], dest: Array[CardInstance]) -> CardInstance:
 	var ci: CardInstance = CardInstance.new(state.next_instance_id, card_id, mutations)
 	state.next_instance_id += 1
@@ -215,6 +253,7 @@ func start_turn() -> void:
 
 	# 2. Settle ground tile effects
 	_settle_ground_tiles_turn_start()
+	_spawn_weather_debris_if_due()
 	_check_battle_end()
 	if state.result != "ongoing":
 		return
@@ -237,6 +276,11 @@ func start_turn() -> void:
 	state.next_cost_scope_filter = ""
 	state.next_damage_bonus_pct = 0
 	state.next_damage_scope_filter = ""
+	state.next_element_dmg_pct = 0
+	state.next_element_dmg_charges = 0
+	state.next_element_dmg_elem = ""
+	state.pressurize_active = false
+	state.high_g_reflex_used = false
 	state.catapult_triggered_this_turn = false
 	state.prism_free_shift_used = false
 	state.prism_draw_triggers_this_turn = 0
@@ -504,6 +548,16 @@ func shift_element(target_element: String, free_override: bool = false, double_b
 	elif target_element == "electromagnetic":
 		# 放电：下一次电磁牌命中后引爆所有电荷
 		state.active_phase_bonus = "discharge"
+	elif target_element == "pressure":
+		# 增压：本回合气压牌击退/拉近 +1 格、对已位移目标 +30% 伤害（整回合有效）
+		state.active_phase_bonus = "pressurize"
+		state.pressurize_active = true
+	elif target_element == "radiation":
+		# 裂变：下 1 张辐射牌命中后引爆污染（主目标无污染则改为施加 1 层）
+		state.active_phase_bonus = "fission"
+	elif target_element == "biochemical":
+		# 增殖：下 1 张生化牌命中后按伤害回血并叠腐蚀
+		state.active_phase_bonus = "proliferate"
 
 	# Core passive: phase_prism
 	if state.starter_core_id == "phase_prism" and state.prism_draw_triggers_this_turn < 2:
@@ -708,6 +762,7 @@ func play_card(instance_id: int, target_info: Dictionary = {}) -> Dictionary:
 		"player_prev_tile": state.player_tile,
 		"card_dmg_mult_pct": card_mult_pct,
 		"attack_consumed_buffs": false,
+		"elem_card_buff_pct": _consume_next_element_buff(resolved_elem, assembled),
 	}
 
 	state.logs.append("PLAY %s (cost %d, elem %s)" % [inst.card_id, cost, resolved_elem])
@@ -763,9 +818,27 @@ func _execute_single_op(op_dict: Dictionary, ctx: Dictionary, queue: Array[Dicti
 		return
 
 	if op_name == "damage":
-		var targets: Array[Dictionary] = _resolve_enemy_targets(str(op_dict.get("target", "enemy")), target_euid)
+		var dmg_tgt_mode: String = str(op_dict.get("target", "enemy"))
+		var targets: Array[Dictionary] = []
+		if dmg_tgt_mode == "tile_enemy":
+			var tt: int = int(ctx.get("target_tile", -1))
+			if tt >= 0 and tt < state.grid_size:
+				for ae_t: Dictionary in state.get_alive_enemies():
+					if GridSystem.enemy_footprint(state, ae_t).has(tt):
+						targets.append(ae_t)
+						break
+		else:
+			targets = _resolve_enemy_targets(dmg_tgt_mode, target_euid)
 		var hits: int = maxi(1, int(roundf(float(op_dict.get("hits", 1)))))
 		var base_dmg: int = int(roundf(float(op_dict.get("value", 0))))
+		if op_dict.has("if_on_fire_value"):
+			var check_t: int = int(ctx.get("target_tile", -1))
+			if check_t < 0 and not targets.is_empty():
+				check_t = int(targets[0].get("tile", -1))
+			if check_t >= 0 and check_t < state.tile_effects.size():
+				var chk_kind: String = str(state.tile_effects[check_t].get("kind", ""))
+				if chk_kind == "fire" or chk_kind == "lava":
+					base_dmg = int(roundf(float(op_dict.get("if_on_fire_value", base_dmg))))
 		var per_elem_bonus: int = int(roundf(float(op_dict.get("bonus_per_element_played", 0))))
 		if per_elem_bonus > 0 and elem != "universal":
 			var played_n: int = maxi(0, int(state.played_element_counts.get(elem, 1)) - 1)
@@ -796,6 +869,35 @@ func _execute_single_op(op_dict: Dictionary, ctx: Dictionary, queue: Array[Dicti
 		var em_trait: Dictionary = {}
 		if elem == "electromagnetic":
 			em_trait = state.gd.get_element(elem).get("trait", {}) as Dictionary
+		# 辐射：裂变（相变红利引爆污染 / 主目标无污染则施加 1 层）
+		var rad_fission: bool = false
+		if state.active_phase_bonus == "fission" and state.phase_bonus_charges > 0 and scope != "universal" and elem == "radiation":
+			rad_fission = true
+			state.phase_bonus_charges -= 1
+			state.active_phase_bonus = ""
+		# 生化：增殖（相变红利按伤害回血 + 叠腐蚀）
+		var bio_prolif: bool = false
+		if state.active_phase_bonus == "proliferate" and state.phase_bonus_charges > 0 and scope != "universal" and elem == "biochemical":
+			bio_prolif = true
+			state.phase_bonus_charges -= 1
+			state.active_phase_bonus = ""
+		# 吸血：按实际造成的生命伤害回复（生物循环模块：生化牌吸血 +15%）
+		var lifesteal_pct: int = maxi(0, int(roundf(float(op_dict.get("lifesteal_pct", 0)))))
+		if lifesteal_pct > 0 and elem == "biochemical" and state.has_module("bio_loop"):
+			lifesteal_pct += _module_effect_value("bio_loop", 15)
+		# 气压：压缩腔（pressure_boost）+ 增压（对已位移目标）
+		var pr_boost_pct: int = 0
+		var pr_displaced_pct: int = 0
+		if elem == "pressure":
+			var pb_st: Dictionary = state.player_statuses.get("pressure_boost", {}) as Dictionary
+			if int(pb_st.get("turns", 0)) > 0:
+				pr_boost_pct = maxi(0, int(pb_st.get("value", 30)))
+			if state.pressurize_active:
+				var pr_ps: Dictionary = state.gd.get_element("pressure").get("phase_shift", {}) as Dictionary
+				pr_displaced_pct = int(roundf(float(pr_ps.get("displaced_dmg_pct", 30))))
+		var elem_card_buff: int = int(ctx.get("elem_card_buff_pct", 0))
+		var total_hp_dmg: int = 0
+		var hit_targets: Array[Dictionary] = []
 		ctx["attack_consumed_buffs"] = true
 
 		for e: Dictionary in targets:
@@ -812,8 +914,15 @@ func _execute_single_op(op_dict: Dictionary, ctx: Dictionary, queue: Array[Dicti
 					cond_pct += int(roundf(float(op_dict.get("bonus_if_no_shield_pct", 0))))
 				if op_dict.has("bonus_if_displaced_pct") and bool(e.get("displaced_this_turn", false)):
 					cond_pct += int(roundf(float(op_dict.get("bonus_if_displaced_pct", 0))))
+				if op_dict.has("bonus_if_displaced_or_hazard_pct") and (bool(e.get("displaced_this_turn", false)) or GridSystem.is_enemy_adjacent_to_debris_or_obstacle(state, e)):
+					cond_pct += int(roundf(float(op_dict.get("bonus_if_displaced_or_hazard_pct", 0))))
 				if op_dict.has("bonus_if_in_well_pct") and GridSystem.is_enemy_in_well(state, e):
 					cond_pct += int(roundf(float(op_dict.get("bonus_if_in_well_pct", 0))))
+				if op_dict.has("bonus_if_polluted_pct") and pollution_stacks(e) > 0:
+					cond_pct += int(roundf(float(op_dict.get("bonus_if_polluted_pct", 0))))
+				# 比邻星 b 昼夜半场：处于永昼区的目标受辐射/热能伤害 +30%
+				if state.day_night_zones and (elem == "radiation" or elem == "thermal") and state.is_tile_in_day_zone(int(e.get("tile", 0))):
+					cond_pct += 30
 				# 贴脸压制是【动能】的元素特质，不是每张伤害牌自带的常驻规则：
 				# 只有当前结算元素为 kinetic（主元素切到动能时的形态牌 / 动能专属牌）才生效。
 				if elem == "kinetic":
@@ -837,6 +946,12 @@ func _execute_single_op(op_dict: Dictionary, ctx: Dictionary, queue: Array[Dicti
 				# 元素树「脉冲炮」：所有电磁牌伤害 +20%
 				if elem == "electromagnetic" and state.has_skill("pulse_cannon"):
 					cond_pct += 20
+				# 气压：压缩腔 +30%；增压状态下对本回合已被位移的目标 +30%
+				cond_pct += pr_boost_pct
+				if pr_displaced_pct > 0 and bool(e.get("displaced_this_turn", false)):
+					cond_pct += pr_displaced_pct
+				# 下 N 张指定元素牌增伤（高压罐）
+				cond_pct += elem_card_buff
 				# 尘暴星象：命中型（攻击牌）伤害按 weather.attack_damage_pct 折算
 				if str((ctx.get("card_def", {}) as Dictionary).get("category", "")) == "attack":
 					var w_atk_pct: int = int(roundf(float(state.get_effective_weather_dict().get("attack_damage_pct", 100))))
@@ -844,7 +959,10 @@ func _execute_single_op(op_dict: Dictionary, ctx: Dictionary, queue: Array[Dicti
 						cond_pct = int(floor(float(cond_pct * w_atk_pct) / 100.0))
 				var card_m: int = int(ctx.get("card_dmg_mult_pct", 100))
 				var final_dmg: int = compute_damage(e, local_base, scope, elem, buff_pct, cond_pct, card_m)
-				deal_calculated_damage_to_enemy(eid_uid, final_dmg, int(roundf(float(op_dict.get("pierce_pct", 0)))), 0, ignore_sh, elem)
+				var hp_dealt: int = _deal_card_damage(eid_uid, final_dmg, int(roundf(float(op_dict.get("pierce_pct", 0)))), 0, ignore_sh, elem)
+				total_hp_dmg += hp_dealt
+				if not hit_targets.has(e):
+					hit_targets.append(e)
 				# 电磁「强起电」：命中后叠电荷（上限 charge_max）
 				if elem == "electromagnetic" and bool(e.get("alive", false)) and int(em_trait.get("charge_on_hit", 0)) > 0:
 					var ch_sts: Dictionary = e.get("statuses", {}) as Dictionary
@@ -877,6 +995,13 @@ func _execute_single_op(op_dict: Dictionary, ctx: Dictionary, queue: Array[Dicti
 				if stacks > 0:
 					deal_direct_damage_to_enemy(int(e2.get("uid", -1)), stacks * dis_per_stack, false, "discharge")
 				s2.erase("charge")
+		if rad_fission:
+			_resolve_fission(hit_targets, target_euid)
+		if lifesteal_pct > 0 and total_hp_dmg > 0:
+			var ls_heal: int = int(floor(float(total_hp_dmg * lifesteal_pct) / 100.0))
+			var _ls_over: int = _heal_player(ls_heal, "lifesteal")
+		if bio_prolif:
+			_resolve_proliferate(hit_targets, total_hp_dmg)
 		return
 
 	if op_name == "shield":
@@ -913,6 +1038,23 @@ func _execute_single_op(op_dict: Dictionary, ctx: Dictionary, queue: Array[Dicti
 		state.next_damage_scope_filter = str(op_dict.get("scope_filter", "any"))
 		return
 
+	# 下 N 张指定元素牌伤害 +X%（缺省元素 = 本牌结算元素）；只在打出带伤害的同元素牌时消耗 1 层
+	if op_name == "next_element_dmg_pct":
+		var nb_el: String = str(op_dict.get("element", ""))
+		if nb_el == "":
+			nb_el = elem if elem != "universal" else state.current_element
+		var nb_val: int = maxi(0, int(roundf(float(op_dict.get("value", 0)))))
+		var nb_ch: int = maxi(1, int(roundf(float(op_dict.get("charges", 1)))))
+		if state.next_element_dmg_charges > 0 and state.next_element_dmg_elem == nb_el:
+			state.next_element_dmg_pct = maxi(state.next_element_dmg_pct, nb_val)
+			state.next_element_dmg_charges += nb_ch
+		else:
+			state.next_element_dmg_elem = nb_el
+			state.next_element_dmg_pct = nb_val
+			state.next_element_dmg_charges = nb_ch
+		state.logs.append("NEXT_ELEMENT_DMG %s +%d%% x%d" % [nb_el, state.next_element_dmg_pct, state.next_element_dmg_charges])
+		return
+
 	if op_name == "capacitor_arm":
 		state.capacitor_turns = int(roundf(float(op_dict.get("turns", 2))))
 		state.capacitor_bonus_pct = int(roundf(float(op_dict.get("bonus_pct", 100))))
@@ -926,7 +1068,12 @@ func _execute_single_op(op_dict: Dictionary, ctx: Dictionary, queue: Array[Dicti
 		var mode: String = str(op_dict.get("mode", "shield"))
 		var ratio: int = int(roundf(float(op_dict.get("ratio_pct", 25))))
 		var amt: int = int(floor(float(state.overload * ratio) / 100.0))
-		state.overload = 0
+		# clear_pct：清除当前过载的百分比（缺省 100 = 旧行为，全部清空；泄压阀用 30）
+		var clear_pct: int = clampi(int(roundf(float(op_dict.get("clear_pct", 100)))), 0, 100)
+		if clear_pct >= 100:
+			state.overload = 0
+		else:
+			state.overload = maxi(0, state.overload - int(floor(float(state.overload * clear_pct) / 100.0)))
 		if mode == "shield":
 			gain_player_shield(amt)
 		elif mode == "damage":
@@ -944,9 +1091,15 @@ func _execute_single_op(op_dict: Dictionary, ctx: Dictionary, queue: Array[Dicti
 	if op_name == "shift_element":
 		var target_el: String = str(op_dict.get("element", "next"))
 		if target_el == "next":
+			# 跳过尚未发布的后续章节元素，保持旧 4 系轮换顺序不变
 			var order: Array[String] = state.gd.element_order
 			var cur_idx: int = order.find(state.current_element)
 			target_el = order[(cur_idx + 1) % order.size()]
+			for step_i: int in range(1, order.size() + 1):
+				var cand: String = order[(cur_idx + step_i) % order.size()]
+				if not state.unreleased_elements.has(cand):
+					target_el = cand
+					break
 		shift_element(target_el, bool(op_dict.get("free", false)), bool(op_dict.get("double_bonus", false)))
 		return
 
@@ -1007,10 +1160,12 @@ func _execute_single_op(op_dict: Dictionary, ctx: Dictionary, queue: Array[Dicti
 			dist += state.phase_bonus_mult
 			state.phase_bonus_charges -= 1
 			state.active_phase_bonus = ""
+		dist += _pressure_displacement_bonus(elem)
 		var targets: Array[Dictionary] = _resolve_enemy_targets(str(op_dict.get("target", "enemy")), target_euid)
 		var forced_dir: Vector2i = GridSystem.direction_from_name(str(op_dict.get("direction", "")))
 		# Keep chain order: push resolves far-to-near from the player, pull near-to-far.
 		_sort_enemies_by_player_distance(targets, not is_pull)
+		var col_bonus_dmg: int = int(roundf(float(op_dict.get("collision_bonus_dmg", 0))))
 		for e: Dictionary in targets:
 			if not bool(e.get("alive", false)):
 				continue
@@ -1023,7 +1178,11 @@ func _execute_single_op(op_dict: Dictionary, ctx: Dictionary, queue: Array[Dicti
 					disp_dir = GridSystem.direction_away(state, state.player_tile, near_t)
 			if disp_dir == GridSystem.DIR_NONE:
 				continue
-			GridSystem.displace_unit_dir(state, "enemy", int(e.get("uid", -1)), disp_dir, dist, self, 0, source_card, is_pull)
+			var euid_p: int = int(e.get("uid", -1))
+			var col_before: int = state.stats_collisions
+			GridSystem.displace_unit_dir(state, "enemy", euid_p, disp_dir, dist, self, 0, source_card, is_pull)
+			if col_bonus_dmg > 0 and state.stats_collisions > col_before and bool(e.get("alive", false)):
+				deal_direct_damage_to_enemy(euid_p, col_bonus_dmg, false, "collision_bonus")
 		return
 
 	if op_name == "pull_to_center":
@@ -1059,6 +1218,16 @@ func _execute_single_op(op_dict: Dictionary, ctx: Dictionary, queue: Array[Dicti
 			var e: Dictionary = state.get_enemy_by_uid(target_euid)
 			if not e.is_empty():
 				GridSystem.place_tile(state, int(e.get("tile", -1)), tile_id, turns, self, true)
+		elif tgt_mode == "tile_and_lr":
+			var center_t: int = int(ctx.get("target_tile", -1))
+			if center_t >= 0 and center_t < state.grid_size:
+				GridSystem.place_tile(state, center_t, tile_id, turns, self, true)
+				var cx: int = state.tile_x(center_t)
+				var cy: int = state.tile_y(center_t)
+				if cx > 0:
+					GridSystem.place_tile(state, cy * state.grid_width + (cx - 1), tile_id, turns, self, true)
+				if cx + 1 < state.grid_width:
+					GridSystem.place_tile(state, cy * state.grid_width + (cx + 1), tile_id, turns, self, true)
 		elif tgt_mode == "all_enemy_tiles":
 			for e: Dictionary in state.get_alive_enemies():
 				GridSystem.place_tile(state, int(e.get("tile", -1)), tile_id, turns, self, true)
@@ -1076,6 +1245,13 @@ func _execute_single_op(op_dict: Dictionary, ctx: Dictionary, queue: Array[Dicti
 			for e: Dictionary in targets:
 				if st_name == "burn":
 					_apply_burn(e, st_val, st_turns)
+				elif st_name == "pollution":
+					var had_pol: bool = pollution_stacks(e) > 0
+					var eff_turns: int = int(roundf(float(op_dict.get("if_polluted_turns", st_turns)))) if had_pol else st_turns
+					_apply_pollution(e, st_val, eff_turns)
+					var extra_draw: int = int(roundf(float(op_dict.get("if_polluted_draw", 0))))
+					if had_pol and extra_draw > 0:
+						draw_cards(extra_draw)
 				else:
 					_add_status(e.get("statuses", {}) as Dictionary, st_name, st_val, st_turns, false)
 		return
@@ -1224,6 +1400,10 @@ func compute_damage(enemy: Dictionary, base_dmg: int, scope: String, elem: Strin
 		dmg = int(floor(float(dmg) * float(buff_pct) / 100.0))
 		dmg = int(floor(float(dmg) * float(cond_pct) / 100.0))
 		dmg = int(floor(float(dmg) * float(card_mult_pct) / 100.0))
+		var p_weak_u: Dictionary = state.player_statuses.get("weaken", {}) as Dictionary
+		if int(p_weak_u.get("turns", 0)) > 0:
+			var wpct_u: int = clampi(int(p_weak_u.get("value", 30)), 0, 80)
+			dmg = int(floor(float(dmg) * float(100 - wpct_u) / 100.0))
 		return maxi(0, dmg)
 
 	# Non-universal full multiplier pipeline
@@ -1259,13 +1439,23 @@ func compute_damage(enemy: Dictionary, base_dmg: int, scope: String, elem: Strin
 	dmg = int(floor(float(dmg) * float(buff_pct) / 100.0))
 	dmg = int(floor(float(dmg) * float(cond_pct) / 100.0))
 	dmg = int(floor(float(dmg) * float(card_mult_pct) / 100.0))
+	# 玩家虚弱（如 Boss B-1 P2 施加）：伤害 -30%
+	var p_weak: Dictionary = state.player_statuses.get("weaken", {}) as Dictionary
+	if int(p_weak.get("turns", 0)) > 0:
+		var wpct: int = clampi(int(p_weak.get("value", 30)), 0, 80)
+		dmg = int(floor(float(dmg) * float(100 - wpct) / 100.0))
 	return maxi(0, dmg)
 
 
 func deal_calculated_damage_to_enemy(uid: int, dmg: int, pierce_pct: int, sunder: int, ignore_shield: bool, elem: String) -> void:
+	var _hp_dealt: int = _deal_card_damage(uid, dmg, pierce_pct, sunder, ignore_shield, elem)
+
+
+## 同 deal_calculated_damage_to_enemy，但返回实际扣除的生命值（供吸血 / 增殖按实际伤害结算）。
+func _deal_card_damage(uid: int, dmg: int, pierce_pct: int, sunder: int, ignore_shield: bool, elem: String) -> int:
 	var e: Dictionary = state.get_enemy_by_uid(uid)
 	if e.is_empty() or not bool(e.get("alive", false)) or dmg <= 0:
-		return
+		return 0
 
 	var final_dmg: int = dmg
 	# Tidal lock module
@@ -1306,7 +1496,9 @@ func deal_calculated_damage_to_enemy(uid: int, dmg: int, pierce_pct: int, sunder
 	var hp_dmg: int = _subtract_enemy_shield(e, final_dmg, pierce_pct, sunder, ignore_shield)
 	var absorbed: int = maxi(0, sh_before - int(e.get("shield", 0)))
 	var sh_broken: bool = (sh_before > 0 and int(e.get("shield", 0)) == 0)
+	var hp_before_hit: int = int(e.get("hp", 0))
 	e["hp"] = maxi(0, int(e.get("hp", 0)) - hp_dmg)
+	var hp_lost: int = hp_before_hit - int(e.get("hp", 0))
 	state.push_visual_event({
 		"type": "damage",
 		"kind": "enemy",
@@ -1341,6 +1533,7 @@ func deal_calculated_damage_to_enemy(uid: int, dmg: int, pierce_pct: int, sunder
 			if dest >= 0:
 				e["tile"] = dest
 				state.logs.append("BOSS_TELEPORT %s->%d" % [str(e.get("enemy_id", "")), dest])
+	return hp_lost
 
 
 func deal_direct_damage_to_enemy(uid: int, dmg: int, ignore_shield: bool, _reason: String) -> void:
@@ -1406,6 +1599,22 @@ func _check_enemy_phase_transition(e: Dictionary) -> void:
 	e["action_index"] = 0
 	if p2.has("sandstorm_period"):
 		state.sandstorm_period = maxi(2, int(roundf(float(p2.get("sandstorm_period", 2)))))
+	if bool(p2.get("flip_day_night", false)) and state.day_night_zones:
+		state.day_side = "left" if state.day_side == "right" else "right"
+		state.logs.append("DAY_NIGHT_FLIP -> %s" % state.day_side)
+		state.push_visual_event({ "type": "day_night_flip", "day_side": state.day_side })
+	if p2.has("phase_shield"):
+		var p2_sh: int = int(roundf(float(p2.get("phase_shield", 0))))
+		if p2_sh > 0:
+			e["shield"] = int(e.get("shield", 0)) + p2_sh
+	if p2.has("absorb_debris_shield_per_tile"):
+		var per_t: int = int(roundf(float(p2.get("absorb_debris_shield_per_tile", 1000))))
+		var min_sh: int = int(roundf(float(p2.get("absorb_debris_min_shield", 0))))
+		_enemy_absorb_debris_to_shield(e, per_t, min_sh)
+	if bool(p2.get("spawn_edge_debris", false)):
+		_spawn_edge_debris_tiles(2, 2)
+	if bool(p2.get("purge_self_burn", false)):
+		_enemy_purge_burn_and_fire(e)
 	var lock_el: String = str(p2.get("lock_element", ""))
 	if lock_el != "":
 		if not state.element_locked_ids.has(lock_el):
@@ -1470,6 +1679,8 @@ func apply_collision_damage(kind: String, uid: int, mult_pct: int, source_card: 
 		base_c += 200
 	var total_dmg: int = int(floor(float(base_c) * float(state.phase_collision_mult_pct) / 100.0))
 	total_dmg = int(floor(float(total_dmg) * float(mult_pct) / 100.0))
+	if state.collision_bonus_pct != 100:
+		total_dmg = int(floor(float(total_dmg) * float(state.collision_bonus_pct) / 100.0))
 	if state.in_overdrive:
 		total_dmg = int(floor(float(total_dmg * int(roundf(float(state.gd.run_config.get("overdrive_out_mult_pct", 200))))) / 100.0))
 
@@ -1865,6 +2076,9 @@ func _execute_enemy_turn() -> void:
 		if dmg > 0:
 			dmg = int(floor(float(dmg * state.enemy_dmg_mult_pct) / 100.0))
 		var sts: Dictionary = e.get("statuses", {}) as Dictionary
+		if dmg > 0 and sts.has("heat_stack"):
+			var hs_stacks: int = maxi(0, int((sts["heat_stack"] as Dictionary).get("value", 0)))
+			dmg += hs_stacks * 100
 		if sts.has("weaken"):
 			dmg = int(floor(float(dmg * 70) / 100.0))
 
@@ -1890,6 +2104,7 @@ func _execute_enemy_turn() -> void:
 		state.push_visual_event(start_ev)
 
 		var ff: bool = bool(act.get("friendly_fire", false))
+		var retaliate_triggered: bool = false
 		if dmg > 0:
 			var in_box: bool = intent_tiles.has(state.player_tile)
 			var evaded_by_dodge: bool = false
@@ -1902,10 +2117,13 @@ func _execute_enemy_turn() -> void:
 				if state.player_statuses.has("emp_vuln"):
 					var ev_pct: int = int((state.player_statuses["emp_vuln"] as Dictionary).get("value", 20))
 					hit_dmg = int(floor(float(hit_dmg * (100 + ev_pct)) / 100.0))
+				hit_dmg = _apply_defensive_modules(hit_dmg, intent_tiles)
 				_apply_enemy_attack_to_player(hit_dmg, bool(act.get("ignore_shield", false)))
 				evaded_by_dodge = (dodge_before > 0 and state.player_dodge < dodge_before)
 				hit_player = not evaded_by_dodge
 				dodged = evaded_by_dodge
+				if hit_player and not retaliate_triggered:
+					retaliate_triggered = _try_trigger_push_retaliate(e)
 			elif str(act.get("range_pattern", "self")) != "self":
 				state.stats_red_box_dodged += 1
 				dodged = true
@@ -1976,6 +2194,24 @@ func _execute_enemy_turn() -> void:
 			if pp > 0:
 				pp_dir = -pp_dir
 			GridSystem.displace_unit_dir(state, "player", 0, pp_dir, absi(pp), self)
+			if not retaliate_triggered:
+				retaliate_triggered = _try_trigger_push_retaliate(e)
+		if act.has("absorb_debris_shield_per_tile") and bool(e.get("alive", false)):
+			var a_per: int = int(roundf(float(act.get("absorb_debris_shield_per_tile", 1000))))
+			var a_min: int = int(roundf(float(act.get("absorb_debris_min_shield", 0))))
+			_enemy_absorb_debris_to_shield(e, a_per, a_min)
+		if bool(act.get("spawn_edge_debris", false)) and bool(e.get("alive", false)):
+			_spawn_edge_debris_tiles(2, 2)
+		if act.has("self_heat_stack") and bool(e.get("alive", false)):
+			var hs_add: int = maxi(1, int(roundf(float(act.get("self_heat_stack", 1)))))
+			var e_hsts: Dictionary = e.get("statuses", {}) as Dictionary
+			_add_status(e_hsts, "heat_stack", hs_add, 99, true)
+			var cur_hs: Dictionary = e_hsts["heat_stack"] as Dictionary
+			cur_hs["value"] = mini(4, int(cur_hs.get("value", 1)))
+			e["statuses"] = e_hsts
+			state.logs.append("ENEMY_HEAT_STACK %s -> %d" % [eid, int(cur_hs["value"])])
+		if bool(act.get("purge_self_burn", false)) and bool(e.get("alive", false)):
+			_enemy_purge_burn_and_fire(e)
 		if act.has("rewrite_weather"):
 			rewrite_weather(str(act.get("rewrite_weather", "")), 0, 2, false)
 		if act.has("place_tile"):
@@ -2025,6 +2261,21 @@ func _execute_enemy_turn() -> void:
 			state.element_locked_turns = maxi(state.element_locked_turns, int(roundf(float(act.get("lock_element_turns", 2)))))
 		if act.has("add_player_overload"):
 			add_overload(int(roundf(float(act.get("add_player_overload", 0)))))
+		if act.has("heal_self"):
+			var h_self: int = int(roundf(float(act.get("heal_self", 0))))
+			if h_self > 0 and bool(e.get("alive", false)):
+				var max_h: int = int(e.get("max_hp", 1))
+				e["hp"] = mini(max_h, int(e.get("hp", 0)) + h_self)
+				state.logs.append("ENEMY_HEAL %s +%d" % [eid, h_self])
+		var aps: String = str(act.get("apply_player_status", ""))
+		if aps != "":
+			var aps_val: int = int(roundf(float(act.get("apply_player_status_value", 30))))
+			var aps_turns: int = maxi(1, int(roundf(float(act.get("apply_player_status_turns", 1)))))
+			_add_status(state.player_statuses, aps, aps_val, aps_turns, false)
+		if bool(act.get("flip_day_night", false)) and state.day_night_zones:
+			state.day_side = "left" if state.day_side == "right" else "right"
+			state.logs.append("DAY_NIGHT_FLIP -> %s" % state.day_side)
+			state.push_visual_event({ "type": "day_night_flip", "day_side": state.day_side })
 		if bool(act.get("teleport_away", false)) and not GridSystem.is_enemy_rooted(state, e):
 			var tp_pre: int = int(e.get("tile", from_tile))
 			var dest: int = GridSystem.find_open_tile_far_from_player(state, 2, int(e.get("size_tiles", 1)), euid)
@@ -2048,13 +2299,30 @@ func _execute_enemy_turn() -> void:
 
 
 func _settle_end_of_turn() -> void:
-	# Enemy burn DoT and status decay
+	# Enemy burn DoT, radiation_field stacking, and status decay
 	for e: Dictionary in state.get_alive_enemies():
+		var e_tile: int = int(e.get("tile", -1))
+		if e_tile >= 0 and e_tile < state.tile_effects.size():
+			var e_te: Dictionary = state.tile_effects[e_tile]
+			if str(e_te.get("kind", "")) == "radiation_field":
+				_apply_pollution(e, 0, 1)
+		var on_fissure: bool = false
+		for et_idx: int in GridSystem.enemy_footprint(state, e):
+			if et_idx >= 0 and et_idx < state.tile_effects.size() and str(state.tile_effects[et_idx].get("kind", "")) == "thermal_fissure":
+				on_fissure = true
+				break
+		if on_fissure and bool(e.get("alive", false)):
+			deal_direct_damage_to_enemy(int(e.get("uid", -1)), 150, true, "thermal_fissure")
 		var sts: Dictionary = e.get("statuses", {}) as Dictionary
 		if sts.has("burn"):
 			var bd: Dictionary = sts["burn"] as Dictionary
 			var b_dmg: int = int(bd.get("value", 0))
 			deal_direct_damage_to_enemy(int(e.get("uid", -1)), b_dmg, true, "burn_dot")
+		# 辐射「污染」：回合末按污染强度掉血（无视护盾），机械敌人只受 mechanical_pct%
+		if sts.has("pollution") and bool(e.get("alive", false)):
+			var p_dmg: int = pollution_tick_damage(e)
+			if p_dmg > 0:
+				deal_direct_damage_to_enemy(int(e.get("uid", -1)), p_dmg, true, "pollution_dot")
 		_decay_status_dict(sts)
 		e["statuses"] = sts
 
@@ -2068,6 +2336,31 @@ func _settle_end_of_turn() -> void:
 	var end_ov: int = int(roundf(float(w.get("end_turn_overload", 0))))
 	if end_ov > 0:
 		add_overload(end_ov)
+
+	# 回合末压碎护盾（战斗规则 / 星象 / Boss 阶段字段 end_turn_shield_crush_pct，取最大值；默认 0）
+	var crush_pct: int = get_end_turn_shield_crush_pct()
+	if crush_pct > 0 and state.player_shield > 0:
+		var crushed: int = int(floor(float(state.player_shield * crush_pct) / 100.0))
+		if crushed > 0:
+			state.player_shield = maxi(0, state.player_shield - crushed)
+			state.logs.append("SHIELD_CRUSH -%d (%d%%)" % [crushed, crush_pct])
+			state.push_visual_event({
+				"type": "shield_crush",
+				"tile": state.player_tile,
+				"amount": crushed,
+				"pct": crush_pct,
+			})
+
+	# 比邻星 b 昼夜半场：玩家回合末处于永夜区回复 200 生命（50 倍数）
+	if state.day_night_zones and not state.is_tile_in_day_zone(state.player_tile):
+		_heal_player(200, "eternal_night_zone")
+
+	# 蒂加登星 b 地热裂隙：玩家回合末站立其上受 150 无视盾热伤且 +500 过载
+	if state.player_tile >= 0 and state.player_tile < state.tile_effects.size():
+		if str(state.tile_effects[state.player_tile].get("kind", "")) == "thermal_fissure":
+			_apply_hazard_to_player(150)
+			add_overload(500)
+			state.logs.append("THERMAL_FISSURE_PLAYER %d" % state.player_tile)
 
 	# Overheat residue in hand triggers self-damage
 	for ci: CardInstance in state.hand:
@@ -2221,6 +2514,9 @@ func _apply_burn(enemy: Dictionary, base_val: int, base_turns: int) -> void:
 		var nte: Dictionary = psts["next_thermal_extra_turn"] as Dictionary
 		turns += int(nte.get("value", 1))
 		psts.erase("next_thermal_extra_turn")
+	# 模块：日冕炉（热能灼烧 +1 回合）
+	if state.has_module("solar_furnace"):
+		turns += _module_effect_value("solar_furnace", 1)
 
 	var sts: Dictionary = enemy.get("statuses", {}) as Dictionary
 	if sts.has("burn"):
@@ -2268,6 +2564,13 @@ func _decay_status_dict(sts: Dictionary) -> void:
 func _resolve_enemy_targets(target_mode: String, target_euid: int) -> Array[Dictionary]:
 	if target_mode == "all_enemies":
 		return state.get_alive_enemies()
+	if target_mode == "adjacent_enemies":
+		# 与玩家正交相邻（曼哈顿距离 1）的敌人，例如风壁把相邻敌人推远
+		var adj: Array[Dictionary] = []
+		for ae: Dictionary in state.get_alive_enemies():
+			if GridSystem.enemy_distance_to_tile(state, ae, state.player_tile) <= 1:
+				adj.append(ae)
+		return adj
 	var e: Dictionary = state.get_enemy_by_uid(target_euid)
 	if not e.is_empty() and bool(e.get("alive", false)):
 		return [e]
@@ -2282,7 +2585,7 @@ func _infer_card_target_kind(cdef: Dictionary) -> String:
 			return "move_tile"
 		if op_n == "spawn_obstacle":
 			return "empty_tile"
-		if op_n == "place_tile" and str(od.get("target", "")) == "tile":
+		if op_n == "place_tile" and (str(od.get("target", "")) == "tile" or str(od.get("target", "")) == "tile_and_lr"):
 			return "tile"
 		if op_n == "pull_to_center" and str(od.get("center", "target_tile")) == "target_tile":
 			return "tile"
@@ -2429,11 +2732,325 @@ func _execute_pull_to_center(op_dict: Dictionary, ctx: Dictionary, source_card: 
 				break
 
 
+# ---------------------------------------------------------------------------
+# 七元素扩展：气压 / 辐射 / 生化 + 模块 + 护盾压碎（纯确定性规则）
+# ---------------------------------------------------------------------------
+
+## 读取模块 effect.value（缺省 default_val）。
+func _module_effect_value(mod_id: String, default_val: int) -> int:
+	var eff: Dictionary = state.gd.get_module(mod_id).get("effect", {}) as Dictionary
+	return int(roundf(float(eff.get("value", default_val))))
+
+
+## 本张牌是否消耗「下 N 张指定元素牌增伤」：结算元素匹配且组装后的 ops 含伤害时消耗 1 层，返回加成百分点。
+func _consume_next_element_buff(resolved_elem: String, assembled: Array[Dictionary]) -> int:
+	if state.next_element_dmg_charges <= 0 or resolved_elem == "universal" or resolved_elem != state.next_element_dmg_elem:
+		return 0
+	var has_dmg: bool = false
+	for od: Dictionary in assembled:
+		if str(od.get("op", "")) == "damage":
+			has_dmg = true
+			break
+	if not has_dmg:
+		return 0
+	var pct: int = state.next_element_dmg_pct
+	state.next_element_dmg_charges -= 1
+	if state.next_element_dmg_charges <= 0:
+		state.next_element_dmg_charges = 0
+		state.next_element_dmg_pct = 0
+		state.next_element_dmg_elem = ""
+	return pct
+
+
+## 气压牌的位移加成：压缩腔（pressure_boost 状态）+ 相变「增压」（×相变倍率）。非气压牌返回 0。
+func _pressure_displacement_bonus(elem: String) -> int:
+	if elem != "pressure":
+		return 0
+	var bonus: int = 0
+	var pdef: Dictionary = state.gd.get_element("pressure")
+	var pb_st: Dictionary = state.player_statuses.get("pressure_boost", {}) as Dictionary
+	if int(pb_st.get("turns", 0)) > 0:
+		var tr: Dictionary = pdef.get("trait", {}) as Dictionary
+		bonus += maxi(0, int(roundf(float(tr.get("boost_push_bonus", 1)))))
+	if state.pressurize_active:
+		var ps: Dictionary = pdef.get("phase_shift", {}) as Dictionary
+		bonus += maxi(0, int(roundf(float(ps.get("push_pull_bonus", 1))))) * maxi(1, state.phase_bonus_mult)
+	return bonus
+
+
+## 施加污染：value = 每回合末伤害（取较大值），turns = 层数（叠加，上限 pollution_max_stacks）。
+func _apply_pollution(enemy: Dictionary, val: int, add_stacks: int) -> void:
+	if add_stacks <= 0 or not bool(enemy.get("alive", false)):
+		return
+	var tr: Dictionary = state.gd.get_element("radiation").get("trait", {}) as Dictionary
+	var cap: int = maxi(1, int(roundf(float(tr.get("pollution_max_stacks", 5)))))
+	var dmg_val: int = val if val > 0 else int(roundf(float(tr.get("pollution_dmg", 200))))
+	var sts: Dictionary = enemy.get("statuses", {}) as Dictionary
+	if sts.has("pollution"):
+		var cur: Dictionary = sts["pollution"] as Dictionary
+		cur["value"] = maxi(int(cur.get("value", 0)), dmg_val)
+		cur["turns"] = mini(cap, int(cur.get("turns", 0)) + add_stacks)
+	else:
+		sts["pollution"] = { "value": dmg_val, "turns": mini(cap, add_stacks) }
+	enemy["statuses"] = sts
+
+
+## 污染层数（= 剩余回合数）。
+func pollution_stacks(enemy: Dictionary) -> int:
+	var sts: Dictionary = enemy.get("statuses", {}) as Dictionary
+	if not sts.has("pollution"):
+		return 0
+	return maxi(0, int((sts["pollution"] as Dictionary).get("turns", 0)))
+
+
+## 回合末污染伤害：value，机械敌人 × mechanical_pct%（向下取整）。
+func pollution_tick_damage(enemy: Dictionary) -> int:
+	var sts: Dictionary = enemy.get("statuses", {}) as Dictionary
+	if not sts.has("pollution"):
+		return 0
+	var dmg: int = maxi(0, int((sts["pollution"] as Dictionary).get("value", 0)))
+	if state.enemy_is_mechanical(enemy):
+		var tr: Dictionary = state.gd.get_element("radiation").get("trait", {}) as Dictionary
+		var mech_pct: int = clampi(int(roundf(float(tr.get("mechanical_pct", 50)))), 0, 100)
+		dmg = int(floor(float(dmg * mech_pct) / 100.0))
+	return dmg
+
+
+## 裂变：主目标无污染 → 改为施加 fallback_stacks 层；否则对所有带污染敌人造成 层数×detonate_dmg_per_stack（无视护盾）并清空。
+## AOE（无主目标）时：场上无人带污染 → 给命中的敌人各施加 1 层；否则引爆。
+func _resolve_fission(hit_targets: Array[Dictionary], primary_uid: int) -> void:
+	var ps: Dictionary = state.gd.get_element("radiation").get("phase_shift", {}) as Dictionary
+	var per_stack: int = int(roundf(float(ps.get("detonate_dmg_per_stack", 150))))
+	var fb_stacks: int = maxi(1, int(roundf(float(ps.get("fallback_stacks", 1)))))
+	var any_polluted: bool = false
+	for ae: Dictionary in state.get_alive_enemies():
+		if pollution_stacks(ae) > 0:
+			any_polluted = true
+			break
+	var primary: Dictionary = state.get_enemy_by_uid(primary_uid) if primary_uid != -1 else {}
+	var primary_alive: bool = not primary.is_empty() and bool(primary.get("alive", false))
+	var fallback: bool = false
+	if primary_alive:
+		fallback = pollution_stacks(primary) <= 0
+	elif primary_uid == -1:
+		fallback = not any_polluted
+	if fallback:
+		var fb_targets: Array[Dictionary] = []
+		if primary_alive:
+			fb_targets.append(primary)
+		else:
+			for ht: Dictionary in hit_targets:
+				if bool(ht.get("alive", false)):
+					fb_targets.append(ht)
+		for ft: Dictionary in fb_targets:
+			_apply_pollution(ft, 0, fb_stacks)
+		state.logs.append("FISSION_SEED %d targets" % fb_targets.size())
+		state.push_visual_event({ "type": "reaction", "id": "fission_seed", "tile": int(primary.get("tile", state.player_tile)) if primary_alive else state.player_tile })
+		return
+	var detonations: Array[Dictionary] = []
+	for e2: Dictionary in state.get_alive_enemies():
+		var stacks: int = pollution_stacks(e2)
+		if stacks <= 0:
+			continue
+		detonations.append({ "uid": int(e2.get("uid", -1)), "dmg": stacks * per_stack })
+		var s2: Dictionary = e2.get("statuses", {}) as Dictionary
+		s2.erase("pollution")
+		e2["statuses"] = s2
+	for det: Dictionary in detonations:
+		deal_direct_damage_to_enemy(int(det["uid"]), int(det["dmg"]), true, "fission")
+	state.stats_reactions += 1 if not detonations.is_empty() else 0
+	state.logs.append("FISSION_DETONATE %d targets" % detonations.size())
+
+
+## 增殖：按本次生命伤害回复 heal_pct%（溢出转护盾），并给命中目标叠腐蚀（易伤）。
+func _resolve_proliferate(hit_targets: Array[Dictionary], total_hp_dmg: int) -> void:
+	var ps: Dictionary = state.gd.get_element("biochemical").get("phase_shift", {}) as Dictionary
+	var heal_pct: int = maxi(0, int(roundf(float(ps.get("heal_pct", 30)))))
+	var v_pct: int = maxi(0, int(roundf(float(ps.get("vulnerable_pct", 20)))))
+	var v_turns: int = maxi(1, int(roundf(float(ps.get("vulnerable_turns", 2)))))
+	var heal_amt: int = int(floor(float(total_hp_dmg * heal_pct) / 100.0))
+	var overflow: int = _heal_player(heal_amt, "proliferate")
+	if overflow > 0:
+		gain_player_shield(overflow)
+	for e: Dictionary in hit_targets:
+		if bool(e.get("alive", false)):
+			_add_status(e.get("statuses", {}) as Dictionary, "vulnerable", v_pct, v_turns, false)
+	state.logs.append("PROLIFERATE heal %d overflow %d" % [heal_amt - overflow, overflow])
+
+
+## 回复玩家生命（不超过上限）；返回未能回复的溢出量。
+func _heal_player(amount: int, reason: String) -> int:
+	if amount <= 0:
+		return 0
+	var before: int = state.player_hp
+	state.player_hp = mini(state.player_max_hp, state.player_hp + amount)
+	var healed: int = state.player_hp - before
+	if healed > 0:
+		state.push_visual_event({ "type": "heal", "tile": state.player_tile, "amount": healed, "reason": reason })
+	return amount - healed
+
+
+## 防御模块：高重反射（重力 ≥200% 的星象下每回合首次受击 -30%）、相位锚套件（每场首次范围攻击 -20%）。
+func _apply_defensive_modules(hit_dmg: int, intent_tiles: Array[int]) -> int:
+	var out: int = hit_dmg
+	if state.player_dodge > 0:
+		return out
+	if state.has_module("high_g_reflex") and not state.high_g_reflex_used:
+		var w: Dictionary = state.get_effective_weather_dict()
+		var g_mult: int = int(roundf(float((w.get("element_mult_pct", {}) as Dictionary).get("gravity", 100))))
+		if g_mult >= 200:
+			state.high_g_reflex_used = true
+			out = int(floor(float(out * (100 - _module_effect_value("high_g_reflex", 30))) / 100.0))
+	if state.has_module("phase_anchor_kit") and not state.phase_anchor_kit_used and intent_tiles.size() > 1:
+		state.phase_anchor_kit_used = true
+		out = int(floor(float(out * (100 - _module_effect_value("phase_anchor_kit", 20))) / 100.0))
+	# 辐射屏障（rad_barrier）：2 回合内首次受击减伤 value%
+	if state.player_statuses.has("rad_barrier"):
+		var rb: Dictionary = state.player_statuses["rad_barrier"] as Dictionary
+		if int(rb.get("turns", 0)) > 0:
+			var rpct: int = clampi(int(rb.get("value", 30)), 0, 80)
+			out = int(floor(float(out * (100 - rpct)) / 100.0))
+			state.player_statuses.erase("rad_barrier")
+	return maxi(0, out)
+
+
+## 回合末护盾压碎百分比：battle_opts / 当前星象 / 存活敌人（按阶段取 phase2 或本体字段）中的最大值。
+func get_end_turn_shield_crush_pct() -> int:
+	var pct: int = state.end_turn_shield_crush_pct
+	var w: Dictionary = state.get_effective_weather_dict()
+	pct = maxi(pct, int(roundf(float(w.get("end_turn_shield_crush_pct", 0)))))
+	for e: Dictionary in state.get_alive_enemies():
+		var edef: Dictionary = state.gd.get_enemy(str(e.get("enemy_id", "")))
+		var src: Dictionary = edef
+		if int(e.get("phase", 1)) >= 2 and not (edef.get("phase2", {}) as Dictionary).is_empty():
+			src = edef.get("phase2", {}) as Dictionary
+		pct = maxi(pct, int(roundf(float(src.get("end_turn_shield_crush_pct", 0)))))
+	return clampi(pct, 0, 100)
+
+
 func _matches_scope_filter(cdef: Dictionary, flt: String) -> bool:
 	if flt == "" or flt == "any":
 		return true
 	var scope: String = str(cdef.get("scope", ""))
 	return scope == flt
+
+
+## CH04 碎屑风暴星象：按 debris_spawn_period 在空格投放碎屑带（确定性 RNG）。
+func _spawn_weather_debris_if_due() -> void:
+	var w: Dictionary = state.get_effective_weather_dict()
+	var period: int = int(roundf(float(w.get("debris_spawn_period", 0))))
+	if period <= 0:
+		return
+	if period > 1 and (state.turn % period) != 1:
+		return
+	var d_min: int = maxi(1, int(roundf(float(w.get("debris_spawn_min", 1)))))
+	var d_max: int = maxi(d_min, int(roundf(float(w.get("debris_spawn_max", 2)))))
+	var d_turns: int = maxi(1, int(roundf(float(w.get("debris_tile_turns", 2)))))
+	var candidates: Array[int] = []
+	for t: int in range(state.grid_size):
+		if str(state.tile_effects[t].get("kind", "")) != "":
+			continue
+		if not state.get_entity_at_tile(t).is_empty():
+			continue
+		candidates.append(t)
+	if candidates.is_empty():
+		return
+	state.rng.shuffle_array(candidates)
+	var count: int = mini(candidates.size(), state.rng.randi_range(d_min, d_max))
+	for i: int in range(count):
+		GridSystem.place_tile(state, candidates[i], "debris_field", d_turns, self, false)
+
+
+## CH04 撞击板（push_retaliate）：玩家受击或被推拉时反推攻击者 1 格并造成反击伤害。
+func _try_trigger_push_retaliate(attacker: Dictionary) -> bool:
+	if attacker.is_empty() or not bool(attacker.get("alive", false)) or state.player_hp <= 0:
+		return false
+	if not state.player_statuses.has("push_retaliate"):
+		return false
+	var pr: Dictionary = state.player_statuses["push_retaliate"] as Dictionary
+	if int(pr.get("turns", 0)) <= 0:
+		return false
+	var dmg: int = maxi(50, int(pr.get("value", 300)))
+	var euid: int = int(attacker.get("uid", -1))
+	var near_t: int = GridSystem.enemy_closest_tile(state, attacker, state.player_tile)
+	var away_dir: Vector2i = GridSystem.direction_away(state, state.player_tile, near_t)
+	state.logs.append("PUSH_RETALIATE -> enemy:%d dmg:%d" % [euid, dmg])
+	deal_direct_damage_to_enemy(euid, dmg, false, "push_retaliate")
+	if bool(attacker.get("alive", false)) and away_dir != GridSystem.DIR_NONE:
+		GridSystem.displace_unit_dir(state, "enemy", euid, away_dir, 1, self)
+	return true
+
+
+## CH04 Boss C-1 二阶段「碎环合围」：吸收场上全部碎屑带转化为护盾（保底 min_shield）。
+func _enemy_absorb_debris_to_shield(enemy: Dictionary, per_tile: int, min_shield: int) -> int:
+	var count: int = 0
+	for t: int in range(state.grid_size):
+		if str(state.tile_effects[t].get("kind", "")) == "debris_field":
+			state.tile_effects[t] = {}
+			count += 1
+	var gain: int = maxi(min_shield, count * per_tile)
+	if gain > 0 and bool(enemy.get("alive", false)):
+		enemy["shield"] = int(enemy.get("shield", 0)) + gain
+		state.logs.append("DEBRIS_ABSORB count=%d shield+%d" % [count, gain])
+		state.push_visual_event({
+			"type": "enemy_shield",
+			"uid": int(enemy.get("uid", -1)),
+			"tile": int(enemy.get("tile", 0)),
+			"amount": gain,
+		})
+	return gain
+
+
+## CH04 Boss C-1 二阶段在边列（col 0 / col 5）投放碎屑带压窄战场。
+func _spawn_edge_debris_tiles(max_count: int, turns: int) -> void:
+	var edge_cands: Array[int] = []
+	for y: int in range(state.grid_height):
+		for x: int in [0, state.grid_width - 1, 2, 3]:
+			var t: int = GridSystem.tile_of(state, x, y)
+			if t < 0:
+				continue
+			if str(state.tile_effects[t].get("kind", "")) != "":
+				continue
+			if not state.get_entity_at_tile(t).is_empty():
+				continue
+			edge_cands.append(t)
+	if edge_cands.is_empty():
+		return
+	var placed: int = 0
+	for t: int in edge_cands:
+		if placed >= max_count:
+			break
+		GridSystem.place_tile(state, t, "debris_field", turns, self, false)
+		placed += 1
+
+
+## CH05 Boss T-1 二阶段强制排热：清除自身点燃/升温并清空自身及相邻格火/熔岩格。
+func _enemy_purge_burn_and_fire(enemy: Dictionary) -> int:
+	var sts: Dictionary = enemy.get("statuses", {}) as Dictionary
+	var purged_burn: bool = sts.has("burn")
+	sts.erase("burn")
+	sts.erase("heat_stack")
+	enemy["statuses"] = sts
+	var to_clear: Dictionary[int, bool] = {}
+	for et: int in GridSystem.enemy_footprint(state, enemy):
+		to_clear[et] = true
+		for nb: int in GridSystem.neighbors4(state, et):
+			to_clear[nb] = true
+	var cleared_tiles: int = 0
+	for t: int in to_clear.keys():
+		if t >= 0 and t < state.tile_effects.size():
+			var tk: String = str(state.tile_effects[t].get("kind", ""))
+			if tk == "fire" or tk == "lava":
+				state.tile_effects[t] = {}
+				cleared_tiles += 1
+	state.logs.append("BOSS_PURGE_BURN burn=%s fire_cleared=%d" % [str(purged_burn), cleared_tiles])
+	state.push_visual_event({
+		"type": "enemy_purge_burn",
+		"uid": int(enemy.get("uid", -1)),
+		"tile": int(enemy.get("tile", 0)),
+		"cleared_tiles": cleared_tiles,
+	})
+	return cleared_tiles
 
 
 func _check_battle_end(after_eot: bool = false) -> void:

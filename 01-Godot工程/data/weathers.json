@@ -7,7 +7,11 @@
       "id": "calm",
       "name": "静稳",
       "overclock_id": "hyper_calm",
-      "element_mult_pct": { "kinetic": 100, "thermal": 100, "gravity": 100 },
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 100,
+        "gravity": 100
+      },
       "bonus_draw": 1,
       "ep_delta": 0,
       "overload_per_play": 0,
@@ -19,13 +23,21 @@
       "phase_bonus_mult": 1,
       "fire_bonus_turns": 0,
       "collision_splash_pct": 0,
-      "desc": "全系 ×100%，每回合多抽 1 张牌。"
+      "desc": "全系 ×100%，每回合多抽 1 张牌。",
+      "tags": [
+        "universal",
+        "draw"
+      ]
     },
     {
       "id": "heatwave",
       "name": "热涌",
       "overclock_id": "solar_storm",
-      "element_mult_pct": { "kinetic": 100, "thermal": 200, "gravity": 100 },
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 200,
+        "gravity": 100
+      },
       "bonus_draw": 0,
       "ep_delta": 0,
       "overload_per_play": 0,
@@ -37,13 +49,23 @@
       "phase_bonus_mult": 1,
       "fire_bonus_turns": 0,
       "collision_splash_pct": 0,
-      "desc": "热能 ×200%；回合末全场灼伤 200（无视盾）且玩家过载 +15%。"
+      "desc": "热能 ×200%；回合末全场灼伤 200（无视盾）且玩家过载 +15%。",
+      "tags": [
+        "thermal",
+        "burn",
+        "overload_build",
+        "tile_hazard"
+      ]
     },
     {
       "id": "rich_oxygen",
       "name": "富氧",
       "overclock_id": "hyper_oxygen",
-      "element_mult_pct": { "kinetic": 100, "thermal": 150, "gravity": 100 },
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 150,
+        "gravity": 100
+      },
       "bonus_draw": 0,
       "ep_delta": 0,
       "overload_per_play": 0,
@@ -56,13 +78,22 @@
       "fire_bonus_turns": 1,
       "collision_splash_pct": 0,
       "auto_deflagrate_on_fire": true,
-      "desc": "热能 ×150%，火格持续 +1 回合；火遇氧立刻爆燃。"
+      "desc": "热能 ×150%，火格持续 +1 回合；火遇氧立刻爆燃。",
+      "tags": [
+        "thermal",
+        "tile_fire",
+        "deflagration"
+      ]
     },
     {
       "id": "gale",
       "name": "狂风",
       "overclock_id": "tempest",
-      "element_mult_pct": { "kinetic": 200, "thermal": 100, "gravity": 100 },
+      "element_mult_pct": {
+        "kinetic": 200,
+        "thermal": 100,
+        "gravity": 100
+      },
       "bonus_draw": 0,
       "ep_delta": 0,
       "overload_per_play": 0,
@@ -74,13 +105,22 @@
       "phase_bonus_mult": 1,
       "fire_bonus_turns": 0,
       "collision_splash_pct": 50,
-      "desc": "动能 ×200%，碰撞额外溅射相邻格 50%；获盾 -30%。"
+      "desc": "动能 ×200%，碰撞额外溅射相邻格 50%；获盾 -30%。",
+      "tags": [
+        "kinetic",
+        "collision",
+        "aoe"
+      ]
     },
     {
       "id": "heavy_gravity",
       "name": "超重带",
       "overclock_id": "event_horizon",
-      "element_mult_pct": { "kinetic": 100, "thermal": 100, "gravity": 200 },
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 100,
+        "gravity": 200
+      },
       "bonus_draw": 0,
       "ep_delta": 0,
       "overload_per_play": 1000,
@@ -92,13 +132,22 @@
       "phase_bonus_mult": 1,
       "fire_bonus_turns": 0,
       "collision_splash_pct": 0,
-      "desc": "重力 ×200%，位移距离翻倍；每次出牌过载 +10%。"
+      "desc": "重力 ×200%，位移距离翻倍；每次出牌过载 +10%。",
+      "tags": [
+        "gravity",
+        "displacement",
+        "overload_build"
+      ]
     },
     {
       "id": "cold_snap",
       "name": "寒潮",
       "overclock_id": "absolute_zero",
-      "element_mult_pct": { "kinetic": 100, "thermal": 50, "gravity": 100 },
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 50,
+        "gravity": 100
+      },
       "bonus_draw": 0,
       "ep_delta": -1,
       "overload_per_play": -1500,
@@ -110,13 +159,21 @@
       "phase_bonus_mult": 1,
       "fire_bonus_turns": 0,
       "collision_splash_pct": 0,
-      "desc": "热能 ×50%，本回合熵上限 -1；每次出牌过载 -15%。"
+      "desc": "热能 ×50%，本回合熵上限 -1；每次出牌过载 -15%。",
+      "tags": [
+        "overload_vent",
+        "tile_hazard"
+      ]
     },
     {
       "id": "aurora",
       "name": "极光",
       "overclock_id": "prism_aurora",
-      "element_mult_pct": { "kinetic": 120, "thermal": 120, "gravity": 120 },
+      "element_mult_pct": {
+        "kinetic": 120,
+        "thermal": 120,
+        "gravity": 120
+      },
       "bonus_draw": 0,
       "ep_delta": 0,
       "overload_per_play": 0,
@@ -128,13 +185,23 @@
       "phase_bonus_mult": 2,
       "fire_bonus_turns": 0,
       "collision_splash_pct": 0,
-      "desc": "切换主元素 0 熵且相变红利翻倍；全系 ×120%。"
+      "desc": "切换主元素 0 熵且相变红利翻倍；全系 ×120%。",
+      "tags": [
+        "universal",
+        "phase_shift",
+        "ep_economy"
+      ]
     },
     {
       "id": "duststorm",
       "name": "尘暴",
       "overclock_id": "dust_apocalypse",
-      "element_mult_pct": { "kinetic": 50, "thermal": 100, "gravity": 100, "electromagnetic": 100 },
+      "element_mult_pct": {
+        "kinetic": 50,
+        "thermal": 100,
+        "gravity": 100,
+        "electromagnetic": 100
+      },
       "bonus_draw": 0,
       "ep_delta": 0,
       "overload_per_play": 0,
@@ -147,7 +214,202 @@
       "fire_bonus_turns": 0,
       "collision_splash_pct": 0,
       "attack_damage_pct": 80,
-      "desc": "火星尘暴：动能 ×50%，命中型攻击伤害 -20%。"
+      "desc": "火星尘暴：动能 ×50%，命中型攻击伤害 -20%。",
+      "tags": [
+        "electromagnetic",
+        "tile_hazard"
+      ]
+    },
+    {
+      "id": "high_pressure",
+      "name": "高压",
+      "overclock_id": "hyper_pressure",
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 150,
+        "gravity": 100,
+        "electromagnetic": 100,
+        "pressure": 200,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "bonus_draw": 0,
+      "ep_delta": 0,
+      "overload_per_play": 500,
+      "end_turn_hazard_dmg": 0,
+      "end_turn_overload": 0,
+      "end_turn_shield_crush_pct": 0,
+      "shield_gain_pct": 100,
+      "displacement_mult": 1,
+      "shift_ep_cost_override": -1,
+      "phase_bonus_mult": 1,
+      "fire_bonus_turns": 0,
+      "collision_splash_pct": 0,
+      "desc": "金星高压：气压 ×200%、热能 ×150%；每次出牌过载 +5%。",
+      "tags": [
+        "pressure",
+        "thermal",
+        "overload_build"
+      ]
+    },
+    {
+      "id": "eternal_day",
+      "name": "永昼",
+      "overclock_id": "hyper_day",
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 150,
+        "gravity": 100,
+        "electromagnetic": 100,
+        "pressure": 100,
+        "radiation": 200,
+        "biochemical": 100
+      },
+      "bonus_draw": 0,
+      "ep_delta": 0,
+      "overload_per_play": 0,
+      "end_turn_hazard_dmg": 0,
+      "end_turn_overload": 500,
+      "shield_gain_pct": 100,
+      "displacement_mult": 1,
+      "shift_ep_cost_override": -1,
+      "phase_bonus_mult": 1,
+      "fire_bonus_turns": 0,
+      "collision_splash_pct": 0,
+      "desc": "比邻星永昼：辐射 ×200%、热能 ×150%；回合末过载 +5%。",
+      "tags": [
+        "radiation",
+        "thermal",
+        "overload_build"
+      ]
+    },
+    {
+      "id": "eternal_night",
+      "name": "永夜",
+      "overclock_id": "hyper_night",
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 100,
+        "gravity": 150,
+        "electromagnetic": 100,
+        "pressure": 100,
+        "radiation": 50,
+        "biochemical": 100
+      },
+      "bonus_draw": 1,
+      "ep_delta": 0,
+      "overload_per_play": 0,
+      "end_turn_hazard_dmg": 0,
+      "end_turn_overload": 0,
+      "shield_gain_pct": 100,
+      "displacement_mult": 1,
+      "shift_ep_cost_override": 0,
+      "phase_bonus_mult": 1,
+      "fire_bonus_turns": 0,
+      "collision_splash_pct": 0,
+      "desc": "比邻星永夜：重力 ×150%、辐射 ×50%；切态 0 熵且多抽 1 张。",
+      "tags": [
+        "gravity",
+        "phase_shift",
+        "draw"
+      ]
+    },
+    {
+      "id": "flare",
+      "name": "耀斑",
+      "overclock_id": "hyper_flare",
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 120,
+        "gravity": 100,
+        "electromagnetic": 120,
+        "pressure": 100,
+        "radiation": 250,
+        "biochemical": 100
+      },
+      "bonus_draw": 0,
+      "ep_delta": 0,
+      "overload_per_play": 1000,
+      "end_turn_hazard_dmg": 0,
+      "end_turn_overload": 0,
+      "shield_gain_pct": 100,
+      "displacement_mult": 1,
+      "shift_ep_cost_override": -1,
+      "phase_bonus_mult": 1,
+      "fire_bonus_turns": 0,
+      "collision_splash_pct": 0,
+      "desc": "红矮星耀斑：辐射 ×250%；每次出牌过载 +10%。",
+      "tags": [
+        "radiation",
+        "electromagnetic",
+        "overload_build"
+      ]
+    },
+    {
+      "id": "debris_storm",
+      "name": "碎屑风暴",
+      "overclock_id": "hyper_debris",
+      "element_mult_pct": {
+        "kinetic": 150,
+        "thermal": 100,
+        "gravity": 100,
+        "electromagnetic": 100,
+        "pressure": 100,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "bonus_draw": 0,
+      "ep_delta": 0,
+      "overload_per_play": 0,
+      "end_turn_hazard_dmg": 0,
+      "end_turn_overload": 0,
+      "shield_gain_pct": 100,
+      "displacement_mult": 1,
+      "shift_ep_cost_override": -1,
+      "phase_bonus_mult": 1,
+      "fire_bonus_turns": 0,
+      "collision_splash_pct": 0,
+      "debris_spawn_period": 2,
+      "debris_spawn_min": 1,
+      "debris_spawn_max": 2,
+      "debris_tile_turns": 2,
+      "desc": "天仓五碎屑风暴：动能 ×150%，每 2 回合随机 1–2 空格落碎屑带（撞入额外 250 伤）。",
+      "tags": [
+        "kinetic",
+        "collision",
+        "tile_debris"
+      ]
+    },
+    {
+      "id": "hot_edge",
+      "name": "灼缘热浪",
+      "overclock_id": "hyper_hot_edge",
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 150,
+        "gravity": 100,
+        "electromagnetic": 100,
+        "pressure": 100,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "bonus_draw": 0,
+      "ep_delta": 0,
+      "overload_per_play": 0,
+      "end_turn_hazard_dmg": 150,
+      "end_turn_overload": 500,
+      "shield_gain_pct": 100,
+      "displacement_mult": 1,
+      "shift_ep_cost_override": -1,
+      "phase_bonus_mult": 1,
+      "fire_bonus_turns": 0,
+      "collision_splash_pct": 0,
+      "desc": "蒂加登热边：热能 ×150%，回合末全场热伤 150 无视盾且玩家过载 +5%。",
+      "tags": [
+        "thermal",
+        "overload_build",
+        "tile_hazard"
+      ]
     }
   ],
   "overclocks": [
@@ -156,83 +418,304 @@
       "base_id": "calm",
       "name": "超频·静域",
       "duration_turns": 2,
-      "element_mult_pct": { "kinetic": 125, "thermal": 125, "gravity": 125 },
+      "element_mult_pct": {
+        "kinetic": 125,
+        "thermal": 125,
+        "gravity": 125
+      },
       "bonus_draw": 2,
       "ep_delta": 1,
-      "desc": "全系 ×125%，每回合多抽 2 张且熵上限 +1。"
+      "desc": "全系 ×125%，每回合多抽 2 张且熵上限 +1。",
+      "tags": [
+        "universal",
+        "draw",
+        "ep_economy"
+      ]
     },
     {
       "id": "solar_storm",
       "base_id": "heatwave",
       "name": "超频·恒星风暴",
       "duration_turns": 2,
-      "element_mult_pct": { "kinetic": 100, "thermal": 300, "gravity": 100 },
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 300,
+        "gravity": 100
+      },
       "end_turn_hazard_dmg": 300,
       "end_turn_overload": 2000,
       "ignite_splash_all_dmg": 200,
-      "desc": "热能 ×300%；每次施加点燃额外全屏溅射 200 伤害；回合末灼伤 300 与过载 +20%。"
+      "desc": "热能 ×300%；每次施加点燃额外全屏溅射 200 伤害；回合末灼伤 300 与过载 +20%。",
+      "tags": [
+        "thermal",
+        "burn",
+        "aoe",
+        "overload_build",
+        "tile_hazard"
+      ]
     },
     {
       "id": "hyper_oxygen",
       "base_id": "rich_oxygen",
       "name": "超频·纯氧爆域",
       "duration_turns": 2,
-      "element_mult_pct": { "kinetic": 100, "thermal": 200, "gravity": 100 },
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 200,
+        "gravity": 100
+      },
       "fire_bonus_turns": 2,
       "deflagration_mult_pct": 150,
-      "desc": "热能 ×200%，火格持续 +2 回合，爆燃伤害 ×150%。"
+      "desc": "热能 ×200%，火格持续 +2 回合，爆燃伤害 ×150%。",
+      "tags": [
+        "thermal",
+        "tile_fire",
+        "deflagration"
+      ]
     },
     {
       "id": "tempest",
       "base_id": "gale",
       "name": "超频·雷暴飓风",
       "duration_turns": 2,
-      "element_mult_pct": { "kinetic": 300, "thermal": 100, "gravity": 100 },
+      "element_mult_pct": {
+        "kinetic": 300,
+        "thermal": 100,
+        "gravity": 100
+      },
       "collision_splash_pct": 100,
       "shield_gain_pct": 50,
-      "desc": "动能 ×300%，碰撞溅射 100% 相邻伤害；获盾 -50%。"
+      "desc": "动能 ×300%，碰撞溅射 100% 相邻伤害；获盾 -50%。",
+      "tags": [
+        "kinetic",
+        "collision",
+        "aoe"
+      ]
     },
     {
       "id": "event_horizon",
       "base_id": "heavy_gravity",
       "name": "超频·视界坍缩",
       "duration_turns": 2,
-      "element_mult_pct": { "kinetic": 100, "thermal": 100, "gravity": 300 },
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 100,
+        "gravity": 300
+      },
       "displacement_mult": 2,
       "overload_per_play": 1500,
       "well_dmg_bonus": 200,
-      "desc": "重力 ×300%，位移翻倍，重力井压伤 +200；每次出牌过载 +15%。"
+      "desc": "重力 ×300%，位移翻倍，重力井压伤 +200；每次出牌过载 +15%。",
+      "tags": [
+        "gravity",
+        "displacement",
+        "tile_gravity",
+        "overload_build"
+      ]
     },
     {
       "id": "absolute_zero",
       "base_id": "cold_snap",
       "name": "超频·绝对零度",
       "duration_turns": 2,
-      "element_mult_pct": { "kinetic": 120, "thermal": 50, "gravity": 120 },
+      "element_mult_pct": {
+        "kinetic": 120,
+        "thermal": 50,
+        "gravity": 120
+      },
       "ep_delta": -1,
       "overload_per_play": -2500,
       "shield_gain_pct": 150,
-      "desc": "出牌过载 -25% 且获盾 ×150%；热能 ×50%，熵上限 -1。"
+      "desc": "出牌过载 -25% 且获盾 ×150%；热能 ×50%，熵上限 -1。",
+      "tags": [
+        "overload_vent",
+        "shield",
+        "tile_hazard"
+      ]
     },
     {
       "id": "prism_aurora",
       "base_id": "aurora",
       "name": "超频·棱镜极光",
       "duration_turns": 2,
-      "element_mult_pct": { "kinetic": 150, "thermal": 150, "gravity": 150 },
+      "element_mult_pct": {
+        "kinetic": 150,
+        "thermal": 150,
+        "gravity": 150
+      },
       "shift_ep_cost_override": 0,
       "phase_bonus_mult": 3,
       "draw_on_shift": 1,
-      "desc": "0 熵切态且相变红利 ×3、切态抽 1 张；全系 ×150%。"
+      "desc": "0 熵切态且相变红利 ×3、切态抽 1 张；全系 ×150%。",
+      "tags": [
+        "universal",
+        "phase_shift",
+        "draw",
+        "ep_economy"
+      ]
     },
     {
       "id": "dust_apocalypse",
       "base_id": "duststorm",
       "name": "超频·赤沙蔽日",
       "duration_turns": 2,
-      "element_mult_pct": { "kinetic": 30, "thermal": 100, "gravity": 100, "electromagnetic": 100 },
+      "element_mult_pct": {
+        "kinetic": 30,
+        "thermal": 100,
+        "gravity": 100,
+        "electromagnetic": 100
+      },
       "attack_damage_pct": 65,
-      "desc": "动能 ×30%，命中型攻击伤害 -35%。"
+      "desc": "动能 ×30%，命中型攻击伤害 -35%。",
+      "tags": [
+        "electromagnetic",
+        "tile_hazard"
+      ]
+    },
+    {
+      "id": "hyper_pressure",
+      "base_id": "high_pressure",
+      "name": "超频·超临界蒸汽",
+      "duration_turns": 2,
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 200,
+        "gravity": 100,
+        "electromagnetic": 100,
+        "pressure": 300,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "overload_per_play": 1000,
+      "displacement_mult": 2,
+      "desc": "气压 ×300%、热能 ×200%，位移距离翻倍；每次出牌过载 +10%。",
+      "tags": [
+        "pressure",
+        "thermal",
+        "displacement",
+        "overload_build"
+      ]
+    },
+    {
+      "id": "hyper_day",
+      "base_id": "eternal_day",
+      "name": "超频·赤日灼界",
+      "duration_turns": 2,
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 200,
+        "gravity": 100,
+        "electromagnetic": 100,
+        "pressure": 100,
+        "radiation": 300,
+        "biochemical": 100
+      },
+      "end_turn_overload": 1000,
+      "desc": "辐射 ×300%、热能 ×200%；回合末过载 +10%。",
+      "tags": [
+        "radiation",
+        "thermal",
+        "overload_build"
+      ]
+    },
+    {
+      "id": "hyper_night",
+      "base_id": "eternal_night",
+      "name": "超频·极夜静寒",
+      "duration_turns": 2,
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 100,
+        "gravity": 200,
+        "electromagnetic": 120,
+        "pressure": 100,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "bonus_draw": 2,
+      "shift_ep_cost_override": 0,
+      "phase_bonus_mult": 2,
+      "desc": "重力 ×200%；0 熵切态、相变红利翻倍、多抽 2 张。",
+      "tags": [
+        "gravity",
+        "phase_shift",
+        "draw"
+      ]
+    },
+    {
+      "id": "hyper_flare",
+      "base_id": "flare",
+      "name": "超频·超级耀斑",
+      "duration_turns": 2,
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 150,
+        "gravity": 100,
+        "electromagnetic": 150,
+        "pressure": 100,
+        "radiation": 350,
+        "biochemical": 100
+      },
+      "overload_per_play": 1500,
+      "desc": "辐射 ×350%、热能/电磁 ×150%；每次出牌过载 +15%。",
+      "tags": [
+        "radiation",
+        "electromagnetic",
+        "thermal",
+        "overload_build"
+      ]
+    },
+    {
+      "id": "hyper_debris",
+      "base_id": "debris_storm",
+      "name": "超频·碎环乱流",
+      "duration_turns": 2,
+      "element_mult_pct": {
+        "kinetic": 250,
+        "thermal": 100,
+        "gravity": 100,
+        "electromagnetic": 100,
+        "pressure": 100,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "collision_splash_pct": 50,
+      "debris_spawn_period": 1,
+      "debris_spawn_min": 2,
+      "debris_spawn_max": 2,
+      "debris_tile_turns": 2,
+      "desc": "动能 ×250%，每回合落 2 格碎屑带，碰撞溅射相邻格 50%。",
+      "tags": [
+        "kinetic",
+        "collision",
+        "tile_debris",
+        "aoe"
+      ]
+    },
+    {
+      "id": "hyper_hot_edge",
+      "base_id": "hot_edge",
+      "name": "超频·熔岩热边",
+      "duration_turns": 2,
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 250,
+        "gravity": 100,
+        "electromagnetic": 100,
+        "pressure": 100,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "fire_bonus_turns": 1,
+      "end_turn_hazard_dmg": 250,
+      "end_turn_overload": 500,
+      "desc": "热能 ×250%、火格持续 +1，回合末全场热伤 250 无视盾且过载 +5%。",
+      "tags": [
+        "thermal",
+        "tile_fire",
+        "overload_build",
+        "tile_hazard"
+      ]
     }
   ],
   "zone_pools": {
@@ -273,6 +756,50 @@
       "calm": 4,
       "heatwave": 3,
       "duststorm": 3,
+      "cold_snap": 2
+    },
+    "venus_pool": {
+      "calm": 3,
+      "high_pressure": 4,
+      "heatwave": 3,
+      "aurora": 2
+    },
+    "venus_boss_pool": {
+      "high_pressure": 12
+    },
+    "proxima_pool": {
+      "eternal_day": 4,
+      "eternal_night": 3,
+      "flare": 3,
+      "aurora": 2
+    },
+    "proxima_boss_pool": {
+      "eternal_day": 5,
+      "eternal_night": 4,
+      "flare": 3
+    },
+    "tauceti_pool": {
+      "debris_storm": 5,
+      "gale": 3,
+      "calm": 2,
+      "aurora": 2
+    },
+    "tauceti_boss_pool": {
+      "debris_storm": 6,
+      "gale": 4,
+      "aurora": 2
+    },
+    "teegarden_pool": {
+      "hot_edge": 5,
+      "heatwave": 3,
+      "rich_oxygen": 3,
+      "cold_snap": 2,
+      "aurora": 2
+    },
+    "teegarden_boss_pool": {
+      "hot_edge": 5,
+      "rich_oxygen": 4,
+      "heatwave": 3,
       "cold_snap": 2
     }
   }

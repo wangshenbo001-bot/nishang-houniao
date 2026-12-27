@@ -69,7 +69,20 @@
     "O02": 39812,
     "M1-01": 39841,
     "M2-01": 39851,
-    "M3-01": 39861
+    "M3-01": 39861,
+    "V1-01": 39901,
+    "V1-O1": 39911,
+    "V1-O2": 39912,
+    "V2-BOSS": 39921,
+    "P3-01": 39931,
+    "P3-O1": 39932,
+    "P3-BOSS": 39939,
+    "C4-01": 40041,
+    "C4-O1": 40042,
+    "C4-BOSS": 40049,
+    "T5-01": 40051,
+    "T5-O1": 40052,
+    "T5-BOSS": 40059
   },
   "required_supplies": {
     "oxygen": 2,
@@ -119,5 +132,22 @@
       "name": "弧光扫射",
       "price": 40
     }
-  ]
+  ],
+  "ch2_pressure_unlock_cards": [
+    "pressure_bullet",
+    "gale_wall",
+    "compressed_chamber",
+    "high_pressure_tank"
+  ],
+  "ch2_pressure_unlock_reward_key": "CH2_PRESSURE_UNLOCK",
+  "ch3_radiation_unlock_cards": [
+    "contaminate",
+    "ray",
+    "half_life",
+    "rad_shield"
+  ],
+  "ch3_radiation_unlock_reward_key": "CH3_RADIATION_UNLOCK",
+  "ch3_phase_battery_reward_key": "CH3_PHASE_BATTERY",
+  "ch4_supply_cache_reward_key": "CH4_SUPPLY_CACHE",
+  "ch5_cooling_room_reward_key": "CH5_COOLING_ROOM"
 }

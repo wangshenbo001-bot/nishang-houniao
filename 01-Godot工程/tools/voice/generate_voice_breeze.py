@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""《逆熵-候鸟》语音生成器（v0.8 混编方案）。
+"""《逆熵-候鸟》语音生成器（v0.9 10独占音色 + 预设混编方案）。
 
-音色规矩（2026-12-24 作者要求）：
-  * 4 个“独占”音色互不重合、也不给任何普通 NPC：
-      - 417             BreezeBlue 男主·417      voc_548ttgz4v6pd
-      - 418 / 通讯器     BreezeBlue 女主·418      voc_rw3gy8k6ea72
-      - 旁白/系统/终端    BreezeBlue 夜城旁白·男声 voc_dbcqe5r7ua5a
-      - 凡恩 / 通讯器     BreezeBlue 深思先生      voc_reys5un5t4ed
-  * 普通 NPC 与 7 用“预设音色”：BreezeBlue 中文预设（专业翻译官/香农小姐）
-    加 edge-tts 中文 preset（云健/云扬/云希/云晓/云夏/晓晓），靠 rate/pitch 与
-    ffmpeg 降调区分，不再清一色旁白音色。
-  * 417/418 逐句语气：每条 417/418 台词在 TONES 里单独写语气提示（结合语境），
+音色规矩（2026-12-27 升级至 10 独占个人音色）：
+  * 10 个“独占” BreezeBlue 个人音色互不重合、也不给任何普通 NPC/杂兵：
+      - 417                 BreezeBlue 男主·417          voc_548ttgz4v6pd
+      - 418 / 通讯器         BreezeBlue 女主·418          voc_rw3gy8k6ea72
+      - 旁白/系统/终端/AI     BreezeBlue 夜城旁白·男声     voc_dbcqe5r7ua5a
+      - 老陈（陈守义）        BreezeBlue 老陈·陈守义       voc_xwmjujhpvdat
+      - 托马                 BreezeBlue 托马·机械师       voc_x7jzrjq348nv
+      - 伊内斯               BreezeBlue 伊内斯·厨娘       voc_r56mm3qf8mav
+      - 苗岚                 BreezeBlue 苗岚·医生         voc_u93rq7pk78pz
+      - 7                   BreezeBlue 七·黑客少年       voc_fsx7vwbfax8y
+      - 312 / 顾长明 / 旧录音 BreezeBlue 三一二·顾长明     voc_xyatp4cmsvxx
+      - 凡恩 / 通讯器        BreezeBlue 凡恩·隐藏之王     voc_u2s8fspdxs9a
+  * 普通 NPC / 回收机兵通讯继续使用非独占预设音色：BreezeBlue 中文预设
+    （专业翻译官 voc_cc9mhfrqw4z2 / 香农小姐 voc_b86bfwct4cjn）或 edge-tts 中文预设
+    （云健/云扬/云希/云夏/晓晓），绝不复用上述 10 个独占音色。
+  * 417/418 及核心角色逐句语气：在 TONES 里单独写语气提示（结合语境），
     与基础人设 instruction 一起送给 BreezeBlue；不再只用一条通用提示。
   * 动态漫旁白统一“夜城旁白·男声”（voc_dbcqe5r7ua5a）。
 口语规则：{hero}/{guide} 读成“你”；编号读中文（四一七/三一二）；去掉方括号前缀与动作括号。
@@ -49,41 +55,73 @@ try:
 except Exception:  # noqa: BLE001
     edge_tts = None
 
-KEY = os.environ.get("BREEZE_API_KEY", "")  # 公开副本不携带密钥；向作者要 key，或设置环境变量 BREEZE_API_KEY
+KEY = os.environ.get("BREEZE_API_KEY", "") or os.environ.get("BREEZEBLUE_API_KEY", "")  # 公开副本不携带密钥；向作者要 key，或设置环境变量 BREEZE_API_KEY
 API = "https://api.breeze.blue/v1/text-to-speech/%s/stream?output_format=mp3"
 
-# BreezeBlue 音色（417 / 418 / 旁白 / 凡恩 独占；门房老李/老板/苗岚 用预设）
+# BreezeBlue 音色（11 个核心角色独占个人音色 + 2 个非独占中文预设给普通 NPC/回收机兵）
 VOICES = {
     "hero": "voc_548ttgz4v6pd",
     "guide": "voc_rw3gy8k6ea72",
     "narr": "voc_dbcqe5r7ua5a",
-    "fann": "voc_reys5un5t4ed",
+    "chen": "voc_xwmjujhpvdat",
+    "toma": "voc_x7jzrjq348nv",
+    "ines": "voc_r56mm3qf8mav",
+    "miao": "voc_u93rq7pk78pz",
+    "seven": "voc_fsx7vwbfax8y",
+    "v312": "voc_xyatp4cmsvxx",
+    "fann": "voc_u2s8fspdxs9a",
+    "linyan": "voc_bhb3j9r3hjfx",
     "translator": "voc_cc9mhfrqw4z2",
     "xiangnong": "voc_b86bfwct4cjn",
+    "recycler": "voc_cc9mhfrqw4z2",
 }
 VOICE_NAMES = {
     "hero": "男主·417",
     "guide": "女主·418",
     "narr": "夜城旁白·男声",
-    "fann": "深思先生（凡恩独占）",
+    "chen": "老陈·陈守义",
+    "toma": "托马·机械师",
+    "ines": "伊内斯·厨娘",
+    "miao": "苗岚·医生",
+    "seven": "七·黑客少年",
+    "v312": "三一二·顾长明",
+    "fann": "凡恩·隐藏之王",
+    "linyan": "林砚·勘测员",
     "translator": "专业翻译官（中文·预设）",
     "xiangnong": "香农小姐（清冷·预设）",
+    "recycler": "专业翻译官（回收机兵通讯·预设）",
 }
 BREEZE_SPEED = {
     "hero": 0.94,
     "guide": 0.97,
     "narr": 0.95,
+    "chen": 0.92,
+    "toma": 0.95,
+    "ines": 0.95,
+    "miao": 0.95,
+    "seven": 1.02,
+    "v312": 0.92,
     "fann": 0.93,
+    "linyan": 0.94,
     "translator": 0.86,
     "xiangnong": 0.90,
+    "recycler": 0.94,
 }
 BREEZE_PITCH = {
     "hero": 0.97,
     "guide": 0.98,
     "narr": 0.97,
-    "fann": 0.88,
+    "chen": 0.97,
+    "toma": 0.98,
+    "ines": 0.98,
+    "miao": 0.99,
+    "seven": 1.00,
+    "v312": 0.98,
+    "fann": 0.97,
+    "linyan": 0.98,
     "translator": 0.86,
     "xiangnong": 0.98,
+    "recycler": 0.80,
 }
 
 # edge-tts 预设音色（普通 NPC / 7；不与上面 4 个独占音色重合）
@@ -138,22 +176,80 @@ EDGE_VOICES = {
         "display": "云扬·旧主机（慢·平·Edge 预设）",
         "desc": "老式环境控制主机的合成语音：声音很慢、很平，像放了很久的唱片，没有情绪起伏，不要播音腔。",
     },
+    "recycler": {
+        "voice": "zh-CN-YunyangNeural", "rate": "-10%", "pitch": "-16Hz", "post": 0.86,
+        "display": "云扬·回收机兵（冷·机械·Edge 预设）",
+        "desc": "夜城回收机兵的通讯合成语音：平直、冷漠、带金属感，语速偏稳。",
+    },
+}
+
+# Edge TTS 网络/TLS 不可用时的 BreezeBlue 非独占预设回退（严禁复用 hero/guide/narr/fann 四个独占音色）
+EDGE_BREEZE_FALLBACK = {
+    "seven": ("translator", 1.06, 1.05, "十九岁少年，机灵、语速偏快、带一点防备，不要播音腔。"),
+    "chen": ("translator", 0.86, 0.82, "六十岁上下的老修船工，声音沙哑、低沉、缓慢，带点倔。"),
+    "toma": ("translator", 0.92, 0.90, "三十多岁前安保男声，压低声音，警惕、克制、微沉。"),
+    "ines": ("xiangnong", 0.92, 0.88, "五十岁上下厨娘，声音略低、稳重、不耐烦但有一点暖意。"),
+    "recycler": ("translator", 0.94, 0.78, "机械通讯广播，冰冷、平直、无情绪起伏，短句干脆。"),
+}
+
+# --edge-fallback：当 BreezeBlue Key 不可用时，为原走 BreezeBlue 的角色临时用差异化 Edge 神经音色合成，
+# 并在 manifest 中保留 breeze_voice_id / breeze_instructions / planned_breeze_voice，待有可用 Key 后一键升级。
+EDGE_FALLBACK_FOR_BREEZE = {
+    "417": {
+        "voice": "zh-CN-YunxiNeural", "rate": "-5%", "pitch": "-6Hz", "post": 0.95,
+        "display": "云希·417（Edge临时回退·待升级Breeze男主）",
+    },
+    "418": {
+        "voice": "zh-CN-XiaoyiNeural", "rate": "-2%", "pitch": "-2Hz", "post": 0.98,
+        "display": "晓伊·418（Edge临时回退·待升级Breeze女主）",
+    },
+    "苗岚": {
+        "voice": "zh-CN-XiaoxiaoNeural", "rate": "+2%", "pitch": "-4Hz", "post": 0.98,
+        "display": "晓晓·苗岚（Edge临时回退·待升级香农小姐）",
+    },
+    "旁白": {
+        "voice": "zh-CN-YunyangNeural", "rate": "-6%", "pitch": "-4Hz", "post": 0.96,
+        "display": "云扬·旁白（Edge临时回退·待升级夜城旁白）",
+    },
+    "系统": {
+        "voice": "zh-CN-YunyangNeural", "rate": "-6%", "pitch": "-4Hz", "post": 0.96,
+        "display": "云扬·系统（Edge临时回退·待升级夜城旁白）",
+    },
+    "旧锚 A-1": {
+        "voice": "zh-CN-YunjianNeural", "rate": "-16%", "pitch": "-18Hz", "post": 0.84,
+        "display": "云健·旧锚A-1（Edge临时回退·低沉金属感）",
+    },
+    "312（旧录音）": {
+        "voice": "zh-CN-YunyangNeural", "rate": "-12%", "pitch": "-12Hz", "post": 0.89,
+        "display": "云扬·312旧录音（Edge临时回退·慢低磁带感）",
+    },
 }
 
 # 角色 -> (引擎, 音色 key)
 SPEAKER_ROUTE = {
-    "417": ("breeze", "hero"), "7": ("edge", "seven"),
+    "417": ("breeze", "hero"),
     "418": ("breeze", "guide"), "418（通讯器）": ("breeze", "guide"),
-    "凡恩": ("breeze", "fann"), "凡恩（通讯器）": ("breeze", "fann"),
     "旁白": ("breeze", "narr"), "系统": ("breeze", "narr"), "逆熵核心": ("breeze", "narr"),
     "旧终端": ("breeze", "narr"), "废弃终端": ("breeze", "narr"), "空船日志": ("breeze", "narr"),
-    "喇叭": ("breeze", "narr"),
+    "喇叭": ("breeze", "narr"), "旧锚 A-1": ("breeze", "narr"), "旧基地 B-1": ("breeze", "narr"),
+    "清道夫 C-1": ("breeze", "narr"), "灼缘热站 T-1": ("breeze", "narr"),
+    "老陈": ("breeze", "chen"),
+    "托马": ("breeze", "toma"),
+    "伊内斯": ("breeze", "ines"),
+    "苗岚": ("breeze", "miao"),
+    "7": ("breeze", "seven"),
+    "林砚": ("breeze", "linyan"), "E-04": ("breeze", "linyan"),
+    "312": ("breeze", "v312"), "312（旧终端）": ("breeze", "v312"),
+    "312（旧录音）": ("breeze", "v312"), "顾长明": ("breeze", "v312"),
+    "凡恩": ("breeze", "fann"), "凡恩（通讯器）": ("breeze", "fann"),
+    # 普通杂兵 / 回收机兵通讯走非独占预设（绝不复用上述 10 个独占音色）
     "门房老李": ("breeze", "translator"), "老板": ("breeze", "translator"),
-    "苗岚": ("breeze", "xiangnong"),
-    "老陈": ("edge", "chen"), "托马": ("edge", "toma"), "情报商": ("edge", "broker"),
-    "维修工": ("edge", "worker"), "船工": ("edge", "dockhand"), "地头蛇": ("edge", "thug"),
-    "伊内斯": ("edge", "ines"), "孩子": ("edge", "child"),
-    "园丁": ("edge", "gardener"),
+    "回收机兵（通讯）": ("breeze", "recycler"),
+    "轨道回收机（通讯）": ("breeze", "recycler"),
+    "过热回收机（通讯）": ("breeze", "recycler"),
+    "情报商": ("edge", "broker"), "维修工": ("edge", "worker"),
+    "船工": ("edge", "dockhand"), "地头蛇": ("edge", "thug"),
+    "孩子": ("edge", "child"), "园丁": ("edge", "gardener"),
 }
 
 BREEZE_INSTRUCTIONS = {
@@ -162,9 +258,17 @@ BREEZE_INSTRUCTIONS = {
     "418": "十七岁少女，冷静、专注、可靠。语速平稳，带一点疲惫。"
            "不要甜，不要卖萌，不要播音腔，不要刻意压低做作。",
     "418（通讯器）": "十七岁少女，通过通讯器说话，冷静、简短、可靠；声音带一点电流感，不要甜，不要喊。",
-    "凡恩": "四十岁上下的男人，声音低沉、平稳、冷淡，带一点居高临下的压迫感，像是在宣读别人的命运。"
-            "不要激昂，不要播音腔，不要恶狠狠，越平静越危险。",
-    "凡恩（通讯器）": "四十岁上下的男人，通过通讯器说话，声音低沉、冷淡、有压迫感，带一点电流感；不要激昂。",
+    "老陈": "六十岁夜城底层老管线修船工，低沉沙哑带烟熏粗粝与岁月疲惫，语速偏慢停顿自然，话里藏着倔劲和护短的暖意，不要激昂，不要播音腔。",
+    "托马": "三十五岁前治安队机械师，中低男声，干练克制略微沙哑偏冷，习惯压低音量说话，带警觉与隐约愧疚的沉重感，不要激昂，不要播音腔。",
+    "伊内斯": "五十岁底层公共食堂厨娘，偏低厚实的中年女声，略带生活磨损的沙哑烟火气，嘴硬心软踏实有力量，不要娇气，不要播音腔。",
+    "苗岚": "四十岁神经义体兼容科女医生，清冷沉稳熟女普通话声线，声音偏低略带连轴值班的疲惫，吐字干脆临床克制，不要甜腻，不要播音腔。",
+    "7": "十九岁下城区黑客少年，偏清瘦略带一点沙哑的少年男声，语速偏快机灵带刺与防备感，绝不像小孩也不女性化，不要播音腔。",
+    "312": "四十二岁夜城高级工程师、主角父亲，清瘦沉静的中年男声，带着长年潜伏的疲惫、极度清醒的克制与留给孩子最后一点温柔决绝，不要激昂，不要播音腔。",
+    "顾长明": "四十二岁夜城高级工程师、主角父亲，清瘦沉静的中年男声，带着长年潜伏的疲惫、极度清醒的克制与留给孩子最后一点温柔决绝，不要激昂，不要播音腔。",
+    "312（旧终端）": "四十二岁主角父亲留在旧终端里的磁带录音：清瘦沉静的中年男声，疲惫压低声音、极度清醒克制并带留给后来人的温柔决绝，微微沙哑带磁带感，不要激昂，不要播音腔。",
+    "312（旧录音）": "四十二岁主角父亲留在旧终端里的磁带录音：清瘦沉静的中年男声，疲惫压低声音、极度清醒克制并带留给后来人的温柔决绝，微微沙哑带磁带感，不要激昂，不要播音腔。",
+    "凡恩": "四十五岁外形的四百年布局者，低沉磁润从容冷淡的中年男声，语速平稳带居高临下的压迫感，越平静越令人发冷，不要脸谱化恶棍，不要播音腔。",
+    "凡恩（通讯器）": "四十五岁外形的四百年布局者，通过通讯器说话，低沉磁润从容冷淡带居高临下的压迫感与轻微电流感，越平静越令人发冷，不要激昂，不要播音腔。",
     "系统": "冷静、克制的系统播报，语速平稳，像深夜回忆往事，不要播音腔，不要激昂。",
     "逆熵核心": "冷静、克制的系统播报，语速平稳，带一点机械感，不要播音腔。",
     "旧终端": "老旧的终端录音，机械、断续，带一点电流感。",
@@ -173,7 +277,14 @@ BREEZE_INSTRUCTIONS = {
     "喇叭": "老旧的广播喇叭，机械、断续，带一点电流感。",
     "门房老李": "六十岁上下的门房，声音沙哑、慢，见惯事，带点疲惫。",
     "老板": "四十多岁的黑市老板，压低声音，精明、不耐烦。",
-    "苗岚": "三十多岁的女医生，冷静、疲惫、干脆，不拖泥带水。",
+    "旧锚 A-1": "老旧浮空锚站的工业人工智能播报：沉稳低沉、平直缓慢、略带金属回声与低通失真感，不要激昂，不要播音腔。",
+    "旧基地 B-1": "系外旧基地人工智能播报：低沉平直、略带空间回响与冰冷机械感，语速稳定，不要激昂，不要播音腔。",
+    "清道夫 C-1": "重型轨道清道夫工业人工智能播报：低沉厚重、平直冷漠、略带金属回响，语速平稳，不要激昂，不要播音腔。",
+    "灼缘热站 T-1": "老旧地热发电站工业人工智能播报：低沉厚重、平直克制、略带炉膛空腔回响与微热失真感，语速稳定，不要激昂，不要播音腔。",
+    "林砚": "二十七岁行星地质与辐射勘测员，清瘦沉稳的青年男声，略带低温休眠复温后的轻微沙哑与克制感，吐字清晰有条理、冷静客观，不要激昂，不要播音腔。",
+    "回收机兵（通讯）": "夜城回收机兵的机械通讯广播：冰冷、平直、无情绪起伏、带低沉金属感，短句干脆，不要播音腔。",
+    "轨道回收机（通讯）": "夜城轨道回收机的加密通讯广播：冰冷、平直、无情绪起伏、带低沉金属感，短句干脆，不要播音腔。",
+    "过热回收机（通讯）": "夜城过热回收机的热边清场通讯广播：冰冷、平直、无情绪起伏、带低沉金属感，短句干脆，不要播音腔。",
 }
 DEFAULT_BREEZE_INSTRUCTION = "沉稳、克制的男声旁白，像深夜回忆往事。语速中等偏慢，停顿自然，不要拖长音，不要播音腔，不要激昂。"
 
@@ -278,6 +389,75 @@ TONES = {
     "tut_battle_2": "讲解操作，清楚、不催。",
     "tut_battle_3": "讲解操作，节奏平稳；分号后稍停。",
     "tut_battle_4": "提醒，清楚；最后一句稍微压低。",
+    # ---- 第二章金星《熔压》 ----
+    "d_v1_start_1": "站在浮空甲板边往下看云海，声音压低、冷静又有一点沉重。",
+    "d_v1_start_2": "耳机里捕捉到周期性信号，带点惊喜但迅速压稳。",
+    "d_v1_start_4": "平静交代目标，节奏稳妥。",
+    "d_v1_comms_3": "冷静判断局势，前半句平稳，后半句轻沉。",
+    "d_v1_valves_pre_2": "看见两台阀机升起，简短干脆地准备动手，不要吼。",
+    "d_v2_control_2": "旧录音开始，疲惫、低沉、缓慢，像在暗处留话。",
+    "d_v2_control_3": "核心揭示句：放慢语速，声音更沉，「换十二个名字」逐字清楚，克制而冷。",
+    "d_v2_control_6": "听完录音后的冷静回应，轻沉、有决心。",
+    "d_v2_regulator_2": "作为医生发现反常数据，微微一顿，克制地压低声音。",
+    "d_v2_regulator_4": "讲解新元素效果，清楚平稳。",
+    "d_v2_regulator_5": "低声数出第五个，疲惫但稳。",
+    "d_v2_boss_pre_1": "旧锚工业 AI 启动警告，平直、低沉、无情绪。",
+    "d_v2_boss_pre_4": "战前快速提醒机制，冷静利落。",
+    "d_v2_boss_pre_5": "迎战前平静的一句，坚定不喊。",
+    "d_v2_after_boss_1": "旧锚 AI 解除锁定，语速更慢、像完成使命般松开。",
+    "d_v2_after_boss_4": "低声感叹，轻、克制、有余韵。",
+    "d_v4_stay_2": "轻声劝阻，克制、不催促但清醒。",
+    "d_v4_leave_2": "沉默后说出的觉悟，低沉、实在、不激昂。",
+    "d_v4_leave_4": "承担起决定权的一句话，平静而坚定。",
+    "d_v2_name_book_2": "翻开名字簿时很轻、很克制，带着对父母的怀念。",
+    "d_v2_name_book_6": "两个十八岁年轻人在云海上的安静玩笑，轻、淡、有一点温度。",
+    "tut_pressure_5_0": "简洁教学引导，清楚平稳；数字 5 顺口带过，不拖音。",
+    "venus_02": "指着云海里的锚站，冷静、专注。",
+    "venus_05": "看见旧锚核心亮起，声音压低、警觉。",
+    "venus_07": "简短收束，干脆而坚定。",
+    # ---- 第三章比邻星 b《永昼》 ----
+    "d_p3_linyan_rescue_1": "临床抢救式的冷峻与紧迫，报完生命体征后略微压低声音，清晰有力。",
+    "d_p3_linyan_rescue_2": "敲击铅门后缓慢开口，声音沙哑厚重，抛给听者最尖锐的现实质问。",
+    "d_p3_linyan_rescue_3": "刚复温靠在支架上，声音微哑但吐字极稳、极冷静，最后一句「是零」干脆落定。",
+    "d_p3_linyan_rescue_5": "摩挲着工牌沉默半拍，带着被时代甩下七年的复杂与克制，最后诚恳道谢。",
+    "d_p3_312_seg2_1": "312 留下的加密磁带录音：低沉缓慢、「更安静的牧场」咬字清冷而沉重。",
+    "d_p3_boss_pre_0": "旧基地 B-1 核心封存协议启动，低沉平直、带冰冷空间感。",
+    "d_p3_after_boss_0": "核心停机、指令解封，语速更慢、像把最后的档案交托给后来者。",
+    "d_p3_s4_leave_0": "带着第八名船员启程，低沉、干脆、有分量。",
+    # ---- 第四章 Tau Ceti e《碎环》 ----
+    "d_c4_start_0": "刚硬靠上轨道站，声音紧绷但迅速压稳，汇报船壳划伤。",
+    "d_c4_start_1": "冷静客观的动力学判断，吐字清晰、克制。",
+    "d_c4_deflector_log_1": "报偏转器序列二一三时清晰稳重，像在航图台核对数据。",
+    "d_c4_reclaimer_pre_0": "冷漠平直的夜城回收条例播报，毫无感情。",
+    "d_c4_reclaimer_pre_1": "立刻识破来者身份，压低声线、警觉而干脆。",
+    "d_c4_toma_reclaimer_0": "沉静可靠，带着前安保的担当，把外舱守备揽下来。",
+    "d_c4_linyan_survey_0": "用客观撞击数据下冷峻结论，尾句落得克制而实在。",
+    "d_c4_312_seg3_0": "312 留下的磁带录音：低沉缓慢，「名单不是地图，是交货单」逐字沉重清冷。",
+    "d_c4_312_seg3_1": "拆开频谱后的清醒与冷意，语速平稳而笃定。",
+    "d_c4_312_seg3_2": "压着冷怒，声音低而硬，干脆利落。",
+    "d_c4_boss_pre_0": "重型清道夫工业 AI 协议启动，低沉厚重、冰冷平直。",
+    "d_c4_after_boss_0": "核心停机、交出航道清理日志，缓慢平直。",
+    "d_c4_s4_decide_0": "平静报出百分之八的宜居度评估，清醒克制。",
+    "d_c4_s4_leave_0": "沉稳决绝，带着把每一站账都记下来的分量。",
+    # ---- 第五章蒂加登星 b《灼缘》 ----
+    "d_t5_start_0": "盯着永久昼面边缘的冷却塔红灯，冷静、轻沉，句尾略慢。",
+    "d_t5_start_1": "刚获准恢复外勤，声线平稳笃定，客观交代地热裂隙风险。",
+    "d_t5_fissure_0": "地质勘测员的客观条理口吻，讲干热岩和裂隙热伤时吐字清楚。",
+    "d_t5_chen_0": "摸着烤蓝铁管低声断言，沙哑厚重，「热站也烧不出家」落得实在。",
+    "d_t5_ines_0": "递凉茶盐片时的烟火气与实在劲，带一点不耐烦的暖意。",
+    "d_t5_toma_0": "替队友压好面罩后的沉静可靠，说到回收机时压低警戒。",
+    "d_t5_recycler_pre_0": "冰冷平直的清场规程广播，毫无感情波动。",
+    "d_t5_manual_0": "核对手册数据报出四二一序列，冷静有条理。",
+    "d_t5_miao_0": "临床医生的克制与不动声色，把异常悄悄记下、压住不说。",
+    "d_t5_seven_0": "翻出三百年底层日志后的冷峻，语速稍快但字字清楚。",
+    "d_t5_linyan_0": "客观剖析百分之十四宜居度的干涸陷阱，冷静克制。",
+    "d_t5_312_seg4_0": "312 留下的磁带录音：低沉缓慢，「同一张单子上的下一行」清冷沉重。",
+    "d_t5_312_seg4_2": "声音低而硬，把决心落在「把开单的人也查到底」。",
+    "d_t5_418_0": "很轻、很克制，带着安静的共鸣：「我们在别人已经放弃的地方，捡他们的灯。」",
+    "d_t5_boss_pre_0": "旧热力站工业 AI 启动防卫协议，低沉厚重、平直冰冷。",
+    "d_t5_after_boss_0": "主炉停机、日志封存，语速更慢，像把最后的提醒留给来人。",
+    "d_t5_s4_decide_0": "平静报出百分之十四宜居度评估，引出下一站特拉比斯特一e。",
+    "d_t5_s4_leave_0": "低沉干脆，带着把灯收进航图继续前行的稳劲。",
 }
 
 # 语音文本与字幕文本不同的特例（字幕保留名字占位；配音读顺口的版本）。
@@ -311,7 +491,17 @@ def clean_text(s: str) -> str:
     s = s.replace("384 年", "三百八十四年").replace("384年", "三百八十四年")
     s = s.replace("397 年", "三百九十七年").replace("397年", "三百九十七年")
     s = s.replace("398 年", "三百九十八年").replace("398年", "三百九十八年")
+    s = s.replace("399 年", "三百九十九年").replace("399年", "三百九十九年")
+    s = s.replace("400 年", "四百年").replace("400年", "四百年")
     s = s.replace("47 号", "四十七号").replace("47号", "四十七号")
+    s = s.replace("92 bar", "九十二个大气压").replace("92bar", "九十二个大气压")
+    s = s.replace("0%", "百分之零").replace("50%", "百分之五十")
+    s = s.replace("TRAPPIST-1e", "特拉比斯特一e")
+    s = s.replace("A-1", "A一").replace("B-1", "B一").replace("C-1", "C一").replace("T-1", "T一").replace("E-04", "E零四")
+    s = s.replace("11%", "百分之十一").replace("8%", "百分之八").replace("14%", "百分之十四")
+    s = s.replace("2-1-3", "二一三").replace("4-2-1", "四二一").replace("4.9 天", "四点九天").replace("4.9天", "四点九天")
+    s = s.replace("Tau Ceti e", "天仓五e").replace("比邻星 b", "比邻星b").replace("蒂加登星 b", "蒂加登星b")
+    s = s.replace("第 5 格", "第五格").replace("按 5", "按五")
     s = s.replace("12℃", "十二摄氏度").replace("12 ℃", "十二摄氏度").replace("℃", "摄氏度")
     s = s.replace("L1", "L一")
     s = s.replace("×1.5", "一点五倍").replace("×0.5", "零点五倍").replace("×2", "两倍")
@@ -484,9 +674,18 @@ def mp3_duration(path: Path) -> float:
         r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                             "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
                            capture_output=True, text=True, timeout=20)
-        return float(r.stdout.strip().splitlines()[0])
+        if r.returncode == 0 and r.stdout.strip():
+            return float(r.stdout.strip().splitlines()[0])
     except Exception:  # noqa: BLE001
-        return 0.0
+        pass
+    try:
+        r2 = subprocess.run([FFMPEG, "-i", str(path)], capture_output=True, text=True, timeout=20)
+        m = re.search(r"Duration:\s*(\d+):(\d+):(\d+\.\d+)", r2.stderr)
+        if m:
+            return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+    except Exception:  # noqa: BLE001
+        pass
+    return 0.0
 
 
 def project_root() -> Path:
@@ -554,6 +753,7 @@ def main() -> int:
     ap.add_argument("--only", nargs="*", default=None, help="只处理 dialogues / comics / battle / banks")
     ap.add_argument("--ids", default="", help="只处理指定 id（逗号分隔）")
     ap.add_argument("--workers", type=int, default=3, help="并发合成数（默认 3）")
+    ap.add_argument("--edge-fallback", action="store_true", help="BreezeBlue 不可用时用差异化 edge-tts 临时合成，保留 breeze_voice_id 供后续一键升级")
     ap.add_argument("--dry-run", action="store_true", help="只打印任务，不合成")
     args = ap.parse_args()
 
@@ -589,10 +789,18 @@ def main() -> int:
         dst = res_to_path(root, j["path"])
         meta = desired_meta(j["speaker"], j["id"], j["text"])
         e = entries.get(j["id"], {})
-        if (not args.force and dst.exists() and dst.stat().st_size > 500
+        if (not args.force and not args.edge_fallback and dst.exists() and dst.stat().st_size > 500
                 and entry_matches_job(e, meta, j["text"])):
             skipped += 1
             continue
+        if (args.edge_fallback and not args.force and dst.exists() and dst.stat().st_size > 1024):
+            eng_j, _ = route_for(j["speaker"])
+            cur_prov = str(e.get("provider", ""))
+            if (eng_j == "edge" and cur_prov == "edge" and e.get("duration_s", 0) > 0.3) or (
+                eng_j == "breeze" and cur_prov == "edge_breeze_fallback" and e.get("breeze_voice_id") and e.get("duration_s", 0) > 0.3
+            ):
+                skipped += 1
+                continue
         text = clean_text(TTS_OVERRIDES.get(j["id"], j["text"]))
         if not text:
             skipped += 1
@@ -600,7 +808,7 @@ def main() -> int:
         pending.append(j)
     print("待合成:", len(pending), "跳过:", skipped, "并发:", args.workers)
 
-    def run_job(j: dict) -> tuple[dict, bool]:
+    def run_job(j: dict) -> tuple[dict, bool, dict | None]:
         dst = res_to_path(root, j["path"])
         who = j["speaker"]
         engine, key = route_for(who)
@@ -609,31 +817,76 @@ def main() -> int:
         trim = (j["kind"] == "comic")
         if engine == "breeze":
             instr = breeze_instruction_for(who, j["id"])
+            if args.edge_fallback:
+                spec_fb = EDGE_FALLBACK_FOR_BREEZE.get(who, EDGE_FALLBACK_FOR_BREEZE["旁白"])
+                print("GEN", j["id"], "|", who, "| EDGE-FB", spec_fb["voice"], "|", text[:30], flush=True)
+                ok_ef = synth_full(
+                    text,
+                    lambda ch, out: edge_chunk(ch, spec_fb, out, retries=3),
+                    spec_fb["post"], dst, trim,
+                )
+                if ok_ef:
+                    meta_ef = {
+                        "provider": "edge_breeze_fallback",
+                        "voice": spec_fb["display"],
+                        "edge_voice": spec_fb["voice"],
+                        "edge_rate": spec_fb["rate"],
+                        "edge_pitch": spec_fb["pitch"],
+                        "pitch_factor": spec_fb["post"],
+                        "breeze_voice_id": VOICES[key],
+                        "breeze_instructions": instr,
+                        "tone": tone_for(j["id"]),
+                        "planned_breeze_voice": VOICE_NAMES[key],
+                    }
+                    return j, True, meta_ef
+                return j, False, None
             print("GEN", j["id"], "|", who, "| BREEZE", key, "|", text[:30], flush=True)
             ok = synth_full(
                 text,
                 lambda ch, out: breeze_chunk(ch, VOICES[key], instr, BREEZE_SPEED.get(key, 0.95), out),
                 BREEZE_PITCH.get(key, 0.97), dst, trim,
             )
-        else:
-            spec = EDGE_VOICES[key]
-            print("GEN", j["id"], "|", who, "| EDGE", spec["voice"], "|", text[:30], flush=True)
-            ok = synth_full(
+            return j, ok, None
+        spec = EDGE_VOICES[key]
+        print("GEN", j["id"], "|", who, "| EDGE", spec["voice"], "|", text[:30], flush=True)
+        ok = synth_full(
+            text,
+            lambda ch, out: edge_chunk(ch, spec, out, retries=2),
+            spec["post"], dst, trim,
+        )
+        if ok:
+            return j, True, None
+        # Fallback to BreezeBlue non-exclusive presets if Edge TTS fails (network/TLS)
+        fb = EDGE_BREEZE_FALLBACK.get(key)
+        if fb and KEY:
+            fb_key, fb_speed, fb_pitch, fb_instr = fb
+            print("FALLBACK", j["id"], "|", who, "| BREEZE-PRESET", fb_key, "|", text[:30], flush=True)
+            ok_fb = synth_full(
                 text,
-                lambda ch, out: edge_chunk(ch, spec, out),
-                spec["post"], dst, trim,
+                lambda ch, out: breeze_chunk(ch, VOICES[fb_key], fb_instr, fb_speed, out),
+                fb_pitch, dst, trim,
             )
-        return j, ok
+            if ok_fb:
+                meta_fb = {
+                    "provider": "breeze_preset_fallback",
+                    "voice": VOICE_NAMES[fb_key] + "（Edge回退·" + key + "）",
+                    "breeze_voice_id": VOICES[fb_key],
+                    "breeze_instructions": fb_instr,
+                    "tone": tone_for(j["id"]),
+                    "pitch_factor": fb_pitch,
+                }
+                return j, True, meta_fb
+        return j, False, None
 
     if pending:
         with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
             futures = [ex.submit(run_job, j) for j in pending]
             for fut in concurrent.futures.as_completed(futures):
-                j, ok = fut.result()
+                j, ok, override_meta = fut.result()
                 e = entries.get(j["id"])
                 if ok and e is not None:
-                    meta = desired_meta(j["speaker"], j["id"], j["text"])
-                    for k in ("breeze_voice_id", "breeze_instructions", "edge_voice",
+                    meta = override_meta if override_meta is not None else desired_meta(j["speaker"], j["id"], j["text"])
+                    for k in ("breeze_voice_id", "breeze_instructions", "planned_breeze_voice", "edge_voice",
                               "edge_rate", "edge_pitch", "edge_instructions"):
                         e.pop(k, None)
                     for k, v in meta.items():
@@ -641,19 +894,21 @@ def main() -> int:
                             e[k] = v
                     e["duration_s"] = round(mp3_duration(res_to_path(root, j["path"])), 2)
                     generated += 1
-                    print("OK", j["id"], e["duration_s"], "s", flush=True)
+                    print("OK", j["id"], e["provider"], e["duration_s"], "s", flush=True)
                 else:
                     failed += 1
                     print("FAIL", j["id"], flush=True)
 
     manifest["engine"] = "breeze-blue + edge-tts presets (hybrid)"
     manifest["engine_note"] = (
-        "v0.8 混编方案：417=voc_548ttgz4v6pd；418=voc_rw3gy8k6ea72；旁白/系统=voc_dbcqe5r7ua5a；"
-        "凡恩=voc_reys5un5t4ed（独占）；普通 NPC 用 BreezeBlue 中文预设（翻译官/香农小姐）与 "
+        "v0.9 10独占音色方案：417=voc_548ttgz4v6pd；418=voc_rw3gy8k6ea72；旁白/系统/旧锚AI=voc_dbcqe5r7ua5a；"
+        "老陈=voc_xwmjujhpvdat；托马=voc_x7jzrjq348nv；伊内斯=voc_r56mm3qf8mav；苗岚=voc_u93rq7pk78pz；"
+        "7=voc_fsx7vwbfax8y；312/顾长明=voc_xyatp4cmsvxx；凡恩=voc_u2s8fspdxs9a；"
+        "普通杂兵/回收机兵通讯用 BreezeBlue 中文非独占预设（voc_cc9mhfrqw4z2/voc_b86bfwct4cjn）与 "
         "edge-tts 中文预设（云健/云扬/云希/晓晓/云夏），详见 speakers 与 tools/voice/generate_voice_breeze.py。"
     )
-    manifest["tones_note"] = "417/418 的逐句语气提示见 tools/voice/generate_voice_breeze.py 的 TONES 字典；每条生成的 manifest 条目带有 tone 字段。"
-    manifest["voice_rules_note"] = "独占音色（417、418、旁白、凡恩）不得与任何普通 NPC 重合。"
+    manifest["tones_note"] = "417/418 及核心角色的逐句语气提示见 tools/voice/generate_voice_breeze.py 的 TONES 字典；每条生成的 manifest 条目带有 tone 字段。"
+    manifest["voice_rules_note"] = "10 个独占音色（417、418、旁白、老陈、托马、伊内斯、苗岚、7、312、凡恩）不得与任何普通 NPC/杂兵重合。"
     manifest["generated_at"] = datetime.now().astimezone().isoformat(timespec="seconds")
     # 语音总表，方便核对独占关系
     speakers = {}

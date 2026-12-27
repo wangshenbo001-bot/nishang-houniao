@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "proxima_arrival",
+  "title": "比邻星 b · 永昼",
+  "subtitle": "序 · 晨昏旧影",
+  "bgm": "res://assets/audio/bgm/main_bgm.ogg",
+  "source": "依据 CH03_CH05_BATCH1_BLUEPRINT.md §3.2（6 格真实动态漫分镜，0 回退）。",
+  "scenes": [
+    {
+      "bg": "res://assets/prologue/comic/proxima_arrival/panel_01.png",
+      "lines": [
+        {
+          "text": "新历三九九年，秋。穿过太阳系外缘节点的首次虫洞跃迁结束，船体仍在低鸣。",
+          "voice": "res://assets/prologue/voice/comic/proxima_01.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        },
+        {
+          "text": "四点二四光年外，一颗巨大的暗红矮星贴在舷窗上，\n像一只永远不会闭合的眼睛。",
+          "voice": "res://assets/prologue/voice/comic/proxima_02.mp3",
+          "hold": 0.3,
+          "speaker": "418"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/proxima_arrival/panel_02.png",
+      "lines": [
+        {
+          "text": "潮汐锁定把整颗行星劈成两半：\n一面赤红炙烤、耀斑横扫，一面蓝黑冰封、永不见日。",
+          "voice": "res://assets/prologue/voice/comic/proxima_03.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/proxima_arrival/panel_03.png",
+      "lines": [
+        {
+          "text": "晨昏线上，一座早已断联的旧人类基地 B-1 横跨明暗，地下传来极微弱的医疗休眠脉冲。",
+          "voice": "res://assets/prologue/voice/comic/proxima_04.mp3",
+          "hold": 0.3,
+          "speaker": "418"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/proxima_arrival/panel_04.png",
+      "lines": [
+        {
+          "text": "那段回波的编号，正对应着金星锚站墙上唯一没被划掉的副牌：E-04，林砚。",
+          "voice": "res://assets/prologue/voice/comic/proxima_05.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/proxima_arrival/panel_05.png",
+      "lines": [
+        {
+          "text": "三面巨型晨昏反射镜卡死在辐射尘里，冷却塔过热，地下掩体的备用电源正跌向归零。",
+          "voice": "res://assets/prologue/voice/comic/proxima_06.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/proxima_arrival/panel_06.png",
+      "lines": [
+        {
+          "text": "B-1 核心舱里红蓝光瀑对撞苏醒，\n第三段星图和还活着的人，都在这道铅门后面。",
+          "voice": "res://assets/prologue/voice/comic/proxima_07.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        },
+        {
+          "text": "护盾撑不了太久。先降在晨昏线上，我们把人带出来。",
+          "voice": "res://assets/prologue/voice/comic/proxima_08.mp3",
+          "hold": 1.0,
+          "speaker": "418"
+        }
+      ]
+    }
+  ]
+}

@@ -11,6 +11,8 @@ const MAP_HEIGHT: float = 1080.0
 
 var area_id: String = ""
 var bg_path: String = ""
+var bg_fallback_path: String = ""
+var bg_fallback_tint: Color = Color.WHITE
 var primary_light_pos: Vector2 = Vector2(960.0, 420.0)
 var primary_light_color: Color = Color(1.0, 0.84, 0.56, 0.22)
 var primary_light_radius: float = 420.0
@@ -40,6 +42,8 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _nearest_id: String = ""
 var _nearest_pos: Vector2 = Vector2(-999.0, -999.0)
 var _last_player_pos: Vector2 = Vector2(-999.0, -999.0)
+var _s4_spawn_id: String = ""
+var _modal_markers_hidden: bool = false
 var _built: bool = false
 
 
@@ -60,7 +64,12 @@ func build_area() -> void:
 	bg_sprite.centered = false
 	bg_sprite.z_index = -10
 	if bg_path != "":
-		bg_sprite.texture = PrologueTheme.load_tex(bg_path)
+		var full_bg: String = bg_path if bg_path.begins_with("res://") else ("res://assets/prologue/" + bg_path)
+		if ResourceLoader.exists(full_bg) or FileAccess.file_exists(full_bg):
+			bg_sprite.texture = PrologueTheme.load_tex(bg_path)
+		elif bg_fallback_path != "":
+			bg_sprite.texture = PrologueTheme.load_tex_optional(bg_fallback_path)
+			bg_sprite.modulate = bg_fallback_tint
 	add_child(bg_sprite)
 
 	wall_body = StaticBody2D.new()
@@ -165,6 +174,37 @@ func register_spawn(sp_id: String, pos: Vector2) -> void:
 	spawn_points[sp_id] = pos
 
 
+## Declarative S4 decision spawn registration (reusable for CH06-CH14).
+func register_s4_spawn(pos: Vector2, sp_id: String = "s4_decision") -> void:
+	_s4_spawn_id = sp_id
+	register_spawn(sp_id, pos)
+
+
+func get_s4_spawn_position(fallback_sp_id: String = "start") -> Vector2:
+	if _s4_spawn_id != "" and spawn_points.has(_s4_spawn_id):
+		return spawn_points[_s4_spawn_id]
+	return get_spawn_position(fallback_sp_id)
+
+
+## Places player at spawn (or override_pos when x >= 0) and snaps Camera2D smoothing cleanly.
+func place_player_at_spawn(
+	player_node: Node2D,
+	sp_id: String = "start",
+	facing: String = "right",
+	camera_node: Camera2D = null,
+	override_pos: Vector2 = Vector2(-1.0, -1.0)
+) -> Vector2:
+	var target_pos: Vector2 = override_pos if override_pos.x >= 0.0 else get_spawn_position(sp_id)
+	if player_node != null and is_instance_valid(player_node):
+		if player_node.has_method("teleport_to"):
+			player_node.call("teleport_to", target_pos, facing)
+		else:
+			player_node.position = target_pos
+	if camera_node != null and is_instance_valid(camera_node):
+		camera_node.reset_smoothing()
+	return target_pos
+
+
 func get_spawn_position(sp_id: String) -> Vector2:
 	if spawn_points.has(sp_id):
 		return spawn_points[sp_id]
@@ -182,6 +222,70 @@ func add_actor(id: String, pos: Vector2, actor: PrologueMapActor) -> PrologueMap
 	y_sort_layer.add_child(actor)
 	actors[id] = actor
 	return actor
+
+
+## Standardized marker-only hotspot registration (replaces 4-line boilerplate in CH06-CH14 areas).
+func register_marker_hotspot(
+	id: String,
+	pos: Vector2,
+	marker_kind: String,
+	marker_label: String,
+	prompt: String,
+	meta: Dictionary = {},
+	radius: float = 100.0,
+	trigger: String = "interact",
+	initially_visible: bool = true
+) -> PrologueMapActor:
+	var act: PrologueMapActor = PrologueMapActor.new()
+	act.setup_marker_only(id, marker_kind, marker_label)
+	act.visible = initially_visible
+	add_actor(id, pos, act)
+	var merged_meta: Dictionary = meta.duplicate(true)
+	if not merged_meta.has("hotspot_id"):
+		merged_meta["hotspot_id"] = id
+	add_interactable(id, pos, radius, trigger, prompt, merged_meta, act)
+	set_interactable_active(id, initially_visible)
+	return act
+
+
+## Standardized sprite-sheet NPC hotspot registration (backwards-compatible helper).
+func register_npc_hotspot(
+	id: String,
+	pos: Vector2,
+	sheet_path: String,
+	display_name: String,
+	prompt: String,
+	meta: Dictionary = {},
+	cols: int = 2,
+	rows: int = 1,
+	radius: float = 95.0,
+	initially_visible: bool = true
+) -> PrologueMapActor:
+	var act: PrologueMapActor = PrologueMapActor.new()
+	act.setup_npc_sheet(id, sheet_path, cols, rows, 96, 128, 118, "npc", display_name)
+	act.visible = initially_visible
+	add_actor(id, pos, act)
+	var merged_meta: Dictionary = meta.duplicate(true)
+	if not merged_meta.has("hotspot_id"):
+		merged_meta["hotspot_id"] = id
+	add_interactable(id, pos, radius, "interact", prompt, merged_meta, act)
+	set_interactable_active(id, initially_visible)
+	return act
+
+
+## One-line actor visibility + marker + interactable state sync for refresh_visual_state().
+func sync_hotspot_state(
+	id: String,
+	is_visible: bool,
+	is_active: bool,
+	marker_active: bool = false,
+	marker_kind: String = "main"
+) -> void:
+	var act: PrologueMapActor = get_actor(id)
+	if act != null and is_instance_valid(act):
+		act.visible = is_visible
+		act.set_marker_state(is_visible and marker_active, marker_kind)
+	set_interactable_active(id, is_active)
 
 
 func add_interactable(
@@ -349,8 +453,14 @@ func get_minimap_snapshot(p_state: PrologueStateManager) -> Dictionary:
 				kind = "main"
 			"mars_repair", "mars_battle", "mars_finish", "mars_workbench", "mars_decide", "mars_launch", "mars_airlock", "mars_gardener", "mars_log", "mars_unlock_em", "mars_s2_finish", "mars_elevator", "mars_s3_finish":
 				kind = "main"
-			"mars_gather":
+			"mars_gather", "venus_gather":
 				kind = "clue"
+			"venus_log", "venus_battle", "venus_unlock_pressure", "venus_decide":
+				kind = "main"
+			"venus_valves":
+				kind = "puzzle"
+			"venus_crew":
+				kind = "npc"
 			_:
 				kind = "npc"
 		poi_list.append({
@@ -386,6 +496,30 @@ func get_background_texture() -> Texture2D:
 
 func get_actor(id: String) -> PrologueMapActor:
 	return actors.get(id, null)
+
+
+## 弹窗或对话打开时隐藏地图上的交互光环与传送垫，避免边缘露底。
+func set_world_markers_visible(vis: bool) -> void:
+	_modal_markers_hidden = not vis
+	if _interact_glow_layer != null:
+		_interact_glow_layer.visible = vis
+	if portal_floor_layer != null:
+		portal_floor_layer.visible = vis
+	if portal_label_layer != null:
+		portal_label_layer.visible = vis
+	for item: Dictionary in interactables:
+		var act: PrologueMapActor = item.get("actor", null) as PrologueMapActor
+		if act != null and is_instance_valid(act):
+			act.set_highlighted(vis and str(item["id"]) == _nearest_id and bool(item["active"]))
+
+
+## Modal-safe helper: hides/shows interact rings, portal mats/labels, and actor hover highlights.
+func sync_modal_visibility(modal_open: bool) -> void:
+	set_world_markers_visible(not modal_open)
+
+
+func is_world_markers_hidden() -> bool:
+	return _modal_markers_hidden
 
 
 func update_player_proximity(player_pos: Vector2, allow_triggers: bool, allow_portal_walkin: bool = true) -> Dictionary:
@@ -541,6 +675,9 @@ func _process(delta: float) -> void:
 		elif particle_mode == "mist":
 			vx = 18.0
 			vy = -5.0
+		elif particle_mode == "steam":
+			vx = 12.0 + sin(_atmo_t * 1.1 + float(pt["ph"])) * 10.0
+			vy = -22.0
 		pt["x"] = fposmod(float(pt["x"]) + vx * delta, MAP_WIDTH)
 		pt["y"] = fposmod(float(pt["y"]) + vy * delta, MAP_HEIGHT)
 	if lighting_layer != null:
@@ -627,7 +764,7 @@ func _draw_portal_labels() -> void:
 		var pos: Vector2 = p["pos"] as Vector2
 		var unlocked: bool = bool(p.get("unlocked", false))
 		var raw_lbl: String = str(p.get("label", ""))
-		var txt: String = raw_lbl if unlocked else ("🔒 " + raw_lbl)
+		var txt: String = raw_lbl if unlocked else ("[锁] " + raw_lbl)
 		var col: Color = PrologueTheme.COL_GREEN if unlocked else Color("#94A3B8")
 		var dstr: String = str(p.get("direction", "right"))
 		var is_elev: bool = (dstr == "up" or dstr == "down" or raw_lbl.contains("梯") or raw_lbl.contains("升降"))
@@ -699,6 +836,8 @@ func _draw_lighting_and_particles() -> void:
 		pcol = Color(0.68, 0.88, 1.0)
 	elif particle_mode == "mist":
 		pcol = Color(0.82, 0.93, 1.0)
+	elif particle_mode == "steam":
+		pcol = Color(0.95, 0.78, 0.44)
 
 	for pt: Dictionary in _particles:
 		var pos: Vector2 = Vector2(float(pt["x"]), float(pt["y"]))
@@ -708,6 +847,8 @@ func _draw_lighting_and_particles() -> void:
 			lighting_layer.draw_line(pos, pos + Vector2(sz * 6.5, -sz * 0.8), Color(pcol.r, pcol.g, pcol.b, a * 0.7), 1.4)
 		elif particle_mode == "mist":
 			lighting_layer.draw_circle(pos, sz * 6.0, Color(pcol.r, pcol.g, pcol.b, a * 0.16))
+		elif particle_mode == "steam":
+			lighting_layer.draw_circle(pos, sz * 5.2, Color(pcol.r, pcol.g, pcol.b, a * 0.18))
 		else:
 			lighting_layer.draw_circle(pos, sz, Color(pcol.r, pcol.g, pcol.b, a))
 

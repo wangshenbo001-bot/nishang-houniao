@@ -47,3 +47,14 @@
 - `data/` 新章节场景数据；`PrologueAudio` 增加章节→环境轨映射；如新的 BGM 文件放 `assets/audio/bgm/`；`docs`/`06-设定集`登记来源。
 - 测试：`test_prologue_vfx_bgm_brand` 会查 BGM/品牌；新曲需在测试中登记并在无音频设备 headless 下不报错。
 - 验收：每章探索不播 `main_bgm`（除 Boss/章末/动态漫）；新曲能在章节中循环；音量/静音开关正常。
+
+## 5. 已落地曲目登记
+
+| 文件 | 章节 / 区域映射 | 参数 | 合成来源 / 授权 | 日期 |
+|---|---|---|---|---|
+| `01-Godot工程/assets/audio/bgm/venus_ambient.ogg` | CH02 金星《熔压》（`venus_cloud`、`venus_anchor`）；Boss / 动态漫 / 星图仍用 `main_bgm.ogg` | 26.00s，44.1 kHz 立体声，Ogg Vorbis（q=5），`-18.99 LUFS` / `-10.02 dBTP`，4.0s 等功率环形交叉淡化无缝循环（seam delta `0.0039`），无鼓、无人声 | 本项目自研程序化离线合成（Python `numpy` + `imageio-ffmpeg` `libvorbis` 两遍 `loudnorm`）：46.25 Hz 深层地压低频 Drone + 黄铜/铸铁受热谐波 + 硫酸云带通粉红蒸汽嘶声 + 稀疏金属受热泛音；100% 原创自产，无第三方采样或商用曲参考，可随工程自由商用分发 | 2026-12-26 |
+| `01-Godot工程/assets/audio/bgm/proxima_ambient.ogg` | CH03 比邻星 b《永昼》（`proxima_term`、`proxima_base`）；Boss / 动态漫 / 星图仍用 `main_bgm.ogg` | 28.00s，44.1 kHz 立体声，Ogg Vorbis（q=5），`-18.51 LUFS` / `-8.59 dBTP`，4.0s 等功率环形交叉淡化无缝循环（seam delta `0.00553`），无鼓、无人声 | 本项目自研程序化离线合成（Python stdlib + `ffmpeg` `libvorbis` 两遍 `loudnorm`）：55 Hz 红矮星 58 BPM 低频脉动 + 永昼暖谐波/永夜冷泛音 28s 晨昏过渡 + 辐射尘带通气流 + 稀疏冷晶脉冲；100% 原创自产，无第三方采样或商用曲参考，可随工程自由商用分发 | 2026-12-27 |
+| `01-Godot工程/assets/audio/bgm/tauceti_ambient.ogg` | CH04 Tau Ceti e《碎环》（`tauceti_ring`、`tauceti_surface`）；Boss / 动态漫 / 星图仍用 `main_bgm.ogg` | 26.00s，44.1 kHz 立体声，Ogg Vorbis（q=5），`-18.49 LUFS` / `-9.26 dBTP`，4.0s 等功率环形交叉淡化无缝循环（seam delta `0.00534`），无鼓、无人声 | 本项目自研程序化离线合成（Python stdlib + `ffmpeg` `libvorbis` 两遍 `loudnorm`）：65.4 Hz G 型类太阳稳定长音铺底 + 26s 周期轨道泛音漂移 + 细密金属船壳微碎屑颗粒擦声 + 稀疏轨道金属谐振；100% 原创自产，无第三方采样或商用曲参考，可随工程自由商用分发 | 2026-12-27 |
+| `01-Godot工程/assets/audio/bgm/teegarden_ambient.ogg` | CH05 蒂加登星 b《灼缘》（`teegarden_hot`、`teegarden_station`）；Boss / 动态漫 / 星图仍用 `main_bgm.ogg` | 26.00s，44.1 kHz 立体声，Ogg Vorbis（q=5），`-18.37 LUFS` / `-6.60 dBTP`，4.0s 等功率环形交叉淡化无缝循环（seam delta `0.00067`），无鼓、无人声 | 本项目自研程序化离线合成（Python stdlib + `ffmpeg` `libvorbis` 两遍 `loudnorm`）：51.9 Hz 玄武岩地热低频闷鸣 + 干热风带通噪 + 26s 潮汐热流呼吸 + 稀疏金属受热膨胀泛音；100% 原创自产，无第三方采样或商用曲参考，可随工程自由商用分发 | 2026-12-27 |
+
+> **新增气压、辐射、动能碎环与热边音效**（不重命名既有音效）：`PrologueAudio` 与 `SfxSynth` 均已新增气压系 `pressure_hiss` / `pressure_thump` / `sonic_shock`、辐射系 `geiger_tick`（盖革计数滴答）/ `fission_burst`（裂变引爆脉冲）、CH04 动能碎环系 `debris_impact`（碎屑撞击）/ `rail_catapult`（质量弹射）/ `deflector_lock`（偏转器锁定），以及 CH05 热边系 `thermal_hiss`（超温喷汽嘶声）/ `coolant_valve`（冷却阀档位机械声）/ `fissure_flare`（地热裂隙涌喷）；`PrologueAudio` 另含 `mirror_rotate`（晨昏镜转动）；`SfxSynth` 另含 `shift_pressure` / `hit_pressure`、`shift_radiation` / `hit_radiation`（3 take 池）。

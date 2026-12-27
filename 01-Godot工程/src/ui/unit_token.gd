@@ -31,6 +31,8 @@ var _vulnerable: bool = false
 var _stunned: bool = false
 var _collapse_stacks: int = 0
 var _charge: int = 0
+var _pollution_stacks: int = 0
+var _pollution_dmg: int = 0
 var _in_overdrive: bool = false
 var _is_burning: bool = false
 var _anim_t: float = 0.0
@@ -324,6 +326,8 @@ func get_tooltip_data(state: BattleState) -> Dictionary:
 		lines.append("眩晕：跳过下次行动")
 	if _charge > 0:
 		lines.append("电荷×%d：受到的电磁伤害 +%d%%；被电磁牌命中会叠层，放电时引爆" % [_charge, _charge * 30])
+	if _pollution_stacks > 0:
+		lines.append("污染×%d：回合末受 %d 伤害（无视护盾，机械减半）；裂变时每层引爆 150" % [_pollution_stacks, _pollution_dmg])
 	if _collapse_stacks > 0:
 		lines.append("坍缩×%d：下次重力/真伤 +%d%%" % [_collapse_stacks, _collapse_stacks * 20])
 	return {
@@ -561,6 +565,8 @@ func sync_player(state: BattleState) -> void:
 	_stunned = false
 	_collapse_stacks = 0
 	_charge = 0
+	_pollution_stacks = 0
+	_pollution_dmg = 0
 	_in_overdrive = state.in_overdrive
 	_is_burning = false
 	_intent_kind = ""
@@ -604,6 +610,8 @@ func sync_enemy(state: BattleState, e: Dictionary) -> void:
 	_vulnerable = sts.has("vulnerable")
 	_stunned = sts.has("stun")
 	_charge = int((sts["charge"] as Dictionary).get("value", 0)) if sts.has("charge") else 0
+	_pollution_stacks = int((sts["pollution"] as Dictionary).get("turns", 0)) if sts.has("pollution") else 0
+	_pollution_dmg = int((sts["pollution"] as Dictionary).get("value", 0)) if sts.has("pollution") else 0
 	_collapse_stacks = int((sts["collapse"] as Dictionary).get("value", 0)) if sts.has("collapse") else 0
 	_anim_phase = float(uid) * 1.37
 
@@ -684,6 +692,8 @@ func sync_obstacle(state: BattleState, o: Dictionary) -> void:
 	_stunned = false
 	_collapse_stacks = 0
 	_charge = 0
+	_pollution_stacks = 0
+	_pollution_dmg = 0
 	_in_overdrive = false
 	_is_burning = false
 	_intent_kind = ""
@@ -1133,6 +1143,8 @@ func _draw_status_gems() -> void:
 			badges.append({ "txt": "晕", "col": Color("#93C5FD"), "icon": "stat_emp" })
 		if _charge > 0:
 			badges.append({ "txt": "荷%d" % _charge, "col": Color("#3FE0C8"), "icon": "stat_emp" })
+		if _pollution_stacks > 0:
+			badges.append({ "txt": "污%d" % _pollution_stacks, "col": UiTheme.COL_RADIATION, "icon": "stat_burn" })
 		if _collapse_stacks > 0:
 			badges.append({ "txt": "坍%d" % _collapse_stacks, "col": UiTheme.COL_GRAVITY, "icon": "tile_gravity_well" })
 	else:

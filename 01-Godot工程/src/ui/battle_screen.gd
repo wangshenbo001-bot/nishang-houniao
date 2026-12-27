@@ -275,12 +275,14 @@ func _build_battle_layout() -> void:
 	_stage.tile_hovered.connect(_on_stage_tile_hovered)
 	_arena_panel.add_child(_stage)
 
-	# Transient guidance pill (hidden by default — NO permanent seed banner clutter!)
+	# Transient guidance pill (hidden by default — centered cleanly inside the 522px corridor between UnitInfoPlayer & UnitInfoEnemies!)
 	_headline_pill = PanelContainer.new()
 	_headline_pill.z_index = Z_HEADLINE
 	_headline_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_headline_pill.anchor_left = 0.28
-	_headline_pill.anchor_right = 0.72
+	_headline_pill.anchor_left = 0.5
+	_headline_pill.anchor_right = 0.5
+	_headline_pill.offset_left = -244.0
+	_headline_pill.offset_right = 244.0
 	_headline_pill.offset_top = 60.0
 	_headline_pill.offset_bottom = 84.0
 	_headline_pill.visible = false
@@ -498,10 +500,10 @@ func _build_left_console_wing() -> Control:
 	_ep_reactor.size = Vector2(98.0, 98.0)
 	wing.add_child(_ep_reactor)
 
-	# 3-Way Tactile Element Shift Switchboard
+	# 7-Way Tactile Element Shift Switchboard（两行 4 + 3 紧凑徽章，键 1–7；位于 EP 反应炉右侧、相变标签之上）
 	_shift_console = ElementShiftConsole.new()
-	_shift_console.position = Vector2(106.0, 10.0)
-	_shift_console.size = Vector2(114.0, 128.0)
+	_shift_console.position = Vector2(106.0, 8.0)
+	_shift_console.size = Vector2(116.0, 96.0) if gd.element_order.size() > ElementShiftConsole.ROW_SPLIT else Vector2(114.0, 128.0)
 	_shift_console.setup_order(gd.element_order)
 	_shift_console.shift_requested.connect(trigger_shift)
 	_shift_console.shift_hovered.connect(_on_shift_hovered)
@@ -1372,14 +1374,42 @@ func _on_shift_hovered(elem: String, rect: Rect2, entering: bool) -> void:
 		_hide_tooltip()
 		return
 	var el_def: Dictionary = gd.get_element(elem)
-	var pbonus: String = UiTheme.phase_bonus_cn(str(el_def.get("phase_bonus_id", "")))
+	var ps_def: Dictionary = el_def.get("phase_shift", {}) as Dictionary
+	var pbonus: String = UiTheme.phase_bonus_cn(str(el_def.get("phase_bonus_id", ps_def.get("id", ""))))
 	var trait_def: Dictionary = el_def.get("trait", {}) as Dictionary
 	var trait_line: String = ""
 	if not trait_def.is_empty():
 		trait_line = "\n元素特质「%s」：%s" % [str(trait_def.get("name", "")), str(trait_def.get("desc", ""))]
-	_show_tooltip("切换主元素 · %s" % UiTheme.element_cn(elem), "切态成本：%d EP\n相变红利：%s\n解锁 %s 专属卡牌与形态分支。%s" % [
+	var keycap: String = _shift_console.get_keycap(elem) if _shift_console != null else ""
+	if engine.state.locked_elements.has(elem):
+		var ch_n: int = int(roundf(float(el_def.get("unlock_chapter", 0))))
+		var unlock_line: String = ("将在第 %d 章解锁。" % ch_n) if (ch_n > 0 and engine.is_element_unreleased(elem)) else "尚未解锁，暂不可切换。"
+		_show_tooltip("元素 · %s（未解锁）" % UiTheme.element_cn(elem), "%s\n快捷键 %s\n相变红利：%s%s" % [unlock_line, keycap, pbonus, trait_line], UiTheme.COL_MUTED, rect)
+		return
+	_show_tooltip("切换主元素 · %s（键 %s）" % [UiTheme.element_cn(elem), keycap], "切态成本：%d EP\n相变红利：%s\n解锁 %s 专属卡牌与形态分支。%s" % [
 		engine.get_shift_ep_cost(), pbonus, UiTheme.element_cn(elem), trait_line,
 	], UiTheme.element_color(elem), rect)
+
+
+## 元素快捷键：主键盘 1–7 / 小键盘 1–7 → 元素序号 0..6；其他键返回 -1。
+static func element_hotkey_index(keycode: int) -> int:
+	var main_keys: Array[int] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7]
+	var kp_keys: Array[int] = [KEY_KP_1, KEY_KP_2, KEY_KP_3, KEY_KP_4, KEY_KP_5, KEY_KP_6, KEY_KP_7]
+	var idx: int = main_keys.find(keycode)
+	if idx < 0:
+		idx = kp_keys.find(keycode)
+	return idx
+
+
+## 快捷键切换：未解锁（灰锁）的元素直接忽略，其余走 trigger_shift。返回是否已发起切换。
+func hotkey_shift(idx: int) -> bool:
+	if engine == null or idx < 0 or idx >= gd.element_order.size():
+		return false
+	var el: String = gd.element_order[idx]
+	if engine.state.locked_elements.has(el):
+		return false
+	trigger_shift(el)
+	return true
 
 
 func _on_stage_tile_hovered(tile_idx: int) -> void:
@@ -1790,6 +1820,10 @@ func tutorial_rect(key: String) -> Rect2:
 			c = _hand
 		"shift":
 			c = _shift_console
+		"shift_pressure":
+			if _shift_console != null:
+				var p_sw: Control = _shift_console.get_switch_control("pressure")
+				c = p_sw if p_sw != null else _shift_console
 		"end_turn":
 			c = _end_turn_btn
 		"player_info":
@@ -1870,17 +1904,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			_on_cancel_action()
 			get_viewport().set_input_as_handled()
 		elif not _log_overlay.visible and not _pile_viewer.visible and not _settings_overlay.visible:
-			if ek.keycode == KEY_1:
-				trigger_shift(gd.element_order[0])
-				get_viewport().set_input_as_handled()
-			elif ek.keycode == KEY_2:
-				trigger_shift(gd.element_order[1])
-				get_viewport().set_input_as_handled()
-			elif ek.keycode == KEY_3:
-				trigger_shift(gd.element_order[2])
-				get_viewport().set_input_as_handled()
-			elif ek.keycode == KEY_4 and gd.element_order.size() > 3:
-				trigger_shift(gd.element_order[3])
+			var hk_idx: int = element_hotkey_index(ek.keycode)
+			if hk_idx >= 0 and hk_idx < gd.element_order.size():
+				hotkey_shift(hk_idx)
 				get_viewport().set_input_as_handled()
 			elif ek.keycode == KEY_E:
 				handle_end_turn_button()
@@ -2035,10 +2061,12 @@ func _refresh_top_hud() -> void:
 	_ep_reactor.update_state(st.ep, st.ep_max, st.current_element, st.in_overdrive, st.capacitor_stored_ep, st.capacitor_turns)
 
 	var can_map: Dictionary = {}
+	var locked_map: Dictionary = {}
 	for i: int in range(gd.element_order.size()):
 		var el: String = gd.element_order[i]
 		can_map[el] = bool(engine.can_shift_element(el).get("ok", false))
-	_shift_console.update_state(st.current_element, engine.get_shift_ep_cost(), can_map)
+		locked_map[el] = st.locked_elements.has(el)
+	_shift_console.update_state(st.current_element, engine.get_shift_ep_cost(), can_map, locked_map)
 
 	var lock_s: String = " · 锁%dT" % st.element_lock_turns if st.element_lock_turns > 0 else ""
 	_phase_lbl.text = "相变: %s%s" % [UiTheme.phase_bonus_cn(st.active_phase_bonus), lock_s]
@@ -2500,6 +2528,8 @@ func _build_enemy_info_row(st: BattleState, e: Dictionary) -> HBoxContainer:
 		l1.add_child(_make_badged_icon(14.0, "stat_weak", Color("#FB7185")))
 	if e_sts.has("stun"):
 		l1.add_child(_make_badged_icon(14.0, "stat_emp", Color("#93C5FD")))
+	if e_sts.has("pollution"):
+		l1.add_child(_make_badged_icon(14.0, "stat_burn", UiTheme.COL_RADIATION))
 	var intent_kind: String = _enemy_intent_kind(st, e)
 	var intent_rim: Color = Color("#FF6B63") if intent_kind == "attack" else (UiTheme.COL_GOLD if intent_kind == "pursuit" or intent_kind == "hazard" else UiTheme.COL_KINETIC)
 	var intent_badge: PanelContainer = _make_badged_icon(16.0, "", intent_rim, ArtRegistry.get_intent_icon(intent_kind))

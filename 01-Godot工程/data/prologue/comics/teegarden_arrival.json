@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "teegarden_arrival",
+  "title": "蒂加登星 b · 灼缘",
+  "subtitle": "序 · 热边干裂",
+  "bgm": "res://assets/audio/bgm/main_bgm.ogg",
+  "source": "依据 CH03_CH05_BATCH1_BLUEPRINT.md §3.4（6 格真实动态漫分镜，0 回退）。",
+  "scenes": [
+    {
+      "bg": "res://assets/prologue/comic/teegarden_arrival/panel_01.png",
+      "lines": [
+        {
+          "text": "新历四百年，夏。暗红矮星贴近白灼天幕，潮汐锁定的热边玄武岩裂开一道道橙红地热缝。",
+          "voice": "res://assets/prologue/voice/comic/teegarden_01.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/teegarden_arrival/panel_02.png",
+      "lines": [
+        {
+          "text": "扭曲的热浪里立着成排旧金属遮阳镜阵，更远处，旧热力站 T-1 的冷却塔残骸切开热雾。",
+          "voice": "res://assets/prologue/voice/comic/teegarden_02.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/teegarden_arrival/panel_03.png",
+      "lines": [
+        {
+          "text": "这里的太阳不落。温度每四点九天翻一次脸，但永远不够黑。冷却塔顶的红灯还亮着，贴着阴影降落。",
+          "voice": "res://assets/prologue/voice/comic/teegarden_03.mp3",
+          "hold": 0.3,
+          "speaker": "418"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/teegarden_arrival/panel_04.png",
+      "lines": [
+        {
+          "text": "热力站内部管网已被常年热胀烤得发蓝，三联冷却阀门失衡卡死，地热裂隙正把整座舱室烤成烘炉。",
+          "voice": "res://assets/prologue/voice/comic/teegarden_04.mp3",
+          "hold": 0.3,
+          "speaker": "林砚"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/teegarden_arrival/panel_05.png",
+      "lines": [
+        {
+          "text": "主炉舱深处，灼缘热站 T-1 胸腔透出熔岩橙光，沉重的耐热机械足踏裂钢板缓缓苏醒。",
+          "voice": "res://assets/prologue/voice/comic/teegarden_05.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/teegarden_arrival/panel_06.png",
+      "lines": [
+        {
+          "text": "阴影边缘只能短暂停歇。先把冷却回路稳住，拿到第五段星图，再看下一站 TRAPPIST-1e 的冷蓝脉冲。",
+          "voice": "res://assets/prologue/voice/comic/teegarden_06.mp3",
+          "hold": 1.0,
+          "speaker": "418"
+        }
+      ]
+    }
+  ]
+}

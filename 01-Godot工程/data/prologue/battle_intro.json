@@ -54,6 +54,66 @@
       "title": "播种机 A-7",
       "line": "钻头还在转，红沙从冰下喷出来。关掉它——在它把自己也埋掉之前。",
       "boss": true
+    },
+    "V1-01": {
+      "eyebrow": "CHAPTER 2 // VENUS // ANCHOR DECK",
+      "title": "压力阀机",
+      "line": "两台压力阀机从检修槽里升起来，把 K-7 当成了一处泄漏。",
+      "boss": false
+    },
+    "V1-O1": {
+      "eyebrow": "OPTIONAL // SUPPLY POD",
+      "title": "熔炉机",
+      "line": "炉膛还在烧。它守着那几箱旧零件，不肯让开。",
+      "boss": false
+    },
+    "V1-O2": {
+      "eyebrow": "OPTIONAL // NIGHT CITY SALVAGE",
+      "title": "回收机兵",
+      "line": "夜城回收队的机兵正在拆锚站。它们的回收指令里，没有「放行」。",
+      "boss": false
+    },
+    "V2-BOSS": {
+      "eyebrow": "CHAPTER 2 // VENUS // OLD ANCHOR A-1",
+      "title": "旧锚 A-1",
+      "line": "压力环亮起来了。它只会做一件事——锚住。在它泄压之前，让它停下。",
+      "boss": true
+    },
+    "C4-01": {
+      "eyebrow": "CHAPTER 4 // TAU CETI E // ORBITAL RING",
+      "title": "碎屑清扫机",
+      "line": "两台旧弹射站清扫机沿着碎屑轨冲过来了——撞进碎屑带能放大碰撞伤害。",
+      "boss": false
+    },
+    "C4-O1": {
+      "eyebrow": "OPTIONAL // NIGHT CITY RECLAIMER",
+      "title": "轨道回收机",
+      "line": "夜城回收队的独立频段锁定了 K-7。托马说得没错，它们只负责清场。",
+      "boss": false
+    },
+    "C4-BOSS": {
+      "eyebrow": "CHAPTER 4 // TAU CETI E // SCAVENGER C-1",
+      "title": "清道夫 C-1",
+      "line": "碎岩尘暴里立起一台巨型工业回收船。别让它把碎屑全部吸成护盾，用位移撞开它。",
+      "boss": true
+    },
+    "T5-01": {
+      "eyebrow": "CHAPTER 5 // TEEGARDEN B // HOT EDGE",
+      "title": "热边巡游机",
+      "line": "两台耐热履带机兵从玄武岩裂隙间爬了出来——别长久站在地热裂隙上。",
+      "boss": false
+    },
+    "T5-O1": {
+      "eyebrow": "OPTIONAL // OVERHEATED RECLAIMER",
+      "title": "过热回收机",
+      "line": "一台外壳烤蓝的夜城过热回收机封死了裂隙区。托马盯着它的热源轮廓，打算把它的日冕炉拆下来。",
+      "boss": false
+    },
+    "T5-BOSS": {
+      "eyebrow": "CHAPTER 5 // TEEGARDEN B // THERMAL PLANT T-1",
+      "title": "灼缘热站 T-1",
+      "line": "炉膛红光映穿了冷却塔。一阶段蓄热升温，二阶段每两回合强制排热——在空窗期爆燃收割它。",
+      "boss": true
     }
   }
 }

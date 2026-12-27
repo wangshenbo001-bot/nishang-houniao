@@ -8,7 +8,11 @@
       "sub": "夜城 · 第九层",
       "unlocked_by": "",
       "current": true,
-      "pos3": [-0.32, -0.1, 0.94],
+      "pos3": [
+        -0.22,
+        -0.12,
+        0.97
+      ],
       "color": "#4aa7b8",
       "desc": "新历 398 年，冬。夜城之外，地表被黑暗笼罩。她不是避难所，是一座用灯假装太阳的城。",
       "sprite": "res://assets/prologue/star/earth.png",
@@ -20,26 +24,154 @@
       "sub": "赤沙 · 第一站",
       "unlocked_by": "chapter1_done",
       "current": false,
-      "pos3": [0.62, 0.34, 0.7],
+      "pos3": [
+        0.68,
+        0.3,
+        0.67
+      ],
       "color": "#c06a3b",
       "desc": "红色荒原，大气稀薄，昼夜温差极大。七个人、一艘 K-7，以及一个还没有答案的问题：这里能不能住？",
       "sprite": "res://assets/prologue/star/mars.png",
       "landing_sites": [
-        { "id": "utopia", "name": "乌托邦平原", "desc": "北方大平原，地势平缓，风暴较少。适合第一次降落。" },
-        { "id": "valles", "name": "水手谷", "desc": "巨大的峡谷裂带，深不见底。危险，但值得。" },
-        { "id": "north_cap", "name": "北极冰盖", "desc": "水冰层，极夜与极光。低温会吃掉你的热量。" }
+        {
+          "id": "utopia",
+          "name": "乌托邦平原",
+          "desc": "北方大平原，地势平缓，风暴较少。适合第一次降落。"
+        },
+        {
+          "id": "valles",
+          "name": "水手谷",
+          "desc": "巨大的峡谷裂带，深不见底。危险，但值得。"
+        },
+        {
+          "id": "north_cap",
+          "name": "北极冰盖",
+          "desc": "水冰层，极夜与极光。低温会吃掉你的热量。"
+        }
       ]
     },
     {
       "id": "venus",
       "name": "金星",
-      "sub": "硫与高温 · 下一站",
+      "sub": "熔压 · 第二站",
       "unlocked_by": "m5_complete",
       "current": false,
-      "pos3": [-0.52, 0.26, 0.81],
+      "pos3": [
+        -0.68,
+        0.42,
+        0.6
+      ],
       "color": "#d9a14a",
-      "desc": "浓厚的大气、硫与高温。K-7 的燃料只够到这里。老陈说，得换个打法。",
+      "desc": "地表 92 bar 高压、约 464°C；50 km 硫酸云层中段悬停着耐压浮空锚站 A-1，仍在周期性发信。",
       "sprite": "res://assets/prologue/star/venus.png",
+      "landing_sites": [
+        {
+          "id": "venus_cloud",
+          "name": "浮空锚站甲板",
+          "desc": "高空硫酸云海中的耐压外甲板，K-7 唯一的停靠点。"
+        },
+        {
+          "id": "venus_anchor",
+          "name": "压力阀廊 · 旧锚",
+          "desc": "三阀配平站、压力控制室与旧锚 A-1 核心。"
+        }
+      ]
+    },
+    {
+      "id": "proxima_b",
+      "name": "比邻星 b",
+      "sub": "永昼 · 第三站",
+      "unlocked_by": "ch2_venus_complete",
+      "current": false,
+      "pos3": [
+        0.14,
+        -0.7,
+        0.7
+      ],
+      "color": "#a85a4a",
+      "desc": "红矮星近轨行星，永昼与永夜分界线上的晨昏带。工牌 E-04 的医疗舱低功耗休眠信号仍在回应。",
+      "sprite": "res://assets/prologue/star/proxima_b.png",
+      "landing_sites": [
+        {
+          "id": "proxima_term",
+          "name": "晨昏线外沿",
+          "desc": "红矮星永昼与永夜交界的狭长荒原，旧基地 B-1 闸门所在。"
+        },
+        {
+          "id": "proxima_base",
+          "name": "旧基地 B-1 · 掩体",
+          "desc": "晨昏镜阵列、地下 18 米医疗隔离舱与 B-1 核心舱。"
+        }
+      ]
+    },
+    {
+      "id": "tau_ceti_e",
+      "name": "Tau Ceti e",
+      "sub": "碎环 · 第四站",
+      "unlocked_by": "ch3_proxima_complete",
+      "current": false,
+      "pos3": [
+        -0.72,
+        -0.4,
+        0.57
+      ],
+      "color": "#7aa6c2",
+      "desc": "类太阳恒星天仓五的碎屑盘行星，星周岩尘撞击频繁。旧轨道弹射站仍在轨道残环中运转。",
+      "sprite": "res://assets/prologue/star/tau_ceti_e.png",
+      "landing_sites": [
+        {
+          "id": "tauceti_ring",
+          "name": "旧轨道弹射站",
+          "desc": "断裂碎屑环中的旧弹射站与三台偏转器，清出下降走廊的唯一入口。"
+        },
+        {
+          "id": "tauceti_surface",
+          "name": "撞击平原 · 旧营地",
+          "desc": "洞穿的旧圆顶、两层旧着陆架与清道夫 C-1 所在的撞击平原。"
+        }
+      ]
+    },
+    {
+      "id": "teegarden_b",
+      "name": "蒂加登星 b",
+      "sub": "灼缘 · 第五站",
+      "unlocked_by": "ch4_tauceti_complete",
+      "current": false,
+      "pos3": [
+        0.8,
+        -0.28,
+        0.53
+      ],
+      "color": "#d96b43",
+      "desc": "暗红矮星近轨潮汐锁定行星，干裂玄武岩热边布满地热裂隙与旧遮阳镜阵。",
+      "sprite": "res://assets/prologue/star/teegarden_b.png",
+      "landing_sites": [
+        {
+          "id": "teegarden_hot",
+          "name": "热边荒原 · 遮阳镜阵",
+          "desc": "永久昼面边缘的干裂玄武岩荒原，地热裂隙与金属遮阳镜阵交错。"
+        },
+        {
+          "id": "teegarden_station",
+          "name": "旧热力站 T-1 · 冷却塔",
+          "desc": "三联热交换回路、312 第四段记录仪与灼缘热站 T-1 主炉所在。"
+        }
+      ]
+    },
+    {
+      "id": "trappist_1e",
+      "name": "TRAPPIST-1e",
+      "sub": "七星 · 第六站",
+      "unlocked_by": "ch5_teegarden_complete",
+      "current": false,
+      "pos3": [
+        0.08,
+        0.68,
+        0.73
+      ],
+      "color": "#6495c8",
+      "desc": "超冷红矮星七星共振链中的第四颗岩质行星，微弱大气下回荡着高频静电与磁暴脉冲。",
+      "sprite": "res://assets/prologue/star/trappist_1e.png",
       "landing_sites": []
     }
   ]

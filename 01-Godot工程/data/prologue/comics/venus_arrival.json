@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "id": "venus_arrival",
+  "title": "金星 · 熔压",
+  "subtitle": "序 · 云上铁钉",
+  "bm": "res://assets/audio/bgm/main_bgm.ogg",
+  "source": "依据 03-全流程总策划与接力包/02-CHAPTERS/CH02-VENUS.md §7（6 格动态漫）；分镜图由美术线并行产出，未合入时回退到现有分镜并加琥珀色调。",
+  "scenes": [
+    {
+      "bg": "res://assets/prologue/comic/venus_arrival/panel_01.png",
+      "bg_fallback": "res://assets/prologue/comic/mars/m2_01_space.png",
+      "bg_fallback_tint": "#FFD08A",
+      "lines": [
+        {
+          "text": "新历 399 年，春。离开火星第二十三天。",
+          "voice": "res://assets/prologue/voice/comic/venus_00.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        },
+        {
+          "text": "金星的云是黄的，是酸的，厚得看不见底。",
+          "voice": "res://assets/prologue/voice/comic/venus_01.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/venus_arrival/panel_02.png",
+      "bg_fallback": "res://assets/prologue/comic/departure/08_leave.png",
+      "bg_fallback_tint": "#FFD08A",
+      "lines": [
+        {
+          "text": "那是 A-1。它还在发压力信号——一下，又一下。",
+          "voice": "res://assets/prologue/voice/comic/venus_02.mp3",
+          "hold": 0.3,
+          "speaker": "418"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/venus_arrival/panel_03.png",
+      "bg_fallback": "res://assets/prologue/comic/mars/06_outpost.png",
+      "bg_fallback_tint": "#FFD08A",
+      "lines": [
+        {
+          "text": "锚站里有两层旧痕迹。一层很早，一层没那么早。",
+          "voice": "res://assets/prologue/voice/comic/venus_03.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/venus_arrival/panel_04.png",
+      "bg_fallback": "res://assets/prologue/comic/mars/m2_09_nav.png",
+      "bg_fallback_tint": "#FFD08A",
+      "lines": [
+        {
+          "text": "压力表在狂转。三只阀，三只表，要一只一只调回平衡。",
+          "voice": "res://assets/prologue/voice/comic/venus_04.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/venus_arrival/panel_05.png",
+      "bg_fallback": "res://assets/prologue/comic/departure/05_core.png",
+      "bg_fallback_tint": "#FFD08A",
+      "lines": [
+        {
+          "text": "它醒了。它只会做一件事：锚住。",
+          "voice": "res://assets/prologue/voice/comic/venus_05.mp3",
+          "hold": 0.3,
+          "speaker": "418"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/venus_arrival/panel_06.png",
+      "bg_fallback": "res://assets/prologue/comic/departure/03_launch.png",
+      "bg_fallback_tint": "#FFD08A",
+      "lines": [
+        {
+          "text": "锚站深处，有我们要的第二段星图。",
+          "voice": "res://assets/prologue/voice/comic/venus_06.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        },
+        {
+          "text": "先把它拿到手，再说下一站。",
+          "voice": "res://assets/prologue/voice/comic/venus_07.mp3",
+          "hold": 1.0,
+          "speaker": "418"
+        }
+      ]
+    }
+  ]
+}

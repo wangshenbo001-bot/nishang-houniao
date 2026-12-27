@@ -242,6 +242,24 @@ static func is_enemy_in_tile_kind(state: BattleState, enemy: Dictionary, tile_ki
 	return false
 
 
+## 目标所在格或其正交相邻格是否包含障碍物或碎屑带（供 CH04 质量投射条件增伤使用）。
+static func is_enemy_adjacent_to_debris_or_obstacle(state: BattleState, enemy: Dictionary) -> bool:
+	var checked: Dictionary[int, bool] = {}
+	for ft: int in enemy_footprint(state, enemy):
+		var check_list: Array[int] = [ft]
+		check_list.append_array(neighbors4(state, ft))
+		for t: int in check_list:
+			if checked.has(t):
+				continue
+			checked[t] = true
+			if str(state.tile_effects[t].get("kind", "")) == "debris_field":
+				return true
+			var occ: Dictionary = state.get_entity_at_tile(t)
+			if str(occ.get("kind", "")) == "obstacle":
+				return true
+	return false
+
+
 static func place_tile(state: BattleState, tile_idx: int, tile_id: String, turns: int, engine: Variant, from_player: bool = true) -> void:
 	if tile_idx < 0 or tile_idx >= state.grid_size:
 		return
@@ -311,6 +329,21 @@ static func place_tile(state: BattleState, tile_idx: int, tile_id: String, turns
 		existing["turns"] = maxi(int(existing.get("turns", 1)), effective_turns)
 		state.logs.append("TILE_REFRESH %d emp_field" % tile_idx)
 		state.push_visual_event({ "type": "tile_place", "tile": tile_idx, "tile_id": "emp_field", "upgraded": false })
+		return
+	if ex_kind == "radiation_field" and tile_id == "radiation_field":
+		existing["turns"] = maxi(int(existing.get("turns", 1)), effective_turns)
+		state.logs.append("TILE_REFRESH %d radiation_field" % tile_idx)
+		state.push_visual_event({ "type": "tile_place", "tile": tile_idx, "tile_id": "radiation_field", "upgraded": false })
+		return
+	if ex_kind == "debris_field" and tile_id == "debris_field":
+		existing["turns"] = maxi(int(existing.get("turns", 1)), effective_turns)
+		state.logs.append("TILE_REFRESH %d debris_field" % tile_idx)
+		state.push_visual_event({ "type": "tile_place", "tile": tile_idx, "tile_id": "debris_field", "upgraded": false })
+		return
+	if ex_kind == "thermal_fissure" and tile_id == "thermal_fissure":
+		existing["turns"] = maxi(int(existing.get("turns", 1)), effective_turns)
+		state.logs.append("TILE_REFRESH %d thermal_fissure" % tile_idx)
+		state.push_visual_event({ "type": "tile_place", "tile": tile_idx, "tile_id": "thermal_fissure", "upgraded": false })
 		return
 	if tile_id == "singularity_well" and (ex_kind == "gravity_well" or ex_kind == "singularity_well"):
 		var s2: Dictionary = _make_tile_entry(state, "singularity_well", maxi(3, effective_turns), 2)
@@ -444,6 +477,14 @@ static func displace_unit_dir(
 			if tk == "accel_rail":
 				var tier: int = int(te.get("tier", 1))
 				steps_left += 2 if tier >= 2 else 1
+			elif tk == "debris_field" and not safe_player_move:
+				var deb_p: int = int(roundf(float(state.gd.get_tile("debris_field").get("entry_dmg", 250)))) if state.gd != null else 250
+				state.tile_effects[next_tile] = {}
+				state.stats_collisions += 1
+				state.logs.append("DEBRIS_HIT player@%d %d" % [next_tile, deb_p])
+				state.push_visual_event({ "type": "collision", "kind": "player", "uid": 0, "tile": next_tile, "amount": deb_p })
+				if engine != null:
+					engine.call("_apply_self_damage", deb_p, false)
 			elif tk == "gravity_well" or tk == "singularity_well":
 				break
 		if moved_total > 0:
@@ -545,6 +586,7 @@ static func displace_unit_dir(
 			var fire_te: Dictionary = {}
 			var rail_tier: int = 0
 			var well_kind: String = ""
+			var debris_tiles: Array[int] = []
 			var stepped_tile: int = leading[0]
 			for nt: int in leading:
 				var nte: Dictionary = state.tile_effects[nt]
@@ -553,9 +595,20 @@ static func displace_unit_dir(
 					fire_te = nte
 				if ntk == "accel_rail":
 					rail_tier = maxi(rail_tier, int(nte.get("tier", 1)))
+				elif ntk == "debris_field":
+					debris_tiles.append(nt)
 				elif (ntk == "gravity_well" or ntk == "singularity_well") and well_kind == "":
 					well_kind = ntk
 					stepped_tile = nt
+			if not debris_tiles.is_empty():
+				var deb_dmg: int = int(roundf(float(state.gd.get_tile("debris_field").get("entry_dmg", 250)))) if state.gd != null else 250
+				for dt_idx: int in debris_tiles:
+					state.tile_effects[dt_idx] = {}
+					state.stats_collisions += 1
+					state.logs.append("DEBRIS_HIT enemy:%d@%d %d" % [uid, dt_idx, deb_dmg])
+					state.push_visual_event({ "type": "collision", "kind": "enemy", "uid": uid, "tile": dt_idx, "amount": deb_dmg })
+					if engine != null and bool(enemy.get("alive", false)):
+						engine.call("deal_direct_damage_to_enemy", uid, deb_dmg, false, "debris_field")
 			if not fire_te.is_empty():
 				var b_dmg: int = int(fire_te.get("dot_dmg", 400))
 				if bool(fire_te.get("molten_cage", false)):
@@ -761,7 +814,7 @@ static func _origin_hazard_score(state: BattleState, origin: int, size_tiles: in
 	var pen: int = 0
 	for ft: int in footprint_at(state, origin, size_tiles):
 		var tk: String = str(state.tile_effects[ft].get("kind", ""))
-		if tk == "fire" or tk == "lava" or tk == "gravity_well" or tk == "singularity_well" or tk == "emp_field":
+		if tk == "fire" or tk == "lava" or tk == "gravity_well" or tk == "singularity_well" or tk == "emp_field" or tk == "radiation_field" or tk == "debris_field" or tk == "thermal_fissure":
 			pen += 1
 	return pen
 

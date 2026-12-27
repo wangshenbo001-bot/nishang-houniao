@@ -65,17 +65,17 @@ func test_load_all_and_counts() -> bool:
 	assert_true(gd != null, "GameData non-null")
 	if gd == null:
 		return true
-	assert_eq(gd.elements.size(), 4, "4 elements (kinetic/thermal/gravity/electromagnetic)")
-	assert_eq(gd.weathers.size(), 8, "8 base weathers (incl. Mars duststorm)")
-	assert_eq(gd.overclocks.size(), 8, "8 overclock weathers (incl. dust_apocalypse)")
-	assert_eq(gd.tiles.size(), 7, "7 tiles (including emp_field)")
+	assert_eq(gd.elements.size(), 7, "7 elements (kinetic/thermal/gravity/electromagnetic + pressure/radiation/biochemical)")
+	assert_eq(gd.weathers.size(), 14, "14 base weathers (incl. CH03 + CH04 + CH05 hot_edge)")
+	assert_eq(gd.overclocks.size(), 14, "14 overclock weathers (incl. CH03 + CH04 + CH05 hyper_hot_edge)")
+	assert_eq(gd.tiles.size(), 10, "10 tiles (incl. emp_field + radiation_field + debris_field + thermal_fissure)")
 	assert_eq(gd.obstacles.size(), 2, "2 obstacles")
 	assert_eq(gd.reactions.size(), 4, "4 reactions")
-	assert_eq(gd.cards.size(), 58, "58 cards (53 + 5 electromagnetic cards)")
+	assert_eq(gd.cards.size(), 80, "80 cards (77 + 3 CH05 thermal cards)")
 	assert_eq(gd.mutations.size(), 10, "10 mutations")
-	assert_eq(gd.modules.size(), 17, "17 modules (incl. magnet_goggles)")
+	assert_eq(gd.modules.size(), 25, "25 modules (incl. magnet_goggles + 8 seven-element modules)")
 	assert_eq(gd.starter_cores.size(), 4, "4 starter cores")
-	assert_eq(gd.enemies.size(), 13, "13 enemies (10 base + mars_sweeper + mars_maintenance + boss_mars_seeder)")
+	assert_eq(gd.enemies.size(), 26, "26 enemies (23 + 3 CH05 Teegarden b: patrol/recycler/boss_t1)")
 	assert_eq(gd.encounters.size(), 10, "10 encounters")
 	return true
 

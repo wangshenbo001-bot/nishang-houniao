@@ -1,0 +1,290 @@
+{
+  "version": "1.0",
+  "scope": "Canonical combat tag vocabulary, weather synergies, enemy trait counters, boss counter profiles, and chapter deck-prep hints",
+  "tag_vocabulary": [
+    { "id": "kinetic", "category": "element", "label_zh": "动能", "desc_zh": "弹珠撞击、位移连击与贴脸压制。" },
+    { "id": "thermal", "category": "element", "label_zh": "热能", "desc_zh": "点燃、铺火与氧火爆燃连锁。" },
+    { "id": "gravity", "category": "element", "label_zh": "重力", "desc_zh": "奇点吸拽、重力井控场与无视护盾压制。" },
+    { "id": "electromagnetic", "category": "element", "label_zh": "电磁", "desc_zh": "电荷蓄能、机械眩晕与连锁放电。" },
+    { "id": "pressure", "category": "element", "label_zh": "气压", "desc_zh": "击退、增压位移与窒息（虚弱）减攻。" },
+    { "id": "radiation", "category": "element", "label_zh": "辐射", "desc_zh": "穿透护盾、污染叠加与裂变引爆。" },
+    { "id": "biochemical", "category": "element", "label_zh": "生化", "desc_zh": "吸血续航、腐蚀易伤与再生。" },
+    { "id": "universal", "category": "element", "label_zh": "通用", "desc_zh": "不绑定单一主元素的通用战术组件。" },
+    { "id": "adaptive_form", "category": "element", "label_zh": "形态适配", "desc_zh": "随当前主元素动态切换附加效果的形态牌。" },
+
+    { "id": "burn", "category": "mechanic", "label_zh": "点燃", "desc_zh": "施加、延展或引爆持续燃烧伤害。" },
+    { "id": "deflagration", "category": "mechanic", "label_zh": "爆燃", "desc_zh": "利用火格与氧格或引爆机制触发高额反应伤。" },
+    { "id": "displacement", "category": "mechanic", "label_zh": "位移", "desc_zh": "推动/拉拽敌人或快速转移自身站位。" },
+    { "id": "collision", "category": "mechanic", "label_zh": "碰撞", "desc_zh": "触发或强化撞墙、撞人、撞碎屑带伤害。" },
+    { "id": "shield_break", "category": "mechanic", "label_zh": "破盾穿甲", "desc_zh": "剥除护盾、穿透护盾或无视护盾直接伤血。" },
+    { "id": "charge", "category": "mechanic", "label_zh": "电荷", "desc_zh": "叠加电荷层数放大电磁伤并联动放电。" },
+    { "id": "stun", "category": "mechanic", "label_zh": "眩晕", "desc_zh": "打断敌方回合行动，克制高威机械单位。" },
+    { "id": "weaken", "category": "mechanic", "label_zh": "虚弱窒息", "desc_zh": "降低敌方输出伤害（气压窒息即虚弱）。" },
+    { "id": "vulnerable", "category": "mechanic", "label_zh": "易伤", "desc_zh": "放大目标承受的后续伤害。" },
+    { "id": "pollution", "category": "mechanic", "label_zh": "污染裂变", "desc_zh": "施加穿透护盾的辐射污染并与裂变引爆联动。" },
+    { "id": "aoe", "category": "mechanic", "label_zh": "群体范围", "desc_zh": "命中多名敌人或大范围格子的群攻能力。" },
+    { "id": "summon", "category": "mechanic", "label_zh": "召唤物", "desc_zh": "在战场上部署持续协同的自律装置。" },
+
+    { "id": "shield", "category": "resource", "label_zh": "护盾防御", "desc_zh": "提供护盾吸收伤害或将机制转化为护盾。" },
+    { "id": "sustain", "category": "resource", "label_zh": "续航闪避", "desc_zh": "回复生命、闪避受击或提供定向减伤。" },
+    { "id": "overload_build", "category": "resource", "label_zh": "蓄载临界", "desc_zh": "主动或被动推高过载，博取临界/超频爆发。" },
+    { "id": "overload_vent", "category": "resource", "label_zh": "泄载散热", "desc_zh": "消耗或降低过载值，防范失控自伤。" },
+    { "id": "ep_economy", "category": "resource", "label_zh": "熵能循环", "desc_zh": "回复 EP、提高 EP 上限或减免出牌费用。" },
+    { "id": "draw", "category": "resource", "label_zh": "过牌滤牌", "desc_zh": "额外抽牌提升手牌周转与关键牌上手率。" },
+    { "id": "phase_shift", "category": "resource", "label_zh": "相变切态", "desc_zh": "免费/强化切主元素或同时结算双元素。" },
+    { "id": "weather_control", "category": "resource", "label_zh": "星象调控", "desc_zh": "改写、推进、锁定或双象保留当前星象。" },
+
+    { "id": "tile_fire", "category": "terrain", "label_zh": "火氧地形", "desc_zh": "铺设或强化火格与富氧格地形联动。" },
+    { "id": "tile_gravity", "category": "terrain", "label_zh": "重力井地形", "desc_zh": "铺设重力井/奇点井聚怪与压伤。" },
+    { "id": "tile_radiation", "category": "terrain", "label_zh": "辐射衰变场", "desc_zh": "铺设衰变场在回合末持续叠加污染。" },
+    { "id": "tile_debris", "category": "terrain", "label_zh": "碎屑与障碍", "desc_zh": "生成障碍物或碎屑带，放大撞击与位移收益。" },
+    { "id": "tile_hazard", "category": "terrain", "label_zh": "环境灾害", "desc_zh": "星象或地形造成持续灼伤、沙暴、裂隙或护盾压制。" },
+
+    { "id": "mechanical", "category": "enemy_trait", "label_zh": "机械体", "desc_zh": "金属机兵与旧站主机；易吃电磁眩晕，污染单层为 50%。" },
+    { "id": "organic", "category": "enemy_trait", "label_zh": "有机体", "desc_zh": "非机械生物或人类武装单位。" },
+    { "id": "heavy_shield", "category": "enemy_trait", "label_zh": "厚盾防线", "desc_zh": "自带高额护盾或可反复补盾的防御型敌人。" },
+    { "id": "multi_tile", "category": "enemy_trait", "label_zh": "双格巨体", "desc_zh": "占据 2 格的巨型首领单位。" },
+    { "id": "phase_boss", "category": "enemy_trait", "label_zh": "两阶段首领", "desc_zh": "低血量切换二阶段行为模式的主线首领。" },
+    { "id": "zone_flip", "category": "enemy_trait", "label_zh": "昼夜翻转", "desc_zh": "在战场上切换永昼/永夜半场增益边界。" },
+    { "id": "overload_pressure", "category": "enemy_trait", "label_zh": "过载压迫", "desc_zh": "向玩家灌注过载，逼迫控温或泄载。" },
+    { "id": "disruptor", "category": "enemy_trait", "label_zh": "控场干扰", "desc_zh": "通过推拉位移、干扰格或虚弱打乱玩家站位。" }
+  ],
+  "weather_synergies": [
+    {
+      "weather_id": "calm",
+      "boosted_tags": ["draw", "adaptive_form"],
+      "counter_tags": [],
+      "anti_tags": [],
+      "hint_zh": "全系平稳且多抽 1 张，适合铺垫资源与滤牌。"
+    },
+    {
+      "weather_id": "heatwave",
+      "boosted_tags": ["thermal", "burn", "overload_build"],
+      "counter_tags": ["overload_vent", "shield", "sustain"],
+      "anti_tags": [],
+      "hint_zh": "热能 ×200%，但回合末灼伤并涨过载，需配散热或护盾。"
+    },
+    {
+      "weather_id": "rich_oxygen",
+      "boosted_tags": ["thermal", "burn", "tile_fire", "deflagration"],
+      "counter_tags": ["overload_vent"],
+      "anti_tags": [],
+      "hint_zh": "热能 ×150%、火格延寿且火遇氧立刻爆燃，氧火爆发首选窗口。"
+    },
+    {
+      "weather_id": "gale",
+      "boosted_tags": ["kinetic", "displacement", "collision", "aoe"],
+      "counter_tags": ["sustain", "weaken"],
+      "anti_tags": ["shield"],
+      "hint_zh": "动能 ×200% 且碰撞溅射相邻格 50%，但获盾 -30%，宜抢攻与虚弱减伤。"
+    },
+    {
+      "weather_id": "heavy_gravity",
+      "boosted_tags": ["gravity", "displacement", "collision", "tile_gravity"],
+      "counter_tags": ["overload_vent"],
+      "anti_tags": [],
+      "hint_zh": "重力 ×200% 且位移距离翻倍，每出牌 +10% 过载，注意控载。"
+    },
+    {
+      "weather_id": "cold_snap",
+      "boosted_tags": ["overload_vent", "shield"],
+      "counter_tags": ["ep_economy"],
+      "anti_tags": ["thermal"],
+      "hint_zh": "出牌自动降温 -15%，但热能减半且 EP 上限 -1，适合泄载缓冲。"
+    },
+    {
+      "weather_id": "aurora",
+      "boosted_tags": ["phase_shift", "adaptive_form", "ep_economy"],
+      "counter_tags": [],
+      "anti_tags": [],
+      "hint_zh": "切主元素 0 熵且相变红利翻倍，最适合多元素轮切爆发。"
+    },
+    {
+      "weather_id": "duststorm",
+      "boosted_tags": ["electromagnetic", "charge", "shield"],
+      "counter_tags": ["shield", "electromagnetic"],
+      "anti_tags": ["kinetic"],
+      "hint_zh": "动能减半且命中攻击 -20%，优先切换电磁/重力或近战防反。"
+    },
+    {
+      "weather_id": "high_pressure",
+      "boosted_tags": ["pressure", "thermal", "displacement", "weaken"],
+      "counter_tags": ["overload_vent", "shield"],
+      "anti_tags": [],
+      "hint_zh": "金星高压：气压 ×200%、热能 ×150%，出牌微涨过载，气压击退收益极高。"
+    },
+    {
+      "weather_id": "eternal_day",
+      "boosted_tags": ["radiation", "thermal", "pollution", "shield_break"],
+      "counter_tags": ["overload_vent", "sustain"],
+      "anti_tags": [],
+      "hint_zh": "比邻星永昼：辐射 ×200%、热能 ×150%，抓紧叠加污染并用裂变穿盾。"
+    },
+    {
+      "weather_id": "eternal_night",
+      "boosted_tags": ["gravity", "phase_shift", "draw"],
+      "counter_tags": ["sustain"],
+      "anti_tags": ["radiation"],
+      "hint_zh": "比邻星永夜：重力 ×150%、0 熵切态多抽 1 张，辐射减半宜切重力或滤牌回血。"
+    },
+    {
+      "weather_id": "flare",
+      "boosted_tags": ["radiation", "electromagnetic", "thermal", "pollution"],
+      "counter_tags": ["overload_vent", "shield"],
+      "anti_tags": [],
+      "hint_zh": "红矮星耀斑：辐射 ×250% 爆发窗，每次出牌过载 +10%，爆发后及时散热。"
+    },
+    {
+      "weather_id": "debris_storm",
+      "boosted_tags": ["kinetic", "displacement", "collision", "tile_debris"],
+      "counter_tags": ["shield", "displacement"],
+      "anti_tags": [],
+      "hint_zh": "天仓五碎屑风暴：动能 ×150% 并周期掉落碎屑带，将敌人撞入碎屑带额外 +250 伤。"
+    },
+    {
+      "weather_id": "hot_edge",
+      "boosted_tags": ["thermal", "burn", "tile_fire", "deflagration"],
+      "counter_tags": ["overload_vent", "shield", "sustain"],
+      "anti_tags": [],
+      "hint_zh": "蒂加登灼缘热浪：热能 ×150%，回合末全场 150 无视盾热伤并加过载，善用散热片与氧火收割。"
+    }
+  ],
+  "trait_counter_rules": [
+    {
+      "trait": "mechanical",
+      "counter_tags": ["electromagnetic", "stun", "shield_break", "pollution"],
+      "note_zh": "机械体吃电磁眩晕与穿盾；辐射裂变引爆可无视护盾（单层污染结算对机械为 50%，宜叠层后裂变引爆）。"
+    },
+    {
+      "trait": "heavy_shield",
+      "counter_tags": ["shield_break", "pollution", "gravity", "radiation"],
+      "note_zh": "高盾敌人优先使用穿盾/无视护盾或重力塌缩、辐射污染绕过防线。"
+    },
+    {
+      "trait": "multi_tile",
+      "counter_tags": ["aoe", "displacement", "collision"],
+      "note_zh": "双格首领身位宽，易受范围技、击退撞墙与地形格触发。"
+    },
+    {
+      "trait": "phase_boss",
+      "counter_tags": ["overload_vent", "shield", "phase_shift"],
+      "note_zh": "两阶段首领在半血后改变节奏，需预留切态、护盾与泄载手段应对转阶段。"
+    },
+    {
+      "trait": "zone_flip",
+      "counter_tags": ["displacement", "radiation", "sustain"],
+      "note_zh": "昼夜半场翻转时，依靠自身位移与稳定减伤/回复保持站位优势。"
+    },
+    {
+      "trait": "overload_pressure",
+      "counter_tags": ["overload_vent", "shield"],
+      "note_zh": "面对高频灌过载的敌人，携带散热片、压力阀或泄压炮防止失控。"
+    },
+    {
+      "trait": "disruptor",
+      "counter_tags": ["displacement", "collision", "shield"],
+      "note_zh": "面对推拉控场敌机，带护盾反推或位移回位牌抢回主动权。"
+    }
+  ],
+  "boss_counter_profiles": [
+    {
+      "enemy_id": "boss_a1",
+      "chapter_id": "ch02",
+      "required_unlock_flags": ["ch2_pressure_unlocked"],
+      "primary_counter_tags": ["pressure", "weaken", "displacement", "overload_vent"],
+      "avoid_tags": ["kinetic"],
+      "recommended_cards": [
+        "pressure_bullet",
+        "gale_wall",
+        "compressed_chamber",
+        "high_pressure_tank",
+        "vacuum_cavity",
+        "pressure_valve"
+      ],
+      "hint_zh": "旧锚 A-1 弱气压、抗动能且固定高压星象；二阶段碎盾 25%，优先气压增压击退、窒息降攻与泄载。"
+    },
+    {
+      "enemy_id": "boss_b1",
+      "chapter_id": "ch03",
+      "required_unlock_flags": ["ch3_radiation_unlocked"],
+      "primary_counter_tags": ["radiation", "pollution", "shield_break", "displacement"],
+      "avoid_tags": ["kinetic"],
+      "recommended_cards": [
+        "contaminate",
+        "ray",
+        "half_life",
+        "rad_shield",
+        "irradiate",
+        "isotope",
+        "decay_field"
+      ],
+      "hint_zh": "旧基地 B-1 弱辐射、抗动能且每 2 回合翻转昼夜半场；在永昼区铺污染并用裂变引爆穿透 4000 护盾。"
+    },
+    {
+      "enemy_id": "boss_c1",
+      "chapter_id": "ch04",
+      "required_unlock_flags": [],
+      "primary_counter_tags": ["kinetic", "collision", "displacement", "shield_break"],
+      "avoid_tags": ["thermal"],
+      "recommended_cards": [
+        "debris_sling",
+        "impact_plate",
+        "battering_ram",
+        "rocket_punch",
+        "forward_lunge",
+        "mass_driver"
+      ],
+      "hint_zh": "清道夫 C-1 弱动能、抗热能；碎环碰撞 ×150%，趁其吸收碎屑前把目标反复撞入碎屑带或墙体破防。"
+    },
+    {
+      "enemy_id": "boss_t1",
+      "chapter_id": "ch05",
+      "required_unlock_flags": [],
+      "primary_counter_tags": ["thermal", "deflagration", "tile_fire", "overload_vent"],
+      "avoid_tags": ["electromagnetic"],
+      "recommended_cards": [
+        "heat_sink",
+        "solar_mirror",
+        "ember_storm",
+        "igniter_fuse",
+        "compressed_oxygen",
+        "deflagration"
+      ],
+      "hint_zh": "灼缘热站 T-1 弱热能、抗电磁；二阶段每 2 回合强制排热清火，卡排热空窗打氧火爆燃并用散热片控载。"
+    }
+  ],
+  "chapter_deck_prep": [
+    {
+      "chapter_id": "ch02",
+      "weather_pool": "venus_pool",
+      "recommended_tags": ["pressure", "weaken", "displacement", "overload_vent", "shield"],
+      "avoid_tags": ["kinetic"],
+      "key_mechanic_zh": "92 bar 高压星象（气压 ×200%、热能 ×150%、出牌过载 +5%）与气压窒息击退。",
+      "prep_tip_zh": "解锁气压后优先编入气压弹、狂风壁垒与真空腔，搭配压力阀/冷却护罩稳住过载。"
+    },
+    {
+      "chapter_id": "ch03",
+      "weather_pool": "proxima_pool",
+      "recommended_tags": ["radiation", "pollution", "shield_break", "electromagnetic", "displacement"],
+      "avoid_tags": ["kinetic"],
+      "key_mechanic_zh": "6×3 昼夜半场（永昼 +30% 辐射/热能伤，永夜回合末 +200 HP）与辐射裂变穿盾。",
+      "prep_tip_zh": "保留电磁牌克制暗区潜伏者，解锁辐射后以污染+半衰期+射线/辐照构建穿盾裂变轴。"
+    },
+    {
+      "chapter_id": "ch04",
+      "weather_pool": "tauceti_pool",
+      "recommended_tags": ["kinetic", "collision", "displacement", "electromagnetic", "shield"],
+      "avoid_tags": ["thermal"],
+      "key_mechanic_zh": "EP 上限提升至 5；全星碰撞伤害 ×150% 且碎屑风暴周期掉落碎屑带（撞入 +250 伤）。",
+      "prep_tip_zh": "多带推撞牌（碎屑弹弓/撞城槌）与撞击板反推，另留 1-2 张电磁牌应对轨道回收机。"
+    },
+    {
+      "chapter_id": "ch05",
+      "weather_pool": "teegarden_pool",
+      "recommended_tags": ["thermal", "tile_fire", "deflagration", "overload_vent", "pressure"],
+      "avoid_tags": ["electromagnetic"],
+      "key_mechanic_zh": "灼缘热浪与地热裂隙带来持续无视盾热伤和过载压力，Boss 二阶段会周期排热清火。",
+      "prep_tip_zh": "优先携带散热片、聚光镜与压缩氧打空窗爆燃；对付过热回收机可切气压破防。"
+    }
+  ]
+}

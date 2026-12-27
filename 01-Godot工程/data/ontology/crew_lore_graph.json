@@ -1,0 +1,667 @@
+{
+  "version": "1.0",
+  "scope": "CH00-CH14 canonical crew registry, survival invariants, epistemic spoiler gates, and foreshadowing ledger",
+  "calendar_baseline": {
+    "ch00_earth": "新历 398 年冬",
+    "ch01_mars": "新历 398 年冬",
+    "ch02_venus": "新历 399 年春",
+    "ch03_proxima_b": "新历 399 年秋",
+    "ch04_tau_ceti_e": "新历 400 年春",
+    "ch05_teegarden_b": "新历 400 年夏",
+    "ch14_homecoming": "新历 404 年春"
+  },
+  "world_survival_invariants": {
+    "venus": {
+      "living_humans": 0,
+      "habitability_pct": 0,
+      "surface_pressure_bar": 92,
+      "surface_temp_c": 464,
+      "anchor_altitude_km": 50,
+      "e04_tag_note": "金星锚站 A-1 墙上挂着的 E-04 工牌是探索队出港前留底的备查副牌；金星本身 0 活人、0% 宜居。"
+    },
+    "proxima_b": {
+      "open_surface_habitability_pct": 0,
+      "s4_short_term_shelter_score_pct": 11,
+      "cryo_is_not_habitable": true,
+      "linyan_shelter_rock_m": 18,
+      "linyan_shielding_cm": 12
+    },
+    "no_natural_satellites_rule": {
+      "enforced": true,
+      "forbidden_satellite_names": [
+        "木卫二",
+        "土卫六",
+        "木卫一",
+        "土卫二",
+        "海卫一"
+      ],
+      "solar_system_waypoints": [
+        "木星轨道导航站",
+        "太阳系外缘节点"
+      ]
+    }
+  },
+  "characters": [
+    {
+      "id": "417",
+      "display_name": "417（{hero} / 江渡）",
+      "age": 17,
+      "age_note": "新历 398 年冬序章起 17 岁（与 418 同龄），随航程增长至终章 23 岁",
+      "role": "主角 / 逆熵核心第七号载体 / 战斗核心",
+      "speaker_names": [
+        "417"
+      ],
+      "voice_key": "hero",
+      "voice_id": "voc_548ttgz4v6pd",
+      "legacy_voice_ids": [],
+      "join_chapter": 0,
+      "status": "active_crew",
+      "portrait_path": "res://assets/prologue/portraits/417.png",
+      "survival_invariants": {
+        "born_calendar_year": 381,
+        "core_sync_pct": 99.7,
+        "carrier_index": 7,
+        "father_id": "v312"
+      }
+    },
+    {
+      "id": "418",
+      "display_name": "418（{guide} / 苏未晞）",
+      "age": 17,
+      "age_note": "新历 398 年冬序章起 17 岁（与 417 同龄，非 312 子女），随航程增长至终章 23 岁",
+      "role": "引导者 / 通讯解码与星图导航员 / 《名字簿》记录者",
+      "speaker_names": [
+        "418",
+        "418（通讯器）"
+      ],
+      "voice_key": "guide",
+      "voice_id": "voc_rw3gy8k6ea72",
+      "legacy_voice_ids": [],
+      "join_chapter": 0,
+      "status": "active_crew",
+      "portrait_path": "res://assets/prologue/portraits/418.png",
+      "survival_invariants": {
+        "same_age_as_417": true,
+        "not_v312_child": true
+      }
+    },
+    {
+      "id": "chen",
+      "display_name": "老陈（陈守义）",
+      "age": 60,
+      "age_note": "序章约 60 岁，金星约 61 岁，终章约 66 岁",
+      "role": "管线与船体总工程师",
+      "speaker_names": [
+        "老陈"
+      ],
+      "voice_key": "chen",
+      "voice_id": "voc_xwmjujhpvdat",
+      "legacy_voice_ids": [],
+      "join_chapter": 0,
+      "status": "active_crew",
+      "portrait_path": "res://assets/prologue/portraits/chen.png",
+      "survival_invariants": {
+        "daughter_migration_list_years_ago": 10,
+        "signature_weld": "第三车间防松焊（三道并排、最后一道往回勾）"
+      }
+    },
+    {
+      "id": "toma",
+      "display_name": "托马",
+      "age": 35,
+      "age_note": "三十五岁前夜城治安队机械师",
+      "role": "前治安队机械师 / 外舱守备与防线警戒",
+      "speaker_names": [
+        "托马"
+      ],
+      "voice_key": "toma",
+      "voice_id": "voc_x7jzrjq348nv",
+      "legacy_voice_ids": [],
+      "join_chapter": 0,
+      "status": "active_crew",
+      "portrait_path": "res://assets/prologue/portraits/toma.png",
+      "survival_invariants": {
+        "former_security_escort": true,
+        "recognizes_reclaimer_serials": true
+      }
+    },
+    {
+      "id": "ines",
+      "display_name": "伊内斯",
+      "age": 50,
+      "age_note": "五十岁上下底层公共食堂厨娘",
+      "role": "厨师 / 后勤补给与日常宜居度现实坐标",
+      "speaker_names": [
+        "伊内斯"
+      ],
+      "voice_key": "ines",
+      "voice_id": "voc_r56mm3qf8mav",
+      "legacy_voice_ids": [],
+      "join_chapter": 0,
+      "status": "active_crew",
+      "portrait_path": "res://assets/prologue/portraits/ines.png",
+      "survival_invariants": {
+        "raised_unnumbered_children": true,
+        "habitability_litmus": "能种出葱/青菜且烧热一锅水才算家"
+      }
+    },
+    {
+      "id": "miaolan",
+      "display_name": "苗岚",
+      "age": 40,
+      "age_note": "四十岁神经义体兼容科女医生",
+      "role": "神经义体兼容科医生 / 生理与核心异常观察者",
+      "speaker_names": [
+        "苗岚"
+      ],
+      "voice_key": "miao",
+      "voice_id": "voc_u93rq7pk78pz",
+      "legacy_voice_ids": [
+        "voc_b86bfwct4cjn"
+      ],
+      "join_chapter": 0,
+      "status": "active_crew",
+      "portrait_path": "res://assets/prologue/portraits/miao.png",
+      "survival_invariants": {
+        "records_417_anomalies_privately": true,
+        "rehab_clearance_for_linyan_chapter": 5
+      }
+    },
+    {
+      "id": "seven",
+      "display_name": "7",
+      "age": 19,
+      "age_note": "序章 19 岁，金星约 20 岁，终章 25 岁",
+      "role": "下城区黑客 / 旧网络与加密频谱破译员",
+      "speaker_names": [
+        "7"
+      ],
+      "voice_key": "seven",
+      "voice_id": "voc_fsx7vwbfax8y",
+      "legacy_voice_ids": [],
+      "join_chapter": 0,
+      "status": "active_crew",
+      "portrait_path": "res://assets/prologue/portraits/seven.png",
+      "survival_invariants": {
+        "rejects_number_title": "绝不称呼其为七号，只叫 7",
+        "archives_crossed_out_names": true
+      }
+    },
+    {
+      "id": "linyan",
+      "display_name": "林砚（E-04）",
+      "age": 27,
+      "age_note": "生理年龄 27-28 岁（新历 392 年冬入低温停滞舱，399 年秋复温；档案年龄 34 岁）",
+      "role": "行星地质与辐射勘测员（K-7 第 8 名成员，非战斗）",
+      "speaker_names": [
+        "林砚",
+        "E-04"
+      ],
+      "voice_key": "linyan",
+      "voice_id": "voc_bhb3j9r3hjfx",
+      "legacy_voice_ids": [],
+      "join_chapter": 3,
+      "status": "active_crew",
+      "portrait_path": "res://assets/prologue/portraits/linyan.png",
+      "survival_invariants": {
+        "cryo_calendar_years": 7,
+        "cryo_temp_c": -196,
+        "cryo_shelter_depth_m": 18,
+        "cryo_shielding_cm": 12,
+        "max_awake_hours": 48,
+        "rtg_model": "Pu-238 RTG",
+        "rtg_remaining_pct": 1.7,
+        "remaining_o2_hours_max": 42,
+        "remaining_lioh_hours_max": 36,
+        "earth_o2_consumed_kg_max": 1.8,
+        "earth_water_consumed_l_max": 4.0,
+        "proxima_b_open_surface_habitability_pct": 0,
+        "venus_living_humans": 0,
+        "venus_e04_tag_role": "outbound_duplicate_tag"
+      }
+    },
+    {
+      "id": "v312",
+      "display_name": "312（顾长明）",
+      "age": 42,
+      "age_note": "417 之父，前夜城高级工程师，新历 384 年第九层管线爆炸身亡",
+      "role": "逆熵核心研制者 / 唯一逃回地球的探索队员 / 旧录音引导者",
+      "speaker_names": [
+        "312",
+        "312（旧终端）",
+        "312（旧录音）",
+        "顾长明"
+      ],
+      "voice_key": "v312",
+      "voice_id": "voc_xyatp4cmsvxx",
+      "legacy_voice_ids": [],
+      "join_chapter": 0,
+      "status": "deceased_recording",
+      "portrait_path": "",
+      "survival_invariants": {
+        "death_calendar_year": 384,
+        "death_cover_story": "第九层管线爆炸",
+        "only_returning_expedition_member": true
+      }
+    },
+    {
+      "id": "vane",
+      "display_name": "凡恩",
+      "age": 45,
+      "age_note": "表面四十五岁外形，真实为新历元年建城至今约四百年的布局者（CH12 前严禁剧透）",
+      "role": "夜城监督者 / 隐藏之王 / 初航队领队",
+      "speaker_names": [
+        "凡恩",
+        "凡恩（通讯器）"
+      ],
+      "voice_key": "fann",
+      "voice_id": "voc_u2s8fspdxs9a",
+      "legacy_voice_ids": [
+        "voc_reys5un5t4ed"
+      ],
+      "join_chapter": 0,
+      "status": "antagonist",
+      "portrait_path": "res://assets/prologue/portraits/fann.png",
+      "survival_invariants": {
+        "night_city_founded_year": 1,
+        "not_a_list_victim": true
+      }
+    }
+  ],
+  "epistemic_spoiler_gates": {
+    "banned_old_draft_terms": [
+      "先遣队",
+      "第一批",
+      "哈尔登",
+      "沃斯",
+      "名单受害者",
+      "外星人",
+      "外星文明",
+      "圈养"
+    ],
+    "mainline_restricted_pre_ch12": [
+      "牧者",
+      "外方",
+      "保留地"
+    ],
+    "forbidden_satellite_names": [
+      "木卫二",
+      "土卫六",
+      "木卫一",
+      "土卫二",
+      "海卫一"
+    ],
+    "gates": [
+      {
+        "id": "ch08",
+        "unlock_chapter": 8,
+        "label_zh": "第 8 章首次提及被删的第 13 颗星球",
+        "forbidden_before_terms": [
+          "第13颗",
+          "第十三颗",
+          "十三颗",
+          "归巢",
+          "被删的星球",
+          "被抹掉的星球"
+        ],
+        "allowlist_compounds": []
+      },
+      {
+        "id": "ch11",
+        "unlock_chapter": 11,
+        "label_zh": "第 11 章首次提及「井」概念",
+        "forbidden_before_terms": [
+          "相位井",
+          "那口井",
+          "深渊之井",
+          "井的另一头",
+          "收割之井",
+          "井"
+        ],
+        "allowlist_compounds": [
+          "钻井",
+          "通风井",
+          "井水",
+          "重力井",
+          "奇点井",
+          "管井",
+          "沉井"
+        ]
+      },
+      {
+        "id": "ch12",
+        "unlock_chapter": 12,
+        "label_zh": "第 12 章完整揭示井主 / 永生换体 / 第 13 颗坐标",
+        "forbidden_before_terms": [
+          "井主",
+          "永生换体",
+          "相位迁移",
+          "换体",
+          "第13颗坐标",
+          "第十三颗坐标",
+          "守巢者"
+        ],
+        "allowlist_compounds": []
+      },
+      {
+        "id": "ch13",
+        "unlock_chapter": 13,
+        "label_zh": "第 13 章凡恩当面承认永生王身份与交易",
+        "forbidden_before_terms": [
+          "隐藏之王",
+          "凡恩永生",
+          "每任王都是凡恩",
+          "凡恩与井主交易",
+          "凡恩亲口承认"
+        ],
+        "allowlist_compounds": []
+      }
+    ]
+  },
+  "foreshadowing_ledger": [
+    {
+      "id": "fs_e04_outbound_tag",
+      "title_zh": "E-04 金星备查副牌 → 比邻星 b 救出林砚",
+      "planted_chapter": 2,
+      "payoff_chapter": 3,
+      "status": "paid_off",
+      "character_ids": [
+        "linyan",
+        "417",
+        "418"
+      ],
+      "planted_refs": [
+        {
+          "kind": "dialogue",
+          "id": "d_v2_logs"
+        }
+      ],
+      "payoff_refs": [
+        {
+          "kind": "dialogue",
+          "id": "d_p3_linyan_rescue"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_p3_linyan_after"
+        }
+      ],
+      "summary_zh": "CH02 金星锚站挂有 E-04 备查副牌及比邻星 b 医疗舱休眠批注（金星 0 活人）；CH03 交还副牌并救出地下低温舱的林砚。"
+    },
+    {
+      "id": "fs_312_tapes_1_to_4",
+      "title_zh": "312 旧录音链路（第 1–4 段 → CH12 完整真相）",
+      "planted_chapter": 2,
+      "payoff_chapter": 12,
+      "status": "in_progress",
+      "character_ids": [
+        "v312",
+        "417",
+        "418"
+      ],
+      "planted_refs": [
+        {
+          "kind": "dialogue",
+          "id": "d_v2_control"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_p3_312_seg2"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_c4_312_seg3"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_t5_312_seg4"
+        }
+      ],
+      "payoff_refs": [],
+      "summary_zh": "金星「换十二个名字」→ 比邻星「更安静的牧场」→ 天仓五「名单不是地图，是交货单」→ 蒂加登「同一张单子上的下一行」。"
+    },
+    {
+      "id": "fs_seventh_carrier_medical",
+      "title_zh": "第七号载体核心零排异异常（苗岚私密记录 → CH07/CH13）",
+      "planted_chapter": 0,
+      "payoff_chapter": 7,
+      "status": "in_progress",
+      "character_ids": [
+        "417",
+        "miaolan",
+        "v312"
+      ],
+      "planted_refs": [
+        {
+          "kind": "clue",
+          "id": "C03"
+        },
+        {
+          "kind": "clue",
+          "id": "C08"
+        },
+        {
+          "kind": "clue",
+          "id": "C10"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_v2_regulator"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_t5_miao"
+        }
+      ],
+      "payoff_refs": [],
+      "summary_zh": "417 在高压与极端热浪下核心读数异常稳定，苗岚按临床纪律静默记入本子暂不点破，铺垫 CH07 六次失败揭示。"
+    },
+    {
+      "id": "fs_reclaimer_frequency",
+      "title_zh": "夜城回收队独立清场频段（CH02–CH05 逐步坐实）",
+      "planted_chapter": 2,
+      "payoff_chapter": 5,
+      "status": "paid_off",
+      "character_ids": [
+        "toma",
+        "seven",
+        "418"
+      ],
+      "planted_refs": [
+        {
+          "kind": "dialogue",
+          "id": "d_v1_comms"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_v1_toma_confession"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_p3_vent"
+        }
+      ],
+      "payoff_refs": [
+        {
+          "kind": "dialogue",
+          "id": "d_c4_toma_reclaimer"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_c4_418"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_t5_seven"
+        }
+      ],
+      "summary_zh": "从金星识别回收频段、托马坦白旧治安队经历，到天仓五彻底区分回收验收与探索队求救频谱，至蒂加登证实探索队从无返航授权码。"
+    },
+    {
+      "id": "fs_chen_daughter_weld",
+      "title_zh": "老陈女儿与第三车间防松焊工艺差（CH02–CH05）",
+      "planted_chapter": 2,
+      "payoff_chapter": 12,
+      "status": "in_progress",
+      "character_ids": [
+        "chen"
+      ],
+      "planted_refs": [
+        {
+          "kind": "dialogue",
+          "id": "d_v2_chen_tag"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_p3_chen"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_c4_two_layers"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_t5_chen"
+        }
+      ],
+      "payoff_refs": [],
+      "summary_zh": "老陈沿途辨认旧焊缝并核对名册，替被敷衍的名字保留实物凭证。"
+    },
+    {
+      "id": "fs_name_book_and_memory_card",
+      "title_zh": "418《名字簿》与 7 的记忆卡（CH02–CH05）",
+      "planted_chapter": 2,
+      "payoff_chapter": 14,
+      "status": "in_progress",
+      "character_ids": [
+        "418",
+        "seven",
+        "linyan"
+      ],
+      "planted_refs": [
+        {
+          "kind": "dialogue",
+          "id": "d_v2_name_book"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_v2_seven_names"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_p3_418_book"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_p3_seven"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_t5_418"
+        }
+      ],
+      "payoff_refs": [],
+      "summary_zh": "418 将林砚写入「活着」一栏并在蒂加登捡起前人的灯；7 把每个被划掉的编号录入记忆卡对抗抹除。"
+    },
+    {
+      "id": "fs_ines_habitability_anchor",
+      "title_zh": "伊内斯的日常宜居底线（CH02–CH05）",
+      "planted_chapter": 2,
+      "payoff_chapter": 14,
+      "status": "in_progress",
+      "character_ids": [
+        "ines"
+      ],
+      "planted_refs": [
+        {
+          "kind": "dialogue",
+          "id": "d_v1_ines"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_v4_decide"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_p3_ines"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_c4_ines"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_t5_ines"
+        }
+      ],
+      "payoff_refs": [],
+      "summary_zh": "用热汤、盐片与能否种出青菜拆穿数字宜居度幻觉，贯穿全航程。"
+    },
+    {
+      "id": "fs_dome_and_twelve_nodes",
+      "title_zh": "夜城封闭天幕与 12 个外频中继节点（CH00 → CH13）",
+      "planted_chapter": 0,
+      "payoff_chapter": 13,
+      "status": "in_progress",
+      "character_ids": [
+        "vane",
+        "417",
+        "418"
+      ],
+      "planted_refs": [
+        {
+          "kind": "clue",
+          "id": "C02"
+        },
+        {
+          "kind": "clue",
+          "id": "C04"
+        },
+        {
+          "kind": "clue",
+          "id": "C06"
+        },
+        {
+          "kind": "clue",
+          "id": "C07"
+        },
+        {
+          "kind": "clue",
+          "id": "C12"
+        }
+      ],
+      "payoff_refs": [],
+      "summary_zh": "第九层向天幕输送同频脉冲与天幕外沿 12 节点，最终指向 CH13 地球接收层决战。"
+    },
+    {
+      "id": "fs_417_agency_arc",
+      "title_zh": "417 从被动求生到主动决断（CH02–CH05）",
+      "planted_chapter": 2,
+      "payoff_chapter": 14,
+      "status": "in_progress",
+      "character_ids": [
+        "417"
+      ],
+      "planted_refs": [
+        {
+          "kind": "dialogue",
+          "id": "d_v4_leave"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_p3_s4_leave"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_c4_s4_leave"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_t5_s4_leave"
+        }
+      ],
+      "payoff_refs": [],
+      "summary_zh": "金星「从这里开始我来做决定」→ 比邻星带走林砚与记录 → 天仓五记下每一站账 → 蒂加登决心查清开单的人。"
+    }
+  ]
+}

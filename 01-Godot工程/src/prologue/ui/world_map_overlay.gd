@@ -494,7 +494,7 @@ func _refresh_inspector() -> void:
 		if ok:
 			exits_lines.append("● [互通] %s" % lbl)
 		else:
-			exits_lines.append("🔒 [锁定] %s — %s" % [lbl, str(ex.get("unlock_hint", "未解锁"))])
+			exits_lines.append("○ [锁定] %s — %s" % [lbl, str(ex.get("unlock_hint", "未解锁"))])
 	if not exits_lines.is_empty():
 		lines.append("物理出入口：\n  " + "\n  ".join(exits_lines))
 

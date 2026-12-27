@@ -266,6 +266,7 @@ func _draw_planets() -> void:
 	order.sort_custom(func(x, y): return float(planet_depth[x["id"]]) < float(planet_depth[y["id"]]))
 
 	var font := get_theme_default_font()
+	var placed_label_rects: Array[Rect2] = []
 	for w in order:
 		var id := str(w["id"])
 		var p: Vector2 = planet_screen[id]
@@ -291,14 +292,28 @@ func _draw_planets() -> void:
 			var nm := str(w.get("name", id))
 			var fs := int(26.0 * clampf(sc, 0.8, 1.2))
 			var tw := font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-			# Keep labels clear of the right information panel and inside the viewport.
+			# Keep labels clear of the right information panel, viewport edges, and sibling labels.
 			var safe_w: float = maxf(80.0, size.x - RIGHT_PANEL_RESERVE)
+			var lx: float = clampf(p.x - tw * 0.5, 8.0, maxf(8.0, safe_w - tw))
 			var label_y: float = p.y + rad + 34.0
 			var above: bool = false
 			if label_y > size.y - 12.0:
 				label_y = p.y - rad - 14.0
 				above = true
-			var lx: float = clampf(p.x - tw * 0.5, 8.0, maxf(8.0, safe_w - tw))
+			var lh: float = float(fs) + (24.0 if not unlocked else 6.0)
+			var cand_rect := Rect2(lx - 6.0, label_y - float(fs), tw + 12.0, lh)
+			var collides := false
+			for prev_r: Rect2 in placed_label_rects:
+				if cand_rect.intersects(prev_r):
+					collides = true
+					break
+			if collides:
+				var alt_y: float = (p.y + rad + 34.0) if above else (p.y - rad - 14.0)
+				if alt_y >= float(fs) + 12.0 and alt_y <= size.y - 12.0:
+					label_y = alt_y
+					above = not above
+					cand_rect = Rect2(lx - 6.0, label_y - float(fs), tw + 12.0, lh)
+			placed_label_rects.append(cand_rect)
 			draw_string(font, Vector2(lx, label_y), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(FG.r, FG.g, FG.b, alpha if unlocked else 0.6))
 			if not unlocked:
 				var lk := "未抵达"

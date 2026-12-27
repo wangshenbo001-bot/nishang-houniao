@@ -75,6 +75,79 @@
         "discharge_dmg_per_stack": 150,
         "desc": "本回合下 1 张电磁牌命中后，对所有带电荷的敌人额外造成 150×电荷层数 的伤害，并清空其电荷。"
       }
+    },
+    {
+      "id": "pressure",
+      "name": "气压",
+      "power_coef_pct": 100,
+      "color": "#E0B04A",
+      "identity": "击退 / 拉近 / 窒息",
+      "default_locked": true,
+      "unlock_chapter": 2,
+      "unlock_flag": "ch2_pressure_unlocked",
+      "trait": {
+        "id": "suffocation",
+        "name": "窒息",
+        "suffocate_status": "weaken",
+        "suffocate_pct": 30,
+        "boost_push_bonus": 1,
+        "desc": "气压牌施加的「窒息」即虚弱：敌人造成的伤害 -30%。金星厚重的大气把风压变成了武器——擅长群怪与站位，稀薄大气与低重力星球上会变弱。"
+      },
+      "phase_shift": {
+        "id": "pressurize",
+        "name": "增压",
+        "push_pull_bonus": 1,
+        "displaced_dmg_pct": 30,
+        "desc": "本回合气压牌每次击退/拉近 +1 格，且气压伤害对本回合已被位移过的目标 +30%。"
+      }
+    },
+    {
+      "id": "radiation",
+      "name": "辐射",
+      "power_coef_pct": 100,
+      "color": "#B7E34A",
+      "identity": "穿透护盾 / 污染",
+      "default_locked": true,
+      "unlock_chapter": 3,
+      "unlock_flag": "ch3_radiation_unlocked",
+      "trait": {
+        "id": "contamination",
+        "name": "污染",
+        "pollution_max_stacks": 5,
+        "pollution_dmg": 200,
+        "mechanical_pct": 50,
+        "desc": "污染：每层持续 1 回合，回合末按污染强度掉血（无视护盾），机械敌人只受 50%。层数可叠加（最多 5 层），需要提前铺垫。"
+      },
+      "phase_shift": {
+        "id": "fission",
+        "name": "裂变",
+        "detonate_dmg_per_stack": 150,
+        "fallback_stacks": 1,
+        "desc": "本回合下 1 张辐射牌命中后，引爆所有带污染的敌人：每层造成 150 伤害（无视护盾）并清空污染；若主目标没有污染，则改为给它施加 1 层污染。"
+      }
+    },
+    {
+      "id": "biochemical",
+      "name": "生化",
+      "power_coef_pct": 100,
+      "color": "#C05A8B",
+      "identity": "吸血 / 腐蚀 / 再生",
+      "default_locked": true,
+      "unlock_chapter": 9,
+      "unlock_flag": "ch9_biochemical_unlocked",
+      "trait": {
+        "id": "lifesteal",
+        "name": "汲取",
+        "desc": "带「吸血」的生化牌按实际造成的生命伤害回复生命（不超过生命上限）；腐蚀即易伤。擅长续航与有机敌人，面对机械与无机环境较弱。"
+      },
+      "phase_shift": {
+        "id": "proliferate",
+        "name": "增殖",
+        "heal_pct": 30,
+        "vulnerable_pct": 20,
+        "vulnerable_turns": 2,
+        "desc": "本回合下 1 张生化牌命中后，按造成的生命伤害回复 30% 生命（溢出部分转为护盾），并给命中的敌人叠加 1 层腐蚀（易伤 +20%，2 回合）。"
+      }
     }
   ]
 }

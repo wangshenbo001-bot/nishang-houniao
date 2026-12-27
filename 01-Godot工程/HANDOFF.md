@@ -59,6 +59,15 @@
 - **电磁元素树（6 节点）+ 资源采集与工作台 已落地**（2026-12-25）：`data/prologue/skills.json`（静电感度 2 → 绝缘/磁偏转/场感知 3 → 静电链 5 → 脉冲炮 8，`requires` 前置；合计 24 点）与 `data/prologue/crafting.json`（5 种资源 / 3 配方）；`PrologueStateManager` 加 `skill_points` / `skills` / `resources` / `crafted_once` 与学习/制作方法、存档字段；科技点来自 `M1-01`+5 / `M2-01`+8 / `M3-01`+12；6 个节点效果在战斗核生效（电荷 +100%、开局 500 盾、开局 1 闪避、每回合多抽 1、相邻叠电荷、电磁 +20%）；`T` 键打开 `PrologueSkillTreeModal`；`M2-12` 前哨工作台（`PrologueCraftingModal`，磁选护目镜/磁砂护盾/水氧燃料包）；采集点 `M1-09..11` / `M2-13..16` / `M3-06..10`（`mars_gather`，采过一次不可重复）；`apply_stage_preset` 加 `mars_skills` / `mars_crafting`。
 - **目标要求项全部落地后仍可选的加强（未做，非阻塞）**：火星专属全图（M 键在火星是 toast）、流沙/冰面（移动 ±1 格）、S1 低重力跳跃接岩架高低差、电磁树剩余 4 节点（线圈场/电磁牵引/过载/磁暴，设计稿说随后续补）、第二章金星。
 
+### 1.6 七元素地基（第 2 章开工前 Step ①，2026-12-26）
+
+- **元素**：`data/elements.json` 扩为 7 系，顺序 `kinetic/thermal/gravity/electromagnetic/pressure/radiation/biochemical`。新三系（气压 `#E0B04A` 相变「增压」/ 辐射 `#B7E34A`「裂变」/ 生化 `#C05A8B`「增殖」）带 `default_locked: true` + `unlock_flag`（`ch2_pressure_unlocked` / `ch3_radiation_unlocked` / `ch9_biochemical_unlocked`）：战斗核默认把它们放进 `locked_elements`，只有 `battle_opts.unlocked_elements` 显式解锁；`PrologueBattleBridge` 按 `unlock_flag` 为真自动传入。序章/火星不会切到未来元素；「下一个元素」轮换与模拟 Bot 跳过未发布元素，旧 4 系行为不变。
+- **元素栏**：`ElementShiftConsole` 按 `element_order` 动态生成（最多 7 格），>4 时为两行「4 + 3」紧凑徽章（EP 反应炉右侧 116×96），键 1–7（含小键盘）；未解锁元素灰锁、不可点、快捷键忽略。新三系图标 `assets/icons/elem_{pressure,radiation,biochemical}.png` 由美术线产出，缺失时矢量兜底；金星 8 卡在专属卡图合入前经 `ArtRegistry.CARD_ART_ALIASES` 复用现有卡图。
+- **状态/规则（`src/core/`）**：`pollution`（value=每回合末伤害、turns=层数，叠加上限 5，无视护盾，机械敌人 `is_mechanical`/tags `mechanical` 只受 50%）；裂变（下 1 张辐射牌：主目标有污染则全场 150×层数无视护盾并清空，否则给主目标 1 层）；`damage.lifesteal_pct`（按实际扣除生命回血、封顶上限）；增殖（下 1 张生化牌回 30% 生命、溢出转护盾，并叠腐蚀=易伤 20% 2T）；窒息=虚弱；增压（本回合气压牌位移 +1、对已位移目标 +30%）；`pressure_boost`（压缩腔 2T：气压 +30%、位移 +1）；新 op `next_element_dmg_pct`（高压罐：本回合下 2 张带伤害的气压牌 +40%）；`vent_overload.clear_pct`（泄压阀清 30% 过载转等量护盾；缺省 100 = 旧行为）；推拉 `target: adjacent_enemies`；回合末压碎护盾 `end_turn_shield_crush_pct`（battle_opts / 星象 / 敌人本体或 phase2 字段取最大，默认 0）。
+- **模块/EP**：`modules.json` 增加整数 `ep_max_bonus`，`BattleEngine.create_battle` 统一累加（已移除 `entropy_expander` 硬编码）；新增 `phase_battery/resonance_capacitor/bio_reactor/phase_sink`（各 EP+1，基础 4→8，再装熵域扩容环→9）及 `high_g_reflex/solar_furnace/bio_loop/phase_anchor_kit`；共 25 模块。
+- **天气/卡牌**：`high_pressure`（气压 ×200%、热能 ×150%、每出牌过载 +500）+ 超频 `hyper_pressure` + `venus_pool`（calm/high_pressure/heatwave/aurora）；金星气压 8 卡（`pressure_bullet` … `asphyxia_field`，窒息场伤害按 ×50 规则取 500）；12 张形态牌补齐气压/辐射/生化分支。卡池 58→66；序章/火星起始牌组与奖励未改。
+- **测试**：新增 `tests/test_seven_elements_foundation.gd`；旧测试只更新了扩容前的数量断言（4→7 元素、58→66 卡、17→25 模块、8→9 天气/超频）。
+
 ---
 
 ## 2. GitHub 仓库与分支全景
@@ -234,7 +243,9 @@ for t in \
   tests/test_prologue_mars_s3.gd \
   tests/test_prologue_mars_s4_s5.gd \
   tests/test_prologue_mars_skills.gd \
-  tests/test_prologue_mars_crafting.gd; do
+  tests/test_prologue_mars_crafting.gd \
+  tests/test_seven_elements_foundation.gd \
+  tests/test_prologue_venus.gd; do
   echo "=== $t ==="
   "$GODOT" --headless --path "$PROJ" --script "res://$t" || exit 1
 done

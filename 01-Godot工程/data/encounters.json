@@ -381,5 +381,228 @@
       ],
       "obstacles": []
     }
+  ],
+  "venus_encounters": [
+    {
+      "id": "v1_valve_pair",
+      "name": "压力阀机×2",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "venus_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "venus_pressure_valve",
+          "tile": 4
+        },
+        {
+          "enemy_id": "venus_pressure_valve",
+          "tile": 15
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "v1_furnace",
+      "name": "熔炉机",
+      "zone": 1,
+      "tier": "elite",
+      "weather_pool": "venus_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "venus_furnace_unit",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "v1_recyclers",
+      "name": "夜城回收机兵",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "venus_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "venus_recycler",
+          "tile": 9
+        },
+        {
+          "enemy_id": "venus_recycler",
+          "tile": 16
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "v2_boss_a1",
+      "name": "旧锚 A-1",
+      "zone": 1,
+      "tier": "boss",
+      "weather_pool": "venus_boss_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "boss_a1",
+          "tile": 9
+        }
+      ],
+      "obstacles": []
+    }
+  ],
+  "proxima_encounters": [
+    {
+      "id": "p3_day_guards",
+      "name": "永昼守卫×2",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "proxima_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "proxima_day_guard",
+          "tile": 4
+        },
+        {
+          "enemy_id": "proxima_day_guard",
+          "tile": 15
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "p3_stalker",
+      "name": "暗区潜伏者",
+      "zone": 1,
+      "tier": "elite",
+      "weather_pool": "proxima_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "proxima_stalker",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "p3_boss_b1",
+      "name": "旧基地 B-1",
+      "zone": 1,
+      "tier": "boss",
+      "weather_pool": "proxima_boss_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "boss_b1",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    }
+  ],
+  "tauceti_encounters": [
+    {
+      "id": "c4_sweepers",
+      "name": "碎屑清扫机×2",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "tauceti_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "tauceti_sweeper",
+          "tile": 4
+        },
+        {
+          "enemy_id": "tauceti_sweeper",
+          "tile": 15
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "c4_reclaimer",
+      "name": "轨道回收机",
+      "zone": 1,
+      "tier": "elite",
+      "weather_pool": "tauceti_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "tauceti_reclaimer",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "c4_boss_c1",
+      "name": "清道夫 C-1",
+      "zone": 1,
+      "tier": "boss",
+      "weather_pool": "tauceti_boss_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "boss_c1",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    }
+  ],
+  "teegarden_encounters": [
+    {
+      "id": "t5_patrols",
+      "name": "热边巡游机×2",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "teegarden_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "teegarden_patrol",
+          "tile": 4
+        },
+        {
+          "enemy_id": "teegarden_patrol",
+          "tile": 15
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "t5_recycler",
+      "name": "过热回收机",
+      "zone": 1,
+      "tier": "elite",
+      "weather_pool": "teegarden_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "teegarden_recycler",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "t5_boss_t1",
+      "name": "灼缘热站 T-1",
+      "zone": 1,
+      "tier": "boss",
+      "weather_pool": "teegarden_boss_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "boss_t1",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    }
   ]
 }

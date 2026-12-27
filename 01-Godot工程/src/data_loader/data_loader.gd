@@ -120,6 +120,15 @@ static func validate_bundle(bundle: Dictionary) -> Array[String]:
 		for tk: String in ["close_bonus_pct", "close_bonus_decay_pct"]:
 			if tr.has(tk) and (not _is_whole_int(tr.get(tk)) or _to_int(tr.get(tk)) < 0):
 				errors.append("element %s trait.%s must be non-negative integer" % [eid_t, tk])
+		# 七元素扩展：相变红利必须有 id/name；default_locked 必须是布尔，且需要 unlock_flag
+		var ps_val: Variant = e_dict.get("phase_shift", {})
+		if typeof(ps_val) != TYPE_DICTIONARY or str((ps_val as Dictionary).get("id", "")) == "" or str((ps_val as Dictionary).get("name", "")) == "":
+			errors.append("element %s phase_shift must be a dictionary with id and name" % eid_t)
+		if e_dict.has("default_locked"):
+			if typeof(e_dict.get("default_locked")) != TYPE_BOOL:
+				errors.append("element %s default_locked must be a bool" % eid_t)
+			elif bool(e_dict.get("default_locked")) and str(e_dict.get("unlock_flag", "")) == "":
+				errors.append("element %s default_locked requires unlock_flag" % eid_t)
 
 	# 2. Weathers & overclocks & zone pools
 	var weather_ids: Dictionary[String, bool] = {}
@@ -140,6 +149,9 @@ static func validate_bundle(bundle: Dictionary) -> Array[String]:
 		for sk: String in ["end_turn_hazard_dmg", "end_turn_overload", "overload_per_play"]:
 			if w.has(sk) and not _is_scaled_50(w.get(sk)):
 				errors.append("weather %s field %s must be integer multiple of 50" % [wid, sk])
+		if w.has("end_turn_shield_crush_pct") and (not _is_whole_int(w.get("end_turn_shield_crush_pct")) or _to_int(w.get("end_turn_shield_crush_pct")) < 0 or _to_int(w.get("end_turn_shield_crush_pct")) > 100):
+			errors.append("weather %s end_turn_shield_crush_pct must be integer 0..100" % wid)
+		_validate_optional_tags(w, "weather %s" % wid, errors)
 
 	for oc_raw: Variant in overclock_list:
 		if typeof(oc_raw) != TYPE_DICTIONARY:
@@ -149,6 +161,7 @@ static func validate_bundle(bundle: Dictionary) -> Array[String]:
 		var base_id: String = str(oc.get("base_id", ""))
 		if not weather_ids.has(base_id):
 			errors.append("overclock %s references unknown base_id: %s" % [ocid, base_id])
+		_validate_optional_tags(oc, "overclock %s" % ocid, errors)
 
 	var zone_pools: Dictionary = _get_dict(weathers_doc, "zone_pools")
 	if zone_pools.is_empty():
@@ -303,6 +316,7 @@ static func validate_bundle(bundle: Dictionary) -> Array[String]:
 
 		if has_heal and c.get("exhaust", false) != true:
 			errors.append("card %s contains heal op and must set exhaust=true" % cid)
+		_validate_optional_tags(c, "card %s" % cid, errors)
 
 	# 5. Mutations
 	var mutation_ids: Dictionary[String, bool] = {}
@@ -330,6 +344,9 @@ static func validate_bundle(bundle: Dictionary) -> Array[String]:
 		var aff: String = str(mod.get("affinity", ""))
 		if aff != "universal" and not elem_ids.has(aff):
 			errors.append("module %s has invalid affinity: %s" % [mod_id, aff])
+		if mod.has("ep_max_bonus") and (not _is_whole_int(mod.get("ep_max_bonus")) or _to_int(mod.get("ep_max_bonus")) < 0):
+			errors.append("module %s ep_max_bonus must be a non-negative integer" % mod_id)
+		_validate_optional_tags(mod, "module %s" % mod_id, errors)
 
 	# 7. Starter cores
 	var core_ids: Dictionary[String, bool] = {}
@@ -371,6 +388,7 @@ static func validate_bundle(bundle: Dictionary) -> Array[String]:
 		var e: Dictionary = e_raw as Dictionary
 		var eid: String = str(e.get("id", ""))
 		enemy_map[eid] = e
+		_validate_optional_tags(e, "enemy %s" % eid, errors)
 		if not _is_scaled_50(e.get("hp")) or _to_int(e.get("hp")) <= 0:
 			errors.append("enemy %s hp must be positive integer multiple of 50" % eid)
 		if not _is_scaled_50(e.get("shield")) or _to_int(e.get("shield")) < 0:
@@ -410,7 +428,7 @@ static func validate_bundle(bundle: Dictionary) -> Array[String]:
 			var act: Dictionary = act_raw as Dictionary
 			if not _is_whole_int(act.get("turn")) or _to_int(act.get("turn")) < 1:
 				errors.append("enemy %s action missing valid turn >= 1" % eid)
-			for ak: String in ["damage", "self_shield", "add_player_overload"]:
+			for ak: String in ["damage", "self_shield", "heal_self", "add_player_overload"]:
 				if act.has(ak) and not _is_scaled_50(act.get(ak)):
 					errors.append("enemy %s action field %s must be integer multiple of 50" % [eid, ak])
 			var rw: String = str(act.get("rewrite_weather", ""))
@@ -473,6 +491,26 @@ static func validate_bundle(bundle: Dictionary) -> Array[String]:
 	if not mars_enc_list.is_empty():
 		_collect_unique_ids(mars_enc_list, "mars_encounters", enc_ids, errors)
 		_validate_encounter_entries(mars_enc_list, zone_pools, enemy_map, obstacle_ids, grid_width, grid_size, errors)
+
+	var venus_enc_list: Array = _get_array(encounters_doc, "venus_encounters")
+	if not venus_enc_list.is_empty():
+		_collect_unique_ids(venus_enc_list, "venus_encounters", enc_ids, errors)
+		_validate_encounter_entries(venus_enc_list, zone_pools, enemy_map, obstacle_ids, grid_width, grid_size, errors)
+
+	var proxima_enc_list: Array = _get_array(encounters_doc, "proxima_encounters")
+	if not proxima_enc_list.is_empty():
+		_collect_unique_ids(proxima_enc_list, "proxima_encounters", enc_ids, errors)
+		_validate_encounter_entries(proxima_enc_list, zone_pools, enemy_map, obstacle_ids, grid_width, grid_size, errors)
+
+	var tauceti_enc_list: Array = _get_array(encounters_doc, "tauceti_encounters")
+	if not tauceti_enc_list.is_empty():
+		_collect_unique_ids(tauceti_enc_list, "tauceti_encounters", enc_ids, errors)
+		_validate_encounter_entries(tauceti_enc_list, zone_pools, enemy_map, obstacle_ids, grid_width, grid_size, errors)
+
+	var teegarden_enc_list: Array = _get_array(encounters_doc, "teegarden_encounters")
+	if not teegarden_enc_list.is_empty():
+		_collect_unique_ids(teegarden_enc_list, "teegarden_encounters", enc_ids, errors)
+		_validate_encounter_entries(teegarden_enc_list, zone_pools, enemy_map, obstacle_ids, grid_width, grid_size, errors)
 
 	return errors
 
@@ -634,6 +672,18 @@ static func build_game_data(bundle: Dictionary) -> GameData:
 	for menc_raw: Variant in _get_array(encounters_doc, "mars_encounters"):
 		var menc: Dictionary = (menc_raw as Dictionary).duplicate(true)
 		gd.mars_encounters[str(menc["id"])] = menc
+	for venc_raw: Variant in _get_array(encounters_doc, "venus_encounters"):
+		var venc: Dictionary = (venc_raw as Dictionary).duplicate(true)
+		gd.venus_encounters[str(venc["id"])] = venc
+	for prenc_raw: Variant in _get_array(encounters_doc, "proxima_encounters"):
+		var prenc: Dictionary = (prenc_raw as Dictionary).duplicate(true)
+		gd.proxima_encounters[str(prenc["id"])] = prenc
+	for tenc_raw: Variant in _get_array(encounters_doc, "tauceti_encounters"):
+		var tenc: Dictionary = (tenc_raw as Dictionary).duplicate(true)
+		gd.tauceti_encounters[str(tenc["id"])] = tenc
+	for tgenc_raw: Variant in _get_array(encounters_doc, "teegarden_encounters"):
+		var tgenc: Dictionary = (tgenc_raw as Dictionary).duplicate(true)
+		gd.teegarden_encounters[str(tgenc["id"])] = tgenc
 
 	if bundle.has("events") and typeof(bundle["events"]) == TYPE_DICTIONARY:
 		var ev_doc: Dictionary = bundle["events"] as Dictionary
@@ -782,6 +832,19 @@ static func _get_array(d: Dictionary, key: String) -> Array:
 	if typeof(v) == TYPE_ARRAY:
 		return v as Array
 	return []
+
+
+static func _validate_optional_tags(d: Dictionary, label: String, errors: Array[String]) -> void:
+	if not d.has("tags"):
+		return
+	var raw_tags: Variant = d.get("tags")
+	if typeof(raw_tags) != TYPE_ARRAY:
+		errors.append("%s tags must be an array" % label)
+		return
+	var arr: Array = raw_tags as Array
+	for i: int in range(arr.size()):
+		if typeof(arr[i]) != TYPE_STRING or str(arr[i]).strip_edges() == "":
+			errors.append("%s tags[%d] must be a non-empty string" % [label, i])
 
 
 static func _get_dict(d: Dictionary, key: String) -> Dictionary:

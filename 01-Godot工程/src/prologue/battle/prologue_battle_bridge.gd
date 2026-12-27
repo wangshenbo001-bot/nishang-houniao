@@ -6,6 +6,10 @@ signal battle_finished(battle_id: String, outcome: String, final_state: BattleSt
 signal return_to_menu_requested(battle_id: String)
 
 const BATTLE_SCREEN_SCENE: String = "res://src/ui/battle_screen.tscn"
+const ELEMENTS_JSON: String = "res://data/elements.json"
+
+static var _element_unlock_flags_cache: Dictionary = {}
+static var _element_unlock_flags_loaded: bool = false
 
 var _screen: BattleScreen = null
 var _active_battle_id: String = ""
@@ -39,6 +43,15 @@ func build_battle_request(battle_id: String, p_state: PrologueStateManager, p_da
 		if not locked.has("electromagnetic"):
 			locked.append("electromagnetic")
 		bopts["locked_elements"] = locked
+	# 后续章节元素（气压/辐射/生化）默认由战斗核灰锁；只有对应章节 unlock_flag 为真时才解锁
+	var unlocked: Array = bopts.get("unlocked_elements", []) as Array
+	var flag_map: Dictionary = element_unlock_flags()
+	for el_var: Variant in flag_map.keys():
+		var el_id: String = str(el_var)
+		if p_state.is_flag_true(str(flag_map[el_var])) and not unlocked.has(el_id):
+			unlocked.append(el_id)
+	if not unlocked.is_empty():
+		bopts["unlocked_elements"] = unlocked
 
 	var seeds_map: Dictionary = p_data.config.get("battle_seeds", {}) as Dictionary
 	var fixed_seed: int = int(roundf(float(bdef.get("seed", seeds_map.get(battle_id, 39801)))))
@@ -191,3 +204,23 @@ func _on_screen_battle_finished(outcome: String, final_state: BattleState) -> vo
 
 func _on_screen_return_requested() -> void:
 	return_to_menu_requested.emit(_active_battle_id)
+
+
+## elements.json 中 default_locked 元素的 { element_id: unlock_flag }（数据驱动，缓存一次）。
+static func element_unlock_flags() -> Dictionary:
+	if _element_unlock_flags_loaded:
+		return _element_unlock_flags_cache
+	_element_unlock_flags_loaded = true
+	if not FileAccess.file_exists(ELEMENTS_JSON):
+		return _element_unlock_flags_cache
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(ELEMENTS_JSON))
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return _element_unlock_flags_cache
+	for e_var: Variant in ((parsed as Dictionary).get("elements", []) as Array):
+		if typeof(e_var) != TYPE_DICTIONARY:
+			continue
+		var ed: Dictionary = e_var as Dictionary
+		var flag: String = str(ed.get("unlock_flag", ""))
+		if bool(ed.get("default_locked", false)) and flag != "":
+			_element_unlock_flags_cache[str(ed.get("id", ""))] = flag
+	return _element_unlock_flags_cache

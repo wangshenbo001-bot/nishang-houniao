@@ -1205,7 +1205,7 @@ func test_electromagnetic_charge_discharge_and_duststorm() -> bool:
 	var eng: BattleEngine = _fresh_2d_engine("z1_riot_pair", "furnace", 6401)
 	var st: BattleState = eng.state
 	assert_true(st.gd.elements.has("electromagnetic"), "electromagnetic element exists")
-	assert_eq(st.gd.element_order.size(), 4, "4 elements in order")
+	assert_eq(st.gd.element_order.size(), 7, "7 elements in order")
 	assert_eq(st.gd.element_order[3], "electromagnetic", "electromagnetic is the 4th element")
 	assert_eq(int((st.gd.get_element("electromagnetic").get("trait", {}) as Dictionary).get("charge_dmg_pct", 0)), 30, "charge gives +30% electromagnetic dmg per stack")
 	assert_true(st.gd.zone_pools.has("mars_pool"), "mars_pool weather pool exists")

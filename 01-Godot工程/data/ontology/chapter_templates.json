@@ -1,0 +1,389 @@
+{
+  "version": "1.0",
+  "scope": "Declarative chapter template registry for CH00-CH05 (reusable blueprint for CH06-CH14)",
+  "chapters": [
+    {
+      "chapter_id": "ch00",
+      "chapter_num": 0,
+      "planet_id": "earth",
+      "title_zh": "序章 · 地球《断光》",
+      "calendar_date": "新历 398 年冬",
+      "element_unlock_flag": "",
+      "element_unlocked": "",
+      "ep_max": 4,
+      "areas": [
+        "p1_pipe",
+        "p2_homes",
+        "p3_bridge",
+        "p4_market",
+        "p5_dock",
+        "p6_launch"
+      ],
+      "puzzle_id": "p4_wiring",
+      "extra_puzzles": [
+        "p5_terminal"
+      ],
+      "boss_battle_id": "B04",
+      "boss_encounter_id": "z1_boss_sweeper",
+      "boss_enemy_id": "boss_sweeper",
+      "comic_id": "opening",
+      "ending_comic_id": "departure",
+      "bgm_id": "planet_ambient",
+      "s4_decision_dialogue": "d_p6_takeoff",
+      "s4_spawn": {
+        "area_id": "p6_launch",
+        "spawn_id": "from_p5"
+      },
+      "next_planet_unlock": {
+        "planet_id": "mars",
+        "flag": "chapter1_done"
+      },
+      "qa_presets": [
+        "p1",
+        "p2",
+        "p3",
+        "p4_market",
+        "p4_wiring",
+        "p5_dock",
+        "p5_terminal",
+        "p6",
+        "p6_boss"
+      ],
+      "voice_prefix": "d_p1_",
+      "required_art_paths": [
+        "res://assets/prologue/star/earth.png",
+        "res://assets/prologue/map/p1_pipe/background.png",
+        "res://assets/prologue/map/p2_homes/background.png",
+        "res://assets/prologue/map/p3_bridge/background.png",
+        "res://assets/prologue/map/p4_market/background.png",
+        "res://assets/prologue/map/p5_dock/background.png",
+        "res://assets/prologue/map/p6_launch/background.png",
+        "res://assets/art/units/boss_sweeper.png",
+        "res://assets/art/units/unit_player_417.png",
+        "res://assets/prologue/portraits/417.png",
+        "res://assets/prologue/portraits/418.png",
+        "res://assets/prologue/portraits/fann.png"
+      ]
+    },
+    {
+      "chapter_id": "ch01",
+      "chapter_num": 1,
+      "planet_id": "mars",
+      "title_zh": "第一章 · 火星《赤沙》",
+      "calendar_date": "新历 398 年冬",
+      "element_unlock_flag": "m2_em_unlocked",
+      "element_unlocked": "electromagnetic",
+      "ep_max": 4,
+      "areas": [
+        "m1_utopia",
+        "m2_valles",
+        "m3_polar"
+      ],
+      "puzzle_id": "",
+      "extra_puzzles": [],
+      "boss_battle_id": "M3-01",
+      "boss_encounter_id": "m3_seeder",
+      "boss_enemy_id": "boss_mars_seeder",
+      "comic_id": "mars_prelude",
+      "ending_comic_id": "",
+      "bgm_id": "planet_ambient",
+      "s4_decision_dialogue": "d_m4_decide",
+      "s4_spawn": {
+        "area_id": "m3_polar",
+        "spawn_id": "start"
+      },
+      "next_planet_unlock": {
+        "planet_id": "venus",
+        "flag": "m5_complete"
+      },
+      "qa_presets": [
+        "mars_s1",
+        "mars_s1_battle",
+        "mars_s2",
+        "mars_s2_battle",
+        "mars_s3",
+        "mars_s3_boss",
+        "mars_s4",
+        "mars_s5"
+      ],
+      "voice_prefix": "d_m1_",
+      "required_art_paths": [
+        "res://assets/prologue/star/mars.png",
+        "res://assets/prologue/map/m1_utopia/background.png",
+        "res://assets/prologue/map/m2_valles/background.png",
+        "res://assets/prologue/map/m3_polar/background.png",
+        "res://assets/art/units/mars_maintenance.png",
+        "res://assets/art/units/boss_mars_seeder.png",
+        "res://assets/art/cards/static_needle.jpg",
+        "res://assets/art/cards/emp_cannon.jpg"
+      ]
+    },
+    {
+      "chapter_id": "ch02",
+      "chapter_num": 2,
+      "planet_id": "venus",
+      "title_zh": "第二章 · 金星《熔压》",
+      "calendar_date": "新历 399 年春",
+      "element_unlock_flag": "ch2_pressure_unlocked",
+      "element_unlocked": "pressure",
+      "ep_max": 4,
+      "areas": [
+        "venus_cloud",
+        "venus_anchor"
+      ],
+      "puzzle_id": "venus_valves",
+      "extra_puzzles": [],
+      "boss_battle_id": "V2-BOSS",
+      "boss_encounter_id": "v2_boss_a1",
+      "boss_enemy_id": "boss_a1",
+      "comic_id": "venus_arrival",
+      "ending_comic_id": "",
+      "bgm_id": "venus_ambient",
+      "s4_decision_dialogue": "d_v4_decide",
+      "s4_spawn": {
+        "area_id": "venus_anchor",
+        "spawn_id": "s4_decision",
+        "pos": [
+          1310.0,
+          650.0
+        ]
+      },
+      "next_planet_unlock": {
+        "planet_id": "proxima_b",
+        "flag": "ch2_venus_complete"
+      },
+      "qa_presets": [
+        "venus_comic",
+        "venus_cloud",
+        "venus_anchor",
+        "venus_puzzle",
+        "venus_battle_valve",
+        "venus_boss_a1",
+        "venus_s4"
+      ],
+      "voice_prefix": "d_v",
+      "required_art_paths": [
+        "res://assets/prologue/star/venus.png",
+        "res://assets/prologue/map/venus_cloud/background.png",
+        "res://assets/prologue/map/venus_anchor/background.png",
+        "res://assets/art/backgrounds/bg_venus_anchor_2d.png",
+        "res://assets/art/units/venus_pressure_valve.png",
+        "res://assets/art/units/venus_furnace_unit.png",
+        "res://assets/art/units/venus_recycler.png",
+        "res://assets/art/units/boss_a1.png",
+        "res://assets/prologue/comic/venus_arrival/panel_01.png",
+        "res://assets/prologue/comic/venus_arrival/panel_02.png",
+        "res://assets/prologue/comic/venus_arrival/panel_03.png",
+        "res://assets/prologue/comic/venus_arrival/panel_04.png",
+        "res://assets/prologue/comic/venus_arrival/panel_05.png",
+        "res://assets/prologue/comic/venus_arrival/panel_06.png",
+        "res://assets/art/cards/pressure_bullet.jpg",
+        "res://assets/art/cards/gale_wall.jpg",
+        "res://assets/art/cards/compressed_chamber.jpg",
+        "res://assets/art/cards/high_pressure_tank.jpg",
+        "res://assets/art/cards/vacuum_cavity.jpg",
+        "res://assets/art/cards/pressure_valve.jpg",
+        "res://assets/art/cards/sonic_cannon.jpg",
+        "res://assets/art/cards/asphyxia_field.jpg"
+      ]
+    },
+    {
+      "chapter_id": "ch03",
+      "chapter_num": 3,
+      "planet_id": "proxima_b",
+      "title_zh": "第三章 · 比邻星 b《永昼》",
+      "calendar_date": "新历 399 年秋",
+      "element_unlock_flag": "ch3_radiation_unlocked",
+      "element_unlocked": "radiation",
+      "ep_max": 4,
+      "ep_reward_module": "phase_battery",
+      "areas": [
+        "proxima_term",
+        "proxima_base"
+      ],
+      "puzzle_id": "proxima_mirrors",
+      "extra_puzzles": [],
+      "boss_battle_id": "P3-BOSS",
+      "boss_encounter_id": "p3_boss_b1",
+      "boss_enemy_id": "boss_b1",
+      "comic_id": "proxima_arrival",
+      "ending_comic_id": "",
+      "bgm_id": "proxima_ambient",
+      "s4_decision_dialogue": "d_p3_s4_decide",
+      "s4_spawn": {
+        "area_id": "proxima_base",
+        "spawn_id": "s4_decision",
+        "pos": [
+          1345.0,
+          645.0
+        ]
+      },
+      "next_planet_unlock": {
+        "planet_id": "tau_ceti_e",
+        "flag": "ch3_proxima_complete"
+      },
+      "qa_presets": [
+        "proxima_comic",
+        "proxima_term",
+        "proxima_base",
+        "proxima_puzzle",
+        "proxima_battle_guard",
+        "proxima_boss_b1",
+        "proxima_s4"
+      ],
+      "voice_prefix": "d_p3_",
+      "required_art_paths": [
+        "res://assets/prologue/star/proxima_b.png",
+        "res://assets/prologue/portraits/linyan.png",
+        "res://assets/prologue/map/proxima_term/background.png",
+        "res://assets/prologue/map/proxima_base/background.png",
+        "res://assets/art/backgrounds/bg_proxima_base_2d.png",
+        "res://assets/art/units/proxima_day_guard.png",
+        "res://assets/art/units/proxima_stalker.png",
+        "res://assets/art/units/boss_b1.png",
+        "res://assets/prologue/comic/proxima_arrival/panel_01.png",
+        "res://assets/prologue/comic/proxima_arrival/panel_02.png",
+        "res://assets/prologue/comic/proxima_arrival/panel_03.png",
+        "res://assets/prologue/comic/proxima_arrival/panel_04.png",
+        "res://assets/prologue/comic/proxima_arrival/panel_05.png",
+        "res://assets/prologue/comic/proxima_arrival/panel_06.png",
+        "res://assets/art/cards/contaminate.jpg",
+        "res://assets/art/cards/ray.jpg",
+        "res://assets/art/cards/irradiate.jpg",
+        "res://assets/art/cards/half_life.jpg",
+        "res://assets/art/cards/penetrating_beam.jpg",
+        "res://assets/art/cards/decay_field.jpg",
+        "res://assets/art/cards/rad_shield.jpg",
+        "res://assets/art/cards/isotope.jpg"
+      ]
+    },
+    {
+      "chapter_id": "ch04",
+      "chapter_num": 4,
+      "planet_id": "tau_ceti_e",
+      "title_zh": "第四章 · Tau Ceti e《碎环》",
+      "calendar_date": "新历 400 年春",
+      "element_unlock_flag": "",
+      "element_unlocked": "",
+      "ep_max": 5,
+      "areas": [
+        "tauceti_ring",
+        "tauceti_surface"
+      ],
+      "puzzle_id": "tauceti_ballistic",
+      "extra_puzzles": [],
+      "boss_battle_id": "C4-BOSS",
+      "boss_encounter_id": "c4_boss_c1",
+      "boss_enemy_id": "boss_c1",
+      "comic_id": "tauceti_arrival",
+      "ending_comic_id": "",
+      "bgm_id": "tauceti_ambient",
+      "s4_decision_dialogue": "d_c4_s4_decide",
+      "s4_spawn": {
+        "area_id": "tauceti_surface",
+        "spawn_id": "s4_decision",
+        "pos": [
+          1335.0,
+          645.0
+        ]
+      },
+      "next_planet_unlock": {
+        "planet_id": "teegarden_b",
+        "flag": "ch4_tauceti_complete"
+      },
+      "qa_presets": [
+        "tauceti_comic",
+        "tauceti_ring",
+        "tauceti_surface",
+        "tauceti_puzzle",
+        "tauceti_battle_sweeper",
+        "tauceti_boss_c1",
+        "tauceti_s4"
+      ],
+      "voice_prefix": "d_c4_",
+      "required_art_paths": [
+        "res://assets/prologue/star/tau_ceti_e.png",
+        "res://assets/prologue/map/tauceti_ring/background.png",
+        "res://assets/prologue/map/tauceti_surface/background.png",
+        "res://assets/art/backgrounds/bg_tauceti_ring_2d.png",
+        "res://assets/art/units/tauceti_sweeper.png",
+        "res://assets/art/units/tauceti_reclaimer.png",
+        "res://assets/art/units/boss_c1.png",
+        "res://assets/prologue/comic/tauceti_arrival/panel_01.png",
+        "res://assets/prologue/comic/tauceti_arrival/panel_02.png",
+        "res://assets/prologue/comic/tauceti_arrival/panel_03.png",
+        "res://assets/prologue/comic/tauceti_arrival/panel_04.png",
+        "res://assets/prologue/comic/tauceti_arrival/panel_05.png",
+        "res://assets/prologue/comic/tauceti_arrival/panel_06.png",
+        "res://assets/art/cards/debris_sling.jpg",
+        "res://assets/art/cards/impact_plate.jpg",
+        "res://assets/art/cards/mass_driver.jpg"
+      ]
+    },
+    {
+      "chapter_id": "ch05",
+      "chapter_num": 5,
+      "planet_id": "teegarden_b",
+      "title_zh": "第五章 · 蒂加登星 b《灼缘》",
+      "calendar_date": "新历 400 年夏",
+      "element_unlock_flag": "",
+      "element_unlocked": "",
+      "ep_max": 5,
+      "optional_reward_module": "solar_furnace",
+      "areas": [
+        "teegarden_hot",
+        "teegarden_station"
+      ],
+      "puzzle_id": "teegarden_heat_loop",
+      "extra_puzzles": [],
+      "boss_battle_id": "T5-BOSS",
+      "boss_encounter_id": "t5_boss_t1",
+      "boss_enemy_id": "boss_t1",
+      "comic_id": "teegarden_arrival",
+      "ending_comic_id": "",
+      "bgm_id": "teegarden_ambient",
+      "s4_decision_dialogue": "d_t5_s4_decide",
+      "s4_spawn": {
+        "area_id": "teegarden_station",
+        "spawn_id": "s4_decision",
+        "pos": [
+          1335.0,
+          650.0
+        ]
+      },
+      "next_planet_unlock": {
+        "planet_id": "trappist_1e",
+        "flag": "ch5_teegarden_complete"
+      },
+      "qa_presets": [
+        "teegarden_comic",
+        "teegarden_hot",
+        "teegarden_station",
+        "teegarden_puzzle",
+        "teegarden_battle_patrol",
+        "teegarden_boss_t1",
+        "teegarden_s4"
+      ],
+      "voice_prefix": "d_t5_",
+      "required_art_paths": [
+        "res://assets/prologue/star/teegarden_b.png",
+        "res://assets/prologue/star/trappist_1e.png",
+        "res://assets/prologue/map/teegarden_hot/background.png",
+        "res://assets/prologue/map/teegarden_station/background.png",
+        "res://assets/art/backgrounds/bg_teegarden_station_2d.png",
+        "res://assets/art/units/teegarden_patrol.png",
+        "res://assets/art/units/teegarden_recycler.png",
+        "res://assets/art/units/boss_t1.png",
+        "res://assets/prologue/comic/teegarden_arrival/panel_01.png",
+        "res://assets/prologue/comic/teegarden_arrival/panel_02.png",
+        "res://assets/prologue/comic/teegarden_arrival/panel_03.png",
+        "res://assets/prologue/comic/teegarden_arrival/panel_04.png",
+        "res://assets/prologue/comic/teegarden_arrival/panel_05.png",
+        "res://assets/prologue/comic/teegarden_arrival/panel_06.png",
+        "res://assets/art/cards/heat_sink.jpg",
+        "res://assets/art/cards/solar_mirror.jpg",
+        "res://assets/art/cards/hot_edge.jpg"
+      ]
+    }
+  ]
+}

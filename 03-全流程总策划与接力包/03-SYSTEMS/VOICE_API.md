@@ -1,4 +1,4 @@
-# 系统 · 配音 API 与工作流（v1.0）
+# 系统 · 配音 API 与工作流（v1.1）
 
 > 本文件写给接手做第 2–14 章的人。不要自己猜 API；本工程已有可重复的生成器，照抄即可。
 > 所有密钥是作者私有，**禁止提交到公开仓库**。本包公开副本已将配音脚本里的 key 改为环境变量；本地再跑时向作者要 key。
@@ -8,12 +8,32 @@
 | 用途 | 服务 | 端点/模型 | 说明 |
 |---|---|---|---|
 | 主角/核心角色配音 | BreezeBlue TTS | `https://api.breeze.blue/v1/text-to-speech/{voice_id}/stream?output_format=mp3`，模型由 voice_id 决定 | 请求体：`{ "text", "language_code":"zh", "instructions", "voice_settings":{"speed":..,"volume":1.0} }`；头：`xi-api-key: <KEY>`、`content-type: application/json`；返回 mp3 流 |
-| 普通 NPC / 7 / 部分预设 | edge-tts（pip `edge-tts`） | 微软 Edge TTS 中文语音：`zh-CN-YunxiNeural`/`YunjianNeural`/`YunyangNeural`/`YunxiaNeural`/`XiaoxiaoNeural` 等 | 用 `edge_tts.Communicate(text, voice, rate, pitch)` 保存 mp3；为离线/无 key 备选 |
+| 普通 NPC / 回收机兵 / 离线备选 | BreezeBlue 非独占预设 + edge-tts（pip `edge-tts`） | BreezeBlue 中文预设（`voc_cc9mhfrqw4z2` / `voc_b86bfwct4cjn`）；微软 Edge TTS：`zh-CN-YunxiNeural`/`YunjianNeural`/`YunyangNeural`/`YunxiaNeural`/`XiaoxiaoNeural` 等 | 杂兵与回收机兵通讯走非独占预设，绝不复用 10 个核心独占音色；edge-tts 保留为普通杂兵与无 key 离线备选 |
 | 后处理 | 本机 `ffmpeg`（环境变量 `FFMPEG`，默认 `ffmpeg`） | — | 24 kHz 单声道、高通/齿音衰减/轻压缩/响度归一、可降调（`asetrate`）与裁首尾静音 |
 | 离线备选（可选） | Piper/Coqui/Sherpa TTS 本地模型 | — | 若 Breeze/edge 都不可用，可改用本地开源模型，但必须保持“417/418/旁白/凡恩”独占音色不与其他角色混同，并记录模型/授权 |
 
-- **音色不混用**：417（Breeze `voc_548ttgz4v6pd`）、418（`voc_rw3gy8k6ea72`）、旁白/系统/终端（`voc_dbcqe5r7ua5a`）、凡恩（`voc_reys5un5t4ed`）四个独占；普通 NPC 用 Breeze 预设（专业翻译官 `voc_cc9mhfrqw4z2`、香农小姐 `voc_b86bfwct4cjn`）或 edge 预设；**7 用 edge 云希**。后续新增 AI/旧终端用旁白音色；不要给 AI 新独占音色，除非作者同意。
-- 后处理参数见 `tools/voice/generate_voice_breeze.py`（`BREEZE_SPEED`/`BREEZE_PITCH`/`postprocess`）。不要自己调乱; 需要时可加 per-chapter override 表。
+- **10 个核心角色独占音色（互不混用，绝不给普通 NPC/杂兵）**：
+
+| 内部 key | 角色 / 路由 speaker | BreezeBlue 音色名 | `voice_id` | Speed | Pitch | 来源 |
+|---|---|---|---|---:|---:|---|
+| `hero` | `417` | 男主·417 | `voc_548ttgz4v6pd` | `0.94` | `0.97` | Personal（cloned） |
+| `guide` | `418` / `418（通讯器）` | 女主·418 | `voc_rw3gy8k6ea72` | `0.97` | `0.98` | Personal（cloned） |
+| `narr` | `旁白` / `系统` / `逆熵核心` / `旧终端` / `废弃终端` / `空船日志` / `喇叭` / `旧锚 A-1` | 夜城旁白·男声 | `voc_dbcqe5r7ua5a` | `0.95` | `0.97` | Personal（cloned） |
+| `chen` | `老陈` | 老陈·陈守义 | `voc_xwmjujhpvdat` | `0.92` | `0.97` | Personal（designed） |
+| `toma` | `托马` | 托马·机械师 | `voc_x7jzrjq348nv` | `0.95` | `0.98` | Personal（designed） |
+| `ines` | `伊内斯` | 伊内斯·厨娘 | `voc_r56mm3qf8mav` | `0.95` | `0.98` | Personal（designed） |
+| `miao` | `苗岚` | 苗岚·医生 | `voc_u93rq7pk78pz` | `0.95` | `0.99` | Personal（designed） |
+| `seven` | `7` | 七·黑客少年 | `voc_fsx7vwbfax8y` | `1.02` | `1.00` | Personal（designed） |
+| `v312` | `312` / `312（旧终端）` / `312（旧录音）` / `顾长明` | 三一二·顾长明 | `voc_xyatp4cmsvxx` | `0.92` | `0.98` | Personal（designed） |
+| `fann` | `凡恩` / `凡恩（通讯器）` | 凡恩·隐藏之王 | `voc_u2s8fspdxs9a` | `0.93` | `0.97` | Personal（designed） |
+| `linyan` | `林砚` / `E-04` | 林砚·勘测员 | `voc_bhb3j9r3hjfx` | `0.94` | `0.98` | Personal（designed，CH03 新开，账号 `12/20`，余 `8` 槽位） |
+
+- **非独占预设（仅限普通杂兵 / 回收机兵通讯）**：
+  - `translator`（`门房老李` / `老板`）：专业翻译官 `voc_cc9mhfrqw4z2`（speed `0.86`, pitch `0.86`）
+  - `recycler`（`回收机兵（通讯）`）：专业翻译官 `voc_cc9mhfrqw4z2`（speed `0.94`, pitch `0.80`，配合冷感机械指令）
+  - `xiangnong`（备用清冷女声预设）：香农小姐 `voc_b86bfwct4cjn`（speed `0.90`, pitch `0.98`）
+  - 其余路人杂兵（情报商/维修工/船工/地头蛇/孩子/园丁）保留 edge-tts 预设。后续新增 AI/旧终端复用旁白音色 `voc_dbcqe5r7ua5a`，不要给普通 AI 新开独占音色。
+- 后处理参数见 `tools/voice/generate_voice_breeze.py`（`BREEZE_SPEED`/`BREEZE_PITCH`/`postprocess`）。不要自己调乱；需要时可加 per-chapter override 表。
 
 ## 2. 生成器现状与文件
 

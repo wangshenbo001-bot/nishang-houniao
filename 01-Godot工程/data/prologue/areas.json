@@ -1677,6 +1677,1457 @@
       ],
       "optional_battles": [],
       "event_anchors": []
+    },
+    {
+      "id": "venus_cloud",
+      "code": "V1",
+      "floor": "V1",
+      "short_name": "浮空锚站甲板",
+      "name": "金星 · 浮空锚站甲板",
+      "subtitle": "熔压",
+      "scene": "res://src/prologue/scenes/areas/venus_cloud.tscn",
+      "background": "res://assets/prologue/map/venus_cloud/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "start",
+      "spawns": {
+        "start": [
+          460,
+          680
+        ],
+        "from_anchor": [
+          1520,
+          660
+        ]
+      },
+      "next": [
+        "venus_anchor"
+      ],
+      "can_return": true,
+      "can_return_from": [
+        "venus_anchor"
+      ],
+      "bgm": "venus_ambient",
+      "ambient": "venus_ambient",
+      "exits": [
+        {
+          "id": "V1-16",
+          "target_area": "venus_anchor",
+          "target_spawn": "from_cloud",
+          "position": [
+            1625,
+            610
+          ],
+          "requires_flag": "ch2_v1_door_open",
+          "unlock_hint": "先击退甲板上的压力阀机，打开耐压隔舱门",
+          "label": "前往：压力阀廊",
+          "direction": "right",
+          "one_way": false,
+          "confirm_no_return": false
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "V1-01",
+          "type": "venus_log",
+          "label": "气闸对接",
+          "position": [
+            400,
+            620
+          ],
+          "trigger": "interact",
+          "dialogue_id": "d_v1_airlock",
+          "sets_flag": "ch2_v1_airlock"
+        },
+        {
+          "id": "V1-02",
+          "type": "venus_log",
+          "label": "压力表",
+          "position": [
+            820,
+            505
+          ],
+          "trigger": "interact",
+          "dialogue_id": "d_v1_gauge",
+          "sets_flag": "ch2_v1_gauge",
+          "requires": [
+            "ch2_v1_airlock"
+          ]
+        },
+        {
+          "id": "V1-03",
+          "type": "venus_log",
+          "label": "旧通信机",
+          "position": [
+            650,
+            520
+          ],
+          "trigger": "interact",
+          "dialogue_id": "d_v1_comms",
+          "sets_flag": "ch2_v1_comms",
+          "requires": [
+            "ch2_v1_airlock"
+          ]
+        },
+        {
+          "id": "V1-04",
+          "type": "venus_log",
+          "label": "云海观测窗",
+          "position": [
+            1125,
+            425
+          ],
+          "trigger": "interact",
+          "dialogue_id": "d_v1_observe",
+          "sets_flag": "ch2_v1_observe",
+          "requires": [
+            "ch2_v1_airlock"
+          ]
+        },
+        {
+          "id": "V1-05",
+          "type": "venus_log",
+          "label": "废弃补给舱",
+          "position": [
+            700,
+            845
+          ],
+          "trigger": "interact",
+          "dialogue_id": "d_v1_supply",
+          "sets_flag": "ch2_v1_supply",
+          "requires": [
+            "ch2_v1_airlock"
+          ]
+        },
+        {
+          "id": "V1-06",
+          "type": "venus_log",
+          "label": "加油口",
+          "position": [
+            1325,
+            520
+          ],
+          "trigger": "interact",
+          "dialogue_id": "d_v1_fuel",
+          "sets_flag": "ch2_v1_fuel",
+          "requires": [
+            "ch2_v1_airlock"
+          ]
+        },
+        {
+          "id": "V1-07",
+          "type": "venus_battle",
+          "label": "压力阀机",
+          "position": [
+            1330,
+            675
+          ],
+          "trigger": "proximity",
+          "battle_id": "V1-01",
+          "dialogue_id": "d_v1_valves_pre",
+          "requires": [
+            "ch2_v1_airlock",
+            "ch2_v1_gauge",
+            "ch2_v1_fuel"
+          ]
+        },
+        {
+          "id": "V1-08",
+          "type": "venus_battle",
+          "label": "熔炉机（可选）",
+          "position": [
+            830,
+            945
+          ],
+          "trigger": "interact",
+          "battle_id": "V1-O1",
+          "dialogue_id": "d_v1_furnace_pre",
+          "requires": [
+            "ch2_v1_supply"
+          ]
+        },
+        {
+          "id": "V1-09",
+          "type": "venus_battle",
+          "label": "回收机兵（可选）",
+          "position": [
+            1110,
+            540
+          ],
+          "trigger": "interact",
+          "battle_id": "V1-O2",
+          "dialogue_id": "d_v1_recycler_pre",
+          "requires": [
+            "ch2_v1_comms"
+          ]
+        },
+        {
+          "id": "V1-10",
+          "type": "venus_crew",
+          "label": "苗岚",
+          "position": [
+            545,
+            745
+          ],
+          "trigger": "interact",
+          "dialogue_id": "d_v1_miao",
+          "sets_flag": "ch2_crew_miao",
+          "requires": [
+            "ch2_v1_airlock"
+          ]
+        },
+        {
+          "id": "V1-11",
+          "type": "venus_crew",
+          "label": "伊内斯",
+          "position": [
+            980,
+            930
+          ],
+          "trigger": "interact",
+          "dialogue_id": "d_v1_ines",
+          "sets_flag": "ch2_crew_ines",
+          "requires": [
+            "ch2_v1_supply"
+          ]
+        },
+        {
+          "id": "V1-12",
+          "type": "venus_crew",
+          "label": "托马",
+          "position": [
+            430,
+            775
+          ],
+          "trigger": "interact",
+          "dialogue_id": "d_v1_toma_deck",
+          "sets_flag": "ch2_crew_toma_deck"
+        },
+        {
+          "id": "V1-13",
+          "type": "venus_crew",
+          "label": "7",
+          "position": [
+            930,
+            560
+          ],
+          "trigger": "interact",
+          "dialogue_id": "d_v1_seven",
+          "sets_flag": "ch2_crew_seven",
+          "requires": [
+            "ch2_v1_comms"
+          ]
+        },
+        {
+          "id": "V1-14",
+          "type": "venus_gather",
+          "label": "旧电池",
+          "position": [
+            1150,
+            900
+          ],
+          "trigger": "interact",
+          "resource_id": "old_battery",
+          "amount": 1
+        },
+        {
+          "id": "V1-15",
+          "type": "venus_gather",
+          "label": "线圈",
+          "position": [
+            1420,
+            740
+          ],
+          "trigger": "interact",
+          "resource_id": "coil",
+          "amount": 1
+        }
+      ],
+      "optional_battles": [
+        "V1-O1",
+        "V1-O2"
+      ],
+      "event_anchors": []
+    },
+    {
+      "id": "venus_anchor",
+      "code": "V2",
+      "floor": "V2",
+      "short_name": "压力阀廊 · 旧锚",
+      "name": "金星 · 锚站 A-1 内部",
+      "subtitle": "熔压",
+      "scene": "res://src/prologue/scenes/areas/venus_anchor.tscn",
+      "background": "res://assets/prologue/map/venus_anchor/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "from_cloud",
+      "spawns": {
+        "from_cloud": [
+          260,
+          935
+        ],
+        "start": [
+          260,
+          935
+        ]
+      },
+      "next": [
+        "venus_cloud"
+      ],
+      "can_return": true,
+      "can_return_from": [
+        "venus_cloud"
+      ],
+      "bgm": "venus_ambient",
+      "ambient": "venus_ambient",
+      "exits": [
+        {
+          "id": "V2-00",
+          "target_area": "venus_cloud",
+          "target_spawn": "from_anchor",
+          "position": [
+            120,
+            975
+          ],
+          "requires_flag": "",
+          "unlock_hint": "",
+          "label": "返回：浮空锚站甲板",
+          "direction": "left",
+          "one_way": false,
+          "confirm_no_return": false
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "V2-01",
+          "type": "venus_log",
+          "label": "旧维修牌",
+          "position": [
+            675,
+            845
+          ],
+          "trigger": "interact",
+          "dialogue_id": "d_v2_corridor",
+          "sets_flag": "ch2_v2_hint_read"
+        },
+        {
+          "id": "V2-02",
+          "type": "venus_valves",
+          "label": "三阀配平站",
+          "position": [
+            945,
+            785
+          ],
+          "trigger": "interact",
+          "dialogue_id": "d_v2_valves_intro"
+        },
+        {
+          "id": "V2-03",
+          "type": "venus_log",
+          "label": "压力控制室终端",
+          "position": [
+            385,
+            540
+          ],
+          "trigger": "interact",
+          "dialogue_id": "d_v2_control",
+          "sets_flag": "ch2_312_seg1",
+          "requires": [
+            "ch2_valves_balanced"
+          ]
+        },
+        {
+          "id": "V2-04",
+          "type": "venus_log",
+          "label": "两层旧日志",
+          "position": [
+            495,
+            555
+          ],
+          "trigger": "interact",
+          "dialogue_id": "d_v2_logs",
+          "sets_flag": "ch2_v2_logs",
+          "requires": [
+            "ch2_valves_balanced"
+          ]
+        },
+        {
+          "id": "V2-05",
+          "type": "venus_unlock_pressure",
+          "label": "压力调节模块",
+          "position": [
+            1145,
+            745
+          ],
+          "trigger": "interact",
+          "dialogue_id": "d_v2_regulator",
+          "requires": [
+            "ch2_312_seg1"
+          ]
+        },
+        {
+          "id": "V2-06",
+          "type": "venus_battle",
+          "label": "旧锚 A-1 核心台",
+          "position": [
+            1560,
+            625
+          ],
+          "trigger": "proximity",
+          "battle_id": "V2-BOSS",
+          "dialogue_id": "d_v2_boss_pre",
+          "requires": [
+            "ch2_pressure_unlocked"
+          ]
+        },
+        {
+          "id": "V2-07",
+          "type": "venus_decide",
+          "label": "锚站主控台",
+          "position": [
+            1375,
+            610
+          ],
+          "trigger": "interact",
+          "dialogue_id": "d_v4_decide"
+        },
+        {
+          "id": "V2-10",
+          "type": "venus_crew",
+          "label": "观测廊 · 418",
+          "position": [
+            1220,
+            875
+          ],
+          "trigger": "interact",
+          "dialogue_id": "d_v2_name_book",
+          "sets_flag": "ch2_crew_418_book",
+          "requires": [
+            "ch2_312_seg1"
+          ]
+        },
+        {
+          "id": "V2-11",
+          "type": "venus_crew",
+          "label": "7",
+          "position": [
+            485,
+            665
+          ],
+          "trigger": "interact",
+          "dialogue_id": "d_v2_seven_names",
+          "sets_flag": "ch2_crew_seven_names",
+          "requires": [
+            "ch2_v2_logs"
+          ]
+        },
+        {
+          "id": "V2-12",
+          "type": "venus_crew",
+          "label": "老陈",
+          "position": [
+            810,
+            815
+          ],
+          "trigger": "interact",
+          "dialogue_id": "d_v2_chen_tag",
+          "sets_flag": "ch2_crew_chen_tag",
+          "requires": [
+            "ch2_v2_logs"
+          ]
+        }
+      ],
+      "optional_battles": [],
+      "event_anchors": []
+    },
+    {
+      "id": "proxima_term",
+      "name": "比邻星 b · 晨昏线外沿",
+      "chapter": "CH03",
+      "default_spawn": "start",
+      "spawns": {
+        "start": [
+          360,
+          690
+        ],
+        "from_base": [
+          1540,
+          650
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "P3-01",
+          "name": "K-7 停泊点",
+          "type": "proxima_log",
+          "dialogue_id": "d_p3_lander",
+          "sets_flag": "ch3_p1_lander",
+          "position": [
+            340,
+            620
+          ]
+        },
+        {
+          "id": "P3-02",
+          "name": "辐射监测桩",
+          "type": "proxima_log",
+          "dialogue_id": "d_p3_monitor",
+          "sets_flag": "ch3_p1_monitor",
+          "position": [
+            780,
+            540
+          ]
+        },
+        {
+          "id": "P3-03",
+          "name": "暗区通风井",
+          "type": "proxima_log",
+          "dialogue_id": "d_p3_vent",
+          "sets_flag": "ch3_p1_vent",
+          "position": [
+            540,
+            860
+          ]
+        },
+        {
+          "id": "P3-04",
+          "name": "废弃勘测营地",
+          "type": "proxima_log",
+          "dialogue_id": "d_p3_camp",
+          "sets_flag": "ch3_p1_camp",
+          "position": [
+            1140,
+            515
+          ]
+        },
+        {
+          "id": "P3-05",
+          "name": "旧基地 B-1 外闸",
+          "type": "proxima_log",
+          "dialogue_id": "d_p3_gate",
+          "sets_flag": "ch3_p1_gate",
+          "position": [
+            1380,
+            540
+          ]
+        },
+        {
+          "id": "P3-06",
+          "name": "永昼守卫×2",
+          "type": "proxima_battle",
+          "battle_id": "P3-01",
+          "dialogue_id": "d_p3_guards_pre",
+          "position": [
+            1350,
+            720
+          ]
+        },
+        {
+          "id": "P3-07",
+          "name": "暗区潜伏者（可选）",
+          "type": "proxima_battle",
+          "battle_id": "P3-O1",
+          "dialogue_id": "d_p3_stalker_pre",
+          "position": [
+            690,
+            930
+          ]
+        },
+        {
+          "id": "P3-10",
+          "name": "托马",
+          "type": "proxima_crew",
+          "dialogue_id": "d_p3_toma",
+          "sets_flag": "ch3_crew_toma",
+          "position": [
+            1060,
+            620
+          ]
+        },
+        {
+          "id": "P3-11",
+          "name": "7",
+          "type": "proxima_crew",
+          "dialogue_id": "d_p3_seven",
+          "sets_flag": "ch3_crew_seven",
+          "position": [
+            465,
+            775
+          ]
+        },
+        {
+          "id": "P3-12",
+          "name": "伊内斯",
+          "type": "proxima_crew",
+          "dialogue_id": "d_p3_ines",
+          "sets_flag": "ch3_crew_ines",
+          "position": [
+            270,
+            760
+          ]
+        },
+        {
+          "id": "P3-13",
+          "name": "铅屏蔽电池",
+          "type": "proxima_gather",
+          "resource_id": "old_battery",
+          "amount": 1,
+          "position": [
+            960,
+            885
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "id": "P3-14",
+          "target_area": "proxima_base",
+          "target_spawn": "from_term",
+          "position": [
+            1625,
+            625
+          ],
+          "requires_flag": "ch3_p1_gate_open",
+          "unlock_hint": "先击退外沿的永昼守卫，解除 B-1 外闸封锁",
+          "label": "进入：旧基地 B-1",
+          "direction": "right",
+          "one_way": false,
+          "confirm_no_return": false
+        }
+      ],
+      "code": "P3-1",
+      "floor": "P3-1",
+      "short_name": "晨昏线外沿",
+      "subtitle": "永昼",
+      "scene": "res://src/prologue/scenes/areas/proxima_term.tscn",
+      "background": "res://assets/prologue/map/proxima_term/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "next": [
+        "proxima_base"
+      ],
+      "can_return": true,
+      "can_return_from": [
+        "proxima_base"
+      ],
+      "bgm": "proxima_ambient",
+      "ambient": "proxima_ambient",
+      "optional_battles": [
+        "P3-O1"
+      ],
+      "event_anchors": []
+    },
+    {
+      "id": "proxima_base",
+      "name": "比邻星 b · 旧基地 B-1",
+      "chapter": "CH03",
+      "default_spawn": "from_term",
+      "spawns": {
+        "from_term": [
+          208,
+          952
+        ],
+        "start": [
+          208,
+          952
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "P3B-01",
+          "name": "旧测绘日志",
+          "type": "proxima_log",
+          "dialogue_id": "d_p3_mirror_clue",
+          "sets_flag": "ch3_mirror_clue_read",
+          "position": [
+            520,
+            825
+          ]
+        },
+        {
+          "id": "P3B-02",
+          "name": "晨昏镜控制台",
+          "type": "proxima_mirrors",
+          "dialogue_id": "d_p3_mirrors_intro",
+          "position": [
+            820,
+            720
+          ]
+        },
+        {
+          "id": "P3B-03",
+          "name": "地下医疗隔离舱",
+          "type": "proxima_linyan_rescue",
+          "dialogue_id": "d_p3_linyan_rescue",
+          "position": [
+            470,
+            595
+          ]
+        },
+        {
+          "id": "P3B-04",
+          "name": "医疗导航终端",
+          "type": "proxima_log",
+          "dialogue_id": "d_p3_312_seg2",
+          "sets_flag": "ch3_312_seg2",
+          "position": [
+            685,
+            565
+          ]
+        },
+        {
+          "id": "P3B-05",
+          "name": "耐辐射屏蔽模块",
+          "type": "proxima_unlock_radiation",
+          "dialogue_id": "d_p3_rad_module",
+          "position": [
+            1110,
+            690
+          ]
+        },
+        {
+          "id": "P3B-06",
+          "name": "旧基地 B-1 核心",
+          "type": "proxima_battle",
+          "battle_id": "P3-BOSS",
+          "dialogue_id": "d_p3_boss_pre",
+          "position": [
+            1580,
+            635
+          ]
+        },
+        {
+          "id": "P3B-07",
+          "name": "B-1 导航主控台",
+          "type": "proxima_decide",
+          "dialogue_id": "d_p3_s4_decide",
+          "position": [
+            1385,
+            610
+          ]
+        },
+        {
+          "id": "P3B-10",
+          "name": "老陈",
+          "type": "proxima_crew",
+          "dialogue_id": "d_p3_chen",
+          "sets_flag": "ch3_crew_chen",
+          "position": [
+            960,
+            845
+          ]
+        },
+        {
+          "id": "P3B-11",
+          "name": "苗岚",
+          "type": "proxima_crew",
+          "dialogue_id": "d_p3_miao",
+          "sets_flag": "ch3_crew_miao",
+          "position": [
+            595,
+            695
+          ]
+        },
+        {
+          "id": "P3B-12",
+          "name": "418",
+          "type": "proxima_crew",
+          "dialogue_id": "d_p3_418_book",
+          "sets_flag": "ch3_crew_418_book",
+          "position": [
+            1240,
+            845
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "id": "P3B-00",
+          "target_area": "proxima_term",
+          "target_spawn": "from_base",
+          "position": [
+            120,
+            895
+          ],
+          "requires_flag": "",
+          "unlock_hint": "",
+          "label": "返回：晨昏线外沿",
+          "direction": "left",
+          "one_way": false,
+          "confirm_no_return": false
+        }
+      ],
+      "code": "P3-2",
+      "floor": "P3-2",
+      "short_name": "旧基地 B-1",
+      "subtitle": "永昼",
+      "scene": "res://src/prologue/scenes/areas/proxima_base.tscn",
+      "background": "res://assets/prologue/map/proxima_base/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "next": [],
+      "can_return": true,
+      "can_return_from": [
+        "proxima_term"
+      ],
+      "bgm": "proxima_ambient",
+      "ambient": "proxima_ambient",
+      "optional_battles": [],
+      "event_anchors": []
+    },
+    {
+      "id": "tauceti_ring",
+      "name": "碎屑带 · 旧轨道弹射站",
+      "chapter": "CH04",
+      "display_name": "Tau Ceti e · 旧轨道弹射站",
+      "map_rect": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "default_spawn": "start",
+      "spawns": {
+        "start": [
+          310,
+          720
+        ],
+        "from_surface": [
+          1545,
+          670
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "C4-01",
+          "name": "K-7 受损停靠坞",
+          "type": "tauceti_log",
+          "dialogue_id": "d_c4_dock",
+          "sets_flag": "ch4_r1_dock",
+          "position": [
+            315,
+            635
+          ]
+        },
+        {
+          "id": "C4-02",
+          "name": "偏转器观测台",
+          "type": "tauceti_log",
+          "dialogue_id": "d_c4_deflector_log",
+          "sets_flag": "ch4_ballistic_clue_read",
+          "position": [
+            730,
+            545
+          ]
+        },
+        {
+          "id": "C4-03",
+          "name": "碎环弹道控制台",
+          "type": "tauceti_ballistic",
+          "dialogue_id": "d_c4_puzzle_intro",
+          "position": [
+            1065,
+            560
+          ]
+        },
+        {
+          "id": "C4-04",
+          "name": "碎屑清扫机×2",
+          "type": "tauceti_battle",
+          "battle_id": "C4-01",
+          "dialogue_id": "d_c4_sweepers_pre",
+          "position": [
+            1340,
+            725
+          ]
+        },
+        {
+          "id": "C4-05",
+          "name": "轨道回收机（可选）",
+          "type": "tauceti_battle",
+          "battle_id": "C4-O1",
+          "dialogue_id": "d_c4_reclaimer_pre",
+          "position": [
+            675,
+            910
+          ]
+        },
+        {
+          "id": "C4-10",
+          "name": "老陈",
+          "type": "tauceti_crew",
+          "dialogue_id": "d_c4_chen",
+          "sets_flag": "ch4_crew_chen",
+          "position": [
+            465,
+            650
+          ]
+        },
+        {
+          "id": "C4-11",
+          "name": "托马",
+          "type": "tauceti_crew",
+          "dialogue_id": "d_c4_toma",
+          "sets_flag": "ch4_crew_toma",
+          "position": [
+            885,
+            815
+          ]
+        },
+        {
+          "id": "C4-12",
+          "name": "伊内斯",
+          "type": "tauceti_crew",
+          "dialogue_id": "d_c4_ines",
+          "sets_flag": "ch4_crew_ines",
+          "position": [
+            245,
+            825
+          ]
+        },
+        {
+          "id": "C4-13",
+          "name": "旧弹射线圈",
+          "type": "tauceti_gather",
+          "resource_id": "coil",
+          "amount": 1,
+          "position": [
+            1145,
+            895
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "id": "C4-14",
+          "target_area": "tauceti_surface",
+          "target_spawn": "from_ring",
+          "position": [
+            1625,
+            645
+          ],
+          "requires_flag": "ch4_drop_corridor_open",
+          "unlock_hint": "先完成碎环弹道校准并击退碎屑清扫机，清出下降航道",
+          "label": "进入：撞击平原营地",
+          "direction": "right",
+          "one_way": false,
+          "confirm_no_return": false
+        }
+      ],
+      "code": "C4-1",
+      "floor": "C4-1",
+      "short_name": "轨道弹射站",
+      "subtitle": "碎环",
+      "scene": "res://src/prologue/scenes/areas/tauceti_ring.tscn",
+      "background": "res://assets/prologue/map/tauceti_ring/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "next": [
+        "tauceti_surface"
+      ],
+      "can_return": false,
+      "can_return_from": [],
+      "bgm": "tauceti_ambient",
+      "ambient": "tauceti_ambient",
+      "optional_battles": [
+        "C4-O1"
+      ],
+      "event_anchors": []
+    },
+    {
+      "id": "tauceti_surface",
+      "name": "撞击平原 · 旧营地",
+      "chapter": "CH04",
+      "display_name": "Tau Ceti e · 撞击平原",
+      "map_rect": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "default_spawn": "from_ring",
+      "spawns": {
+        "from_ring": [
+          240,
+          865
+        ],
+        "start": [
+          240,
+          865
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "C4S-01",
+          "name": "击穿穹顶残骸",
+          "type": "tauceti_log",
+          "dialogue_id": "d_c4_dome",
+          "sets_flag": "ch4_s2_dome",
+          "position": [
+            465,
+            605
+          ]
+        },
+        {
+          "id": "C4S-02",
+          "name": "撞击层勘测点",
+          "type": "tauceti_log",
+          "dialogue_id": "d_c4_linyan_survey",
+          "sets_flag": "ch4_s2_linyan",
+          "position": [
+            685,
+            795
+          ]
+        },
+        {
+          "id": "C4S-03",
+          "name": "两层旧着陆架",
+          "type": "tauceti_log",
+          "dialogue_id": "d_c4_two_layers",
+          "sets_flag": "ch4_s2_layers",
+          "position": [
+            835,
+            565
+          ]
+        },
+        {
+          "id": "C4S-04",
+          "name": "旧营地导航终端",
+          "type": "tauceti_log",
+          "dialogue_id": "d_c4_312_seg3",
+          "sets_flag": "ch4_312_seg3",
+          "position": [
+            1110,
+            615
+          ]
+        },
+        {
+          "id": "C4S-05",
+          "name": "旧营地补给残骸",
+          "type": "tauceti_supply",
+          "dialogue_id": "d_c4_supply",
+          "position": [
+            960,
+            885
+          ]
+        },
+        {
+          "id": "C4S-06",
+          "name": "清道夫 C-1",
+          "type": "tauceti_battle",
+          "battle_id": "C4-BOSS",
+          "dialogue_id": "d_c4_boss_pre",
+          "position": [
+            1585,
+            645
+          ]
+        },
+        {
+          "id": "C4S-07",
+          "name": "营地航线结算台",
+          "type": "tauceti_decide",
+          "dialogue_id": "d_c4_s4_decide",
+          "position": [
+            1380,
+            615
+          ]
+        },
+        {
+          "id": "C4S-10",
+          "name": "7",
+          "type": "tauceti_crew",
+          "dialogue_id": "d_c4_seven",
+          "sets_flag": "ch4_crew_seven",
+          "position": [
+            560,
+            735
+          ]
+        },
+        {
+          "id": "C4S-11",
+          "name": "苗岚",
+          "type": "tauceti_crew",
+          "dialogue_id": "d_c4_miao",
+          "sets_flag": "ch4_crew_miao",
+          "position": [
+            360,
+            780
+          ]
+        },
+        {
+          "id": "C4S-12",
+          "name": "418",
+          "type": "tauceti_crew",
+          "dialogue_id": "d_c4_418",
+          "sets_flag": "ch4_crew_418",
+          "position": [
+            1245,
+            835
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "id": "C4S-00",
+          "target_area": "tauceti_ring",
+          "target_spawn": "from_surface",
+          "position": [
+            120,
+            885
+          ],
+          "requires_flag": "",
+          "unlock_hint": "",
+          "label": "返回：轨道弹射站",
+          "direction": "left",
+          "one_way": false,
+          "confirm_no_return": false
+        }
+      ],
+      "code": "C4-2",
+      "floor": "C4-2",
+      "short_name": "撞击平原",
+      "subtitle": "碎环",
+      "scene": "res://src/prologue/scenes/areas/tauceti_surface.tscn",
+      "background": "res://assets/prologue/map/tauceti_surface/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "next": [],
+      "can_return": true,
+      "can_return_from": [
+        "tauceti_ring"
+      ],
+      "bgm": "tauceti_ambient",
+      "ambient": "tauceti_ambient",
+      "optional_battles": [],
+      "event_anchors": []
+    },
+    {
+      "id": "teegarden_hot",
+      "code": "T5-1",
+      "floor": "T5-1",
+      "short_name": "热边荒原",
+      "name": "蒂加登星 b · 热边荒原",
+      "subtitle": "灼缘",
+      "scene": "res://src/prologue/scenes/areas/teegarden_hot.tscn",
+      "background": "res://assets/prologue/map/teegarden_hot/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "start",
+      "spawns": {
+        "start": [
+          290,
+          755
+        ],
+        "from_station": [
+          1545,
+          665
+        ]
+      },
+      "next": [
+        "teegarden_station"
+      ],
+      "can_return": true,
+      "can_return_from": [
+        "teegarden_station"
+      ],
+      "bgm": "teegarden_ambient",
+      "ambient": "teegarden_ambient",
+      "exits": [
+        {
+          "id": "T5-14",
+          "target_area": "teegarden_station",
+          "target_spawn": "from_hot",
+          "position": [
+            1625,
+            645
+          ],
+          "requires_flag": "ch5_h1_gate_open",
+          "unlock_hint": "先完成热边勘测并击退热边巡游机，解除热力站外闸封锁",
+          "label": "进入：旧热力站 T-1",
+          "direction": "right",
+          "one_way": false,
+          "confirm_no_return": false
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "T5-01",
+          "name": "K-7 阴影停泊带",
+          "type": "teegarden_log",
+          "dialogue_id": "d_t5_landing",
+          "sets_flag": "ch5_h1_landing",
+          "position": [
+            315,
+            640
+          ]
+        },
+        {
+          "id": "T5-02",
+          "name": "地热裂隙勘测点",
+          "type": "teegarden_log",
+          "dialogue_id": "d_t5_fissure",
+          "sets_flag": "ch5_h1_fissure",
+          "position": [
+            735,
+            555
+          ]
+        },
+        {
+          "id": "T5-03",
+          "name": "旧遮阳镜阵",
+          "type": "teegarden_log",
+          "dialogue_id": "d_t5_mirrors",
+          "sets_flag": "ch5_h1_mirrors",
+          "position": [
+            1070,
+            560
+          ]
+        },
+        {
+          "id": "T5-04",
+          "name": "热边巡游机×2",
+          "type": "teegarden_battle",
+          "battle_id": "T5-01",
+          "dialogue_id": "d_t5_patrols_pre",
+          "position": [
+            1345,
+            725
+          ]
+        },
+        {
+          "id": "T5-05",
+          "name": "过热回收机（可选）",
+          "type": "teegarden_battle",
+          "battle_id": "T5-O1",
+          "dialogue_id": "d_t5_recycler_pre",
+          "position": [
+            695,
+            910
+          ]
+        },
+        {
+          "id": "T5-10",
+          "name": "老陈",
+          "type": "teegarden_crew",
+          "dialogue_id": "d_t5_chen",
+          "sets_flag": "ch5_crew_chen",
+          "position": [
+            475,
+            655
+          ]
+        },
+        {
+          "id": "T5-11",
+          "name": "伊内斯",
+          "type": "teegarden_crew",
+          "dialogue_id": "d_t5_ines",
+          "sets_flag": "ch5_crew_ines",
+          "position": [
+            245,
+            835
+          ]
+        },
+        {
+          "id": "T5-12",
+          "name": "托马",
+          "type": "teegarden_crew",
+          "dialogue_id": "d_t5_toma",
+          "sets_flag": "ch5_crew_toma",
+          "position": [
+            895,
+            815
+          ]
+        },
+        {
+          "id": "T5-13",
+          "name": "旧散热线圈",
+          "type": "teegarden_gather",
+          "resource_id": "coil",
+          "amount": 1,
+          "position": [
+            1155,
+            895
+          ]
+        }
+      ],
+      "optional_battles": [
+        "T5-O1"
+      ],
+      "event_anchors": []
+    },
+    {
+      "id": "teegarden_station",
+      "code": "T5-2",
+      "floor": "T5-2",
+      "short_name": "旧热力站 T-1",
+      "name": "蒂加登星 b · 旧热力站 T-1",
+      "subtitle": "灼缘",
+      "scene": "res://src/prologue/scenes/areas/teegarden_station.tscn",
+      "background": "res://assets/prologue/map/teegarden_station/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "from_hot",
+      "spawns": {
+        "from_hot": [
+          240,
+          865
+        ],
+        "start": [
+          240,
+          865
+        ]
+      },
+      "next": [],
+      "can_return": true,
+      "can_return_from": [
+        "teegarden_hot"
+      ],
+      "bgm": "teegarden_ambient",
+      "ambient": "teegarden_ambient",
+      "exits": [
+        {
+          "id": "T5S-00",
+          "target_area": "teegarden_hot",
+          "target_spawn": "from_station",
+          "position": [
+            120,
+            885
+          ],
+          "requires_flag": "",
+          "unlock_hint": "",
+          "label": "返回：热边荒原",
+          "direction": "left",
+          "one_way": false,
+          "confirm_no_return": false
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "T5S-01",
+          "name": "旧操作手册终端",
+          "type": "teegarden_log",
+          "dialogue_id": "d_t5_manual",
+          "sets_flag": "ch5_s2_manual",
+          "position": [
+            465,
+            605
+          ]
+        },
+        {
+          "id": "T5S-02",
+          "name": "热交换回路控制台",
+          "type": "teegarden_heat_puzzle",
+          "dialogue_id": "d_t5_puzzle_intro",
+          "position": [
+            760,
+            565
+          ]
+        },
+        {
+          "id": "T5S-03",
+          "name": "控制室冷却管网",
+          "type": "teegarden_cooling_reward",
+          "dialogue_id": "d_t5_cooling_room",
+          "position": [
+            975,
+            605
+          ]
+        },
+        {
+          "id": "T5S-04",
+          "name": "热站主控记录仪",
+          "type": "teegarden_log",
+          "dialogue_id": "d_t5_312_seg4",
+          "sets_flag": "ch5_312_seg4",
+          "position": [
+            1170,
+            615
+          ]
+        },
+        {
+          "id": "T5S-05",
+          "name": "苗岚",
+          "type": "teegarden_crew",
+          "dialogue_id": "d_t5_miao",
+          "sets_flag": "ch5_crew_miao",
+          "position": [
+            365,
+            775
+          ]
+        },
+        {
+          "id": "T5S-06",
+          "name": "灼缘热站 T-1",
+          "type": "teegarden_battle",
+          "battle_id": "T5-BOSS",
+          "dialogue_id": "d_t5_boss_pre",
+          "position": [
+            1585,
+            645
+          ]
+        },
+        {
+          "id": "T5S-07",
+          "name": "热站航线结算台",
+          "type": "teegarden_decide",
+          "dialogue_id": "d_t5_s4_decide",
+          "position": [
+            1380,
+            615
+          ]
+        },
+        {
+          "id": "T5S-10",
+          "name": "7",
+          "type": "teegarden_crew",
+          "dialogue_id": "d_t5_seven",
+          "sets_flag": "ch5_crew_seven",
+          "position": [
+            615,
+            795
+          ]
+        },
+        {
+          "id": "T5S-11",
+          "name": "林砚 · 地质测温台",
+          "type": "teegarden_crew",
+          "dialogue_id": "d_t5_linyan",
+          "sets_flag": "ch5_crew_linyan",
+          "position": [
+            915,
+            865
+          ]
+        },
+        {
+          "id": "T5S-12",
+          "name": "418",
+          "type": "teegarden_crew",
+          "dialogue_id": "d_t5_418",
+          "sets_flag": "ch5_crew_418",
+          "position": [
+            1245,
+            835
+          ]
+        }
+      ],
+      "optional_battles": [],
+      "event_anchors": []
     }
   ]
 }

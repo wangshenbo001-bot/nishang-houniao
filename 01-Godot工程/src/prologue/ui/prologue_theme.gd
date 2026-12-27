@@ -87,7 +87,7 @@ static func load_tex(rel_path: String) -> Texture2D:
 static func load_portrait(portrait_id: String) -> Texture2D:
 	if portrait_id == "":
 		return null
-	return load_tex("portraits/%s.png" % portrait_id)
+	return load_tex_optional("portraits/%s.png" % portrait_id)
 
 
 static func load_avatar(avatar_id: String) -> Texture2D:

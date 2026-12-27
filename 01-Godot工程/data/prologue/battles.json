@@ -360,6 +360,530 @@
         }
       ],
       "reward_skill_points": 12
+    },
+    {
+      "id": "V1-01",
+      "name": "压力阀机",
+      "area": "venus_cloud",
+      "hotspot_id": "V1-07",
+      "optional": false,
+      "encounter_id": "v1_valve_pair",
+      "core_id": "furnace",
+      "seed": 39901,
+      "objective_label": "目标：击退甲板上的两台压力阀机",
+      "battle_opts": {
+        "weather_pool_override": "venus_pool",
+        "start_weather": "high_pressure",
+        "backdrop_override": "res://assets/art/backgrounds/bg_venus_anchor_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch2_v1_valves_won",
+      "reward_key": "V1_01",
+      "reward_cards": [
+        "vacuum_cavity"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 0,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "v1_highp",
+          "text": "「高压」星象：热能 ×150%、每出牌过载 +5%；留意压力阀机喷汽击退与站位"
+        },
+        {
+          "id": "v1_push",
+          "text": "压力阀机会把你推开一格；注意站位，别被推进火格"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "V1-O1",
+      "name": "熔炉机（可选）",
+      "area": "venus_cloud",
+      "hotspot_id": "V1-08",
+      "optional": true,
+      "encounter_id": "v1_furnace",
+      "core_id": "furnace",
+      "seed": 39911,
+      "objective_label": "目标：熄灭补给舱后的熔炉机",
+      "battle_opts": {
+        "weather_pool_override": "venus_pool",
+        "backdrop_override": "res://assets/art/backgrounds/bg_venus_anchor_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch2_v1_furnace_won",
+      "reward_key": "V1_O1",
+      "reward_cards": [
+        "pressure_valve"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 0,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "v1_furnace",
+          "text": "熔炉机抗热能、会补盾；先打掉护盾，再压它"
+        }
+      ],
+      "reward_skill_points": 4
+    },
+    {
+      "id": "V1-O2",
+      "name": "夜城回收机兵（可选）",
+      "area": "venus_cloud",
+      "hotspot_id": "V1-09",
+      "optional": true,
+      "encounter_id": "v1_recyclers",
+      "core_id": "furnace",
+      "seed": 39912,
+      "objective_label": "目标：击退锚站外沿的回收机兵",
+      "battle_opts": {
+        "weather_pool_override": "venus_pool",
+        "backdrop_override": "res://assets/art/backgrounds/bg_venus_anchor_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch2_v1_recyclers_won",
+      "reward_key": "V1_O2",
+      "reward_cards": [],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 40,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "v1_recycler",
+          "text": "回收机兵弱电磁、抗动能；它们会贴脸切割"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "V2-BOSS",
+      "name": "旧锚 A-1",
+      "area": "venus_anchor",
+      "hotspot_id": "V2-06",
+      "optional": false,
+      "encounter_id": "v2_boss_a1",
+      "core_id": "furnace",
+      "seed": 39921,
+      "objective_label": "目标：让旧锚 A-1 停下来",
+      "battle_opts": {
+        "weather_pool_override": "venus_boss_pool",
+        "backdrop_override": "res://assets/art/backgrounds/bg_venus_anchor_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch2_boss_a1_won",
+      "reward_key": "V2_BOSS",
+      "reward_cards": [
+        "sonic_cannon",
+        "asphyxia_field"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 0,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "v2_weak",
+          "text": "旧锚 A-1 弱气压、抗动能；星象固定为「高压」"
+        },
+        {
+          "id": "v2_phase",
+          "text": "HP 降到 50% 以下进入「泄压」：每回合末压碎你 25% 的护盾，蒸汽冲击无视护盾"
+        }
+      ],
+      "reward_skill_points": 10
+    },
+    {
+      "id": "P3-01",
+      "name": "永昼守卫",
+      "area": "proxima_term",
+      "hotspot_id": "P3-06",
+      "optional": false,
+      "encounter_id": "p3_day_guards",
+      "core_id": "furnace",
+      "seed": 39931,
+      "objective_label": "目标：击退晨昏线外沿的两台永昼守卫",
+      "battle_opts": {
+        "weather_pool_override": "proxima_pool",
+        "start_weather": "eternal_day",
+        "day_night_zones": true,
+        "day_side": "right",
+        "backdrop_override": "res://assets/art/backgrounds/bg_proxima_base_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch3_p1_guards_won",
+      "reward_key": "P3_01",
+      "reward_cards": [
+        "irradiate",
+        "isotope"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 0,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "p3_daynight",
+          "text": "昼夜半场：右半「永昼区」受辐射/热能伤害 +30%，左半「永夜区」回合末回复 200 生命"
+        },
+        {
+          "id": "p3_dayguard",
+          "text": "永昼守卫抗热能、会拉高过载；善用永夜回血与位移"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "P3-O1",
+      "name": "暗区潜伏者（可选）",
+      "area": "proxima_term",
+      "hotspot_id": "P3-07",
+      "optional": true,
+      "encounter_id": "p3_stalker",
+      "core_id": "furnace",
+      "seed": 39932,
+      "objective_label": "目标：清除暗区通风井旁的潜伏者",
+      "battle_opts": {
+        "weather_pool_override": "proxima_pool",
+        "start_weather": "eternal_night",
+        "day_night_zones": true,
+        "day_side": "right",
+        "backdrop_override": "res://assets/art/backgrounds/bg_proxima_base_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch3_p1_stalker_won",
+      "reward_key": "P3_O1",
+      "reward_cards": [
+        "decay_field"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 40,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "p3_stalker",
+          "text": "暗区潜伏者弱电磁、抗动能；「永夜」星象下切态 0 熵且多抽 1 张"
+        }
+      ],
+      "reward_skill_points": 5
+    },
+    {
+      "id": "P3-BOSS",
+      "name": "旧基地 B-1",
+      "area": "proxima_base",
+      "hotspot_id": "P3B-06",
+      "optional": false,
+      "encounter_id": "p3_boss_b1",
+      "core_id": "furnace",
+      "seed": 39939,
+      "objective_label": "目标：停下旧基地 B-1 核心",
+      "battle_opts": {
+        "weather_pool_override": "proxima_boss_pool",
+        "start_weather": "eternal_day",
+        "day_night_zones": true,
+        "day_side": "right",
+        "backdrop_override": "res://assets/art/backgrounds/bg_proxima_base_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch3_boss_b1_won",
+      "reward_key": "P3_BOSS",
+      "reward_cards": [
+        "penetrating_beam"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 0,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "p3_boss_weak",
+          "text": "旧基地 B-1 弱辐射、抗动能；切键 6「辐射」触发裂变引爆污染，穿透护盾"
+        },
+        {
+          "id": "p3_boss_flip",
+          "text": "B-1 每 2 回合及进入二阶段会翻转昼夜半场，留意脚下红/蓝分界线"
+        }
+      ],
+      "reward_skill_points": 12
+    },
+    {
+      "id": "C4-01",
+      "name": "碎屑清扫机",
+      "area": "tauceti_ring",
+      "hotspot_id": "C4-04",
+      "optional": false,
+      "encounter_id": "c4_sweepers",
+      "core_id": "furnace",
+      "seed": 40041,
+      "objective_label": "目标：击退轨道弹射站的两台碎屑清扫机",
+      "battle_opts": {
+        "weather_pool_override": "tauceti_pool",
+        "start_weather": "debris_storm",
+        "collision_bonus_pct": 150,
+        "backdrop_override": "res://assets/art/backgrounds/bg_tauceti_ring_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch4_r1_sweepers_won",
+      "reward_key": "C4_01",
+      "reward_cards": [
+        "debris_sling"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 0,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "c4_collision_boost",
+          "text": "碎环规则：本星所有撞墙/撞人/撞障碍伤害 ×150%；把敌人推入碎屑带再额外造成 250 伤"
+        },
+        {
+          "id": "c4_sweeper",
+          "text": "碎屑清扫机弱动能、抗重力；善用击退让两台敌机互撞或撞入碎屑带"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "C4-O1",
+      "name": "轨道回收机（可选）",
+      "area": "tauceti_ring",
+      "hotspot_id": "C4-05",
+      "optional": true,
+      "encounter_id": "c4_reclaimer",
+      "core_id": "furnace",
+      "seed": 40042,
+      "objective_label": "目标：击毁截获频段的夜城轨道回收机",
+      "battle_opts": {
+        "weather_pool_override": "tauceti_pool",
+        "start_weather": "gale",
+        "collision_bonus_pct": 150,
+        "backdrop_override": "res://assets/art/backgrounds/bg_tauceti_ring_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch4_r1_reclaimer_won",
+      "reward_key": "C4_O1",
+      "reward_cards": [
+        "impact_plate"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 50,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "c4_reclaimer",
+          "text": "轨道回收机弱电磁、抗动能，会用牵引钩锁拉近并投掷干扰场"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "C4-BOSS",
+      "name": "清道夫 C-1",
+      "area": "tauceti_surface",
+      "hotspot_id": "C4S-06",
+      "optional": false,
+      "encounter_id": "c4_boss_c1",
+      "core_id": "furnace",
+      "seed": 40049,
+      "objective_label": "目标：停下撞击平原的清道夫 C-1 核心",
+      "battle_opts": {
+        "weather_pool_override": "tauceti_boss_pool",
+        "start_weather": "debris_storm",
+        "collision_bonus_pct": 150,
+        "backdrop_override": "res://assets/art/backgrounds/bg_tauceti_ring_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch4_s2_boss_won",
+      "reward_key": "C4_BOSS",
+      "reward_cards": [
+        "mass_driver"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 80,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "c4_boss_c1",
+          "text": "清道夫 C-1 弱动能、抗热能；50% 血转入二阶段「碎环合围」会吸收场上碎屑变护盾，善用位移撞击与碎屑弹弓破局"
+        }
+      ],
+      "reward_skill_points": 12
+    },
+    {
+      "id": "T5-01",
+      "name": "热边巡游机",
+      "area": "teegarden_hot",
+      "hotspot_id": "T5-04",
+      "optional": false,
+      "encounter_id": "t5_patrols",
+      "core_id": "furnace",
+      "seed": 40051,
+      "objective_label": "目标：击退热边荒原的两台热边巡游机",
+      "battle_opts": {
+        "weather_pool_override": "teegarden_pool",
+        "start_weather": "hot_edge",
+        "backdrop_override": "res://assets/art/backgrounds/bg_teegarden_station_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch5_h1_patrols_won",
+      "reward_key": "T5_01",
+      "reward_cards": [
+        "heat_sink"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 0,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "t5_fissure_heat",
+          "text": "灼缘热浪下热能 ×150%；站立在地热裂隙回合末会受 150 无视盾热伤并加 5% 过载，记得位移脱出"
+        },
+        {
+          "id": "t5_patrol",
+          "text": "热边巡游机弱热能、抗电磁；趁热浪用热能爆发清场，击败可得散热片"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "T5-O1",
+      "name": "过热回收机（可选）",
+      "area": "teegarden_hot",
+      "hotspot_id": "T5-05",
+      "optional": true,
+      "encounter_id": "t5_recycler",
+      "core_id": "furnace",
+      "seed": 40052,
+      "objective_label": "目标：击毁裂隙区的过热回收机",
+      "battle_opts": {
+        "weather_pool_override": "teegarden_pool",
+        "start_weather": "heatwave",
+        "backdrop_override": "res://assets/art/backgrounds/bg_teegarden_station_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch5_h1_recycler_won",
+      "reward_key": "T5_O1",
+      "reward_cards": [],
+      "reward_modules": [
+        "solar_furnace"
+      ],
+      "reward_clues": [],
+      "reward_shards": 50,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "t5_recycler",
+          "text": "过热回收机弱气压、抗热能；按 5 切气压破甲击退，击毁可拆下模块「日冕炉」（点燃 +1 回合）"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "T5-BOSS",
+      "name": "灼缘热站 T-1",
+      "area": "teegarden_station",
+      "hotspot_id": "T5S-06",
+      "optional": false,
+      "encounter_id": "t5_boss_t1",
+      "core_id": "furnace",
+      "seed": 40059,
+      "objective_label": "目标：停下旧热力站 T-1 主炉核心",
+      "battle_opts": {
+        "weather_pool_override": "teegarden_boss_pool",
+        "start_weather": "hot_edge",
+        "backdrop_override": "res://assets/art/backgrounds/bg_teegarden_station_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch5_s2_boss_won",
+      "reward_key": "T5_BOSS",
+      "reward_cards": [
+        "hot_edge"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 80,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "t5_boss_t1",
+          "text": "灼缘热站 T-1 弱热能、抗电磁；50% 血转入二阶段每 2 回合强制排热清除点燃与相邻火格，抓排热空窗配聚光镜或散热片稳过载"
+        }
+      ],
+      "reward_skill_points": 12
     }
   ]
 }

@@ -54,6 +54,9 @@ func _maybe_shift_element(engine: BattleEngine) -> bool:
 	for el: String in st.gd.element_order:
 		if el == st.current_element:
 			continue
+		# 尚未发布的后续章节元素（默认灰锁）不参与评估，保持旧 4 系决策不变
+		if engine.is_element_unreleased(el):
+			continue
 		var s: int = _score_element_for_hand(engine, el)
 		if s > best_score:
 			best_score = s
@@ -181,7 +184,7 @@ func _is_tile_polluted_for_player(st: BattleState, t: int) -> bool:
 	if t < 0 or t >= st.grid_size:
 		return false
 	var tk: String = str(st.tile_effects[t].get("kind", ""))
-	return tk == "fire" or tk == "lava" or tk == "emp_field"
+	return tk == "fire" or tk == "lava" or tk == "emp_field" or tk == "thermal_fissure"
 
 
 func _has_out_of_range_attack_in_hand(engine: BattleEngine) -> bool:
@@ -224,6 +227,8 @@ func _score_card_play(engine: BattleEngine, ci: CardInstance, cdef: Dictionary, 
 		score += 75 if st.player_hp <= int(float(st.player_max_hp) * 0.65) else -50
 	elif cid == "vent_cannon" or cid == "coolant_shield":
 		score += 48 if st.overload >= 5000 else -20
+	elif cid == "heat_sink":
+		score += 58 if st.overload >= 3500 else 14
 	elif cat == "summon":
 		score += 50 if st.summons.size() < 2 else -10
 
@@ -312,6 +317,14 @@ func _score_card_play(engine: BattleEngine, ci: CardInstance, cdef: Dictionary, 
 			score += 60
 		else:
 			score += 22
+	if cid == "solar_mirror":
+		var tidx_sm: int = int(tgt.get("tile", -1))
+		if tidx_sm >= 0:
+			var sm_kind: String = str(st.tile_effects[tidx_sm].get("kind", ""))
+			if sm_kind == "oxygen" or sm_kind == "fire" or sm_kind == "lava":
+				score += 46
+			else:
+				score += 24
 	if cid == "micro_well" or cid == "accel_track_card":
 		score += 30
 	if _has_op(cdef, "pull_to_center"):
@@ -348,8 +361,13 @@ func _card_overload_gain(st: BattleState, cdef: Dictionary, ci: CardInstance) ->
 	var gain: int = 0
 	for op_raw: Variant in (cdef.get("ops", []) as Array):
 		var od: Dictionary = op_raw as Dictionary
-		if str(od.get("op", "")) == "add_overload":
+		var op_n: String = str(od.get("op", ""))
+		if op_n == "add_overload":
 			gain += int(roundf(float(od.get("value", 0))))
+		elif op_n == "place_tile" and st.starter_core_id == "furnace":
+			var pt_id: String = str(od.get("tile_id", ""))
+			if pt_id == "fire" or pt_id == "oxygen":
+				gain += 1000
 	if ci.has_mutation("overclocked"):
 		gain += 2000
 	var weather: Dictionary = st.get_effective_weather_dict()

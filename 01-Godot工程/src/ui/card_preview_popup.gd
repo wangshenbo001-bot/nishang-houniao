@@ -223,7 +223,11 @@ func _render(
 		bhdr.text = "三系形态分支"
 		_side_vb.add_child(bhdr)
 		var by_e: Dictionary = cdef.get("by_element", {}) as Dictionary
-		for el: String in ["kinetic", "thermal", "gravity"]:
+		var shown_elems: Array[String] = ["kinetic", "thermal", "gravity"]
+		# 当前主元素为电磁 / 气压 / 辐射 / 生化时，追加显示该元素分支
+		if active_element != "" and not shown_elems.has(active_element) and by_e.has(active_element):
+			shown_elems.append(active_element)
+		for el: String in shown_elems:
 			var br: Dictionary = by_e.get(el, {}) as Dictionary
 			var is_act: bool = (el == active_element)
 			var row_p: PanelContainer = PanelContainer.new()

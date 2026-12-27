@@ -91,6 +91,37 @@
       "anchor": false,
       "same_upgrade_to": "emp_field",
       "desc": "我方回合初站立其上 EP -1（至少保留 1 EP）且本回合受击易伤 +20%；敌人站立其上同样受击易伤 +20%。"
+    },
+    {
+      "id": "radiation_field",
+      "name": "辐射场",
+      "element": "radiation",
+      "default_turns": 2,
+      "dot_dmg": 0,
+      "anchor": false,
+      "same_upgrade_to": "radiation_field",
+      "desc": "敌人回合末站立其上额外叠加 1 层污染（无视护盾，机械减半）。"
+    },
+    {
+      "id": "debris_field",
+      "name": "碎屑带",
+      "element": "kinetic",
+      "default_turns": 2,
+      "dot_dmg": 0,
+      "entry_dmg": 250,
+      "anchor": false,
+      "same_upgrade_to": "debris_field",
+      "desc": "单位被推拉撞入时额外受 250 碰撞伤并清除碎屑。"
+    },
+    {
+      "id": "thermal_fissure",
+      "name": "地热裂隙",
+      "element": "thermal",
+      "default_turns": 2,
+      "dot_dmg": 150,
+      "anchor": false,
+      "same_upgrade_to": "thermal_fissure",
+      "desc": "回合末站立其上受 150 无视盾热伤；玩家额外 +5% 过载。"
     }
   ],
   "obstacles": [
@@ -121,7 +152,10 @@
     {
       "id": "deflagration",
       "name": "爆燃",
-      "inputs": ["fire", "oxygen"],
+      "inputs": [
+        "fire",
+        "oxygen"
+      ],
       "dmg": 1000,
       "ignore_shield": true,
       "splash_range": 1,
@@ -132,7 +166,10 @@
     {
       "id": "molten_cage",
       "name": "熔核囚笼",
-      "inputs": ["fire", "gravity_well"],
+      "inputs": [
+        "fire",
+        "gravity_well"
+      ],
       "anchor": true,
       "escalate_dmg_per_turn": 200,
       "desc": "保留禁位移与火伤，每回合灼烧额外递增 200。"

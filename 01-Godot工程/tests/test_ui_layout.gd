@@ -118,7 +118,7 @@ func _run_all() -> void:
 		assert_true(ArtRegistry.get_unit_texture("obstacle", obs_id) != null, "obstacle sprite loads for %s" % obs_id)
 	for sum_id: String in ["ember_furnace", "sentry_drone", "gravity_beacon"]:
 		assert_true(ArtRegistry.get_unit_texture("summon", sum_id) != null, "summon sprite loads for %s" % sum_id)
-	assert_eq(bs.gd.cards.size(), 58, "card database contains all 58 cards")
+	assert_eq(bs.gd.cards.size(), 80, "card database contains all 80 cards")
 	for cid_var: Variant in bs.gd.cards.keys():
 		var cid_str: String = str(cid_var)
 		assert_true(ArtRegistry.get_card_texture(cid_str) != null, "card art loads for %s" % cid_str)
@@ -141,6 +141,15 @@ func _run_all() -> void:
 	bs.handle_card_click(pulse_ci.instance_id)
 	assert_eq(bs.ui_mode, "targeting", "clicking targeted card enters targeting mode")
 	assert_true(bs._stage._legal_tiles.size() >= 1, "at least one legal target tile highlighted")
+	await process_frame
+	var pill_rect: Rect2 = bs._headline_pill.get_global_rect()
+	var pl_hud_rect: Rect2 = bs._ui_player_panel.get_global_rect()
+	var en_hud_rect: Rect2 = bs._ui_enemy_panel.get_global_rect()
+	assert_true(bs._headline_pill.visible, "targeting headline pill is visible")
+	assert_true(not pill_rect.intersects(pl_hud_rect), "CH02 P2 fix: targeting headline pill does not overlap UnitInfoPlayer")
+	assert_true(not pill_rect.intersects(en_hud_rect), "CH02 P2 fix: targeting headline pill does not overlap UnitInfoEnemies")
+	assert_true(pill_rect.position.x - pl_hud_rect.end.x >= 12.0, "CH02 P2 fix: >=12px left clearance from UnitInfoPlayer (got %.1f)" % (pill_rect.position.x - pl_hud_rect.end.x))
+	assert_true(en_hud_rect.position.x - pill_rect.end.x >= 12.0, "CH02 P2 fix: >=12px right clearance from UnitInfoEnemies (got %.1f)" % (en_hud_rect.position.x - pill_rect.end.x))
 	var legal_idx: int = bs._stage._legal_tiles[0]
 	var hand_before: int = bs.engine.state.hand.size()
 	bs.handle_tile_click(legal_idx)

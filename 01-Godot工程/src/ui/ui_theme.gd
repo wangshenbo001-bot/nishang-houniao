@@ -14,6 +14,10 @@ const COL_MUTED: Color = Color("#A89F8F")
 const COL_KINETIC: Color = Color("#68B5E8")
 const COL_THERMAL: Color = Color("#FF7A3D")
 const COL_GRAVITY: Color = Color("#A78BFA")
+# 后续三系（与 data/elements.json 颜色一致）
+const COL_PRESSURE: Color = Color("#E0B04A")
+const COL_RADIATION: Color = Color("#B7E34A")
+const COL_BIOCHEMICAL: Color = Color("#C05A8B")
 const COL_UNIVERSAL: Color = Color("#D6CFC2")
 const COL_FORM: Color = Color("#C2B8A3")
 
@@ -114,6 +118,94 @@ static func build_theme() -> Theme:
 	return th
 
 
+const CJK_NO_LINE_START: String = "。，！？；：、》」』】）”’…—.,!?;:)]}"
+const CJK_NO_LINE_END: String = "《「『【（“‘(["
+
+
+## Wraps Chinese/mixed text to `max_width` while obeying CJK kinsoku rules:
+## never lets closing punctuation (`。，！？；：...`) or broken `——`/`……` start a wrapped line,
+## and never splits ASCII identifiers like `TRAPPIST-1e` or `B-1` mid-word.
+static func wrap_cjk_kinsoku(text: String, font: Font, font_size: int, max_width: float) -> String:
+	if text == "" or font == null or max_width <= 40.0:
+		return text
+	var paragraphs: PackedStringArray = text.split("\n")
+	var out_lines: PackedStringArray = PackedStringArray()
+	for para: String in paragraphs:
+		if para == "":
+			out_lines.append("")
+			continue
+		if font.get_string_size(para, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x <= max_width:
+			out_lines.append(para)
+			continue
+		var tokens: Array[String] = _tokenize_cjk_kinsoku(para)
+		var cur: String = ""
+		for tok: String in tokens:
+			if cur == "":
+				cur = tok
+				continue
+			var cand: String = cur + tok
+			if font.get_string_size(cand, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x <= max_width:
+				cur = cand
+			else:
+				out_lines.append(cur.strip_edges(false, true))
+				cur = tok.strip_edges(true, false)
+		if cur != "":
+			out_lines.append(cur)
+	return "\n".join(out_lines)
+
+
+static func _is_ascii_word_char(ch: String) -> bool:
+	if ch.length() != 1:
+		return false
+	var cp: int = ch.unicode_at(0)
+	return (cp >= 48 and cp <= 57) or (cp >= 65 and cp <= 90) or (cp >= 97 and cp <= 122) or cp == 45 or cp == 46 or cp == 95 or cp == 37
+
+
+static func _tokenize_cjk_kinsoku(para: String) -> Array[String]:
+	var raw_units: Array[String] = []
+	var i: int = 0
+	var n: int = para.length()
+	while i < n:
+		var ch: String = para[i]
+		# Keep double-dash / ellipsis intact
+		if (ch == "—" or ch == "…") and i + 1 < n and para[i + 1] == ch:
+			raw_units.append(para.substr(i, 2))
+			i += 2
+		elif _is_ascii_word_char(ch):
+			var j: int = i + 1
+			while j < n and _is_ascii_word_char(para[j]):
+				j += 1
+			raw_units.append(para.substr(i, j - i))
+			i = j
+		else:
+			raw_units.append(ch)
+			i += 1
+
+	# Glue opening punctuation onto following unit, and closing punctuation onto preceding unit.
+	var glued: Array[String] = []
+	var pending_prefix: String = ""
+	for u: String in raw_units:
+		var first_ch: String = u[0]
+		if CJK_NO_LINE_END.contains(first_ch):
+			pending_prefix += u
+		elif CJK_NO_LINE_START.contains(first_ch):
+			if not glued.is_empty():
+				glued[glued.size() - 1] = glued[glued.size() - 1] + pending_prefix + u
+				pending_prefix = ""
+			else:
+				glued.append(pending_prefix + u)
+				pending_prefix = ""
+		else:
+			glued.append(pending_prefix + u)
+			pending_prefix = ""
+	if pending_prefix != "":
+		if not glued.is_empty():
+			glued[glued.size() - 1] = glued[glued.size() - 1] + pending_prefix
+		else:
+			glued.append(pending_prefix)
+	return glued
+
+
 static func make_box(
 	bg: Color,
 	border: Color,
@@ -181,7 +273,7 @@ static func make_tooltip_box(border_col: Color = COL_BORDER) -> StyleBoxFlat:
 static func format_card_compact_desc(cdef: Dictionary) -> String:
 	var raw: String = str(cdef.get("desc", "")).strip_edges()
 	var prefixes: Array[String] = [
-		"通用·消耗：", "状态·消耗：", "通用：", "热能：", "动能：", "重力：",
+		"通用·消耗：", "状态·消耗：", "通用：", "热能：", "动能：", "重力：", "气压：", "辐射：", "生化：",
 	]
 	for p: String in prefixes:
 		if raw.begins_with(p):
@@ -195,11 +287,15 @@ static func format_card_compact_desc(cdef: Dictionary) -> String:
 			raw = raw.left(ex_idx) + raw.substr(end_idx + 1)
 	raw = raw.replace("；按主元素附加效果。", "；按主元素附加。")
 	raw = raw.replace("按主元素附加击退/点燃铺火/削盾铺井。", "按元素击退/点燃/铺井")
+	raw = raw.replace("按主元素附加击退/点燃 250×2/额外 400 盾。", "按元素击退/点燃/护盾")
 	raw = raw.replace("额外点燃 1 回合。", "额外点燃1T。")
 	raw = raw.replace("（遇氧或叠火直接触发反应/升阶）", "(遇氧爆燃/叠火升熔岩)")
 	raw = raw.replace("（无盾目标 +50%）", "(无盾+50%)")
 	raw = raw.replace("（目标在井内则翻倍）", "(井内翻倍)")
 	raw = raw.replace("（单场限 1 次）", "(限1次)")
+	# Eliminate awkward orphan wraps like "500\n伤；" or "550\n盾" on compact card faces
+	raw = raw.replace(" 伤", "伤").replace(" 盾", "盾").replace(" 格", "格")
+	raw = raw.replace(" 回合", "T").replace(" + ", "+").replace(" × ", "×")
 	return raw.strip_edges()
 
 
@@ -232,7 +328,13 @@ static func extract_keywords(cdef: Dictionary, mutations: Array[String], gd: Gam
 	if check_blob.contains("move_to_tile") or check_blob.contains("前压"):
 		add_kw.call("move_to_tile", "自由换位 / 前压", COL_TARGET, "2D 任意空位换位；若移动后距最近敌人更近，本回合下张攻击牌获得额外增伤。")
 	if check_blob.contains("weaken") or check_blob.contains("虚弱"):
-		add_kw.call("weaken", "虚弱", Color("#FCD34D"), "目标造成的攻击伤害降低 30%。")
+		add_kw.call("weaken", "虚弱 / 窒息", Color("#FCD34D"), "目标造成的攻击伤害降低 30%（气压「窒息」即虚弱）。")
+	if check_blob.contains("pollution") or check_blob.contains("污染"):
+		add_kw.call("pollution", "污染", COL_RADIATION, "回合末按污染强度掉血（无视护盾），机械敌人只受 50%；层数可叠加，可被「裂变」引爆。")
+	if check_blob.contains("pressure_boost") or check_blob.contains("压缩腔"):
+		add_kw.call("pressure_boost", "压缩增压", COL_PRESSURE, "持续期间气压牌伤害 +30%，击退/拉近 +1 格。")
+	if check_blob.contains("lifesteal_pct") or check_blob.contains("吸血"):
+		add_kw.call("lifesteal", "吸血", COL_BIOCHEMICAL, "按实际造成的生命伤害回复生命（不超过上限）。")
 	if check_blob.contains("rewrite_weather") or check_blob.contains("星象"):
 		add_kw.call("weather", "星象超频", COL_GOLD, "改写为当前相同星象时，触发 2 回合超频强化形态。")
 	if bool(cdef.get("exhaust", false)):
@@ -256,6 +358,12 @@ static func element_color(elem: String) -> Color:
 		return COL_GRAVITY
 	if elem == "electromagnetic":
 		return Color("#3FE0C8")
+	if elem == "pressure":
+		return COL_PRESSURE
+	if elem == "radiation":
+		return COL_RADIATION
+	if elem == "biochemical":
+		return COL_BIOCHEMICAL
 	if elem == "form":
 		return COL_FORM
 	return COL_UNIVERSAL
@@ -270,6 +378,12 @@ static func element_cn(elem: String) -> String:
 		return "重力"
 	if elem == "electromagnetic":
 		return "电磁"
+	if elem == "pressure":
+		return "气压"
+	if elem == "radiation":
+		return "辐射"
+	if elem == "biochemical":
+		return "生化"
 	if elem == "form":
 		return "形态"
 	return "通用"
@@ -329,6 +443,12 @@ static func tile_badge_text(te: Dictionary) -> String:
 			return "超导轨 %dT" % turns if tier >= 2 else "加速轨 %dT" % turns
 		"emp_field":
 			return "干扰 %dT" % turns
+		"radiation_field":
+			return "辐射场 %dT" % turns
+		"debris_field":
+			return "碎屑 %dT" % turns
+		"thermal_fissure":
+			return "裂隙 %dT" % turns
 		_:
 			return "%s %dT" % [kind, turns]
 
@@ -348,6 +468,12 @@ static func tile_badge_color(te: Dictionary) -> Color:
 			return COL_KINETIC
 		"emp_field":
 			return Color("#7C6EF8")
+		"radiation_field":
+			return COL_RADIATION
+		"debris_field":
+			return Color("#D4A359")
+		"thermal_fissure":
+			return COL_THERMAL
 		_:
 			return COL_MUTED
 
@@ -362,6 +488,12 @@ static func phase_bonus_cn(bonus_id: String) -> String:
 			return "塌缩(下击无视盾)"
 		"discharge":
 			return "放电(下击引爆电荷)"
+		"pressurize":
+			return "增压(位移+1/已位移+30%)"
+		"fission":
+			return "裂变(下击引爆污染)"
+		"proliferate":
+			return "增殖(下击回血+腐蚀)"
 		_:
 			return "无"
 
@@ -393,6 +525,20 @@ static func status_cn(status_key: String, info: Dictionary = {}) -> String:
 			return "眩晕%s" % t_suf
 		"charge":
 			return "电荷×%d%s" % [maxi(1, val), t_suf]
+		"pollution":
+			return "污染×%d（每回合 %d）" % [maxi(1, turns), val] if val > 0 else "污染×%d" % maxi(1, turns)
+		"rad_barrier":
+			var rbp: int = val if val > 0 else 30
+			return "辐射屏障-%d%%%s" % [rbp, t_suf]
+		"push_retaliate":
+			var prv: int = val if val > 0 else 300
+			return "撞击反推 %d%s" % [prv, t_suf]
+		"heat_stack":
+			var hsv: int = val if val > 0 else 1
+			return "蓄热×%d" % hsv
+		"pressure_boost":
+			var pbp: int = val if val > 0 else 30
+			return "压缩增压+%d%%%s" % [pbp, t_suf]
 		"collapse":
 			return ("坍缩×%d" % maxi(1, val)) + t_suf
 		"dodge":
@@ -419,6 +565,16 @@ static func status_icon_id(status_key: String) -> String:
 			return "stat_emp"
 		"charge":
 			return "stat_emp"
+		"pollution":
+			return "elem_radiation"
+		"rad_barrier":
+			return "stat_shield"
+		"push_retaliate":
+			return "stat_shield"
+		"heat_stack":
+			return "stat_burn"
+		"pressure_boost":
+			return "stat_resist"
 		"dodge":
 			return "stat_dodge"
 		"overload", "overdrive":
@@ -450,9 +606,19 @@ static func weather_badge_color(wid: String) -> Color:
 	if wid.begins_with("hyper_") or wid == "solar_storm" or wid == "tempest" or wid == "event_horizon" or wid == "absolute_zero" or wid == "prism_aurora":
 		return COL_GOLD
 	match wid:
-		"heatwave", "rich_oxygen":
+		"high_pressure":
+			return COL_PRESSURE
+		"eternal_day":
+			return COL_THERMAL
+		"eternal_night":
+			return Color("#60A5FA")
+		"flare":
+			return COL_RADIATION
+		"heatwave", "rich_oxygen", "hot_edge":
 			return COL_THERMAL
 		"gale":
+			return COL_KINETIC
+		"debris_storm":
 			return COL_KINETIC
 		"heavy_gravity":
 			return COL_GRAVITY
@@ -476,7 +642,26 @@ static func weather_short_tag(wdef: Dictionary) -> String:
 		return "散热/EP-1"
 	if wid == "aurora" or wid == "prism_aurora":
 		return "0费切态"
+	if wid == "eternal_night" or wid == "hyper_night":
+		return "0费/抽+1"
+	if wid == "debris_storm":
+		return "动×1.5/落碎屑"
+	if wid == "hyper_debris":
+		return "动×2.5/溅射"
+	if wid == "hot_edge":
+		return "热×1.5/热伤"
+	if wid == "hyper_hot_edge":
+		return "热×2.5/火+1"
 	var parts: Array[String] = []
+	var p: int = int(roundf(float(mults.get("pressure", 100))))
+	var r: int = int(roundf(float(mults.get("radiation", 100))))
+	var b: int = int(roundf(float(mults.get("biochemical", 100))))
+	if p >= 150:
+		parts.append("压×%.1f" % (float(p) / 100.0))
+	if r >= 150:
+		parts.append("辐×%.1f" % (float(r) / 100.0))
+	if b >= 150:
+		parts.append("生×%.1f" % (float(b) / 100.0))
 	if t >= 150:
 		parts.append("热×%.1f" % (float(t) / 100.0))
 	if k >= 150:

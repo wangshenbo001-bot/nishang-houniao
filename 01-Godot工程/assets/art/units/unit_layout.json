@@ -1,10 +1,31 @@
 {
+  "boss_a1" : {
+    "aspect" : 1.321,
+    "file" : "boss_a1.png",
+    "foot_row_norm" : 0.988,
+    "height" : 831,
+    "width" : 1098
+  },
   "boss_arbiter" : {
     "aspect" : 0.72999999999999998,
     "file" : "boss_arbiter.png",
     "foot_row_norm" : 0.99309999999999998,
     "height" : 1445,
     "width" : 1055
+  },
+  "boss_b1" : {
+    "aspect" : 1.313,
+    "file" : "boss_b1.png",
+    "foot_row_norm" : 0.9893,
+    "height" : 838,
+    "width" : 1100
+  },
+  "boss_c1" : {
+    "aspect" : 1.335,
+    "file" : "boss_c1.png",
+    "foot_row_norm" : 0.9853,
+    "height" : 681,
+    "width" : 909
   },
   "boss_phase_hunter" : {
     "aspect" : 0.97699999999999998,
@@ -26,6 +47,13 @@
     "foot_row_norm" : 0.98719999999999997,
     "height" : 784,
     "width" : 1448
+  },
+  "boss_t1" : {
+    "aspect" : 1.06,
+    "file" : "boss_t1.png",
+    "foot_row_norm" : 0.9882,
+    "height" : 848,
+    "width" : 899
   },
   "hound_unit" : {
     "aspect" : 1.8220000000000001,
@@ -54,6 +82,20 @@
     "foot_row_norm" : 0.99199999999999999,
     "height" : 1252,
     "width" : 711
+  },
+  "proxima_day_guard" : {
+    "aspect" : 0.95,
+    "file" : "proxima_day_guard.png",
+    "foot_row_norm" : 0.989,
+    "height" : 912,
+    "width" : 866
+  },
+  "proxima_stalker" : {
+    "aspect" : 1.351,
+    "file" : "proxima_stalker.png",
+    "foot_row_norm" : 0.9859,
+    "height" : 707,
+    "width" : 955
   },
   "raider_unit" : {
     "aspect" : 0.77700000000000002,
@@ -104,11 +146,60 @@
     "height" : 837,
     "width" : 1212
   },
+  "tauceti_reclaimer" : {
+    "aspect" : 1.04,
+    "file" : "tauceti_reclaimer.png",
+    "foot_row_norm" : 0.9885,
+    "height" : 869,
+    "width" : 904
+  },
+  "tauceti_sweeper" : {
+    "aspect" : 1.125,
+    "file" : "tauceti_sweeper.png",
+    "foot_row_norm" : 0.9848,
+    "height" : 657,
+    "width" : 739
+  },
+  "teegarden_patrol" : {
+    "aspect" : 1.167,
+    "file" : "teegarden_patrol.png",
+    "foot_row_norm" : 0.9878,
+    "height" : 821,
+    "width" : 958
+  },
+  "teegarden_recycler" : {
+    "aspect" : 0.884,
+    "file" : "teegarden_recycler.png",
+    "foot_row_norm" : 0.9898,
+    "height" : 978,
+    "width" : 865
+  },
   "unit_player_417" : {
     "aspect" : 0.60199999999999998,
     "file" : "unit_player_417.png",
     "foot_row_norm" : 0.99309999999999998,
     "height" : 1448,
     "width" : 872
+  },
+  "venus_furnace_unit" : {
+    "aspect" : 1.095,
+    "file" : "venus_furnace_unit.png",
+    "foot_row_norm" : 0.9884,
+    "height" : 865,
+    "width" : 947
+  },
+  "venus_pressure_valve" : {
+    "aspect" : 1.166,
+    "file" : "venus_pressure_valve.png",
+    "foot_row_norm" : 0.9883,
+    "height" : 854,
+    "width" : 996
+  },
+  "venus_recycler" : {
+    "aspect" : 0.817,
+    "file" : "venus_recycler.png",
+    "foot_row_norm" : 0.9901,
+    "height" : 1011,
+    "width" : 826
   }
 }

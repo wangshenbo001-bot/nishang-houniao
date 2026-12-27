@@ -168,12 +168,12 @@ func _build_ui() -> void:
 
 	var desc_vb: VBoxContainer = VBoxContainer.new()
 	desc_vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	desc_vb.add_theme_constant_override("separation", 1)
+	desc_vb.add_theme_constant_override("separation", 0)
 	desc_vb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	desc_vb.offset_left = 4.0
 	desc_vb.offset_right = -4.0
 	desc_vb.offset_top = 1.0
-	desc_vb.offset_bottom = -1.0
+	desc_vb.offset_bottom = -3.0
 	_desc_holder.add_child(desc_vb)
 
 	_stat_lbl = _make_label("", 9, UiTheme.COL_GOLD)
@@ -186,13 +186,14 @@ func _build_ui() -> void:
 	_desc_lbl = _make_label("", 9, Color("#F5EFE0"))
 	_desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_desc_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_desc_lbl.clip_text = false
-	_desc_lbl.add_theme_constant_override("line_spacing", -1)
+	_desc_lbl.clip_text = true
+	_desc_lbl.max_lines_visible = 3
+	_desc_lbl.add_theme_constant_override("line_spacing", -2)
 	_desc_lbl.add_theme_color_override("font_outline_color", Color("#04060A"))
 	_desc_lbl.add_theme_constant_override("outline_size", 2)
 	desc_vb.add_child(_desc_lbl)
 
-	_branch_lbl = _make_label("", 9, UiTheme.COL_GOLD)
+	_branch_lbl = _make_label("", 8, UiTheme.COL_GOLD)
 	_branch_lbl.clip_text = true
 	_branch_lbl.add_theme_color_override("font_outline_color", Color("#04060A"))
 	_branch_lbl.add_theme_constant_override("outline_size", 2)
@@ -205,7 +206,7 @@ func _build_ui() -> void:
 	_mut_lbl.add_theme_constant_override("outline_size", 2)
 	desc_vb.add_child(_mut_lbl)
 
-	_status_lbl = _make_label("", 9, UiTheme.COL_MUTED)
+	_status_lbl = _make_label("", 8, UiTheme.COL_MUTED)
 	_status_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_status_lbl.clip_text = true
 	_status_lbl.add_theme_color_override("font_outline_color", Color("#04060A"))
@@ -324,7 +325,7 @@ func render_card(
 	if _scope == "form":
 		var by_e: Dictionary = cdef.get("by_element", {}) as Dictionary
 		var cur_br: Dictionary = by_e.get(st.current_element, {}) as Dictionary
-		_branch_lbl.text = "▶ %s: %s" % [UiTheme.element_cn(st.current_element), str(cur_br.get("note", ""))]
+		_branch_lbl.text = "▶%s:%s" % [UiTheme.element_cn(st.current_element), str(cur_br.get("note", ""))]
 		_branch_lbl.add_theme_color_override("font_color", UiTheme.element_color(st.current_element).lerp(Color.WHITE, 0.15))
 		_branch_lbl.visible = true
 	else:
@@ -373,6 +374,11 @@ func render_card(
 		_select_border.visible = true
 	else:
 		_select_border.visible = false
+
+	# Tighten description font when stacked with form branch + status footer so EP不足 never clips
+	var crowded_footer: bool = (_branch_lbl.visible and _status_lbl.visible) or (_branch_lbl.visible and _mut_lbl.visible)
+	_desc_lbl.add_theme_font_size_override("font_size", 8 if crowded_footer else 9)
+	_desc_lbl.max_lines_visible = 2 if crowded_footer else 3
 
 	modulate = Color(0.68, 0.68, 0.72, 1.0) if (not is_playable and ui_mode != "discard" and not is_selected_target) else Color.WHITE
 	if card_tex == null:

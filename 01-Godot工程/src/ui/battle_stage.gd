@@ -38,6 +38,14 @@ const BG_GRID: Dictionary = {
 	"bg_prologue_p6_launch": { "tl": Vector2(0.10, 0.52), "tr": Vector2(0.90, 0.52), "bl": Vector2(0.03, 0.67), "br": Vector2(0.97, 0.67), "v": [0.0, 0.30, 0.63, 1.0] },
 	# 第一章《赤沙》S1 乌托邦平原战斗底图（开阔沙地）
 	"bg_mars_utopia": { "tl": Vector2(0.10, 0.52), "tr": Vector2(0.90, 0.52), "bl": Vector2(0.03, 0.70), "br": Vector2(0.97, 0.70), "v": [0.0, 0.30, 0.63, 1.0] },
+	# 第二章《熔压》金星浮空锚站 A-1 战斗底图（铆接钢甲板平面校准，避开上方拱窗）
+	"bg_venus_anchor_2d": { "tl": Vector2(0.10, 0.43), "tr": Vector2(0.90, 0.43), "bl": Vector2(0.03, 0.675), "br": Vector2(0.97, 0.675), "v": [0.0, 0.30, 0.63, 1.0] },
+	# 第三章《永昼》比邻星 b 旧基地 B-1 战斗底图（铆接钢甲板平面校准，避开上方拱窗）
+	"bg_proxima_base_2d": { "tl": Vector2(0.10, 0.43), "tr": Vector2(0.90, 0.43), "bl": Vector2(0.03, 0.675), "br": Vector2(0.97, 0.675), "v": [0.0, 0.30, 0.63, 1.0] },
+	# 第四章《碎环》Tau Ceti e 旧轨道弹射站战斗底图（平直铆接钢甲板平面校准，避开上方断裂桁架与碎屑盘）
+	"bg_tauceti_ring_2d": { "tl": Vector2(0.10, 0.43), "tr": Vector2(0.90, 0.43), "bl": Vector2(0.03, 0.675), "br": Vector2(0.97, 0.675), "v": [0.0, 0.30, 0.63, 1.0] },
+	# 第五章《灼缘》蒂加登星 b 旧热力站 T-1 战斗底图（地台边缘在 y=0.50，网格起点贴合 y=0.515..0.695）
+	"bg_teegarden_station_2d": { "tl": Vector2(0.10, 0.515), "tr": Vector2(0.90, 0.515), "bl": Vector2(0.03, 0.695), "br": Vector2(0.97, 0.695), "v": [0.0, 0.30, 0.63, 1.0] },
 }
 const BG_GRID_DEFAULT: Dictionary = { "tl": Vector2(0.10, 0.42), "tr": Vector2(0.90, 0.42), "bl": Vector2(0.03, 0.665), "br": Vector2(0.97, 0.665), "v": [0.0, 0.30, 0.63, 1.0] }
 
@@ -55,6 +63,19 @@ const UNIT_HEIGHT_SCALE: Dictionary = {
 	"boss_sweeper": 1.04,
 	"boss_arbiter": 1.10,
 	"boss_smelter": 1.12,
+	"venus_pressure_valve": 0.90,
+	"venus_furnace_unit": 0.96,
+	"venus_recycler": 0.88,
+	"boss_a1": 1.29,
+	"proxima_day_guard": 0.92,
+	"proxima_stalker": 0.88,
+	"boss_b1": 1.28,
+	"tauceti_sweeper": 0.88,
+	"tauceti_reclaimer": 0.94,
+	"boss_c1": 1.28,
+	"teegarden_patrol": 0.90,
+	"teegarden_recycler": 0.95,
+	"boss_t1": 1.28,
 }
 
 var _state: BattleState = null
@@ -401,13 +422,13 @@ func get_tooltip_at_tile(tile_idx: int) -> Dictionary:
 
 func _weather_shader_idx(wid: String) -> int:
 	match wid:
-		"heatwave", "solar_storm":
+		"heatwave", "solar_storm", "high_pressure", "hyper_pressure", "eternal_day", "hyper_day", "flare", "hyper_flare":
 			return 1
 		"rich_oxygen":
 			return 2
 		"gale", "tempest":
 			return 3
-		"heavy_gravity", "event_horizon":
+		"heavy_gravity", "event_horizon", "eternal_night", "hyper_night":
 			return 4
 		"cold_snap", "absolute_zero":
 			return 5
@@ -433,6 +454,12 @@ func _zone_lighting(zone: int, wid: String) -> Dictionary:
 		ray = Color(1.0, 0.90, 0.62)
 
 	match wid:
+		"high_pressure", "hyper_pressure":
+			# 金星高压：琥珀黄铜蒸汽光
+			rim = Color(1.0, 0.78, 0.36)
+			bounce = Color(0.95, 0.62, 0.20)
+			ray = Color(1.10, 0.82, 0.38)
+			wind = 0.45
 		"heatwave", "solar_storm":
 			rim = Color(1.0, 0.50, 0.18)
 			bounce = Color(1.25, 0.42, 0.12)
@@ -496,6 +523,10 @@ func sync_from_state(
 			1:
 				w_tint = Color(1.0, 0.68, 0.48)
 				w_mix = 0.30
+				if wid == "high_pressure" or wid == "hyper_pressure":
+					# 琥珀-黄铜高压蒸汽氛围
+					w_tint = Color(1.0, 0.80, 0.42)
+					w_mix = 0.34
 			2:
 				w_tint = Color(0.68, 0.92, 1.0)
 				w_mix = 0.22
@@ -533,8 +564,7 @@ func sync_from_state(
 	for e: Dictionary in state.get_alive_enemies():
 		if bool(e.get("planned_pursuit", false)):
 			continue
-		var edef: Dictionary = state.gd.get_enemy(str(e.get("enemy_id", "")))
-		var acts: Array = edef.get("actions", []) as Array
+		var acts: Array = state.get_enemy_actions(e)
 		if acts.is_empty():
 			continue
 		var act: Dictionary = acts[int(e.get("action_index", 0)) % acts.size()] as Dictionary
@@ -1039,6 +1069,16 @@ func _dispatch_single_event(ev: Dictionary, vfx: VfxLayer, juice: ArenaJuice, sf
 		vfx.spawn_ring(spos, 84.0, Color("#68B5E8"), 0.30)
 		vfx.spawn_number(spos + Vector2(0, -18), "+盾 %d" % int(ev.get("amount", 0)), Color("#7DD3FC"), 0.96)
 		sfx.play("shield", -8.0)
+	elif t == "heal":
+		var hpos: Vector2 = get_tile_center_global(int(ev.get("tile", 1)))
+		vfx.spawn_ring(hpos, 78.0, UiTheme.COL_BIOCHEMICAL, 0.30)
+		vfx.spawn_number(hpos + Vector2(0, -30), "+血 %d" % int(ev.get("amount", 0)), Color("#6EE7B7"), 0.96)
+		sfx.play("shield", -10.0)
+	elif t == "shield_crush":
+		var cpos2: Vector2 = get_tile_center_global(int(ev.get("tile", 1)))
+		vfx.spawn_ring(cpos2, 92.0, UiTheme.COL_PRESSURE, 0.34)
+		vfx.spawn_number(cpos2 + Vector2(0, -18), "护盾被压碎 -%d" % int(ev.get("amount", 0)), UiTheme.COL_PRESSURE, 0.96)
+		sfx.play("shield", -6.0)
 	elif t == "collision":
 		var cpos: Vector2 = get_tile_center_global(int(ev.get("tile", 0)))
 		vfx.spawn_ring(cpos, 114.0, UiTheme.COL_KINETIC, 0.34)
@@ -1064,8 +1104,8 @@ func _dispatch_single_event(ev: Dictionary, vfx: VfxLayer, juice: ArenaJuice, sf
 	elif t == "reaction":
 		var rpos: Vector2 = get_tile_center_global(int(ev.get("tile", 0)))
 		var rid: String = str(ev.get("id", ""))
-		var rtxt: String = "爆燃!" if rid == "deflagration" else ("熔核囚笼!" if rid == "molten_cage" else ("超重弹珠!" if rid == "heavy_pinball" else ("引力聚拢!" if rid == "gravity_gather" else "火势助推!")))
-		var rcol: Color = UiTheme.COL_GRAVITY if (rid == "heavy_pinball" or rid == "gravity_gather") else UiTheme.COL_THERMAL
+		var rtxt: String = "爆燃!" if rid == "deflagration" else ("熔核囚笼!" if rid == "molten_cage" else ("超重弹珠!" if rid == "heavy_pinball" else ("引力聚拢!" if rid == "gravity_gather" else ("裂变播种!" if rid == "fission_seed" else "火势助推!"))))
+		var rcol: Color = UiTheme.COL_GRAVITY if (rid == "heavy_pinball" or rid == "gravity_gather") else (UiTheme.COL_RADIATION if rid == "fission_seed" else UiTheme.COL_THERMAL)
 		vfx.spawn_ring(rpos, 152.0, rcol, 0.44)
 		vfx.spawn_impact_flash(rpos, 102.0, rcol, 0.20)
 		vfx.spawn_burst(rpos, 34, rcol, 400.0)
@@ -1137,7 +1177,7 @@ func _dispatch_single_event(ev: Dictionary, vfx: VfxLayer, juice: ArenaJuice, sf
 		var tp_turns: int = int(ev.get("turns", 2))
 		apply_preview_tile_effect(tp_t, tp_id, tp_turns)
 		var tp_pos2: Vector2 = get_tile_floor_global(tp_t) - Vector2(0.0, 4.0)
-		var tc2: Color = UiTheme.COL_THERMAL if (tp_id == "fire" or tp_id == "lava") else (Color("#7C6EF8") if tp_id == "emp_field" else (UiTheme.COL_GRAVITY if tp_id.contains("well") else UiTheme.COL_KINETIC))
+		var tc2: Color = UiTheme.COL_THERMAL if (tp_id == "fire" or tp_id == "lava") else (UiTheme.COL_RADIATION if tp_id == "radiation_field" else (Color("#7C6EF8") if tp_id == "emp_field" else (UiTheme.COL_GRAVITY if tp_id.contains("well") else UiTheme.COL_KINETIC)))
 		vfx.spawn_ring(tp_pos2, 74.0, tc2, 0.28)
 		vfx.spawn_burst(tp_pos2, 12, tc2, 210.0, Vector2.UP)
 	elif t == "emp_debuff":
@@ -1194,7 +1234,7 @@ func _step_particles(arr: Array[Dictionary], delta: float, wid: String) -> void:
 			ny += sin(_anim_t * 2.5 + float(p["ph"])) * 0.04 * delta
 			if nx > 1.05:
 				nx -= 1.10
-		elif wid == "heatwave" or wid == "solar_storm" or wid == "rich_oxygen":
+		elif wid == "heatwave" or wid == "solar_storm" or wid == "rich_oxygen" or wid == "high_pressure" or wid == "hyper_pressure":
 			ny -= spd * 1.45 * delta
 			nx += sin(_anim_t * 2.2 + float(p["ph"])) * 0.03 * delta
 			if ny < -0.04:
@@ -1248,6 +1288,12 @@ func _draw_weather_particles(canvas: Control, arr: Array[Dictionary], is_front: 
 		var ph: float = float(p["ph"])
 		var k: int = int(p["kind"])
 		match wid:
+			"high_pressure", "hyper_pressure":
+				# 升腾的黄铜色蒸汽团
+				var steam_a: float = a_scale * (0.30 + 0.20 * sin(_anim_t * 1.8 + ph))
+				canvas.draw_circle(Vector2(px, py), sz * 1.6, Color(1.35, 1.05, 0.55, steam_a * 0.55))
+				if k == 0:
+					canvas.draw_arc(Vector2(px, py), sz * 2.1, PI * 1.1, PI * 1.9, 8, Color(1.55, 1.18, 0.62, steam_a), 1.2, true)
 			"heatwave", "solar_storm":
 				var c_em: Color = Color(1.75, 0.56, 0.14, a_scale) if k != 0 else Color(1.95, 1.05, 0.26, a_scale * 0.9)
 				var tail: Vector2 = Vector2(sin(_anim_t * 3.0 + ph) * 6.0, sz * 3.4)
@@ -1364,15 +1410,19 @@ func _draw_stage_overlay() -> void:
 			_stage_overlay.draw_line(q[2], q[2].lerp(q[3], tick), lcol, 3.0)
 			_stage_overlay.draw_line(q[2], q[2].lerp(q[1], tick * 2.0), lcol, 3.0)
 		else:
-			# Idle: delicate seams only, faint side tint so both 3x3 halves read at a glance
+			# Idle: delicate seams only, faint side tint (or Proxima b Day/Night split zone tint!)
 			var side_tint: Color = Color(0.30, 0.55, 0.95, 0.05) if not enemy_side else Color(0.95, 0.35, 0.30, 0.05)
+			if _state != null and _state.day_night_zones:
+				var in_day: bool = _state.is_tile_in_day_zone(i)
+				side_tint = Color(0.96, 0.28, 0.18, 0.14) if in_day else Color(0.18, 0.44, 0.94, 0.14)
 			_stage_overlay.draw_colored_polygon(q, side_tint)
 			if is_hover:
 				_stage_overlay.draw_colored_polygon(q, Color(1.0, 0.86, 0.50, 0.10))
 			_stage_overlay.draw_polyline(outline, Color(0.86, 0.70, 0.44, 0.26 if not is_hover else 0.70), 1.0 if not is_hover else 1.8, true)
 
-	# Brass centre seam between the two 3x3 halves
-	_stage_overlay.draw_line(grid_point(0.5, 0.0), grid_point(0.5, 1.0), Color(0.95, 0.76, 0.42, 0.42), 2.0, true)
+	# Brass centre seam between the two 3x3 halves (glowing terminator split when day_night_zones active)
+	var seam_col: Color = Color(0.98, 0.78, 0.36, 0.78) if (_state != null and _state.day_night_zones) else Color(0.95, 0.76, 0.42, 0.42)
+	_stage_overlay.draw_line(grid_point(0.5, 0.0), grid_point(0.5, 1.0), seam_col, 2.8 if (_state != null and _state.day_night_zones) else 2.0, true)
 
 	# Row labels: 后排 / 中排 / 前排 at the left edge of each row
 	if font != null:
@@ -1399,6 +1449,42 @@ func _draw_front_terrain_fx() -> void:
 			if str(te.get("kind", "")) == "":
 				continue
 			_draw_ground_fx_on(_front_fx_overlay, i, te, font)
+
+	# Arena-wide mechanic banners (CH03 Day/Night split & CH04 Debris collision bonus):
+	# Drawn on front overlay in the clear upper air corridor below _headline_pill (y=60..84)
+	# and above back-row unit silhouettes so sprites never clip or occlude them.
+	if font != null and _state != null:
+		var cx: float = size.x * 0.5
+		var corr_w: float = size.x - 388.0 - 382.0
+		if _state.day_night_zones:
+			var left_day: bool = (_state.day_side == "left")
+			var left_lbl: String = "◀ ☀ 永昼区 · 辐/热+30%" if left_day else "◀ ★ 永夜区 · 回合末+200血"
+			var right_lbl: String = "★ 永夜区 · 回合末+200血 ▶" if left_day else "☀ 永昼区 · 辐/热+30% ▶"
+			var pill_w: float = 176.0
+			var pill_h: float = 22.0
+			var gap: float = 12.0
+			var banner_y: float = 90.0 if corr_w >= (pill_w * 2.0 + gap + 8.0) else 164.0
+			var lp_r: Rect2 = Rect2(cx - pill_w - gap * 0.5, banner_y, pill_w, pill_h)
+			var rp_r: Rect2 = Rect2(cx + gap * 0.5, banner_y, pill_w, pill_h)
+			var day_col: Color = Color("#FF9A76")
+			var night_col: Color = Color("#93C5FD")
+			var l_col: Color = day_col if left_day else night_col
+			var r_col: Color = night_col if left_day else day_col
+			var l_sb: StyleBoxFlat = UiTheme.make_box(Color(0.04, 0.05, 0.09, 0.88), Color(l_col.r, l_col.g, l_col.b, 0.82), 1, 5, 0, 0)
+			var r_sb: StyleBoxFlat = UiTheme.make_box(Color(0.04, 0.05, 0.09, 0.88), Color(r_col.r, r_col.g, r_col.b, 0.82), 1, 5, 0, 0)
+			_front_fx_overlay.draw_style_box(l_sb, lp_r)
+			_front_fx_overlay.draw_style_box(r_sb, rp_r)
+			_front_fx_overlay.draw_string(font, lp_r.position + Vector2(0.0, 15.0), left_lbl, HORIZONTAL_ALIGNMENT_CENTER, pill_w, 10, l_col)
+			_front_fx_overlay.draw_string(font, rp_r.position + Vector2(0.0, 15.0), right_lbl, HORIZONTAL_ALIGNMENT_CENTER, pill_w, 10, r_col)
+		elif _state.collision_bonus_pct > 100:
+			var cb_lbl: String = "◆ 碎环碰撞伤害 ×%d%%" % _state.collision_bonus_pct
+			var cb_w: float = 188.0
+			var cb_h: float = 22.0
+			var cb_y: float = 90.0 if corr_w >= (cb_w + 12.0) else 164.0
+			var cb_r: Rect2 = Rect2(cx - cb_w * 0.5, cb_y, cb_w, cb_h)
+			var cb_sb: StyleBoxFlat = UiTheme.make_box(Color(0.04, 0.06, 0.10, 0.88), Color(0.84, 0.65, 0.35, 0.84), 1, 5, 0, 0)
+			_front_fx_overlay.draw_style_box(cb_sb, cb_r)
+			_front_fx_overlay.draw_string(font, cb_r.position + Vector2(0.0, 15.0), cb_lbl, HORIZONTAL_ALIGNMENT_CENTER, cb_w, 10, Color("#F3D58D"))
 
 	# Active enemy spotlight telegraph & action bubble during sequential enemy turn playback
 	if _active_enemy_uid != -1:
@@ -1656,6 +1742,45 @@ func _draw_ground_fx_on(canvas: Control, tile_idx: int, te: Dictionary, font: Fo
 				zig.append(zp)
 			canvas.draw_polyline(zig, Color(0.50, 1.38, 1.95, 0.90 * ep_pulse), 2.2, true)
 			canvas.draw_polyline(zig, Color(1.65, 1.15, 2.0, 0.80 * ep_pulse), 1.0, true)
+	if kind == "radiation_field":
+		var rf_pulse: float = 0.68 + 0.32 * sin(_anim_t * 6.4 + float(tile_idx))
+		var rf_out: PackedVector2Array = PackedVector2Array([q[0], q[1], q[2], q[3], q[0]])
+		if _fx_glow_tex != null:
+			canvas.draw_texture_rect(_fx_glow_tex, glow_rect, false, Color(0.65, 1.15, 0.28, 0.30 * rf_pulse))
+		canvas.draw_colored_polygon(q, Color(0.46, 0.72, 0.16, 0.20 * rf_pulse))
+		canvas.draw_polyline(rf_out, Color(0.72, 0.92, 0.30, 0.92 * rf_pulse), 2.4, true)
+	if kind == "debris_field":
+		var df_pulse: float = 0.72 + 0.28 * sin(_anim_t * 5.6 + float(tile_idx))
+		var df_out: PackedVector2Array = PackedVector2Array([q[0], q[1], q[2], q[3], q[0]])
+		if _fx_glow_tex != null:
+			canvas.draw_texture_rect(_fx_glow_tex, glow_rect, false, Color(0.86, 0.66, 0.34, 0.26 * df_pulse))
+		canvas.draw_colored_polygon(q, Color(0.42, 0.34, 0.22, 0.24 * df_pulse))
+		canvas.draw_polyline(df_out, Color(0.88, 0.68, 0.38, 0.92 * df_pulse), 2.3, true)
+		# Jagged floating rock/metal shards
+		var shard1: PackedVector2Array = PackedVector2Array([
+			c + Vector2(-tw * 0.22, -th * 0.10), c + Vector2(-tw * 0.06, -th * 0.24),
+			c + Vector2(tw * 0.04, -th * 0.06), c + Vector2(-tw * 0.12, th * 0.06),
+		])
+		var shard2: PackedVector2Array = PackedVector2Array([
+			c + Vector2(tw * 0.06, th * 0.02), c + Vector2(tw * 0.22, -th * 0.14),
+			c + Vector2(tw * 0.26, th * 0.10), c + Vector2(tw * 0.10, th * 0.18),
+		])
+		canvas.draw_colored_polygon(shard1, Color(0.72, 0.64, 0.54, 0.85))
+		canvas.draw_colored_polygon(shard2, Color(0.56, 0.66, 0.76, 0.82))
+	if kind == "thermal_fissure":
+		var tf_pulse: float = 0.72 + 0.28 * sin(_anim_t * 6.2 + float(tile_idx))
+		var tf_out: PackedVector2Array = PackedVector2Array([q[0], q[1], q[2], q[3], q[0]])
+		if _fx_glow_tex != null:
+			canvas.draw_texture_rect(_fx_glow_tex, glow_rect, false, Color(1.0, 0.38, 0.14, 0.34 * tf_pulse))
+		canvas.draw_colored_polygon(q, Color(0.45, 0.12, 0.05, 0.28 * tf_pulse))
+		canvas.draw_polyline(tf_out, Color(1.0, 0.44, 0.22, 0.94 * tf_pulse), 2.4, true)
+		var crack: PackedVector2Array = PackedVector2Array([
+			c + Vector2(-tw * 0.28, -th * 0.12),
+			c + Vector2(-tw * 0.08, th * 0.06),
+			c + Vector2(tw * 0.06, -th * 0.08),
+			c + Vector2(tw * 0.26, th * 0.14),
+		])
+		canvas.draw_polyline(crack, Color(1.0, 0.76, 0.34, 0.96 * tf_pulse), 2.6, true)
 
 	# Compact rounded terrain badge fixed to BOTTOM-LEFT corner (never overlaps top-right 危 XXX or center unit feet!)
 	if font != null:
