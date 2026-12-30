@@ -6,6 +6,7 @@ var rng: BattleRng = null
 var encounter_id: String = ""
 var backdrop_override: String = ""
 var starter_core_id: String = ""
+var hero_display_name: String = "417"
 var modules: Array[String] = []
 
 var turn: int = 0
@@ -37,6 +38,26 @@ var collision_bonus_pct: int = 100
 # 被敌人临时瘫痪的指定元素（例如播种机 A-7 的电磁脉冲只锁电磁）
 var element_locked_ids: Array[String] = []
 var element_locked_turns: int = 0
+# v2.0 战前挂载元素槽（至多 3 种；为空时兼容旧测试自由切换）
+var equipped_elements: Array[String] = []
+# v3.0 自动元素共鸣切换、开局换牌（Mulligan）、机械臂普攻与战术反击陷阱
+var auto_element_shift: bool = true
+var mulligan_used: bool = false
+var cards_played_this_turn: int = 0
+var chapter_tier: int = 0
+var weakness_stacks: int = 0
+var prosthetic_strike_used_this_turn: bool = false
+var prosthetic_strike_uses_this_turn: int = 0
+var prosthetic_mods: Dictionary = {}
+var equipped_prosthetic_cores: Array[String] = []
+var core_ch01_wall_draws_this_turn: int = 0
+var core_ch05_auto_shift_triggered_this_turn: bool = false
+var core_ch05_next_attack_flat_bonus: int = 0
+var core_ch07_charged_for_next_turn: bool = false
+var core_ch07_active_this_turn: bool = false
+var core_ch08_prism_triggered_this_turn: bool = false
+var core_ch09_anchor_triggered_this_turn: bool = false
+var tactical_traps: Array[Dictionary] = []
 # 第一章元素树：已学技能（由 PrologueStateManager.skills 经 battle_opts 传入）
 var skills: Array[String] = []
 
@@ -69,11 +90,33 @@ var next_element_dmg_charges: int = 0
 var next_element_dmg_elem: String = ""
 # 气压相变「增压」：本回合气压牌击退/拉近 +N 格、对已位移目标 +X% 伤害
 var pressurize_active: bool = false
+# CH06 电磁超导蓄力（超导线圈）：本回合下张电磁牌增伤与额外连锁；回合开始清空
+var em_surge_dmg_pct: int = 0
+var em_surge_extra_chain: int = 0
+var em_surge_chain_dmg: int = 250
+# Boss 放电削减下回合 EP（保底 1 EP）
+var pending_ep_drain: int = 0
+# CH07 高重压境：battle_opts 指定的位移惩罚（与星象 displacement_penalty 取大）
+var displacement_penalty_opt: int = 0
+# CH09 K2-18b 全海洋浮台规则：非生化牌推拉/位移 -1 格（自身保底 1 格 +500 过载），生化牌豁免
+var no_ground: bool = false
+# CH13 地球《逆潮》：解开接收层三节点谜题后抑制 receiver_veil 天幕汲取（护盾/EP 吸取）
+var receiver_disabled: bool = false
+# CH08 极夜风带与极光冲刺：本回合自身位移次数（供风带连击增段）与下次 0 费切态标志；回合开始清空
+var self_moves_this_turn: int = 0
+var enemies_displaced_this_turn: int = 0
+var tiles_displaced_this_turn: int = 0
+var free_shift_this_turn: bool = false
+var em_overclock_stacks: int = 0
 
-# Capacitor
+# Capacitor & Overcap Entropy
 var capacitor_turns: int = 0
 var capacitor_stored_ep: int = 0
 var capacitor_bonus_pct: int = 100
+var stored_ep: int = 0
+var ep_reserve_cap: int = 0
+var turn_reserve_bonus: int = 0
+var overcap_max_ep: int = 18
 
 # Overload / Overdrive
 var overload: int = 0
@@ -131,6 +174,13 @@ var stats_cards_played: int = 0
 var stats_shifts: int = 0
 var stats_pursuits: int = 0
 var stats_enemy_actions: int = 0
+var stats_overcap_plays: int = 0
+var stats_thermal_shocks: int = 0
+var stats_corrode_melts: int = 0
+var stats_prosthetic_strikes: int = 0
+var stats_prosthetic_core_triggers: int = 0
+var stats_auto_shifts: int = 0
+var stats_trap_triggers: int = 0
 var logs: Array[String] = []
 var visual_events: Array[Dictionary] = []
 
@@ -176,6 +226,10 @@ func is_critical() -> bool:
 
 func has_module(mod_id: String) -> bool:
 	return modules.has(mod_id)
+
+
+func has_prosthetic_core(core_id: String) -> bool:
+	return equipped_prosthetic_cores.has(core_id)
 
 
 func get_alive_enemies() -> Array[Dictionary]:
@@ -340,6 +394,9 @@ func compute_state_hash() -> String:
 		"player_tile": player_tile,
 		"ep": ep,
 		"ep_max": ep_max,
+		"stored_ep": stored_ep,
+		"equipped_elements": equipped_elements,
+		"em_overclock": em_overclock_stacks,
 		"element": current_element,
 		"prev_element": previous_element,
 		"phase_bonus": active_phase_bonus,
@@ -355,6 +412,10 @@ func compute_state_hash() -> String:
 		"enemies": enemies_canon,
 		"obstacles": obs_canon,
 		"summons": summons,
+		"prosthetic_uses": prosthetic_strike_uses_this_turn,
+		"prosthetic_mods": prosthetic_mods,
+		"equipped_prosthetic_cores": equipped_prosthetic_cores,
+		"tactical_traps": tactical_traps,
 		"draw": _canon_zone(draw_pile),
 		"hand": _canon_zone(hand),
 		"limbo": _canon_zone(limbo),

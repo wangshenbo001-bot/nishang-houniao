@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "k218b_split",
+  "title": "K2-18b · 深蓝",
+  "subtitle": "深蓝裂隙",
+  "bgm": "res://assets/audio/bgm/main_bgm.ogg",
+  "source": "依据 CH09_CH11_BATCH3_BLUEPRINT.md §2.3（6 格《深蓝裂隙》动态漫分镜，含 8 条原生配音，Stage 3A 已合入全部真实面板图，0 回退）。",
+  "scenes": [
+    {
+      "bg": "res://assets/prologue/comic/k218b_split/panel_01.png",
+      "lines": [
+        {
+          "text": "新历四百零二年，春。无尽深蓝全海洋翻卷着白色巨旋，漂浮前哨像一枚悬在暗红矮星薄雾下的戒指，四周没有一寸陆地。",
+          "voice": "res://assets/prologue/voice/comic/k218b_01.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/k218b_split/panel_02.png",
+      "lines": [
+        {
+          "text": "水下耐压观景窗外幽蓝海流涌动，走廊两侧的玻璃培养槽一字排开，原始厌氧菌群泛出微弱的青绿荧光。",
+          "voice": "res://assets/prologue/voice/comic/k218b_02.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/k218b_split/panel_03.png",
+      "lines": [
+        {
+          "text": "全息影像倒回二十年前。应急红灯下，旧探索队在这条走廊分成两列——一派背向舱门，要跟凡恩折返地球按名单筛人。",
+          "voice": "res://assets/prologue/voice/comic/k218b_03.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        },
+        {
+          "text": "另一派紧握扳手留在深蓝前哨，宁愿死守海面，也不肯把任何人的名字从船单上划掉。",
+          "voice": "res://assets/prologue/voice/comic/k218b_04.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/k218b_split/panel_04.png",
+      "lines": [
+        {
+          "text": "他们不是坏人。他们只是想救所有人。连那些想把他们当祭品的人，他们也想救。",
+          "voice": "res://assets/prologue/voice/comic/k218b_05.mp3",
+          "hold": 0.4,
+          "speaker": "312（旧录音）"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/k218b_split/panel_05.png",
+      "lines": [
+        {
+          "text": "投影消散，水面上只剩半浮的锈蚀锚链，与一盏二十年未熄的琥珀警示灯。",
+          "voice": "res://assets/prologue/voice/comic/k218b_06.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/k218b_split/panel_06.png",
+      "lines": [
+        {
+          "text": "你父亲想救所有人。",
+          "voice": "res://assets/prologue/voice/comic/k218b_07.mp3",
+          "hold": 0.3,
+          "speaker": "418"
+        },
+        {
+          "text": "那凡恩呢？",
+          "voice": "res://assets/prologue/voice/comic/k218b_08.mp3",
+          "hold": 1.0,
+          "speaker": "417"
+        }
+      ]
+    }
+  ]
+}

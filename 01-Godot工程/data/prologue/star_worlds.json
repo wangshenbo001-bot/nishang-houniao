@@ -7,11 +7,14 @@
       "name": "地球",
       "sub": "夜城 · 第九层",
       "unlocked_by": "",
+      "return_unlocked_by": "ch12_kepler452_complete",
+      "return_sub": "逆潮 · 回航夜城",
+      "return_desc": "古表真相已全部揭开。新历 404 年春，携带相位沉井（EP 8）与四百年账本调头回航地球，直面寂光穹顶与接收层。",
       "current": true,
       "pos3": [
-        -0.22,
-        -0.12,
-        0.97
+        -0.291,
+        -0.128,
+        0.948
       ],
       "color": "#4aa7b8",
       "desc": "新历 398 年，冬。夜城之外，地表被黑暗笼罩。她不是避难所，是一座用灯假装太阳的城。",
@@ -25,9 +28,9 @@
       "unlocked_by": "chapter1_done",
       "current": false,
       "pos3": [
-        0.68,
-        0.3,
-        0.67
+        0.603,
+        0.251,
+        0.757
       ],
       "color": "#c06a3b",
       "desc": "红色荒原，大气稀薄，昼夜温差极大。七个人、一艘 K-7，以及一个还没有答案的问题：这里能不能住？",
@@ -57,9 +60,9 @@
       "unlocked_by": "m5_complete",
       "current": false,
       "pos3": [
-        -0.68,
-        0.42,
-        0.6
+        -0.667,
+        0.582,
+        0.465
       ],
       "color": "#d9a14a",
       "desc": "地表 92 bar 高压、约 464°C；50 km 硫酸云层中段悬停着耐压浮空锚站 A-1，仍在周期性发信。",
@@ -84,9 +87,9 @@
       "unlocked_by": "ch2_venus_complete",
       "current": false,
       "pos3": [
-        0.14,
-        -0.7,
-        0.7
+        0.111,
+        -0.972,
+        0.206
       ],
       "color": "#a85a4a",
       "desc": "红矮星近轨行星，永昼与永夜分界线上的晨昏带。工牌 E-04 的医疗舱低功耗休眠信号仍在回应。",
@@ -111,9 +114,9 @@
       "unlocked_by": "ch3_proxima_complete",
       "current": false,
       "pos3": [
-        -0.72,
-        -0.4,
-        0.57
+        -0.685,
+        -0.687,
+        0.241
       ],
       "color": "#7aa6c2",
       "desc": "类太阳恒星天仓五的碎屑盘行星，星周岩尘撞击频繁。旧轨道弹射站仍在轨道残环中运转。",
@@ -138,9 +141,9 @@
       "unlocked_by": "ch4_tauceti_complete",
       "current": false,
       "pos3": [
-        0.8,
-        -0.28,
-        0.53
+        0.549,
+        -0.583,
+        0.599
       ],
       "color": "#d96b43",
       "desc": "暗红矮星近轨潮汐锁定行星，干裂玄武岩热边布满地热裂隙与旧遮阳镜阵。",
@@ -161,18 +164,221 @@
     {
       "id": "trappist_1e",
       "name": "TRAPPIST-1e",
-      "sub": "七星 · 第六站",
+      "sub": "磁暴 · 第六站",
       "unlocked_by": "ch5_teegarden_complete",
       "current": false,
       "pos3": [
-        0.08,
-        0.68,
-        0.73
+        0.353,
+        0.838,
+        0.415
       ],
       "color": "#6495c8",
-      "desc": "超冷红矮星七星共振链中的第四颗岩质行星，微弱大气下回荡着高频静电与磁暴脉冲。",
+      "desc": "超冷红矮星七星共振链中的第四颗岩质行星，0.82g 温和重力下是极稀薄残余大气与高频磁暴脉冲。",
       "sprite": "res://assets/prologue/star/trappist_1e.png",
-      "landing_sites": []
+      "landing_sites": [
+        {
+          "id": "trappist_plain",
+          "name": "黑岩原野 · 天线塔群",
+          "desc": "稀薄大气与蓝紫电弧交织的黑岩原野，斜插着旧 K 系列探索船残骸。"
+        },
+        {
+          "id": "trappist_relay",
+          "name": "磁层中继控制室",
+          "desc": "三组巨型超导线圈、312 第五段记录仪与磁暴中继 E-1 核心塔。"
+        }
+      ]
+    },
+    {
+      "id": "lhs_1140_b",
+      "name": "LHS 1140 b",
+      "sub": "高重 · 第七站",
+      "unlocked_by": "ch6_trappist_complete",
+      "current": false,
+      "pos3": [
+        -0.835,
+        -0.093,
+        -0.542
+      ],
+      "color": "#7c6ea8",
+      "desc": "距地球 49 光年的致密岩石超级地球，1.87g 高重力与厚重空气压弯了旧矿站钢梁。",
+      "sprite": "res://assets/prologue/star/lhs_1140_b.png",
+      "landing_sites": [
+        {
+          "id": "lhs_canyon",
+          "name": "高重峡谷 · 矿站外壁",
+          "desc": "被 1.87g 压弯的旧钢桁架与缓慢下坠的火山尘，矿站电梯塔细如牙签。"
+        },
+        {
+          "id": "lhs_mine",
+          "name": "旧矿站配重层",
+          "desc": "三组铸铁配重、L-1 晶振握手总线与沉锚 L-1 钻探锚定机。"
+        }
+      ]
+    },
+    {
+      "id": "toi_700_d",
+      "name": "TOI-700 d",
+      "sub": "长夜 · 紫晶极光星 · 第八站",
+      "unlocked_by": "ch7_lhs1140_complete",
+      "current": false,
+      "pos3": [
+        0.937,
+        0.039,
+        -0.346
+      ],
+      "color": "#d872c8",
+      "desc": "约 101 光年外潮汐锁定的粉紫紫晶极光星球，永夜冰海、粉紫荧光晶簇峡谷与极光风带横贯冰脊。",
+      "sprite": "res://assets/prologue/star/toi_700_d.png",
+      "landing_sites": [
+        {
+          "id": "toi700_night",
+          "name": "永夜冰海 · 风塔群",
+          "desc": "粉紫极光下的挤压冰脊、气象风标与旧风塔信标。"
+        },
+        {
+          "id": "toi700_tower",
+          "name": "风带发电站控制室",
+          "desc": "三组结霜涡轮叶片、冷存导航主柜与夜航守卫 N-1。"
+        }
+      ]
+    },
+    {
+      "id": "k2_18b",
+      "name": "K2-18b",
+      "sub": "深蓝 · 第九站",
+      "unlocked_by": "ch8_toi700_complete",
+      "current": false,
+      "pos3": [
+        0.376,
+        0.679,
+        -0.63
+      ],
+      "color": "#2f7fa6",
+      "desc": "约 124 光年外的富氢亚海王星，1.27 g 重力下是无尽深蓝全海洋与巨型风暴涡旋，检出甲烷、二氧化碳与微弱二甲基硫醚线索，却没有一寸陆地。",
+      "sprite": "res://assets/prologue/star/k2_18b.png",
+      "landing_sites": [
+        {
+          "id": "k218b_sea",
+          "name": "漂浮前哨外环",
+          "desc": "全海洋中随浪起伏的环状漂浮前哨甲板，K-7 唯一的系泊点。"
+        },
+        {
+          "id": "k218b_lab",
+          "name": "水下耐压培养舱",
+          "desc": "三培养槽菌群配比台、旧队分裂记录与深海主机 D-1 所在。"
+        }
+      ]
+    },
+    {
+      "id": "kepler_186f",
+      "name": "Kepler-186f",
+      "sub": "寒岸 · 第十站",
+      "unlocked_by": "ch9_k218b_complete",
+      "current": false,
+      "pos3": [
+        -0.081,
+        -0.461,
+        -0.884
+      ],
+      "color": "#4f6d96",
+      "desc": "约 580 光年外 M1V 红矮星宜居带外缘的地球尺寸冷行星，仅受地球约三分之一红光辐照，靠高浓度二氧化碳温室与地热裂谷维持冰崖、黑海与尚存余温的旧热力站。",
+      "sprite": "res://assets/prologue/star/kepler_186f.png",
+      "landing_sites": [
+        {
+          "id": "k186_coast",
+          "name": "寒岸冰原栈道",
+          "desc": "低辐照猩红日光下的黑海冰岸与旧地热外管栈道。"
+        },
+        {
+          "id": "k186_station",
+          "name": "旧热力站回路室",
+          "desc": "四阀地热主炉、冷备份铁柜与寒岸守炉者所在。"
+        }
+      ]
+    },
+    {
+      "id": "kepler_442b",
+      "name": "Kepler-442b",
+      "sub": "长庚 · 第十一站",
+      "unlocked_by": "ch10_kepler186_complete",
+      "current": false,
+      "pos3": [
+        0.554,
+        -0.587,
+        -0.591
+      ],
+      "color": "#c9854a",
+      "desc": "约 1196 光年外 K1V 长寿橙矮星下的高宜居岩石超级地球，温厚琥珀橙金暮光与周期固体潮笼罩着古老的环形引力观测台。",
+      "sprite": "res://assets/prologue/star/kepler_442b.png",
+      "landing_sites": [
+        {
+          "id": "k442_plateau",
+          "name": "长庚高原外垣",
+          "desc": "K1V 橙金暮光下的固体潮钢锚遗迹与观测台外廊。"
+        },
+        {
+          "id": "k442_observatory",
+          "name": "环形引力观测台",
+          "desc": "三环青铜引力透镜大厅、初航队档案与长庚台 K-11 所在。"
+        }
+      ]
+    },
+    {
+      "id": "kepler_452b",
+      "name": "Kepler-452b",
+      "sub": "古表 · 第十二站",
+      "unlocked_by": "ch11_kepler442_complete",
+      "current": false,
+      "pos3": [
+        -0.25,
+        0.342,
+        -0.906
+      ],
+      "color": "#c8a45c",
+      "desc": "约 1400 光年外古老类太阳恒星下的厚云岩石超级地球，初航队当年停下脚步并折返的节点，远方倒扣着巨型日晷般的相位井。",
+      "sprite": "res://assets/prologue/star/kepler_452b.png",
+      "landing_sites": [
+        {
+          "id": "k452_plain",
+          "name": "古表平原 · 初航营地",
+          "desc": "厚云古日下的 1.88g 高重平原，十二把空铁椅围成一圈。"
+        },
+        {
+          "id": "k452_well",
+          "name": "相位井外环 · 初航之锚",
+          "desc": "四通道谐波解析台、井心账本与初航之锚 P-12 所在。"
+        }
+      ]
+    },
+    {
+      "id": "guichao",
+      "name": "第 13 颗",
+      "sub": "逆熵静区 · 完整坐标",
+      "unlocked_by": "ch13_earth_complete",
+      "revealed_by": "ch14_guichao_named",
+      "revealed_name": "归巢",
+      "revealed_sub": "候鸟 · 第十三颗",
+      "current": false,
+      "pos3": [
+        -0.13,
+        0.99,
+        0.0
+      ],
+      "color": "#5ec7a8",
+      "desc": "从崩解的接收层冷库夺回的被抹除星表坐标：处于天然逆熵静区，井主网络无法接入与收割，拥有液态海洋、温和富氧大气与真实晴空。",
+      "sprite": "res://assets/prologue/star/guichao.png",
+      "landing_sites": [
+        {
+          "id": "home_coast",
+          "name": "归巢海岸 · 白色森林",
+          "desc": "没有天幕与相位井的蔚蓝海岸、银白古树林与无字几何石碑。"
+        },
+        {
+          "id": "home_tower",
+          "name": "守巢者塔 · 迁徙门广场",
+          "desc": "螺旋青铜星环古塔、三环迁徙信标与连向夜城的相位迁徙巨门。"
+        }
+      ]
     }
   ]
 }

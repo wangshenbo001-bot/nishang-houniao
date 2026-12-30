@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "trappist_arrival",
+  "title": "TRAPPIST-1e · 磁暴",
+  "subtitle": "序 · 稀薄与电弧",
+  "bgm": "res://assets/audio/bgm/main_bgm.ogg",
+  "source": "依据 CH06_CH08_BATCH2_BLUEPRINT.md §2.3（6 格真实动态漫分镜，Stage 3A 已合入全部真实资产，0 回退）。",
+  "scenes": [
+    {
+      "bg": "res://assets/prologue/comic/trappist_arrival/panel_01.png",
+      "lines": [
+        {
+          "text": "新历四百年，冬。超冷红矮星悬在低空，两三颗共振行星化作暗淡弧光，蓝紫极光横贯黑岩。",
+          "voice": "res://assets/prologue/voice/comic/trappist_01.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/trappist_arrival/panel_02.png",
+      "lines": [
+        {
+          "text": "这里的空气薄得像一层纸。声音传不出多远，星风掀起的磁暴电弧却沿着旧天线塔群一路乱窜。",
+          "voice": "res://assets/prologue/voice/comic/trappist_02.mp3",
+          "hold": 0.3,
+          "speaker": "418"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/trappist_arrival/panel_03.png",
+      "lines": [
+        {
+          "text": "黑岩原野尽头斜插着一艘旧探索船的残骸，失压红灯在静默里一下一下地闪，像没人应答的求救。",
+          "voice": "res://assets/prologue/voice/comic/trappist_03.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/trappist_arrival/panel_04.png",
+      "lines": [
+        {
+          "text": "地下磁层控制室里三组巨型超导线圈相位失锁，接地感应电流把地板烧得发黑，必须先校准稳态。",
+          "voice": "res://assets/prologue/voice/comic/trappist_04.mp3",
+          "hold": 0.3,
+          "speaker": "林砚"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/trappist_arrival/panel_05.png",
+      "lines": [
+        {
+          "text": "中继塔深处，磁暴中继 E-1 张开三层铜线圈避雷翼，蓝白雷瀑在高压铁栅间轰鸣苏醒。",
+          "voice": "res://assets/prologue/voice/comic/trappist_05.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/trappist_arrival/panel_06.png",
+      "lines": [
+        {
+          "text": "先稳住三组线圈，拿到第六段星图和共振电容。电在这儿留得住，可人留不住——下一站，LHS 1140 b。",
+          "voice": "res://assets/prologue/voice/comic/trappist_06.mp3",
+          "hold": 1.0,
+          "speaker": "418"
+        }
+      ]
+    }
+  ]
+}

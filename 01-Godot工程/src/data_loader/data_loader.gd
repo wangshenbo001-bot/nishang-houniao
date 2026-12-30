@@ -30,11 +30,22 @@ const VALID_CARD_SCOPES: Array[String] = [
 	"element",
 ]
 
+const OPTIONAL_V2_FILES: Array[String] = [
+	"planet_materials",
+	"merchant_catalog",
+]
+
 const SCALED_VALUE_OPS: Array[String] = [
 	"damage",
 	"shield",
 	"self_damage",
 	"add_overload",
+	"swap_pos",
+	"thermal_shock",
+	"mass_crush",
+	"singularity_collapse",
+	"mass_barrier",
+	"vacuum_strip",
 ]
 
 
@@ -52,6 +63,15 @@ static func load_bundle(base_dir: String = "res://data") -> Dictionary:
 			errors.append("Failed to parse JSON dictionary: %s" % path)
 			continue
 		bundle[key] = parsed as Dictionary
+	for opt_key: String in OPTIONAL_V2_FILES:
+		var opt_path: String = base_dir.path_join(opt_key + ".json")
+		if FileAccess.file_exists(opt_path):
+			var opt_text: String = FileAccess.get_file_as_string(opt_path)
+			var opt_parsed: Variant = JSON.parse_string(opt_text)
+			if typeof(opt_parsed) != TYPE_DICTIONARY:
+				errors.append("Failed to parse JSON dictionary: %s" % opt_path)
+			else:
+				bundle[opt_key] = opt_parsed as Dictionary
 	return {
 		"ok": errors.is_empty(),
 		"bundle": bundle,
@@ -146,9 +166,17 @@ static func validate_bundle(bundle: Dictionary) -> Array[String]:
 		var oc_id: String = str(w.get("overclock_id", ""))
 		if oc_id != "" and not overclock_ids.has(oc_id):
 			errors.append("weather %s references unknown overclock_id: %s" % [wid, oc_id])
-		for sk: String in ["end_turn_hazard_dmg", "end_turn_overload", "overload_per_play"]:
+		for sk: String in ["end_turn_hazard_dmg", "end_turn_overload", "overload_per_play", "periodic_hazard_dmg"]:
 			if w.has(sk) and not _is_scaled_50(w.get(sk)):
 				errors.append("weather %s field %s must be integer multiple of 50" % [wid, sk])
+		if w.has("periodic_hazard_period") and (not _is_whole_int(w.get("periodic_hazard_period")) or _to_int(w.get("periodic_hazard_period")) < 1):
+			errors.append("weather %s periodic_hazard_period must be integer >= 1" % wid)
+		if w.has("receiver_drain_period") and (not _is_whole_int(w.get("receiver_drain_period")) or _to_int(w.get("receiver_drain_period")) < 1):
+			errors.append("weather %s receiver_drain_period must be integer >= 1" % wid)
+		if w.has("receiver_drain_shield_pct") and (not _is_whole_int(w.get("receiver_drain_shield_pct")) or _to_int(w.get("receiver_drain_shield_pct")) < 0 or _to_int(w.get("receiver_drain_shield_pct")) > 100):
+			errors.append("weather %s receiver_drain_shield_pct must be integer 0..100" % wid)
+		if w.has("receiver_drain_ep") and (not _is_whole_int(w.get("receiver_drain_ep")) or _to_int(w.get("receiver_drain_ep")) < 0):
+			errors.append("weather %s receiver_drain_ep must be integer >= 0" % wid)
 		if w.has("end_turn_shield_crush_pct") and (not _is_whole_int(w.get("end_turn_shield_crush_pct")) or _to_int(w.get("end_turn_shield_crush_pct")) < 0 or _to_int(w.get("end_turn_shield_crush_pct")) > 100):
 			errors.append("weather %s end_turn_shield_crush_pct must be integer 0..100" % wid)
 		_validate_optional_tags(w, "weather %s" % wid, errors)
@@ -406,6 +434,11 @@ static func validate_bundle(bundle: Dictionary) -> Array[String]:
 		for we_var: Variant in (e.get("weak_extra", []) as Array):
 			if not elem_ids.has(str(we_var)):
 				errors.append("enemy %s weak_extra unknown element: %s" % [eid, str(we_var)])
+		if e.has("weak_rotate_period") and (not _is_whole_int(e.get("weak_rotate_period")) or _to_int(e.get("weak_rotate_period")) < 1):
+			errors.append("enemy %s weak_rotate_period must be integer >= 1" % eid)
+		for wro_var: Variant in (e.get("weak_rotate_order", []) as Array):
+			if not elem_ids.has(str(wro_var)):
+				errors.append("enemy %s weak_rotate_order unknown element: %s" % [eid, str(wro_var)])
 		var p2: Dictionary = e.get("phase2", {}) as Dictionary
 		if not p2.is_empty():
 			if not _is_whole_int(p2.get("hp_pct", 60)) or _to_int(p2.get("hp_pct", 60)) < 1 or _to_int(p2.get("hp_pct", 60)) > 99:
@@ -419,6 +452,9 @@ static func validate_bundle(bundle: Dictionary) -> Array[String]:
 					errors.append("enemy %s phase2 action unknown range_pattern: %s" % [eid, p2rp])
 				if p2act.has("damage") and not _is_scaled_50(p2act.get("damage")):
 					errors.append("enemy %s phase2 action damage must be integer multiple of 50" % eid)
+				for p2k: String in ["channel_transfer_shield", "channel_transfer_heal", "channel_transfer_post_shield"]:
+					if p2act.has(p2k) and not _is_scaled_50(p2act.get(p2k)):
+						errors.append("enemy %s phase2 action %s must be integer multiple of 50" % [eid, p2k])
 		var actions: Array = _get_array(e, "actions")
 		if actions.is_empty():
 			errors.append("enemy %s actions must be non-empty" % eid)
@@ -511,6 +547,51 @@ static func validate_bundle(bundle: Dictionary) -> Array[String]:
 	if not teegarden_enc_list.is_empty():
 		_collect_unique_ids(teegarden_enc_list, "teegarden_encounters", enc_ids, errors)
 		_validate_encounter_entries(teegarden_enc_list, zone_pools, enemy_map, obstacle_ids, grid_width, grid_size, errors)
+
+	var trappist_enc_list: Array = _get_array(encounters_doc, "trappist_encounters")
+	if not trappist_enc_list.is_empty():
+		_collect_unique_ids(trappist_enc_list, "trappist_encounters", enc_ids, errors)
+		_validate_encounter_entries(trappist_enc_list, zone_pools, enemy_map, obstacle_ids, grid_width, grid_size, errors)
+
+	var lhs1140_enc_list: Array = _get_array(encounters_doc, "lhs1140_encounters")
+	if not lhs1140_enc_list.is_empty():
+		_collect_unique_ids(lhs1140_enc_list, "lhs1140_encounters", enc_ids, errors)
+		_validate_encounter_entries(lhs1140_enc_list, zone_pools, enemy_map, obstacle_ids, grid_width, grid_size, errors)
+
+	var toi700_enc_list: Array = _get_array(encounters_doc, "toi700_encounters")
+	if not toi700_enc_list.is_empty():
+		_collect_unique_ids(toi700_enc_list, "toi700_encounters", enc_ids, errors)
+		_validate_encounter_entries(toi700_enc_list, zone_pools, enemy_map, obstacle_ids, grid_width, grid_size, errors)
+
+	var k218b_enc_list: Array = _get_array(encounters_doc, "k218b_encounters")
+	if not k218b_enc_list.is_empty():
+		_collect_unique_ids(k218b_enc_list, "k218b_encounters", enc_ids, errors)
+		_validate_encounter_entries(k218b_enc_list, zone_pools, enemy_map, obstacle_ids, grid_width, grid_size, errors)
+
+	var kepler186_enc_list: Array = _get_array(encounters_doc, "kepler186_encounters")
+	if not kepler186_enc_list.is_empty():
+		_collect_unique_ids(kepler186_enc_list, "kepler186_encounters", enc_ids, errors)
+		_validate_encounter_entries(kepler186_enc_list, zone_pools, enemy_map, obstacle_ids, grid_width, grid_size, errors)
+
+	var kepler442_enc_list: Array = _get_array(encounters_doc, "kepler442_encounters")
+	if not kepler442_enc_list.is_empty():
+		_collect_unique_ids(kepler442_enc_list, "kepler442_encounters", enc_ids, errors)
+		_validate_encounter_entries(kepler442_enc_list, zone_pools, enemy_map, obstacle_ids, grid_width, grid_size, errors)
+
+	var kepler452_enc_list: Array = _get_array(encounters_doc, "kepler452_encounters")
+	if not kepler452_enc_list.is_empty():
+		_collect_unique_ids(kepler452_enc_list, "kepler452_encounters", enc_ids, errors)
+		_validate_encounter_entries(kepler452_enc_list, zone_pools, enemy_map, obstacle_ids, grid_width, grid_size, errors)
+
+	var earth_final_enc_list: Array = _get_array(encounters_doc, "earth_final_encounters")
+	if not earth_final_enc_list.is_empty():
+		_collect_unique_ids(earth_final_enc_list, "earth_final_encounters", enc_ids, errors)
+		_validate_encounter_entries(earth_final_enc_list, zone_pools, enemy_map, obstacle_ids, grid_width, grid_size, errors)
+
+	var homecoming_enc_list: Array = _get_array(encounters_doc, "homecoming_encounters")
+	if not homecoming_enc_list.is_empty():
+		_collect_unique_ids(homecoming_enc_list, "homecoming_encounters", enc_ids, errors)
+		_validate_encounter_entries(homecoming_enc_list, zone_pools, enemy_map, obstacle_ids, grid_width, grid_size, errors)
 
 	return errors
 
@@ -684,6 +765,33 @@ static func build_game_data(bundle: Dictionary) -> GameData:
 	for tgenc_raw: Variant in _get_array(encounters_doc, "teegarden_encounters"):
 		var tgenc: Dictionary = (tgenc_raw as Dictionary).duplicate(true)
 		gd.teegarden_encounters[str(tgenc["id"])] = tgenc
+	for tpenc_raw: Variant in _get_array(encounters_doc, "trappist_encounters"):
+		var tpenc: Dictionary = (tpenc_raw as Dictionary).duplicate(true)
+		gd.trappist_encounters[str(tpenc["id"])] = tpenc
+	for lhenc_raw: Variant in _get_array(encounters_doc, "lhs1140_encounters"):
+		var lhenc: Dictionary = (lhenc_raw as Dictionary).duplicate(true)
+		gd.lhs1140_encounters[str(lhenc["id"])] = lhenc
+	for t7enc_raw: Variant in _get_array(encounters_doc, "toi700_encounters"):
+		var t7enc: Dictionary = (t7enc_raw as Dictionary).duplicate(true)
+		gd.toi700_encounters[str(t7enc["id"])] = t7enc
+	for k9enc_raw: Variant in _get_array(encounters_doc, "k218b_encounters"):
+		var k9enc: Dictionary = (k9enc_raw as Dictionary).duplicate(true)
+		gd.k218b_encounters[str(k9enc["id"])] = k9enc
+	for k10enc_raw: Variant in _get_array(encounters_doc, "kepler186_encounters"):
+		var k10enc: Dictionary = (k10enc_raw as Dictionary).duplicate(true)
+		gd.kepler186_encounters[str(k10enc["id"])] = k10enc
+	for k11enc_raw: Variant in _get_array(encounters_doc, "kepler442_encounters"):
+		var k11enc: Dictionary = (k11enc_raw as Dictionary).duplicate(true)
+		gd.kepler442_encounters[str(k11enc["id"])] = k11enc
+	for k12enc_raw: Variant in _get_array(encounters_doc, "kepler452_encounters"):
+		var k12enc: Dictionary = (k12enc_raw as Dictionary).duplicate(true)
+		gd.kepler452_encounters[str(k12enc["id"])] = k12enc
+	for e13enc_raw: Variant in _get_array(encounters_doc, "earth_final_encounters"):
+		var e13enc: Dictionary = (e13enc_raw as Dictionary).duplicate(true)
+		gd.earth_final_encounters[str(e13enc["id"])] = e13enc
+	for h14enc_raw: Variant in _get_array(encounters_doc, "homecoming_encounters"):
+		var h14enc: Dictionary = (h14enc_raw as Dictionary).duplicate(true)
+		gd.homecoming_encounters[str(h14enc["id"])] = h14enc
 
 	if bundle.has("events") and typeof(bundle["events"]) == TYPE_DICTIONARY:
 		var ev_doc: Dictionary = bundle["events"] as Dictionary
@@ -697,6 +805,37 @@ static func build_game_data(bundle: Dictionary) -> GameData:
 		var asc_doc: Dictionary = bundle["ascensions"] as Dictionary
 		for a_raw: Variant in _get_array(asc_doc, "levels"):
 			gd.ascensions.append((a_raw as Dictionary).duplicate(true))
+
+	if bundle.has("planet_materials") and typeof(bundle["planet_materials"]) == TYPE_DICTIONARY:
+		var pm_doc: Dictionary = bundle["planet_materials"] as Dictionary
+		gd.sector_alert_rules = _get_dict(pm_doc, "sector_alert_rules").duplicate(true)
+		for m_raw: Variant in _get_array(pm_doc, "materials"):
+			var m: Dictionary = (m_raw as Dictionary).duplicate(true)
+			var mid: String = str(m.get("id", ""))
+			var pid: String = str(m.get("planet_id", ""))
+			if mid != "":
+				gd.planet_materials[mid] = m
+				gd.planet_material_order.append(mid)
+			if pid != "":
+				gd.planet_materials_by_planet[pid] = m
+		for inc_raw: Variant in _get_array(pm_doc, "chapter_mainline_income"):
+			if typeof(inc_raw) == TYPE_DICTIONARY:
+				gd.chapter_mainline_income.append((inc_raw as Dictionary).duplicate(true))
+
+	if bundle.has("merchant_catalog") and typeof(bundle["merchant_catalog"]) == TYPE_DICTIONARY:
+		var mc_doc: Dictionary = bundle["merchant_catalog"] as Dictionary
+		for ci_raw: Variant in _get_array(mc_doc, "catalog_items"):
+			var ci: Dictionary = (ci_raw as Dictionary).duplicate(true)
+			var ciid: String = str(ci.get("id", ""))
+			if ciid != "":
+				gd.merchant_catalog[ciid] = ci
+				gd.merchant_catalog_order.append(ciid)
+		for cm_raw: Variant in _get_array(mc_doc, "crew_commissions"):
+			var cm: Dictionary = (cm_raw as Dictionary).duplicate(true)
+			var cmid: String = str(cm.get("id", ""))
+			if cmid != "":
+				gd.crew_commissions[cmid] = cm
+				gd.crew_commission_order.append(cmid)
 
 	return gd
 
@@ -730,10 +869,17 @@ static func _validate_ops_list(ops: Array, label: String, ctx: Dictionary, error
 			var sv: Variant = op_dict.get("value")
 			if not _is_whole_int(sv) or (_to_int(sv) != -1 and not _is_scaled_50(sv)):
 				errors.append("%s[%d] strip_shield.value must be -1 or integer multiple of 50" % [label, i])
-		if op_name == "place_tile":
+		if op_name == "vacuum_strip":
+			var vsv: Variant = op_dict.get("strip_shield", 0)
+			if not _is_whole_int(vsv) or (_to_int(vsv) != -1 and not _is_scaled_50(vsv)):
+				errors.append("%s[%d] vacuum_strip.strip_shield must be -1 or integer multiple of 50" % [label, i])
+		if op_name == "gather_enemies" or op_name == "scatter_enemies":
+			if not _is_whole_int(op_dict.get("steps", 1)) or _to_int(op_dict.get("steps", 1)) < 1:
+				errors.append("%s[%d] %s.steps must be integer >= 1" % [label, i, op_name])
+		if op_name == "place_tile" or op_name == "long_gate":
 			var tid: String = str(op_dict.get("tile_id", ""))
 			if not tile_ids.has(tid):
-				errors.append("%s[%d] place_tile unknown tile_id: %s" % [label, i, tid])
+				errors.append("%s[%d] %s unknown tile_id: %s" % [label, i, op_name, tid])
 		if op_name == "spawn_obstacle":
 			var oid: String = str(op_dict.get("obstacle_id", ""))
 			if not obstacle_ids.has(oid):
@@ -773,7 +919,7 @@ static func _card_has_displacement(card: Dictionary) -> bool:
 	for op_raw: Variant in _get_array(card, "ops"):
 		if typeof(op_raw) == TYPE_DICTIONARY:
 			var op_name: String = str((op_raw as Dictionary).get("op", ""))
-			if op_name == "move_self" or op_name == "move_to_tile" or op_name == "push" or op_name == "pull" or op_name == "pull_to_center":
+			if op_name == "move_self" or op_name == "move_to_tile" or op_name == "push" or op_name == "pull" or op_name == "pull_to_center" or op_name == "long_gate":
 				return true
 	var by_elem: Dictionary = _get_dict(card, "by_element")
 	for e_key: Variant in by_elem.keys():

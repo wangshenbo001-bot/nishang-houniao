@@ -2,8 +2,8 @@ class_name ProximaMirrorPuzzleUI
 extends Control
 
 ## 第三章比邻星 b《永昼》· 晨昏镜三面反光镜定向控制台
-## 初始：L=0(遮蔽), M=0(遮蔽), R=1(折射)
-## 旧测绘日志提示：「永昼光束须经左镜直射、中镜折射入冷却塔、右镜直射屏蔽医疗舱（组合：直射 - 折射 - 直射 / 2-1-2）」
+## 4 档光学角度（0=遮蔽 0°, 1=偏转 30°, 2=折射 45°, 3=直射 90°）
+## 初始：L=0(遮蔽), M=3(直射), R=0(遮蔽)；唯一安全稳态解：L=3(直射), M=2(折射), R=1(偏转)
 ## 统一暖黄铜 focus/hover/normal 按钮风格，带实时光路折线与核心温度预览，可无限重试不卡死。
 
 signal puzzle_solved(result: Dictionary)
@@ -11,18 +11,18 @@ signal closed
 signal mirror_rotated_sfx
 signal overheat_sfx
 
-const START_MIRRORS: Dictionary = { "L": 0, "M": 0, "R": 1 }
-const TARGET_MIRRORS: Dictionary = { "L": 2, "M": 1, "R": 2 }
-const ANGLE_LABELS: Array[String] = ["遮蔽 (0°)", "折射 (45°)", "直射 (90°)"]
+const START_MIRRORS: Dictionary = { "L": 0, "M": 3, "R": 0 }
+const TARGET_MIRRORS: Dictionary = { "L": 3, "M": 2, "R": 1 }
+const ANGLE_LABELS: Array[String] = ["遮蔽 0°", "偏转 30°", "折射 45°", "直射 90°"]
 const MIRROR_ORDER: Array[String] = ["L", "M", "R"]
 const MIRROR_TITLES: Dictionary = {
 	"L": "左镜 · 永昼采光镜",
 	"M": "中镜 · 冷却塔导流镜",
-	"R": "右镜 · 隔离舱遮蔽镜",
+	"R": "右镜 · 隔离舱偏转镜",
 }
 
 var _state: PrologueStateManager = null
-var _mirrors: Dictionary = { "L": 0, "M": 0, "R": 1 }
+var _mirrors: Dictionary = { "L": 0, "M": 3, "R": 0 }
 var _error_count: int = 0
 var _heat_flash: float = 0.0
 
@@ -102,9 +102,9 @@ func _build_ui() -> void:
 	vb.add_child(clue_box)
 
 	var clue_lbl: Label = Label.new()
-	clue_lbl.text = "旧测绘日志：「稳态序列 D-L-D —— 左镜直射(90°)引光、中镜折射(45°)入塔、右镜直射(90°)封影，按『锁定光路』。」"
+	clue_lbl.text = "光学链路原则：左镜须全通采光以驱动冷却塔，中镜须分光导流避免主光束直击隔离舱，右镜须将残余散射光偏出而不反照回炉。"
 	clue_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	clue_lbl.add_theme_font_size_override("font_size", 14)
+	clue_lbl.add_theme_font_size_override("font_size", 13)
 	clue_lbl.add_theme_color_override("font_color", Color("#F3D58D"))
 	clue_box.add_child(clue_lbl)
 
@@ -178,10 +178,10 @@ func _build_ui() -> void:
 		rhb.add_child(mtitle)
 
 		var btn_arr: Array[Button] = []
-		for av: int in range(3):
+		for av: int in range(ANGLE_LABELS.size()):
 			var b: Button = Button.new()
 			b.text = ANGLE_LABELS[av]
-			b.custom_minimum_size = Vector2(124.0, 36.0)
+			b.custom_minimum_size = Vector2(96.0, 36.0)
 			var mid_cap: String = mid
 			var av_cap: int = av
 			b.pressed.connect(func() -> void: set_mirror(mid_cap, av_cap))
@@ -254,7 +254,7 @@ func open_puzzle(p_state: PrologueStateManager) -> void:
 func set_mirror(mirror_id: String, angle_idx: int) -> void:
 	if not MIRROR_ORDER.has(mirror_id):
 		return
-	_mirrors[mirror_id] = clampi(angle_idx, 0, 2)
+	_mirrors[mirror_id] = clampi(angle_idx, 0, ANGLE_LABELS.size() - 1)
 	mirror_rotated_sfx.emit()
 	if _status_lbl != null and not is_aligned():
 		_status_lbl.text = "光路角度已调整。确认核心降温至安全区后点击「锁定光路」。"
@@ -269,8 +269,8 @@ func get_mirror_angle(mirror_id: String) -> int:
 func compute_core_temp() -> int:
 	return PrologueStateManager.compute_proxima_mirror_temp(
 		int(_mirrors.get("L", 0)),
-		int(_mirrors.get("M", 0)),
-		int(_mirrors.get("R", 1))
+		int(_mirrors.get("M", 3)),
+		int(_mirrors.get("R", 0))
 	)
 
 
@@ -304,10 +304,17 @@ func confirm_alignment() -> Dictionary:
 		_error_count += 1
 		_heat_flash = 0.45
 		overheat_sfx.emit()
-		if _error_count >= 2:
-			_status_lbl.text = "反应堆过热告警！提示：左镜=直射(90°) / 中镜=折射(45°) / 右镜=直射(90°)。"
-		else:
-			_status_lbl.text = "光路偏移引发过热！请对照测绘日志「左直射 - 中折射 - 右直射」重新校准。"
+		var l_v: int = int(_mirrors.get("L", 0))
+		var m_v: int = int(_mirrors.get("M", 3))
+		var r_v: int = int(_mirrors.get("R", 0))
+		var issues: Array[String] = []
+		if l_v != int(TARGET_MIRRORS["L"]):
+			issues.append("采光镜进光量不足，主光束未能满功率送达中镜")
+		if m_v != int(TARGET_MIRRORS["M"]):
+			issues.append("导流镜分光角偏离冷却塔入口，热负荷回积堆芯")
+		if r_v != int(TARGET_MIRRORS["R"]):
+			issues.append("右镜偏转角异常，地下医疗舱散射辐射或回返热流超标")
+		_status_lbl.text = "光学稳态校验失败：%s。" % "；".join(issues)
 		_status_lbl.add_theme_color_override("font_color", PrologueTheme.COL_RED)
 		_refresh_visuals()
 	return res
@@ -422,32 +429,37 @@ class _BeamPreviewCanvas extends Control:
 		# Cooling tower target (top center) & underground med bay (right)
 		draw_rect(Rect2(cool_tower - Vector2(28.0, 10.0), Vector2(56.0, 20.0)), Color("#1A4236") if _aligned else Color("#282C34"))
 		draw_rect(Rect2(cool_tower - Vector2(28.0, 10.0), Vector2(56.0, 20.0)), Color("#34D399") if _aligned else Color("#7A694A"), false, 1.5)
-		draw_rect(Rect2(med_bay - Vector2(24.0, 22.0), Vector2(48.0, 44.0)), Color("#143442") if _r == 2 else Color("#3D1E1E"))
-		draw_rect(Rect2(med_bay - Vector2(24.0, 22.0), Vector2(48.0, 44.0)), Color("#55C7B8") if _r == 2 else Color("#E06C75"), false, 1.5)
+		draw_rect(Rect2(med_bay - Vector2(24.0, 22.0), Vector2(48.0, 44.0)), Color("#143442") if _r == 1 else Color("#3D1E1E"))
+		draw_rect(Rect2(med_bay - Vector2(24.0, 22.0), Vector2(48.0, 44.0)), Color("#55C7B8") if _r == 1 else Color("#E06C75"), false, 1.5)
 
-		# Optical beam path
+		# Optical beam path (4-state: 0=block, 1=30deg, 2=45deg, 3=90deg)
 		var beam_col: Color = Color("#B7E34A") if _aligned else Color("#FF7A45")
 		draw_line(src, p_l, beam_col, 3.2, true)
-		if _l == 2:
+		if _l == 3:
 			draw_line(p_l, p_m, beam_col, 3.2, true)
-			if _m == 1:
+			if _m == 2:
 				draw_line(p_m, cool_tower + Vector2(0.0, 10.0), Color("#34D399") if _aligned else beam_col, 3.4, true)
-				draw_line(p_m, p_r, Color("#76C893") if _r == 2 else Color("#F59E0B"), 2.0, true)
-			elif _m == 2:
+				draw_line(p_m, p_r, Color("#76C893") if _r == 1 else Color("#F59E0B"), 2.0, true)
+				if _r == 1:
+					draw_line(p_r, p_r + Vector2(44.0, -48.0), Color("#55C7B8"), 2.2, true)
+				elif _r != 0:
+					draw_line(p_r, med_bay - Vector2(24.0, 0.0), Color("#E5484D"), 2.6, true)
+			elif _m == 3:
 				draw_line(p_m, p_r, Color("#FF5A40"), 3.2, true)
-				if _r != 2:
-					draw_line(p_r, med_bay - Vector2(24.0, 0.0), Color("#E5484D"), 3.2, true)
+				draw_line(p_r, med_bay - Vector2(24.0, 0.0), Color("#E5484D"), 3.2, true)
+			elif _m == 1:
+				draw_line(p_m, p_m + Vector2(56.0, -34.0), Color("#F59E0B"), 2.4, true)
 			else:
 				draw_line(p_m, p_m + Vector2(0.0, 42.0), Color("#E06C75"), 2.4, true)
-		elif _l == 1:
-			draw_line(p_l, p_l + Vector2(54.0, -40.0), Color("#F59E0B"), 2.4, true)
+		elif _l == 2 or _l == 1:
+			draw_line(p_l, p_l + Vector2(54.0, -40.0 if _l == 2 else 34.0), Color("#F59E0B"), 2.4, true)
 
 		# Draw 3 mirrors
 		var angles: Array[int] = [_l, _m, _r]
 		var pts: Array[Vector2] = [p_l, p_m, p_r]
 		for i: int in range(3):
 			var mp: Vector2 = pts[i]
-			var a_rad: float = 0.0 if angles[i] == 0 else (-PI * 0.25 if angles[i] == 1 else PI * 0.5)
+			var a_rad: float = 0.0 if angles[i] == 0 else (-PI / 6.0 if angles[i] == 1 else (-PI * 0.25 if angles[i] == 2 else PI * 0.5))
 			var dir: Vector2 = Vector2(cos(a_rad), sin(a_rad)) * 22.0
 			draw_circle(mp, 24.0, Color(0.06, 0.08, 0.11, 0.85))
 			draw_arc(mp, 24.0, 0.0, TAU, 28, Color("#B88934"), 1.6, true)

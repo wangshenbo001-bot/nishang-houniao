@@ -217,5 +217,11 @@ func _run() -> void:
 	assert_true(not main_node.tutorial_overlay.is_active(), "finishing the battle tutorial closes the overlay")
 
 	# 清理
+	if main_node.tutorial_overlay != null and main_node.tutorial_overlay._voice_player != null:
+		main_node.tutorial_overlay._voice_player.stop()
+		main_node.tutorial_overlay._voice_player.stream = null
+	if main_node.battle_bridge != null:
+		main_node.battle_bridge.close_battle()
 	main_node.queue_free()
+	await process_frame
 	await process_frame

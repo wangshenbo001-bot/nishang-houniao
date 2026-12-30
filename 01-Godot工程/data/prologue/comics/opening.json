@@ -42,13 +42,13 @@
       ]
     },
     {
-      "bg": "res://assets/prologue/comic/opening/07_lamp.png",
+      "bg": "res://assets/prologue/comic/opening/08_dark.png",
       "lines": [
         { "text": "有人还醒着。", "voice": "res://assets/prologue/voice/comic/opening_06.mp3", "hold": 0.35 }
       ]
     },
     {
-      "bg": "res://assets/prologue/comic/opening/08_dark.png",
+      "bg": "res://assets/prologue/comic/opening/07_lamp.png",
       "lines": [
         { "text": "他在修一根不该漏的管子。", "voice": "res://assets/prologue/voice/comic/opening_07.mp3", "hold": 1.00 }
       ]

@@ -137,11 +137,21 @@ func _layout_cards(animate: bool, prev_known: Dictionary[int, bool]) -> void:
 		return
 	var w: float = maxf(size.x, CARD_W + 20.0)
 	var h: float = maxf(size.y, CARD_H + 12.0)
-	var avail_w: float = maxf(10.0, w - CARD_W - 12.0)
+	# P1-4: Enforce hard left clearance so even 8-10 card hands (including tilted top-left corner)
+	# NEVER overlap ElementShiftConsole on the left while staying cleanly clear of EndTurn on the right.
+	var vp_w: float = get_viewport_rect().size.x if is_inside_tree() else 1280.0
+	if vp_w < 320.0:
+		vp_w = 1280.0
+	var min_global_left_x: float = 312.0 * (vp_w / 1920.0) if global_position.x > 100.0 else 0.0
+	var left_safe: float = maxf(16.0, min_global_left_x - global_position.x)
+	var right_safe: float = maxf(left_safe, w - CARD_W - 6.0)
+	var avail_w: float = maxf(0.0, right_safe - left_safe)
 	var ideal_step: float = CARD_W + 10.0
 	var step: float = minf(ideal_step, avail_w / float(n - 1)) if n > 1 else 0.0
 	var span_w: float = step * float(n - 1) + CARD_W
-	var start_x: float = (w - span_w) * 0.5
+	var center_shift: float = 34.0 * (vp_w / 1920.0)
+	var max_start_x: float = maxf(left_safe, right_safe - step * float(n - 1))
+	var start_x: float = clampf(left_safe + (right_safe + CARD_W - left_safe - span_w) * 0.5 + center_shift, left_safe, max_start_x)
 	var center_idx: float = float(n - 1) * 0.5
 
 	var active_idx: int = -1
@@ -158,21 +168,24 @@ func _layout_cards(animate: bool, prev_known: Dictionary[int, bool]) -> void:
 
 		var target_x: float = start_x + float(i) * step
 		if active_idx != -1 and not is_active:
-			target_x += -20.0 if i < active_idx else 20.0
-		target_x = clampf(target_x, 4.0, maxf(4.0, w - CARD_W - 4.0))
+			target_x += -26.0 if i < active_idx else 26.0
+		var min_x: float = left_safe
+		var max_x: float = right_safe
+		target_x = clampf(target_x, min_x, max_x)
 
 		# Baseline lifted by 12px so even rightmost angled card's bottom gold text stays cleanly inside 720p!
-		var arc_y: float = norm * norm * 7.0
+		var arc_y: float = norm * norm * (6.0 if n >= 7 else 8.0)
 		var target_y: float = (h - CARD_H - 14.0) + arc_y
-		var target_rot: float = clampf(norm * 4.2, -4.5, 4.5)
+		var max_rot: float = 3.6 if n >= 7 else 4.8
+		var target_rot: float = clampf(norm * (3.4 if n >= 7 else 4.5), -max_rot, max_rot)
 		var target_scale: Vector2 = Vector2.ONE
 		var target_z: int = i
 
 		if is_active:
-			target_y -= 24.0
+			target_y -= 30.0
 			target_rot = 0.0
-			target_scale = Vector2(1.07, 1.07)
-			target_z = 10
+			target_scale = Vector2(1.18, 1.18)
+			target_z = 12
 
 		_base_pos[cv.instance_id] = Vector2(target_x, target_y)
 		_base_rot[cv.instance_id] = target_rot

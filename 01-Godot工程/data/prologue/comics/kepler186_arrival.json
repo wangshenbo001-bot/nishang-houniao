@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "kepler186_arrival",
+  "title": "Kepler-186f · 寒岸",
+  "subtitle": "寒岸孤火",
+  "bgm": "res://assets/audio/bgm/main_bgm.ogg",
+  "source": "依据 CH09_CH11_BATCH3_BLUEPRINT.md §2.4（6 格《寒岸孤火》动态漫分镜，含 6 条原生配音，Stage 3A 已合入全部真实面板图，0 回退）。",
+  "scenes": [
+    {
+      "bg": "res://assets/prologue/comic/kepler186_arrival/panel_01.png",
+      "lines": [
+        {
+          "text": "新历四百零二年，冬。暗红矮星擦过冻海地平线，冷蓝冰崖与漆黑冰间海尽头，亮着一簇微弱而倔强的橙色灯火。",
+          "voice": "res://assets/prologue/voice/comic/kepler186_01.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/kepler186_arrival/panel_02.png",
+      "lines": [
+        {
+          "text": "这里有火。有人把火留下来了。",
+          "voice": "res://assets/prologue/voice/comic/kepler186_02.mp3",
+          "hold": 0.4,
+          "speaker": "418"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/kepler186_arrival/panel_03.png",
+      "lines": [
+        {
+          "text": "旧热力站深处，四组巨型铸铁蒸汽阀与半熄的地热主炉在霜雾里低鸣，管道外裹着厚冰与残存的橙色余烬。",
+          "voice": "res://assets/prologue/voice/comic/kepler186_03.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/kepler186_arrival/panel_04.png",
+      "lines": [
+        {
+          "text": "结霜的冷备份铁柜闪烁着残缺星表波纹，旧工人用焊枪在铁板上刻下的火焰纹样，替后来者留着最后一点余温。",
+          "voice": "res://assets/prologue/voice/comic/kepler186_04.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/kepler186_arrival/panel_05.png",
+      "lines": [
+        {
+          "text": "厚重炉门在炽白蒸汽里缓缓推开，胸口跳动熔火的寒岸守炉者踏碎薄冰，在蓝黑寒雾中向来客迈步苏醒。",
+          "voice": "res://assets/prologue/voice/comic/kepler186_05.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/kepler186_arrival/panel_06.png",
+      "lines": [
+        {
+          "text": "他们把门留着，就是给后面的人。星图已越过寒岸，指向橙紫暮光的第十一站——Kepler-442b。",
+          "voice": "res://assets/prologue/voice/comic/kepler186_06.mp3",
+          "hold": 1.0,
+          "speaker": "418"
+        }
+      ]
+    }
+  ]
+}

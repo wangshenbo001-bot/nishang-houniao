@@ -190,16 +190,16 @@ func test_reward_idempotency_and_puzzles() -> bool:
 	assert_eq(st.shards, 25, "shards not doubled")
 	assert_eq(st.deck_entries.size(), 12, "cards not duplicated")
 
-	# P4 wiring puzzle
-	var w_bad: Dictionary = st.solve_p4_wiring({ "lighting": "blue", "power": "yellow", "access": "red" })
-	assert_eq(bool(w_bad.get("ok", true)), false, "wrong wiring rejected")
+	# P4 wiring puzzle (cross-wired voltage rating solution: lighting=yellow, power=blue, access=red)
+	var w_bad: Dictionary = st.solve_p4_wiring({ "lighting": "red", "power": "yellow", "access": "blue" })
+	assert_eq(bool(w_bad.get("ok", true)), false, "straight-across naive wiring rejected")
 	assert_eq(st.is_flag_true("p4_lift_powered"), false, "lift stays unpowered")
 
-	var w_ok: Dictionary = st.solve_p4_wiring({ "lighting": "red", "power": "yellow", "access": "blue" })
-	assert_true(bool(w_ok.get("ok", false)), "correct wiring solved")
+	var w_ok: Dictionary = st.solve_p4_wiring({ "lighting": "yellow", "power": "blue", "access": "red" })
+	assert_true(bool(w_ok.get("ok", false)), "correct cross-wired voltage rating solved")
 	assert_true(st.is_flag_true("p4_lift_powered"), "lift powered flag set")
 	assert_eq(st.shards, 45, "wiring grants 20 shards once")
-	var w_again: Dictionary = st.solve_p4_wiring({ "lighting": "red", "power": "yellow", "access": "blue" })
+	var w_again: Dictionary = st.solve_p4_wiring({ "lighting": "yellow", "power": "blue", "access": "red" })
 	assert_true(bool(w_again.get("already_solved", false)), "repeat wiring marks already_solved")
 	assert_eq(st.shards, 45, "repeat wiring does not double shards")
 

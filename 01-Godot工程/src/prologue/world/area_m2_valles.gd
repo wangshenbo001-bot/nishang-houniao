@@ -13,8 +13,9 @@ func _configure_area_meta() -> void:
 	primary_light_radius = 560.0
 	particle_mode = "wind"
 
-	register_spawn("from_m1", Vector2(300.0, 820.0))
-	register_spawn("start", Vector2(300.0, 820.0))
+	register_spawn("from_m1", Vector2(315.0, 835.0))
+	register_spawn("start", Vector2(315.0, 835.0))
+	register_spawn("from_s3", Vector2(365.0, 910.0))
 
 
 func _build_area_collisions() -> void:
@@ -49,20 +50,20 @@ func _build_area_entities() -> void:
 	# M2-02 园丁（主控室屏幕）
 	var garden: PrologueMapActor = PrologueMapActor.new()
 	garden.setup_prop("M2-02", "mars_gardener_terminal.png", "main", 0.56, 0.86, "园丁")
-	add_actor("M2-02", Vector2(820.0, 580.0), garden)
-	add_interactable("M2-02", Vector2(820.0, 600.0), 110.0, "proximity", "与园丁交谈", { "hotspot_id": "M2-02", "type": "mars_gardener", "dialogue_id": "d_m2_gardener" }, garden)
+	add_actor("M2-02", Vector2(960.0, 755.0), garden)
+	add_interactable("M2-02", Vector2(960.0, 755.0), 110.0, "proximity", "与园丁交谈", { "hotspot_id": "M2-02", "type": "mars_gardener", "dialogue_id": "d_m2_gardener" }, garden)
 
 	# M2-03 日志
 	var log: PrologueMapActor = PrologueMapActor.new()
 	log.setup_prop("M2-03", "mars_gardener_terminal.png", "clue", 0.38, 0.86, "园丁的日志")
-	add_actor("M2-03", Vector2(1040.0, 610.0), log)
-	add_interactable("M2-03", Vector2(1040.0, 620.0), 95.0, "interact", "读取前哨日志", { "hotspot_id": "M2-03", "type": "mars_log", "dialogue_id": "d_m2_logs", "sets_flag": "m2_logs_read" }, log)
+	add_actor("M2-03", Vector2(1100.0, 755.0), log)
+	add_interactable("M2-03", Vector2(1100.0, 755.0), 95.0, "interact", "读取前哨日志", { "hotspot_id": "M2-03", "type": "mars_log", "dialogue_id": "d_m2_logs", "sets_flag": "m2_logs_read" }, log)
 
 	# M2-04 温室
 	var gh: PrologueMapActor = PrologueMapActor.new()
 	gh.setup_prop("M2-04", "mars_greenhouse.png", "main", 0.56, 0.84, "温室")
-	add_actor("M2-04", Vector2(1320.0, 580.0), gh)
-	add_interactable("M2-04", Vector2(1320.0, 600.0), 100.0, "interact", "查看荒废的温室", { "hotspot_id": "M2-04", "type": "mars_log", "dialogue_id": "d_m2_greenhouse", "sets_flag": "m2_greenhouse_seen" }, gh)
+	add_actor("M2-04", Vector2(1335.0, 785.0), gh)
+	add_interactable("M2-04", Vector2(1335.0, 785.0), 100.0, "interact", "查看荒废的温室", { "hotspot_id": "M2-04", "type": "mars_log", "dialogue_id": "d_m2_greenhouse", "sets_flag": "m2_greenhouse_seen" }, gh)
 
 	# M2-07 主控室终端（深空勘探简报）
 	var term: PrologueMapActor = PrologueMapActor.new()
@@ -98,10 +99,10 @@ func _build_area_entities() -> void:
 
 	# 采集点：氧化铁粉尘 ×2、线圈 ×1、旧电池 ×1
 	for g in [
-		["M2-13", "氧化铁粉尘", Vector2(300.0, 700.0), "iron_dust"],
-		["M2-14", "氧化铁粉尘", Vector2(1560.0, 720.0), "iron_dust"],
-		["M2-15", "线圈", Vector2(1300.0, 960.0), "coil"],
-		["M2-16", "旧电池", Vector2(520.0, 1000.0), "old_battery"],
+		["M2-13", "氧化铁粉尘", Vector2(355.0, 805.0), "iron_dust"],
+		["M2-14", "氧化铁粉尘", Vector2(1500.0, 820.0), "iron_dust"],
+		["M2-15", "线圈", Vector2(1300.0, 965.0), "coil"],
+		["M2-16", "旧电池", Vector2(545.0, 965.0), "old_battery"],
 	]:
 		var g_mark: PrologueMapActor = PrologueMapActor.new()
 		g_mark.setup_marker_only(str(g[0]), "clue", str(g[1]))

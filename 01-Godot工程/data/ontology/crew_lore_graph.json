@@ -8,7 +8,15 @@
     "ch03_proxima_b": "新历 399 年秋",
     "ch04_tau_ceti_e": "新历 400 年春",
     "ch05_teegarden_b": "新历 400 年夏",
-    "ch14_homecoming": "新历 404 年春"
+    "ch06_trappist_1e": "新历 400 年冬",
+    "ch07_lhs_1140_b": "新历 401 年春",
+    "ch08_toi_700_d": "新历 401 年冬",
+    "ch09_k2_18b": "新历 402 年春",
+    "ch10_kepler_186f": "新历 402 年冬",
+    "ch11_kepler_442b": "新历 403 年春",
+    "ch12_kepler_452b": "新历 403 年冬",
+    "ch13_earth_final": "新历 404 年春",
+    "ch14_homecoming": "新历 404 年夏"
   },
   "world_survival_invariants": {
     "venus": {
@@ -25,6 +33,80 @@
       "cryo_is_not_habitable": true,
       "linyan_shelter_rock_m": 18,
       "linyan_shielding_cm": 12
+    },
+    "trappist_1e": {
+      "gravity_g": 0.82,
+      "atm_pressure_bar_max": 0.15,
+      "open_surface_habitability_pct": 0,
+      "s4_score_pct": 18,
+      "sibling_planets_not_moons": true
+    },
+    "lhs_1140_b": {
+      "gravity_g": 1.87,
+      "escape_vel_kms": 20.1,
+      "atm_pressure_bar_range": [
+        3,
+        5
+      ],
+      "rock_density_g_cm3": 5.9,
+      "s4_score_pct": 6,
+      "v312_seg6_storage": "417_core_encrypted_shard_unlocked_by_l1_bus"
+    },
+    "toi_700_d": {
+      "gravity_g": 1.15,
+      "s4_score_pct": 20,
+      "photosynthesis_nightside": false,
+      "first_legal_13th_planet_reveal": true
+    },
+    "k2_18b": {
+      "gravity_g": 1.27,
+      "solid_land_pct": 0,
+      "hycean_h2_ch4_co2_atm": true,
+      "dms_hint_only": true,
+      "s4_score_pct": 12
+    },
+    "kepler_186f": {
+      "insolation_earth_ratio": 0.32,
+      "eq_temp_k": 188,
+      "high_co2_greenhouse": true,
+      "s4_score_pct": 22
+    },
+    "kepler_442b": {
+      "gravity_g": 1.28,
+      "host_spectral_type": "K1V",
+      "eq_temp_k": 233,
+      "esi": 0.84,
+      "s4_score_pct": 26,
+      "first_legal_well_reveal": true
+    },
+    "kepler_452b": {
+      "host_spectral_type": "G2V",
+      "distance_ly": 1402,
+      "radius_earth": 1.63,
+      "gravity_g": 1.88,
+      "insolation_earth_ratio": 1.1,
+      "eq_temp_k": 265,
+      "s4_score_pct": 33,
+      "first_legal_well_master_reveal": true,
+      "cannot_stay_well_contaminated": true
+    },
+    "earth_return": {
+      "dome_years": 404,
+      "dome_relay_nodes": 12,
+      "sun_never_extinguished": true,
+      "surface_ecosystem_recovery_centuries": true,
+      "shepherd_is_network_projection": true,
+      "first_legal_fann_king_confession": true,
+      "ch14_terms_strictly_locked": true
+    },
+    "guichao": {
+      "is_fictional_13th_planet": true,
+      "negentropy_quiet_zone": true,
+      "well_cannot_harvest": true,
+      "habitability_pct": 100,
+      "no_30_seat_cap_all_migrate": true,
+      "hero_417_survives_and_arrives": true,
+      "first_legal_guichao_and_keeper_reveal": true
     },
     "no_natural_satellites_rule": {
       "enforced": true,
@@ -95,7 +177,7 @@
         "老陈"
       ],
       "voice_key": "chen",
-      "voice_id": "voc_xwmjujhpvdat",
+      "voice_id": "voc_mvhtw9vnmsz8",
       "legacy_voice_ids": [],
       "join_chapter": 0,
       "status": "active_crew",
@@ -115,7 +197,7 @@
         "托马"
       ],
       "voice_key": "toma",
-      "voice_id": "voc_x7jzrjq348nv",
+      "voice_id": "voc_fknycf4tmgsc",
       "legacy_voice_ids": [],
       "join_chapter": 0,
       "status": "active_crew",
@@ -135,7 +217,7 @@
         "伊内斯"
       ],
       "voice_key": "ines",
-      "voice_id": "voc_r56mm3qf8mav",
+      "voice_id": "voc_gfnujayzu94r",
       "legacy_voice_ids": [],
       "join_chapter": 0,
       "status": "active_crew",
@@ -155,7 +237,7 @@
         "苗岚"
       ],
       "voice_key": "miao",
-      "voice_id": "voc_u93rq7pk78pz",
+      "voice_id": "voc_vbgpgayg9rmb",
       "legacy_voice_ids": [
         "voc_b86bfwct4cjn"
       ],
@@ -177,7 +259,7 @@
         "7"
       ],
       "voice_key": "seven",
-      "voice_id": "voc_fsx7vwbfax8y",
+      "voice_id": "voc_dmygncacknrm",
       "legacy_voice_ids": [],
       "join_chapter": 0,
       "status": "active_crew",
@@ -198,7 +280,7 @@
         "E-04"
       ],
       "voice_key": "linyan",
-      "voice_id": "voc_bhb3j9r3hjfx",
+      "voice_id": "voc_mbxnyzdjwqv9",
       "legacy_voice_ids": [],
       "join_chapter": 3,
       "status": "active_crew",
@@ -233,7 +315,7 @@
         "顾长明"
       ],
       "voice_key": "v312",
-      "voice_id": "voc_xyatp4cmsvxx",
+      "voice_id": "voc_37rfhedn863n",
       "legacy_voice_ids": [],
       "join_chapter": 0,
       "status": "deceased_recording",
@@ -255,7 +337,7 @@
         "凡恩（通讯器）"
       ],
       "voice_key": "fann",
-      "voice_id": "voc_u2s8fspdxs9a",
+      "voice_id": "voc_z62npu3sytxz",
       "legacy_voice_ids": [
         "voc_reys5un5t4ed"
       ],
@@ -265,6 +347,28 @@
       "survival_invariants": {
         "night_city_founded_year": 1,
         "not_a_list_victim": true
+      }
+    }
+  ],
+  "antagonist_entities": [
+    {
+      "id": "well_master",
+      "display_name": "井主 / 天幕·牧者",
+      "role": "跨星系相位井网络主宰（CH13 以天幕·牧者投影形态降临）",
+      "speaker_names": [
+        "井主",
+        "天幕·牧者",
+        "井主（投影）"
+      ],
+      "voice_key": "well_master",
+      "voice_id": "voc_hbnv799kc7bz",
+      "breeze_slot": "13/20",
+      "portrait_path": "res://assets/prologue/portraits/well_master.png",
+      "first_appearance_chapter": 13,
+      "survival_invariants": {
+        "is_network_projection": true,
+        "is_mechanical": false,
+        "not_physical_body_in_solar_system": true
       }
     }
   ],
@@ -300,7 +404,6 @@
           "第13颗",
           "第十三颗",
           "十三颗",
-          "归巢",
           "被删的星球",
           "被抹掉的星球"
         ],
@@ -325,34 +428,47 @@
           "重力井",
           "奇点井",
           "管井",
-          "沉井"
+          "沉井",
+          "矿井",
+          "竖井",
+          "配重井",
+          "深井"
         ]
       },
       {
         "id": "ch12",
         "unlock_chapter": 12,
-        "label_zh": "第 12 章完整揭示井主 / 永生换体 / 第 13 颗坐标",
+        "label_zh": "第 12 章完整揭示井主 / 永生换体 / 相位迁移 / 第 13 颗残缺坐标",
         "forbidden_before_terms": [
           "井主",
           "永生换体",
           "相位迁移",
           "换体",
           "第13颗坐标",
-          "第十三颗坐标",
-          "守巢者"
+          "第十三颗坐标"
         ],
         "allowlist_compounds": []
       },
       {
         "id": "ch13",
         "unlock_chapter": 13,
-        "label_zh": "第 13 章凡恩当面承认永生王身份与交易",
+        "label_zh": "第 13 章凡恩当面承认隐藏之王永生身份与井主交易",
         "forbidden_before_terms": [
           "隐藏之王",
           "凡恩永生",
           "每任王都是凡恩",
           "凡恩与井主交易",
           "凡恩亲口承认"
+        ],
+        "allowlist_compounds": []
+      },
+      {
+        "id": "ch14",
+        "unlock_chapter": 14,
+        "label_zh": "第 14 章首次合法揭示第 13 颗行星正名「归巢」与「守巢者」",
+        "forbidden_before_terms": [
+          "归巢",
+          "守巢者"
         ],
         "allowlist_compounds": []
       }
@@ -390,10 +506,10 @@
     },
     {
       "id": "fs_312_tapes_1_to_4",
-      "title_zh": "312 旧录音链路（第 1–4 段 → CH12 完整真相）",
+      "title_zh": "312 旧录音链路（第 1–11 段 → CH12 完整真相与账本）",
       "planted_chapter": 2,
       "payoff_chapter": 12,
-      "status": "in_progress",
+      "status": "paid_off",
       "character_ids": [
         "v312",
         "417",
@@ -415,17 +531,50 @@
         {
           "kind": "dialogue",
           "id": "d_t5_312_seg4"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_tp6_312_seg5"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_l7_312_seg6"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_n8_312_seg7"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k9_312_seg8"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k10_312_seg9"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k11_312_seg10"
         }
       ],
-      "payoff_refs": [],
-      "summary_zh": "金星「换十二个名字」→ 比邻星「更安静的牧场」→ 天仓五「名单不是地图，是交货单」→ 蒂加登「同一张单子上的下一行」。"
+      "payoff_refs": [
+        {
+          "kind": "dialogue",
+          "id": "d_k12_312_seg11"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k12_after_comic"
+        }
+      ],
+      "summary_zh": "从金星到 Kepler-442b 的十段旧录音在 CH12 第十一段完整收束：「我偷到的不是技术，是账本。每一页都是他们换命的名字……别替我报仇。先活着，然后把门打开。」"
     },
     {
       "id": "fs_seventh_carrier_medical",
       "title_zh": "第七号载体核心零排异异常（苗岚私密记录 → CH07/CH13）",
       "planted_chapter": 0,
       "payoff_chapter": 7,
-      "status": "in_progress",
+      "status": "paid_off",
       "character_ids": [
         "417",
         "miaolan",
@@ -451,10 +600,23 @@
         {
           "kind": "dialogue",
           "id": "d_t5_miao"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_tp6_miao"
         }
       ],
-      "payoff_refs": [],
-      "summary_zh": "417 在高压与极端热浪下核心读数异常稳定，苗岚按临床纪律静默记入本子暂不点破，铺垫 CH07 六次失败揭示。"
+      "payoff_refs": [
+        {
+          "kind": "dialogue",
+          "id": "d_l7_312_seg6"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_l7_miao_truth"
+        }
+      ],
+      "summary_zh": "417 在高压、极端热浪与磁暴强感应电流下核心读数异常稳定，苗岚按临床纪律静默记入本子；CH07 六份原型排异烧毁档与 312 第 6 段揭示第七号载体的真相，苗岚当众点破「你不是幸运」。"
     },
     {
       "id": "fs_reclaimer_frequency",
@@ -499,10 +661,10 @@
     },
     {
       "id": "fs_chen_daughter_weld",
-      "title_zh": "老陈女儿与第三车间防松焊工艺差（CH02–CH05）",
+      "title_zh": "老陈女儿与第三车间防松焊工艺差（CH02–CH14 完整回收）",
       "planted_chapter": 2,
-      "payoff_chapter": 12,
-      "status": "in_progress",
+      "payoff_chapter": 14,
+      "status": "paid_off",
       "character_ids": [
         "chen"
       ],
@@ -522,17 +684,54 @@
         {
           "kind": "dialogue",
           "id": "d_t5_chen"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_tp6_chen"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_l7_after_comic"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k9_chen"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k10_chen_pipe"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k10_puzzle_done"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k12_chen_chairs"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_e13_chen"
         }
       ],
-      "payoff_refs": [],
-      "summary_zh": "老陈沿途辨认旧焊缝并核对名册，替被敷衍的名字保留实物凭证。"
+      "payoff_refs": [
+        {
+          "kind": "dialogue",
+          "id": "d_h14_chen_toma"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_h14_epilogue_chen"
+        }
+      ],
+      "summary_zh": "老陈沿途辨认旧焊缝并核对名册；终章在归巢亲手用第三车间防松焊焊牢净水塔与码头，把女儿的名字牌挂在有风与阳光的廊柱上。"
     },
     {
       "id": "fs_name_book_and_memory_card",
-      "title_zh": "418《名字簿》与 7 的记忆卡（CH02–CH05）",
+      "title_zh": "418《名字簿》与 7 的记忆卡（CH02–CH14 完整回收）",
       "planted_chapter": 2,
       "payoff_chapter": 14,
-      "status": "in_progress",
+      "status": "paid_off",
       "character_ids": [
         "418",
         "seven",
@@ -558,17 +757,58 @@
         {
           "kind": "dialogue",
           "id": "d_t5_418"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_tp6_wreck"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_tp6_seven"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_l7_seven"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_n8_418"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k9_seven"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k9_after_comic"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k12_seven_ledger"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_e13_312_final"
         }
       ],
-      "payoff_refs": [],
-      "summary_zh": "418 将林砚写入「活着」一栏并在蒂加登捡起前人的灯；7 把每个被划掉的编号录入记忆卡对抗抹除。"
+      "payoff_refs": [
+        {
+          "kind": "dialogue",
+          "id": "d_h14_epilogue_418"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_h14_epilogue_seven"
+        }
+      ],
+      "summary_zh": "418 终章在迁徙门旁把《名字簿》从顾长明念到最后一人；7 把历代被划掉的编号接入守巢者塔公共碑林，永不再被抹除。"
     },
     {
       "id": "fs_ines_habitability_anchor",
-      "title_zh": "伊内斯的日常宜居底线（CH02–CH05）",
+      "title_zh": "伊内斯的日常宜居底线（CH02–CH14 完整回收）",
       "planted_chapter": 2,
       "payoff_chapter": 14,
-      "status": "in_progress",
+      "status": "paid_off",
       "character_ids": [
         "ines"
       ],
@@ -592,17 +832,50 @@
         {
           "kind": "dialogue",
           "id": "d_t5_ines"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_tp6_ines"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_l7_ines"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_n8_ice_cliff"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k9_ines"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k12_ines"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_e13_ines"
         }
       ],
-      "payoff_refs": [],
-      "summary_zh": "用热汤、盐片与能否种出青菜拆穿数字宜居度幻觉，贯穿全航程。"
+      "payoff_refs": [
+        {
+          "kind": "dialogue",
+          "id": "d_h14_forest"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_h14_epilogue_ines"
+        }
+      ],
+      "summary_zh": "用热汤、盐片、低气压沸点与能否种出青菜拆穿数字宜居度幻觉；终章在归巢温热黑土种下青菜、架起热汤大锅，十二颗星的底线终于兑现。"
     },
     {
       "id": "fs_dome_and_twelve_nodes",
-      "title_zh": "夜城封闭天幕与 12 个外频中继节点（CH00 → CH13）",
+      "title_zh": "夜城封闭天幕与 12 个外频中继节点（CH00 → CH13 完整回收）",
       "planted_chapter": 0,
       "payoff_chapter": 13,
-      "status": "in_progress",
+      "status": "paid_off",
       "character_ids": [
         "vane",
         "417",
@@ -630,15 +903,28 @@
           "id": "C12"
         }
       ],
-      "payoff_refs": [],
-      "summary_zh": "第九层向天幕输送同频脉冲与天幕外沿 12 节点，最终指向 CH13 地球接收层决战。"
+      "payoff_refs": [
+        {
+          "kind": "dialogue",
+          "id": "d_e13_linyan_dome"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_e13_puzzle_done"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_e13_s4_decide"
+        }
+      ],
+      "summary_zh": "CH00 埋下的第九层脉冲与 12 节点线索在 CH13 完整回收：林砚实测太阳从未熄灭，解开接收层三节点并击碎天幕·牧者后寂光穹顶彻底崩裂，阳光重返夜城。"
     },
     {
       "id": "fs_417_agency_arc",
-      "title_zh": "417 从被动求生到主动决断（CH02–CH05）",
+      "title_zh": "417 从被动求生到主动决断（CH02–CH14 完整回收）",
       "planted_chapter": 2,
       "payoff_chapter": 14,
-      "status": "in_progress",
+      "status": "paid_off",
       "character_ids": [
         "417"
       ],
@@ -658,10 +944,152 @@
         {
           "kind": "dialogue",
           "id": "d_t5_s4_leave"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_tp6_s4_leave"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_l7_s4_leave"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_n8_s4_leave"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k9_s4_leave"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k10_s4_leave"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k11_s4_leave"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k12_s4_leave"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_e13_s4_depart"
         }
       ],
-      "payoff_refs": [],
-      "summary_zh": "金星「从这里开始我来做决定」→ 比邻星带走林砚与记录 → 天仓五记下每一站账 → 蒂加登决心查清开单的人。"
+      "payoff_refs": [
+        {
+          "kind": "dialogue",
+          "id": "d_h14_312_echo"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_h14_gate_launch"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_h14_epilogue_417"
+        }
+      ],
+      "summary_zh": "从金星「从这里开始我来做决定」一路走到地球破穹与归巢锚门：417 以第七号核心稳门十二小时带走夜城所有人，最后一步回头望见太阳后平安跨入归巢。"
+    },
+    {
+      "id": "fs_deleted_13th_planet",
+      "title_zh": "被抹零的第 13 号星表槽位（CH08 首现 → CH12 原因 → CH13 夺回坐标 → CH14 正名归巢）",
+      "planted_chapter": 8,
+      "payoff_chapter": 14,
+      "status": "paid_off",
+      "character_ids": [
+        "v312",
+        "417",
+        "418",
+        "seven",
+        "linyan"
+      ],
+      "planted_refs": [
+        {
+          "kind": "dialogue",
+          "id": "d_n8_slot13_log"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_n8_312_seg7"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_n8_linyan"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k10_hash_log"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k10_312_seg9"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k11_seven"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k12_after_comic"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_e13_seven_coord"
+        }
+      ],
+      "payoff_refs": [
+        {
+          "kind": "dialogue",
+          "id": "d_e13_s4_depart"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_h14_start"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_h14_epilogue_linyan"
+        }
+      ],
+      "summary_zh": "从 TOI-700 d 发现被抹零的第 13 号星表槽位，到 CH12 点破井吃不到它、CH13 从接收层夺回完整坐标，最终在 CH14 合法正名「归巢」并由林砚测得 100% 宜居度。"
+    },
+    {
+      "id": "fs_well_first_mention",
+      "title_zh": "312 第 10 段首次提及「井」与初航队 12 人全员抵达第 11 站（CH11 合法解封 → CH12 完整揭示）",
+      "planted_chapter": 11,
+      "payoff_chapter": 12,
+      "status": "paid_off",
+      "character_ids": [
+        "v312",
+        "417",
+        "418",
+        "miaolan"
+      ],
+      "planted_refs": [
+        {
+          "kind": "dialogue",
+          "id": "d_k11_312_seg10"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k11_crew_photo"
+        }
+      ],
+      "payoff_refs": [
+        {
+          "kind": "dialogue",
+          "id": "d_k12_after_comic"
+        },
+        {
+          "kind": "dialogue",
+          "id": "d_k12_312_seg11"
+        }
+      ],
+      "summary_zh": "CH11 Kepler-442b 首次合法提及「井」；CH12 Kepler-452b《古表真相》动态漫与 312 第 11 段完整揭示井主、初航十一人献祭、相位迁移永生换体与夜城货款真相，同时仍严守 CH13/CH14 剧透闸门。"
     }
   ]
 }

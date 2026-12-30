@@ -906,7 +906,7 @@
         {
           "turn": 2,
           "name": "晨昏翻转",
-          "damage": 950,
+          "damage": 1300,
           "range_pattern": "player_and_adj",
           "flip_day_night": true,
           "self_shield": 1000,
@@ -940,7 +940,7 @@
           {
             "turn": 2,
             "name": "相位翻昼",
-            "damage": 1150,
+            "damage": 1500,
             "range_pattern": "player_and_adj",
             "flip_day_night": true,
             "place_tile": "emp_field",
@@ -1084,7 +1084,7 @@
         {
           "turn": 2,
           "name": "碎岩抛投",
-          "damage": 950,
+          "damage": 1300,
           "range_pattern": "player_and_adj",
           "place_tile": "debris_field",
           "place_tile_target": "target",
@@ -1095,7 +1095,7 @@
         {
           "turn": 3,
           "name": "重锤砸击",
-          "damage": 1600,
+          "damage": 1850,
           "range_pattern": "front_3",
           "friendly_fire": false
         }
@@ -1109,7 +1109,7 @@
           {
             "turn": 1,
             "name": "碎环合围",
-            "damage": 1100,
+            "damage": 1450,
             "range_pattern": "player_and_adj",
             "spawn_edge_debris": true,
             "self_shield": 1000,
@@ -1128,7 +1128,7 @@
           {
             "turn": 3,
             "name": "质量碾压",
-            "damage": 1500,
+            "damage": 1800,
             "range_pattern": "front_3",
             "friendly_fire": false
           }
@@ -1269,7 +1269,7 @@
         {
           "turn": 2,
           "name": "蓄热增压",
-          "damage": 1150,
+          "damage": 1450,
           "range_pattern": "front_3",
           "self_shield": 800,
           "add_player_overload": 500,
@@ -1279,7 +1279,7 @@
         {
           "turn": 3,
           "name": "地热涌喷",
-          "damage": 1200,
+          "damage": 1550,
           "range_pattern": "player_and_adj",
           "place_tile": "thermal_fissure",
           "place_tile_target": "target",
@@ -1304,7 +1304,7 @@
           {
             "turn": 2,
             "name": "灼缘熔流",
-            "damage": 1350,
+            "damage": 1650,
             "range_pattern": "front_3",
             "place_tile": "thermal_fissure",
             "place_tile_target": "player",
@@ -1322,6 +1322,3655 @@
         "tile_hazard",
         "overload_pressure"
       ]
+    },
+    {
+      "id": "trappist_mag_guard",
+      "name": "磁暴守卫",
+      "tier": "normal",
+      "hp": 3400,
+      "shield": 900,
+      "size_tiles": 1,
+      "pursuit_steps": 1,
+      "pursuit_shield": 200,
+      "weak": "electromagnetic",
+      "resist": "kinetic",
+      "is_mechanical": true,
+      "desc": "在 TRAPPIST-1e 黑岩原野巡逻的重装磁暴机兵，借星风感应电流向地面投放磁暴脉冲格。",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "感应落雷",
+          "damage": 850,
+          "range_pattern": "global_player",
+          "place_tile": "charged_field",
+          "place_tile_target": "player",
+          "place_tile_turns": 2,
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "高压电弧",
+          "damage": 1000,
+          "range_pattern": "front_2",
+          "add_player_overload": 500,
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "线圈架盾",
+          "damage": 750,
+          "range_pattern": "global_player",
+          "self_shield": 600,
+          "self_charge": 1,
+          "friendly_fire": false
+        }
+      ],
+      "tags": [
+        "mechanical",
+        "charge",
+        "tile_hazard",
+        "overload_pressure"
+      ]
+    },
+    {
+      "id": "trappist_reclaimer",
+      "name": "磁暴回收机",
+      "tier": "elite",
+      "hp": 3900,
+      "shield": 1100,
+      "size_tiles": 1,
+      "pursuit_steps": 1,
+      "pursuit_shield": 250,
+      "weak": "radiation",
+      "resist": "electromagnetic",
+      "is_mechanical": true,
+      "desc": "外覆法拉第铜网装甲的夜城磁暴回收机兵，抗电磁冲击，擅长过载压制与电容抓爪追击。",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "电容钳击",
+          "damage": 1150,
+          "range_pattern": "front_2",
+          "move_toward_player": 1,
+          "add_player_overload": 500,
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "脉冲压制",
+          "damage": 950,
+          "range_pattern": "player_and_adj",
+          "place_tile": "charged_field",
+          "place_tile_target": "player",
+          "place_tile_turns": 2,
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "铜网加固",
+          "damage": 950,
+          "range_pattern": "global_player",
+          "self_shield": 900,
+          "friendly_fire": false
+        }
+      ],
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "disruptor",
+        "overload_pressure",
+        "tile_hazard"
+      ]
+    },
+    {
+      "id": "boss_e1",
+      "name": "磁暴中继 E-1",
+      "tier": "boss",
+      "hp": 26000,
+      "shield": 2500,
+      "size_tiles": 2,
+      "pursuit_steps": 0,
+      "pursuit_shield": 0,
+      "weak": "electromagnetic",
+      "resist": "thermal",
+      "is_mechanical": true,
+      "desc": "耸立于 TRAPPIST-1e 磁层中继塔核心的高塔守卫，一阶段主动蓄电引雷，二阶段全场放电削减 EP。",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "线圈蓄电",
+          "damage": 1300,
+          "range_pattern": "global_player",
+          "self_charge": 2,
+          "place_tile": "charged_field",
+          "place_tile_target": "player",
+          "place_tile_turns": 2,
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "高压引雷弧",
+          "damage": 1450,
+          "range_pattern": "front_3",
+          "self_shield": 800,
+          "add_player_overload": 500,
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "磁层过载波",
+          "damage": 1450,
+          "range_pattern": "player_and_adj",
+          "self_charge": 1,
+          "place_tile": "charged_field",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "friendly_fire": false
+        }
+      ],
+      "phase2": {
+        "hp_pct": 50,
+        "phase_shield": 1500,
+        "self_charge": 2,
+        "actions": [
+          {
+            "turn": 1,
+            "name": "全域磁暴放电",
+            "damage": 1400,
+            "range_pattern": "all",
+            "emp_discharge": true,
+            "ep_drain": 1,
+            "add_player_overload": 500,
+            "friendly_fire": false
+          },
+          {
+            "turn": 2,
+            "name": "超导雷枪",
+            "damage": 1650,
+            "range_pattern": "front_3",
+            "self_charge": 2,
+            "place_tile": "charged_field",
+            "place_tile_target": "player",
+            "place_tile_turns": 2,
+            "self_shield": 700,
+            "friendly_fire": false
+          }
+        ]
+      },
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "multi_tile",
+        "phase_boss",
+        "charge",
+        "overload_pressure"
+      ]
+    },
+    {
+      "id": "lhs_ore_hauler",
+      "name": "高重矿机",
+      "tier": "normal",
+      "hp": 3500,
+      "shield": 1000,
+      "size_tiles": 1,
+      "pursuit_steps": 1,
+      "pursuit_shield": 200,
+      "weak": "gravity",
+      "resist": "kinetic",
+      "is_mechanical": true,
+      "desc": "LHS 1140 b 旧矿站的六轮高重钻矿车，液压压桩臂砸地时会就地压出重力井。",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "重锤压击",
+          "damage": 900,
+          "range_pattern": "front_2",
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "压桩落井",
+          "damage": 800,
+          "range_pattern": "global_player",
+          "place_tile": "gravity_well",
+          "place_tile_target": "player",
+          "place_tile_turns": 2,
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "稳压核加固",
+          "damage": 700,
+          "range_pattern": "global_player",
+          "self_shield": 600,
+          "friendly_fire": false
+        }
+      ],
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "tile_hazard"
+      ]
+    },
+    {
+      "id": "lhs_mine_guard",
+      "name": "旧矿站守卫",
+      "tier": "elite",
+      "hp": 4000,
+      "shield": 1200,
+      "size_tiles": 1,
+      "pursuit_steps": 1,
+      "pursuit_shield": 250,
+      "weak": "electromagnetic",
+      "resist": "kinetic",
+      "is_mechanical": true,
+      "desc": "披挂铸铁配重盾甲的矿道重装守卫机，配重盾冲压身，震地重锤削弱对手攻势。",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "配重盾冲",
+          "damage": 1150,
+          "range_pattern": "front_2",
+          "move_toward_player": 1,
+          "add_player_overload": 500,
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "震地重锤",
+          "damage": 950,
+          "range_pattern": "player_and_adj",
+          "apply_player_status": "weaken",
+          "apply_player_status_value": 30,
+          "apply_player_status_turns": 2,
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "配重盾架",
+          "damage": 900,
+          "range_pattern": "global_player",
+          "self_shield": 900,
+          "friendly_fire": false
+        }
+      ],
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "disruptor",
+        "overload_pressure"
+      ]
+    },
+    {
+      "id": "boss_l1",
+      "name": "沉锚 L-1",
+      "tier": "boss",
+      "hp": 27000,
+      "shield": 3000,
+      "size_tiles": 2,
+      "pursuit_steps": 0,
+      "pursuit_shield": 0,
+      "weak": "gravity",
+      "resist": "kinetic",
+      "is_mechanical": true,
+      "desc": "匍匐压地的巨型钻探锚定机，一阶段四足扎进岩层锁地免疫推拉，二阶段抬升砸落震地撒下重力井，再液压回升蓄势。",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "沉锚锁地",
+          "damage": 1250,
+          "range_pattern": "global_player",
+          "self_anchor_turns": 2,
+          "self_shield": 1500,
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "钻地重力波",
+          "damage": 1800,
+          "range_pattern": "front_3",
+          "place_tile": "gravity_well",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "配重夯击",
+          "damage": 1400,
+          "range_pattern": "player_and_adj",
+          "add_player_overload": 500,
+          "self_anchor_turns": 2,
+          "friendly_fire": false
+        }
+      ],
+      "phase2": {
+        "hp_pct": 50,
+        "phase_shield": 1500,
+        "clear_anchor": true,
+        "actions": [
+          {
+            "turn": 1,
+            "name": "抬升震地",
+            "damage": 1750,
+            "range_pattern": "all",
+            "random_wells": 2,
+            "random_wells_turns": 2,
+            "friendly_fire": false
+          },
+          {
+            "turn": 2,
+            "name": "坠锚砸落",
+            "damage": 1600,
+            "range_pattern": "front_3",
+            "self_shield": 500,
+            "add_player_overload": 500,
+            "friendly_fire": false
+          },
+          {
+            "turn": 3,
+            "name": "液压回升",
+            "damage": 1150,
+            "range_pattern": "global_player",
+            "friendly_fire": false
+          }
+        ]
+      },
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "multi_tile",
+        "phase_boss",
+        "tile_gravity",
+        "disruptor"
+      ]
+    },
+    {
+      "id": "toi700_night_guard",
+      "name": "夜航守卫",
+      "tier": "normal",
+      "hp": 3500,
+      "shield": 900,
+      "size_tiles": 1,
+      "pursuit_steps": 1,
+      "pursuit_shield": 200,
+      "weak": "kinetic",
+      "resist": "gravity",
+      "is_mechanical": true,
+      "desc": "TOI-700 d 永夜冰原的流线风翼巡航机兵，借极夜风带吹退目标并挥出寒霜刃。",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "翼面风推",
+          "damage": 700,
+          "range_pattern": "front_3",
+          "push_player": -1,
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "寒霜斩",
+          "damage": 900,
+          "range_pattern": "front_2",
+          "self_shield": 400,
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "顺风滑切",
+          "damage": 800,
+          "range_pattern": "global_player",
+          "move_toward_player": 1,
+          "friendly_fire": false
+        }
+      ],
+      "tags": [
+        "mechanical",
+        "disruptor"
+      ]
+    },
+    {
+      "id": "toi700_reclaimer",
+      "name": "风带回收机",
+      "tier": "elite",
+      "hp": 4000,
+      "shield": 1100,
+      "size_tiles": 1,
+      "pursuit_steps": 1,
+      "pursuit_shield": 250,
+      "weak": "thermal",
+      "resist": "gravity",
+      "is_mechanical": true,
+      "desc": "加装抗风尾舵与双钩锁的夜城冰原回收机兵，靠滑步稳盾并把目标拽近切割。",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "抗风滑步",
+          "damage": 850,
+          "range_pattern": "global_player",
+          "self_shield": 700,
+          "move_toward_player": 1,
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "钩锁牵引",
+          "damage": 1000,
+          "range_pattern": "front_3",
+          "push_player": 1,
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "低温封割",
+          "damage": 950,
+          "range_pattern": "player_and_adj",
+          "self_shield": 500,
+          "friendly_fire": false
+        }
+      ],
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "disruptor"
+      ]
+    },
+    {
+      "id": "boss_n1",
+      "name": "夜航守卫 N-1",
+      "tier": "boss",
+      "hp": 27000,
+      "shield": 3000,
+      "size_tiles": 2,
+      "pursuit_steps": 0,
+      "pursuit_shield": 0,
+      "weak": "kinetic",
+      "resist": "gravity",
+      "is_mechanical": true,
+      "desc": "帆状宽幅双翼自动风带守卫，一阶段展开巨翼吹风切阵与破冰俯冲，二阶段在极光中高频加速每回合连续二动。",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "帆翼切风",
+          "damage": 1450,
+          "range_pattern": "front_3",
+          "push_player": -1,
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "破冰俯冲",
+          "damage": 1700,
+          "range_pattern": "player_and_adj",
+          "move_toward_player": 1,
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "冰翼壁垒",
+          "damage": 1350,
+          "range_pattern": "global_player",
+          "self_shield": 1200,
+          "friendly_fire": false
+        }
+      ],
+      "phase2": {
+        "hp_pct": 50,
+        "phase_shield": 1200,
+        "multi_action": 2,
+        "actions": [
+          {
+            "turn": 1,
+            "name": "极光风切",
+            "damage": 950,
+            "range_pattern": "all",
+            "push_player": -1,
+            "friendly_fire": false
+          },
+          {
+            "turn": 2,
+            "name": "极光追击斩",
+            "damage": 850,
+            "range_pattern": "front_3",
+            "self_shield": 400,
+            "friendly_fire": false
+          },
+          {
+            "turn": 3,
+            "name": "寒锋回旋",
+            "damage": 650,
+            "range_pattern": "front_3",
+            "push_player": 1,
+            "friendly_fire": false
+          },
+          {
+            "turn": 4,
+            "name": "翼刃收势",
+            "damage": 750,
+            "range_pattern": "player_and_adj",
+            "friendly_fire": false
+          }
+        ]
+      },
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "multi_tile",
+        "phase_boss",
+        "disruptor"
+      ]
+    },
+    {
+      "id": "k218b_diver",
+      "name": "深海潜航机",
+      "tier": "normal",
+      "hp": 3600,
+      "shield": 1000,
+      "size_tiles": 1,
+      "pursuit_steps": 1,
+      "pursuit_shield": 250,
+      "weak": "electromagnetic",
+      "resist": "kinetic",
+      "is_mechanical": true,
+      "desc": "旧漂浮前哨封存的耐压潜航机兵，以高压水刃突袭并释放低频声呐压制敌手攻势。",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "高压水刃",
+          "damage": 900,
+          "range_pattern": "front_3",
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "声呐压制",
+          "damage": 700,
+          "range_pattern": "global_player",
+          "apply_player_status": "weaken",
+          "apply_player_status_value": 30,
+          "apply_player_status_turns": 1,
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "耐压闭壳",
+          "damage": 500,
+          "range_pattern": "front_2",
+          "self_shield": 700,
+          "friendly_fire": false
+        }
+      ],
+      "tags": [
+        "mechanical",
+        "disruptor"
+      ]
+    },
+    {
+      "id": "k218b_biomass",
+      "name": "深海有机物群",
+      "tier": "elite",
+      "hp": 4200,
+      "shield": 600,
+      "size_tiles": 1,
+      "pursuit_steps": 1,
+      "pursuit_shield": 200,
+      "weak": "biochemical",
+      "weak_extra": [
+        "thermal"
+      ],
+      "resist": "pressure",
+      "is_mechanical": false,
+      "desc": "富氢海洋厌氧菌群与废弃培养液失控聚合成的耐压生物囊簇，能缓慢自愈并铺开菌毯。",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "菌丝缠击",
+          "damage": 950,
+          "range_pattern": "front_3",
+          "place_tile": "blight_mat",
+          "place_tile_target": "self",
+          "place_tile_turns": 2,
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "囊膜自愈",
+          "damage": 650,
+          "range_pattern": "global_player",
+          "heal_self": 600,
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "孢雾喷涌",
+          "damage": 1100,
+          "range_pattern": "player_and_adj",
+          "add_player_overload": 500,
+          "friendly_fire": false
+        }
+      ],
+      "tags": [
+        "organic",
+        "sustain",
+        "tile_bio"
+      ]
+    },
+    {
+      "id": "boss_d1",
+      "name": "深海主机 D-1",
+      "tier": "boss",
+      "hp": 29000,
+      "shield": 3000,
+      "size_tiles": 2,
+      "pursuit_steps": 0,
+      "pursuit_shield": 0,
+      "weak": "biochemical",
+      "weak_extra": [
+        "electromagnetic"
+      ],
+      "resist": "thermal",
+      "is_mechanical": false,
+      "desc": "被培养槽厌氧菌毯寄生融生的巨型深海主机，一阶段深海呼吸持续自愈并铺菌毯，二阶段转为抽吸护盾与全场孢子震荡。",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "深海呼吸",
+          "damage": 1100,
+          "range_pattern": "front_3",
+          "heal_self": 1000,
+          "place_tile": "blight_mat",
+          "place_tile_target": "self",
+          "place_tile_turns": 2,
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "压水冲击",
+          "damage": 1700,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "菌毯蔓延",
+          "damage": 1450,
+          "range_pattern": "global_player",
+          "heal_self": 1000,
+          "place_tile": "blight_mat",
+          "place_tile_target": "player",
+          "place_tile_turns": 2,
+          "friendly_fire": false
+        }
+      ],
+      "phase2": {
+        "hp_pct": 50,
+        "phase_shield": 1200,
+        "actions": [
+          {
+            "turn": 1,
+            "name": "菌群增殖·吸盾",
+            "damage": 1200,
+            "range_pattern": "front_3",
+            "absorb_player_shield_pct": 50,
+            "absorb_player_shield_cap": 1500,
+            "friendly_fire": false
+          },
+          {
+            "turn": 2,
+            "name": "孢子震荡",
+            "damage": 1850,
+            "range_pattern": "all",
+            "add_player_overload": 1000,
+            "friendly_fire": false
+          },
+          {
+            "turn": 3,
+            "name": "深渊绞缆",
+            "damage": 1650,
+            "range_pattern": "player_and_adj",
+            "absorb_player_shield_pct": 50,
+            "absorb_player_shield_cap": 1500,
+            "place_tile": "blight_mat",
+            "place_tile_target": "player",
+            "place_tile_turns": 2,
+            "friendly_fire": false
+          }
+        ]
+      },
+      "tags": [
+        "organic",
+        "heavy_shield",
+        "multi_tile",
+        "phase_boss",
+        "disruptor",
+        "tile_bio"
+      ]
+    },
+    {
+      "id": "k186_coast_guard",
+      "name": "寒岸守卫",
+      "tier": "normal",
+      "hp": 3700,
+      "shield": 1000,
+      "weak": "thermal",
+      "weak_extra": [
+        "gravity"
+      ],
+      "resist": "kinetic",
+      "size_tiles": 1,
+      "is_mechanical": true,
+      "pursuit_steps": 1,
+      "pursuit_shield": 250,
+      "actions": [
+        {
+          "turn": 1,
+          "name": "冰霜撞击",
+          "damage": 700,
+          "range_pattern": "front_2",
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "寒雾虚弱",
+          "damage": 550,
+          "range_pattern": "player_and_adj",
+          "apply_player_status": "weaken",
+          "apply_player_status_value": 25,
+          "apply_player_status_turns": 1,
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "防冻铁壁",
+          "damage": 0,
+          "self_shield": 900,
+          "range_pattern": "self",
+          "friendly_fire": false
+        }
+      ],
+      "tags": [
+        "mechanical",
+        "disruptor",
+        "weaken"
+      ]
+    },
+    {
+      "id": "k186_reclaimer",
+      "name": "冰原回收机",
+      "tier": "elite",
+      "hp": 4200,
+      "shield": 1200,
+      "weak": "gravity",
+      "resist": "kinetic",
+      "size_tiles": 1,
+      "is_mechanical": true,
+      "pursuit_steps": 1,
+      "pursuit_shield": 300,
+      "actions": [
+        {
+          "turn": 1,
+          "name": "防冻厚甲",
+          "damage": 0,
+          "self_shield": 1200,
+          "range_pattern": "self",
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "低温牵引",
+          "damage": 850,
+          "range_pattern": "row",
+          "push_player": 1,
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "冰原切割钳",
+          "damage": 1000,
+          "range_pattern": "front_2",
+          "friendly_fire": false
+        }
+      ],
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "displacement"
+      ]
+    },
+    {
+      "id": "boss_furnace",
+      "name": "寒岸守炉者",
+      "tier": "boss",
+      "hp": 28000,
+      "shield": 3000,
+      "weak": "thermal",
+      "weak_extra": [
+        "gravity"
+      ],
+      "resist": "kinetic",
+      "size_tiles": 2,
+      "is_mechanical": true,
+      "actions": [
+        {
+          "turn": 1,
+          "name": "守炉保温",
+          "damage": 1750,
+          "self_shield": 1500,
+          "range_pattern": "front_2",
+          "place_tile": "fire",
+          "place_tile_target": "self",
+          "place_tile_turns": 3,
+          "place_tile_also_adj": true,
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "重钳锤击",
+          "damage": 1800,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "回火护壳",
+          "damage": 1100,
+          "self_shield": 1200,
+          "range_pattern": "row",
+          "place_tile": "fire",
+          "place_tile_target": "self",
+          "place_tile_turns": 3,
+          "place_tile_also_adj": true,
+          "friendly_fire": false
+        }
+      ],
+      "phase2": {
+        "hp_pct": 50,
+        "name": "开炉爆汽",
+        "actions": [
+          {
+            "turn": 1,
+            "name": "炉膛全开",
+            "damage": 1550,
+            "range_pattern": "all",
+            "rewrite_weather": "heatwave",
+            "lock_weather_turns": 2,
+            "random_fire_tiles": 2,
+            "random_fire_turns": 2,
+            "friendly_fire": false
+          },
+          {
+            "turn": 2,
+            "name": "开炉爆汽",
+            "damage": 1650,
+            "range_pattern": "all",
+            "detonate_fire_tiles_dmg": 350,
+            "detonate_fire_tiles_cap": 1050,
+            "friendly_fire": false
+          },
+          {
+            "turn": 3,
+            "name": "熔火喷涌",
+            "damage": 1950,
+            "self_shield": 1000,
+            "range_pattern": "player_and_adj",
+            "place_tile": "fire",
+            "place_tile_target": "self",
+            "place_tile_turns": 2,
+            "place_tile_also_adj": true,
+            "friendly_fire": false
+          }
+        ]
+      },
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "multi_tile",
+        "phase_boss",
+        "tile_fire"
+      ]
+    },
+    {
+      "id": "k442_long_guard",
+      "name": "长庚守卫",
+      "tier": "normal",
+      "is_mechanical": true,
+      "hp": 3800,
+      "shield": 1100,
+      "size_tiles": 1,
+      "weak": "gravity",
+      "weak_extra": [
+        "thermal"
+      ],
+      "resist": "kinetic",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "潮汐牵引",
+          "damage": 750,
+          "range_pattern": "all",
+          "push_player": 1,
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "重力杵压",
+          "damage": 1150,
+          "self_shield": 400,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": false
+        }
+      ],
+      "tags": [
+        "mechanical",
+        "displacement",
+        "heavy_shield"
+      ]
+    },
+    {
+      "id": "k442_reclaimer",
+      "name": "观测台回收机",
+      "tier": "elite",
+      "is_mechanical": true,
+      "hp": 4300,
+      "shield": 1300,
+      "size_tiles": 1,
+      "weak": "electromagnetic",
+      "resist": "kinetic",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "透镜聚焦射线",
+          "damage": 1250,
+          "range_pattern": "all",
+          "apply_player_status": "vulnerable",
+          "apply_player_status_value": 20,
+          "apply_player_status_turns": 2,
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "折镜护盾加固",
+          "damage": 800,
+          "self_shield": 1000,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": false
+        }
+      ],
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "disruptor"
+      ]
+    },
+    {
+      "id": "boss_k11",
+      "name": "长庚台 K-11",
+      "tier": "boss",
+      "is_mechanical": true,
+      "hp": 29000,
+      "shield": 3500,
+      "size_tiles": 2,
+      "weak": "gravity",
+      "weak_extra": [
+        "thermal"
+      ],
+      "resist": "kinetic",
+      "phase1_name": "轨道观测",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "观测锁定",
+          "damage": 1350,
+          "self_shield": 1200,
+          "range_pattern": "row",
+          "apply_player_status": "vulnerable",
+          "apply_player_status_value": 20,
+          "apply_player_status_turns": 2,
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "透镜光束狙击",
+          "damage": 1750,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "双环配重校准",
+          "damage": 1000,
+          "self_shield": 1000,
+          "range_pattern": "front_2",
+          "push_player": 1,
+          "friendly_fire": false
+        }
+      ],
+      "phase2": {
+        "hp_pct": 50,
+        "name": "引力坍缩",
+        "actions": [
+          {
+            "turn": 1,
+            "name": "双井坍缩阵",
+            "damage": 1600,
+            "range_pattern": "all",
+            "random_wells": 2,
+            "random_wells_turns": 3,
+            "push_player": 1,
+            "friendly_fire": false
+          },
+          {
+            "turn": 2,
+            "name": "长庚潮汐重压",
+            "damage": 1850,
+            "self_shield": 1000,
+            "range_pattern": "player_and_adj",
+            "friendly_fire": false
+          },
+          {
+            "turn": 3,
+            "name": "引力坍缩波",
+            "damage": 1650,
+            "range_pattern": "row",
+            "apply_player_status": "vulnerable",
+            "apply_player_status_value": 20,
+            "apply_player_status_turns": 2,
+            "friendly_fire": false
+          }
+        ]
+      },
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "multi_tile",
+        "phase_boss",
+        "tile_gravity",
+        "disruptor"
+      ]
+    },
+    {
+      "id": "k452_guard",
+      "name": "初航守卫",
+      "tier": "normal",
+      "is_mechanical": true,
+      "hp": 3900,
+      "shield": 1200,
+      "size_tiles": 1,
+      "weak": "gravity",
+      "weak_extra": [
+        "electromagnetic"
+      ],
+      "resist": "thermal",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "日晷盾击",
+          "damage": 850,
+          "self_shield": 500,
+          "range_pattern": "front_3",
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "相位脉冲矛",
+          "damage": 1150,
+          "range_pattern": "all",
+          "add_player_overload": 500,
+          "friendly_fire": false
+        }
+      ],
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "overload_pressure"
+      ]
+    },
+    {
+      "id": "k452_reclaimer",
+      "name": "深空回收机",
+      "tier": "elite",
+      "is_mechanical": true,
+      "hp": 4500,
+      "shield": 1400,
+      "size_tiles": 1,
+      "weak": "radiation",
+      "resist": "thermal",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "相位抽盾束",
+          "damage": 1100,
+          "range_pattern": "all",
+          "absorb_player_shield_pct": 35,
+          "absorb_player_shield_cap": 1000,
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "高能激光扫射",
+          "damage": 1350,
+          "self_shield": 900,
+          "range_pattern": "row",
+          "friendly_fire": false
+        }
+      ],
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "disruptor"
+      ]
+    },
+    {
+      "id": "boss_p12",
+      "name": "初航之锚 P-12",
+      "tier": "boss",
+      "is_mechanical": true,
+      "hp": 31000,
+      "shield": 4000,
+      "size_tiles": 2,
+      "weak": "gravity",
+      "weak_extra": [
+        "radiation"
+      ],
+      "resist": "thermal",
+      "phase1_name": "初航锚定",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "初航锚定",
+          "damage": 1250,
+          "self_shield": 800,
+          "self_anchor_turns": 2,
+          "range_pattern": "row",
+          "place_tile": "gravity_well",
+          "place_tile_target": "player",
+          "place_tile_turns": 3,
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "日晷重压",
+          "damage": 1650,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "井口锁格",
+          "damage": 1200,
+          "self_shield": 600,
+          "range_pattern": "all",
+          "random_wells": 2,
+          "random_wells_turns": 2,
+          "friendly_fire": false
+        }
+      ],
+      "phase2": {
+        "hp_pct": 50,
+        "name": "井口潮涌",
+        "clear_anchor": true,
+        "actions": [
+          {
+            "turn": 1,
+            "name": "井口吸盾·拉拽",
+            "damage": 1250,
+            "range_pattern": "all",
+            "absorb_player_shield_pct": 40,
+            "absorb_player_shield_cap": 1000,
+            "push_player": 1,
+            "friendly_fire": false
+          },
+          {
+            "turn": 2,
+            "name": "全场井啸",
+            "damage": 1500,
+            "range_pattern": "all",
+            "add_player_overload": 1000,
+            "friendly_fire": false
+          },
+          {
+            "turn": 3,
+            "name": "相位潮涌压击",
+            "damage": 1550,
+            "self_shield": 600,
+            "range_pattern": "player_and_adj",
+            "random_wells": 2,
+            "random_wells_turns": 2,
+            "friendly_fire": false
+          }
+        ]
+      },
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "multi_tile",
+        "phase_boss",
+        "overload_pressure",
+        "disruptor"
+      ]
+    },
+    {
+      "id": "earth_guard",
+      "name": "夜城禁卫机兵",
+      "tier": "normal",
+      "is_mechanical": true,
+      "hp": 4000,
+      "shield": 1300,
+      "size_tiles": 1,
+      "weak": "electromagnetic",
+      "resist": "kinetic",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "封锁盾阵",
+          "damage": 850,
+          "self_shield": 500,
+          "range_pattern": "row",
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "高压镇压戟",
+          "damage": 1050,
+          "add_player_overload": 500,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": false
+        }
+      ],
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "overload_pressure"
+      ]
+    },
+    {
+      "id": "earth_reclaimer",
+      "name": "中央塔回收机",
+      "tier": "elite",
+      "is_mechanical": true,
+      "hp": 4600,
+      "shield": 1500,
+      "size_tiles": 1,
+      "weak": "radiation",
+      "resist": "kinetic",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "夺盾射线",
+          "damage": 900,
+          "absorb_player_shield_pct": 35,
+          "absorb_player_shield_cap": 800,
+          "range_pattern": "row",
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "高塔过载脉冲",
+          "damage": 1150,
+          "add_player_overload": 1000,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": false
+        }
+      ],
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "overload_pressure",
+        "disruptor"
+      ]
+    },
+    {
+      "id": "boss_fann",
+      "name": "凡恩·王",
+      "tier": "boss",
+      "is_mechanical": false,
+      "hp": 34000,
+      "shield": 4500,
+      "size_tiles": 2,
+      "weak": "electromagnetic",
+      "resist": "",
+      "phase1_name": "夜城王座",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "王座权柄",
+          "damage": 1350,
+          "self_shield": 600,
+          "lock_element_turns": 1,
+          "ep_drain": 1,
+          "range_pattern": "row",
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "铁座裁决",
+          "damage": 1850,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "寂光压制",
+          "damage": 1500,
+          "self_shield": 500,
+          "add_player_overload": 500,
+          "range_pattern": "all",
+          "friendly_fire": false
+        }
+      ],
+      "phase2": {
+        "hp_pct": 50,
+        "name": "相位换体",
+        "actions": [
+          {
+            "turn": 1,
+            "name": "相位换体蓄力",
+            "damage": 1150,
+            "channel_transfer_shield": 3000,
+            "channel_transfer_heal": 2500,
+            "channel_transfer_post_shield": 1000,
+            "range_pattern": "row",
+            "friendly_fire": false
+          },
+          {
+            "turn": 2,
+            "name": "旧躯双格扫击",
+            "damage": 1950,
+            "add_player_overload": 500,
+            "range_pattern": "player_and_adj",
+            "friendly_fire": false
+          },
+          {
+            "turn": 3,
+            "name": "四百年权柄",
+            "damage": 1650,
+            "ep_drain": 1,
+            "self_shield": 500,
+            "range_pattern": "all",
+            "friendly_fire": false
+          },
+          {
+            "turn": 4,
+            "name": "王座余震",
+            "damage": 1800,
+            "range_pattern": "front_2",
+            "friendly_fire": false
+          }
+        ]
+      },
+      "tags": [
+        "organic",
+        "heavy_shield",
+        "multi_tile",
+        "phase_boss",
+        "overload_pressure",
+        "disruptor"
+      ]
+    },
+    {
+      "id": "boss_shepherd",
+      "name": "天幕·牧者",
+      "tier": "boss",
+      "is_mechanical": false,
+      "hp": 40000,
+      "shield": 5000,
+      "size_tiles": 2,
+      "weak": "kinetic",
+      "resist": "",
+      "weak_rotate_period": 2,
+      "weak_rotate_order": [
+        "kinetic",
+        "thermal",
+        "gravity",
+        "electromagnetic",
+        "pressure",
+        "radiation",
+        "biochemical"
+      ],
+      "phase1_name": "天幕收割",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "接收层汲取",
+          "damage": 1000,
+          "absorb_player_shield_pct": 45,
+          "absorb_player_shield_cap": 1400,
+          "ep_drain": 1,
+          "range_pattern": "all",
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "轨道校准光束",
+          "damage": 1750,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "星环接收阵",
+          "damage": 1350,
+          "self_shield": 800,
+          "add_player_overload": 500,
+          "range_pattern": "row",
+          "friendly_fire": false
+        }
+      ],
+      "phase2": {
+        "hp_pct": 50,
+        "name": "破幕决战",
+        "rewrite_weather": "solar_wind",
+        "rewrite_weather_turns": 3,
+        "actions": [
+          {
+            "turn": 1,
+            "name": "相位穹顶震荡",
+            "damage": 1250,
+            "add_player_overload": 500,
+            "range_pattern": "all",
+            "friendly_fire": false
+          },
+          {
+            "turn": 2,
+            "name": "星环收割反扑",
+            "damage": 1750,
+            "absorb_player_shield_pct": 45,
+            "absorb_player_shield_cap": 1400,
+            "range_pattern": "player_and_adj",
+            "friendly_fire": false
+          },
+          {
+            "turn": 3,
+            "name": "网络坍缩脉冲",
+            "damage": 1200,
+            "self_shield": 700,
+            "range_pattern": "all",
+            "friendly_fire": false
+          }
+        ]
+      },
+      "tags": [
+        "organic",
+        "heavy_shield",
+        "multi_tile",
+        "phase_boss",
+        "weak_rotate",
+        "overload_pressure"
+      ]
+    },
+    {
+      "id": "boss_keeper",
+      "name": "守巢者",
+      "tier": "boss",
+      "zone": 1,
+      "size_tiles": 2,
+      "is_mechanical": true,
+      "hp": 26000,
+      "shield": 4000,
+      "weak": "kinetic",
+      "resist": "",
+      "weak_rotate_period": 2,
+      "weak_rotate_order": [
+        "kinetic",
+        "thermal",
+        "gravity",
+        "electromagnetic",
+        "pressure",
+        "radiation",
+        "biochemical"
+      ],
+      "phase1_name": "七系观测",
+      "actions": [
+        {
+          "turn": 1,
+          "name": "七系试测环",
+          "damage": 1400,
+          "self_shield": 1500,
+          "range_pattern": "row",
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "古塔观测光环",
+          "damage": 1750,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "静区稳态波",
+          "damage": 1550,
+          "self_shield": 1000,
+          "range_pattern": "all",
+          "friendly_fire": false
+        }
+      ],
+      "phase2": {
+        "hp_pct": 50,
+        "name": "门槛问答",
+        "actions": [
+          {
+            "turn": 1,
+            "name": "双环门槛脉冲",
+            "damage": 1750,
+            "self_shield": 1200,
+            "range_pattern": "all",
+            "friendly_fire": false
+          },
+          {
+            "turn": 2,
+            "name": "静区共鸣测试",
+            "damage": 1950,
+            "range_pattern": "player_and_adj",
+            "friendly_fire": false
+          },
+          {
+            "turn": 3,
+            "name": "古文明校准波",
+            "damage": 1700,
+            "self_shield": 1000,
+            "range_pattern": "row",
+            "friendly_fire": false
+          }
+        ]
+      },
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "multi_tile",
+        "phase_boss",
+        "weak_rotate"
+      ]
+    }
+  ],
+  "campaign_v3_version": "3.0",
+  "campaign_v3_enemies": [
+    {
+      "id": "v3_mars_sand_skirmisher",
+      "name": "赤沙突击机",
+      "tier": "normal",
+      "hp": 2900,
+      "shield": 600,
+      "size_tiles": 1,
+      "pursuit_steps": 2,
+      "pursuit_shield": 250,
+      "weak": "electromagnetic",
+      "resist": "kinetic",
+      "sprite_id": "mars_sweeper",
+      "tags": [
+        "mechanical",
+        "displacement",
+        "charge"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "沙刃突进",
+          "damage": 950,
+          "move_toward_player": 1,
+          "range_pattern": "front_2",
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "静电扬尘",
+          "damage": 800,
+          "place_tile": "emp_field",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": true
+        },
+        {
+          "turn": 3,
+          "name": "砂盾加固",
+          "self_shield": 900,
+          "range_pattern": "self",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 1,
+      "zone": 1,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/mars_sweeper.png"
+    },
+    {
+      "id": "v3_mars_rail_mortar",
+      "name": "裂谷迫击炮",
+      "tier": "normal",
+      "hp": 2700,
+      "shield": 850,
+      "size_tiles": 1,
+      "pursuit_steps": 0,
+      "pursuit_shield": 0,
+      "weak": "thermal",
+      "resist": "gravity",
+      "sprite_id": "mortar_unit",
+      "tags": [
+        "mechanical",
+        "tile_hazard",
+        "tile_fire"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "沙脊标定",
+          "mark_player_tiles": 2,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "赤铁齐射",
+          "damage": 1250,
+          "place_tile": "fire",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "locked_tiles",
+          "friendly_fire": true
+        }
+      ],
+      "chapter_num": 1,
+      "zone": 1,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/mortar_unit.png"
+    },
+    {
+      "id": "v3_subboss_mars_warden",
+      "name": "裂脊闸门守卫",
+      "tier": "elite",
+      "is_sub_boss": true,
+      "hp": 11500,
+      "shield": 2200,
+      "size_tiles": 2,
+      "pursuit_steps": 1,
+      "pursuit_shield": 350,
+      "weak": "electromagnetic",
+      "resist": "kinetic",
+      "sprite_id": "boss_mars_seeder",
+      "tags": [
+        "mechanical",
+        "multi_tile",
+        "heavy_shield",
+        "weather_control",
+        "disruptor"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "赤沙风暴闸",
+          "damage": 1200,
+          "rewrite_weather": "duststorm",
+          "place_tile": "emp_field",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "front_3",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "轨锁重锤",
+          "damage": 1550,
+          "push_player": -1,
+          "range_pattern": "front_2",
+          "friendly_fire": true
+        },
+        {
+          "turn": 3,
+          "name": "磁铁装甲",
+          "self_shield": 1800,
+          "self_charge": 250,
+          "range_pattern": "self",
+          "friendly_fire": false
+        },
+        {
+          "turn": 4,
+          "name": "过载沙瀑",
+          "damage": 1750,
+          "add_player_overload": 1200,
+          "range_pattern": "row",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 1,
+      "zone": 1,
+      "is_mechanical": true,
+      "guaranteed_drop_card": "surge_coil",
+      "guaranteed_drop_material": "mat_mars_hematite_core",
+      "guaranteed_drop_material_qty": 3,
+      "drop_credits": 155,
+      "drop_dust": 63,
+      "art_path": "res://assets/art/v3_expansion/units/warden_mars_siege.png"
+    },
+    {
+      "id": "v3_venus_acid_condenser",
+      "name": "酸雾冷凝机",
+      "tier": "normal",
+      "hp": 3200,
+      "shield": 850,
+      "size_tiles": 1,
+      "pursuit_steps": 1,
+      "pursuit_shield": 300,
+      "weak": "pressure",
+      "resist": "thermal",
+      "sprite_id": "venus_pressure_valve",
+      "tags": [
+        "mechanical",
+        "tile_hazard",
+        "overload_pressure"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "硫酸雾喷淋",
+          "damage": 1000,
+          "place_tile": "fire",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "front_2",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "超压蓄罐",
+          "self_shield": 1000,
+          "add_player_overload": 1000,
+          "range_pattern": "self",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 2,
+      "zone": 1,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/venus_pressure_valve.png"
+    },
+    {
+      "id": "v3_venus_steam_lancer",
+      "name": "云桁高压炮",
+      "tier": "normal",
+      "hp": 3000,
+      "shield": 900,
+      "size_tiles": 1,
+      "pursuit_steps": 0,
+      "pursuit_shield": 0,
+      "weak": "electromagnetic",
+      "resist": "kinetic",
+      "sprite_id": "venus_recycler",
+      "tags": [
+        "mechanical",
+        "displacement",
+        "disruptor"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "高压射流",
+          "damage": 1150,
+          "push_player": -1,
+          "range_pattern": "line_left",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "耐酸气幕",
+          "self_shield": 950,
+          "place_tile": "oxygen",
+          "place_tile_target": "self",
+          "place_tile_turns": 2,
+          "range_pattern": "self",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 2,
+      "zone": 1,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/venus_furnace_unit.png"
+    },
+    {
+      "id": "v3_subboss_venus_arbiter",
+      "name": "超临界总阀守卫",
+      "tier": "elite",
+      "is_sub_boss": true,
+      "hp": 13500,
+      "shield": 2600,
+      "size_tiles": 2,
+      "pursuit_steps": 1,
+      "pursuit_shield": 400,
+      "weak": "pressure",
+      "resist": "thermal",
+      "sprite_id": "boss_a1",
+      "tags": [
+        "mechanical",
+        "multi_tile",
+        "heavy_shield",
+        "weather_control",
+        "overload_pressure"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "九十帕压降",
+          "damage": 1350,
+          "rewrite_weather": "high_pressure",
+          "add_player_overload": 1200,
+          "range_pattern": "front_3",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "酸液泄压阀",
+          "damage": 1600,
+          "place_tile": "fire",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": true
+        },
+        {
+          "turn": 3,
+          "name": "耐压封舱",
+          "self_shield": 2100,
+          "range_pattern": "self",
+          "friendly_fire": false
+        },
+        {
+          "turn": 4,
+          "name": "超临界冲溃",
+          "damage": 1900,
+          "push_player": -2,
+          "range_pattern": "row",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 2,
+      "zone": 1,
+      "is_mechanical": true,
+      "guaranteed_drop_card": "asphyxia_field",
+      "guaranteed_drop_material": "mat_venus_sulfur_crystal",
+      "guaranteed_drop_material_qty": 3,
+      "drop_credits": 170,
+      "drop_dust": 71,
+      "art_path": "res://assets/art/v3_expansion/units/warden_venus_furnace.png"
+    },
+    {
+      "id": "v3_proxima_flare_drone",
+      "name": "耀斑巡逻艇",
+      "tier": "normal",
+      "hp": 3400,
+      "shield": 900,
+      "size_tiles": 1,
+      "pursuit_steps": 1,
+      "pursuit_shield": 300,
+      "weak": "radiation",
+      "resist": "thermal",
+      "sprite_id": "proxima_day_guard",
+      "tags": [
+        "mechanical",
+        "tile_radiation",
+        "tile_hazard"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "日面灼束",
+          "damage": 1100,
+          "place_tile": "radiation_field",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "line_left",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "镜面偏折",
+          "self_shield": 1100,
+          "range_pattern": "self",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 3,
+      "zone": 1,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/proxima_day_guard.png"
+    },
+    {
+      "id": "v3_proxima_shadow_hound",
+      "name": "暗界猎袭机",
+      "tier": "normal",
+      "hp": 3300,
+      "shield": 750,
+      "size_tiles": 1,
+      "pursuit_steps": 2,
+      "pursuit_shield": 300,
+      "weak": "electromagnetic",
+      "resist": "kinetic",
+      "sprite_id": "proxima_stalker",
+      "tags": [
+        "mechanical",
+        "displacement",
+        "disruptor"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "永夜侧切",
+          "damage": 1200,
+          "move_toward_player": 1,
+          "range_pattern": "front_2",
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "暗影干扰",
+          "damage": 900,
+          "place_tile": "emp_field",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "global_player",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 3,
+      "zone": 1,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/proxima_stalker.png"
+    },
+    {
+      "id": "v3_subboss_proxima_warden",
+      "name": "晨昏镜阵守卫",
+      "tier": "elite",
+      "is_sub_boss": true,
+      "hp": 15000,
+      "shield": 2800,
+      "size_tiles": 2,
+      "pursuit_steps": 1,
+      "pursuit_shield": 400,
+      "weak": "radiation",
+      "resist": "thermal",
+      "sprite_id": "boss_b1",
+      "tags": [
+        "mechanical",
+        "multi_tile",
+        "heavy_shield",
+        "zone_flip",
+        "tile_radiation"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "晨昏翻转",
+          "damage": 1400,
+          "flip_day_night": true,
+          "place_tile": "radiation_field",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "front_3",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "聚光裁决",
+          "damage": 1750,
+          "range_pattern": "row",
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "铅板护壳",
+          "self_shield": 2200,
+          "self_charge": 300,
+          "range_pattern": "self",
+          "friendly_fire": false
+        },
+        {
+          "turn": 4,
+          "name": "耀斑齐爆",
+          "damage": 1950,
+          "rewrite_weather": "flare",
+          "range_pattern": "player_and_adj",
+          "friendly_fire": true
+        }
+      ],
+      "chapter_num": 3,
+      "zone": 1,
+      "is_mechanical": true,
+      "guaranteed_drop_card": "penetrating_beam",
+      "guaranteed_drop_material": "mat_proxima_flarestone",
+      "guaranteed_drop_material_qty": 3,
+      "drop_credits": 185,
+      "drop_dust": 79,
+      "art_path": "res://assets/art/v3_expansion/units/warden_proxima_cryo.png"
+    },
+    {
+      "id": "v3_tauceti_shrapnel_ram",
+      "name": "碎环冲撞机",
+      "tier": "normal",
+      "hp": 3600,
+      "shield": 1000,
+      "size_tiles": 1,
+      "pursuit_steps": 2,
+      "pursuit_shield": 300,
+      "weak": "kinetic",
+      "resist": "gravity",
+      "sprite_id": "tauceti_sweeper",
+      "tags": [
+        "mechanical",
+        "displacement",
+        "tile_debris"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "陨铁撞角",
+          "damage": 1200,
+          "push_player": -1,
+          "move_toward_player": 1,
+          "range_pattern": "front_2",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "碎屑抛撒",
+          "damage": 900,
+          "place_tile": "debris_field",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": true
+        }
+      ],
+      "chapter_num": 4,
+      "zone": 2,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/tauceti_sweeper.png"
+    },
+    {
+      "id": "v3_tauceti_sling_turret",
+      "name": "轨道弹射炮",
+      "tier": "normal",
+      "hp": 3400,
+      "shield": 1100,
+      "size_tiles": 1,
+      "pursuit_steps": 0,
+      "pursuit_shield": 0,
+      "weak": "electromagnetic",
+      "resist": "kinetic",
+      "sprite_id": "rail_enforcer",
+      "tags": [
+        "mechanical",
+        "tile_debris",
+        "disruptor"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "质量弹道标定",
+          "mark_player_tiles": 2,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "陨石齐射",
+          "damage": 1500,
+          "place_tile": "debris_field",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "locked_tiles",
+          "friendly_fire": true
+        }
+      ],
+      "chapter_num": 4,
+      "zone": 2,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/tauceti_reclaimer.png"
+    },
+    {
+      "id": "v3_subboss_tauceti_warden",
+      "name": "弹射环重锤守卫",
+      "tier": "elite",
+      "is_sub_boss": true,
+      "hp": 16500,
+      "shield": 3000,
+      "size_tiles": 2,
+      "pursuit_steps": 1,
+      "pursuit_shield": 450,
+      "weak": "kinetic",
+      "resist": "thermal",
+      "sprite_id": "boss_c1",
+      "tags": [
+        "mechanical",
+        "multi_tile",
+        "heavy_shield",
+        "tile_debris",
+        "displacement"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "碎环重力雨",
+          "damage": 1450,
+          "rewrite_weather": "debris_storm",
+          "place_tile": "debris_field",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "front_3",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "轨道重锤",
+          "damage": 1850,
+          "push_player": -2,
+          "range_pattern": "front_2",
+          "friendly_fire": true
+        },
+        {
+          "turn": 3,
+          "name": "陨铁镀甲",
+          "self_shield": 2400,
+          "range_pattern": "self",
+          "friendly_fire": false
+        },
+        {
+          "turn": 4,
+          "name": "连锁质量投射",
+          "damage": 2050,
+          "range_pattern": "row",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 4,
+      "zone": 2,
+      "is_mechanical": true,
+      "guaranteed_drop_card": "kinetic_pinball_barrage",
+      "guaranteed_drop_material": "mat_tauceti_meteor_alloy",
+      "guaranteed_drop_material_qty": 3,
+      "drop_credits": 200,
+      "drop_dust": 87,
+      "art_path": "res://assets/art/v3_expansion/units/warden_tau_corsair.png"
+    },
+    {
+      "id": "v3_teegarden_magma_strider",
+      "name": "玄武熔行机",
+      "tier": "normal",
+      "hp": 3800,
+      "shield": 1000,
+      "size_tiles": 1,
+      "pursuit_steps": 1,
+      "pursuit_shield": 350,
+      "weak": "pressure",
+      "resist": "thermal",
+      "sprite_id": "teegarden_patrol",
+      "tags": [
+        "mechanical",
+        "tile_fire",
+        "overload_pressure"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "熔岩踏击",
+          "damage": 1250,
+          "place_tile": "thermal_fissure",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "front_2",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "地热蓄压",
+          "self_shield": 1100,
+          "self_heat_stack": 1,
+          "range_pattern": "self",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 5,
+      "zone": 2,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/teegarden_patrol.png"
+    },
+    {
+      "id": "v3_teegarden_vent_blaster",
+      "name": "热隙喷射台",
+      "tier": "normal",
+      "hp": 3600,
+      "shield": 1050,
+      "size_tiles": 1,
+      "pursuit_steps": 0,
+      "pursuit_shield": 0,
+      "weak": "thermal",
+      "resist": "electromagnetic",
+      "sprite_id": "teegarden_recycler",
+      "tags": [
+        "mechanical",
+        "tile_fire",
+        "weather_control"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "灼风吹扫",
+          "damage": 1200,
+          "add_player_overload": 1200,
+          "range_pattern": "row",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "热脉喷涌",
+          "damage": 1100,
+          "place_tile": "fire",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": true
+        }
+      ],
+      "chapter_num": 5,
+      "zone": 2,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/teegarden_recycler.png"
+    },
+    {
+      "id": "v3_subboss_teegarden_warden",
+      "name": "灼缘冷却塔守卫",
+      "tier": "elite",
+      "is_sub_boss": true,
+      "hp": 18000,
+      "shield": 3200,
+      "size_tiles": 2,
+      "pursuit_steps": 1,
+      "pursuit_shield": 450,
+      "weak": "thermal",
+      "resist": "electromagnetic",
+      "sprite_id": "boss_t1",
+      "tags": [
+        "mechanical",
+        "multi_tile",
+        "heavy_shield",
+        "tile_fire",
+        "weather_control"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "地热焚风",
+          "damage": 1550,
+          "rewrite_weather": "hot_edge",
+          "place_tile": "thermal_fissure",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "front_3",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "高温过载泵",
+          "damage": 1800,
+          "add_player_overload": 1800,
+          "range_pattern": "row",
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "熔岩外壳",
+          "self_shield": 2500,
+          "self_heat_stack": 1,
+          "range_pattern": "self",
+          "friendly_fire": false
+        },
+        {
+          "turn": 4,
+          "name": "爆燃喷口",
+          "damage": 2150,
+          "place_tile": "fire",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": true
+        }
+      ],
+      "chapter_num": 5,
+      "zone": 2,
+      "is_mechanical": true,
+      "guaranteed_drop_card": "thermal_shock_breaker",
+      "guaranteed_drop_material": "mat_teegarden_basalt_core",
+      "guaranteed_drop_material_qty": 3,
+      "drop_credits": 215,
+      "drop_dust": 95,
+      "art_path": "res://assets/art/v3_expansion_b2/units/warden_teegarden_spore.png"
+    },
+    {
+      "id": "v3_trappist_arc_pylon",
+      "name": "超导引雷机",
+      "tier": "normal",
+      "hp": 3900,
+      "shield": 1150,
+      "size_tiles": 1,
+      "pursuit_steps": 1,
+      "pursuit_shield": 350,
+      "weak": "electromagnetic",
+      "resist": "kinetic",
+      "sprite_id": "trappist_mag_guard",
+      "tags": [
+        "mechanical",
+        "charge",
+        "disruptor"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "共振电弧",
+          "damage": 1300,
+          "place_tile": "charged_field",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "line_left",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "超导充能",
+          "self_shield": 1200,
+          "self_charge": 350,
+          "range_pattern": "self",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 6,
+      "zone": 2,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/trappist_mag_guard.png"
+    },
+    {
+      "id": "v3_trappist_pulse_hound",
+      "name": "磁层扰断机",
+      "tier": "normal",
+      "hp": 3700,
+      "shield": 1000,
+      "size_tiles": 1,
+      "pursuit_steps": 2,
+      "pursuit_shield": 300,
+      "weak": "radiation",
+      "resist": "electromagnetic",
+      "sprite_id": "trappist_reclaimer",
+      "tags": [
+        "mechanical",
+        "disruptor",
+        "displacement"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "脉冲切袭",
+          "damage": 1250,
+          "ep_drain": 1,
+          "move_toward_player": 1,
+          "range_pattern": "front_2",
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "电磁盲区",
+          "damage": 1050,
+          "place_tile": "emp_field",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": true
+        }
+      ],
+      "chapter_num": 6,
+      "zone": 2,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/trappist_reclaimer.png"
+    },
+    {
+      "id": "v3_subboss_trappist_warden",
+      "name": "磁层线圈总守卫",
+      "tier": "elite",
+      "is_sub_boss": true,
+      "hp": 19500,
+      "shield": 3500,
+      "size_tiles": 2,
+      "pursuit_steps": 1,
+      "pursuit_shield": 500,
+      "weak": "electromagnetic",
+      "resist": "thermal",
+      "sprite_id": "boss_e1",
+      "tags": [
+        "mechanical",
+        "multi_tile",
+        "heavy_shield",
+        "charge",
+        "weather_control",
+        "disruptor"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "七星磁潮",
+          "damage": 1600,
+          "rewrite_weather": "magnet_storm",
+          "place_tile": "charged_field",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "front_3",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "超导断流",
+          "damage": 1900,
+          "ep_drain": 1,
+          "range_pattern": "row",
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "磁笼共振",
+          "self_shield": 2600,
+          "self_charge": 450,
+          "range_pattern": "self",
+          "friendly_fire": false
+        },
+        {
+          "turn": 4,
+          "name": "高压雷瀑",
+          "damage": 2250,
+          "place_tile": "emp_field",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": true
+        }
+      ],
+      "chapter_num": 6,
+      "zone": 2,
+      "is_mechanical": true,
+      "guaranteed_drop_card": "em_overclock_discharge",
+      "guaranteed_drop_material": "mat_trappist_magnet_coil",
+      "guaranteed_drop_material_qty": 3,
+      "drop_credits": 230,
+      "drop_dust": 103,
+      "art_path": "res://assets/art/v3_expansion_b2/units/warden_trappist_tidal.png"
+    },
+    {
+      "id": "v3_lhs_grav_crusher",
+      "name": "高重压矿机",
+      "tier": "normal",
+      "hp": 4200,
+      "shield": 1300,
+      "size_tiles": 1,
+      "pursuit_steps": 1,
+      "pursuit_shield": 400,
+      "weak": "gravity",
+      "resist": "kinetic",
+      "sprite_id": "lhs_ore_hauler",
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "tile_gravity"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "重压锤击",
+          "damage": 1350,
+          "place_tile": "gravity_well",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "front_2",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "配重锁地",
+          "self_shield": 1400,
+          "self_anchor_turns": 1,
+          "range_pattern": "self",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 7,
+      "zone": 2,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/lhs_ore_hauler.png"
+    },
+    {
+      "id": "v3_lhs_anchor_drone",
+      "name": "深矿锁锚机",
+      "tier": "normal",
+      "hp": 3900,
+      "shield": 1200,
+      "size_tiles": 1,
+      "pursuit_steps": 0,
+      "pursuit_shield": 0,
+      "weak": "electromagnetic",
+      "resist": "kinetic",
+      "sprite_id": "lhs_mine_guard",
+      "tags": [
+        "mechanical",
+        "tile_gravity",
+        "disruptor"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "重力锁井",
+          "damage": 1150,
+          "random_wells": 2,
+          "random_wells_turns": 2,
+          "range_pattern": "global_player",
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "铱壳反冲",
+          "damage": 1300,
+          "push_player": -1,
+          "range_pattern": "line_left",
+          "friendly_fire": true
+        }
+      ],
+      "chapter_num": 7,
+      "zone": 2,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/lhs_mine_guard.png"
+    },
+    {
+      "id": "v3_subboss_lhs_warden",
+      "name": "竖井承重总守卫",
+      "tier": "elite",
+      "is_sub_boss": true,
+      "hp": 21000,
+      "shield": 3800,
+      "size_tiles": 2,
+      "pursuit_steps": 1,
+      "pursuit_shield": 500,
+      "weak": "gravity",
+      "resist": "kinetic",
+      "sprite_id": "boss_l1",
+      "tags": [
+        "mechanical",
+        "multi_tile",
+        "heavy_shield",
+        "tile_gravity",
+        "weather_control"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "一点八七倍镇压",
+          "damage": 1650,
+          "rewrite_weather": "high_gravity",
+          "random_wells": 2,
+          "random_wells_turns": 2,
+          "range_pattern": "front_3",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "矿井锚定",
+          "self_shield": 2800,
+          "self_anchor_turns": 1,
+          "range_pattern": "self",
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "深层铱锤",
+          "damage": 2050,
+          "place_tile": "gravity_well",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "front_2",
+          "friendly_fire": true
+        },
+        {
+          "turn": 4,
+          "name": "配重塌压",
+          "damage": 2350,
+          "range_pattern": "row",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 7,
+      "zone": 2,
+      "is_mechanical": true,
+      "guaranteed_drop_card": "singularity_crush",
+      "guaranteed_drop_material": "mat_lhs_heavy_iridium",
+      "guaranteed_drop_material_qty": 3,
+      "drop_credits": 245,
+      "drop_dust": 111,
+      "art_path": "res://assets/art/v3_expansion_b2/units/warden_lhs1140_drill.png"
+    },
+    {
+      "id": "v3_toi700_frost_blade",
+      "name": "极光风刃机",
+      "tier": "normal",
+      "hp": 4300,
+      "shield": 1200,
+      "size_tiles": 1,
+      "pursuit_steps": 2,
+      "pursuit_shield": 350,
+      "weak": "kinetic",
+      "resist": "gravity",
+      "sprite_id": "toi700_night_guard",
+      "tags": [
+        "mechanical",
+        "displacement",
+        "frostburn"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "暮光切风",
+          "damage": 1350,
+          "push_player": -1,
+          "move_toward_player": 1,
+          "range_pattern": "front_2",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "冰晶折射盾",
+          "self_shield": 1300,
+          "range_pattern": "self",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 8,
+      "zone": 2,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/toi700_night_guard.png"
+    },
+    {
+      "id": "v3_toi700_crystal_turret",
+      "name": "晶峡折射炮",
+      "tier": "normal",
+      "hp": 4000,
+      "shield": 1250,
+      "size_tiles": 1,
+      "pursuit_steps": 0,
+      "pursuit_shield": 0,
+      "weak": "thermal",
+      "resist": "gravity",
+      "sprite_id": "toi700_reclaimer",
+      "tags": [
+        "mechanical",
+        "tile_hazard",
+        "weather_control"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "极光锁域",
+          "mark_player_tiles": 2,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "霜晶齐射",
+          "damage": 1650,
+          "add_player_overload": 1000,
+          "range_pattern": "locked_tiles",
+          "friendly_fire": true
+        }
+      ],
+      "chapter_num": 8,
+      "zone": 2,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/toi700_reclaimer.png"
+    },
+    {
+      "id": "v3_subboss_toi700_warden",
+      "name": "紫晶风带总守卫",
+      "tier": "elite",
+      "is_sub_boss": true,
+      "hp": 22500,
+      "shield": 3800,
+      "size_tiles": 2,
+      "pursuit_steps": 1,
+      "pursuit_shield": 500,
+      "weak": "kinetic",
+      "resist": "gravity",
+      "sprite_id": "boss_n1",
+      "tags": [
+        "mechanical",
+        "multi_tile",
+        "heavy_shield",
+        "displacement",
+        "weather_control"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "极夜风剪",
+          "damage": 1700,
+          "rewrite_weather": "wind_band",
+          "push_player": -2,
+          "range_pattern": "front_3",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "紫晶霜爆",
+          "damage": 2000,
+          "rewrite_weather": "eternal_frost",
+          "range_pattern": "row",
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "极光棱盾",
+          "self_shield": 2800,
+          "self_charge": 400,
+          "range_pattern": "self",
+          "friendly_fire": false
+        },
+        {
+          "turn": 4,
+          "name": "暮光穿刺",
+          "damage": 2400,
+          "range_pattern": "line_left",
+          "friendly_fire": true
+        }
+      ],
+      "chapter_num": 8,
+      "zone": 2,
+      "is_mechanical": true,
+      "guaranteed_drop_card": "wind_shear",
+      "guaranteed_drop_material": "mat_toi700_aurora_frost",
+      "guaranteed_drop_material_qty": 3,
+      "drop_credits": 260,
+      "drop_dust": 119,
+      "art_path": "res://assets/art/v3_expansion/units/warden_toi700_crystal_archon.png"
+    },
+    {
+      "id": "v3_k218_abyss_leech",
+      "name": "洋渊噬菌群",
+      "tier": "normal",
+      "hp": 4500,
+      "shield": 800,
+      "size_tiles": 1,
+      "pursuit_steps": 2,
+      "pursuit_shield": 300,
+      "weak": "biochemical",
+      "resist": "pressure",
+      "sprite_id": "k218b_biomass",
+      "tags": [
+        "organic",
+        "tile_bio",
+        "sustain"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "菌丝缠蚀",
+          "damage": 1350,
+          "place_tile": "blight_mat",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "front_2",
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "孢囊再生",
+          "heal_self": 750,
+          "self_shield": 700,
+          "range_pattern": "self",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 9,
+      "zone": 2,
+      "is_mechanical": false,
+      "art_path": "res://assets/art/units/k218b_biomass.png"
+    },
+    {
+      "id": "v3_k218_hydro_turret",
+      "name": "深潜声呐机",
+      "tier": "normal",
+      "hp": 4200,
+      "shield": 1400,
+      "size_tiles": 1,
+      "pursuit_steps": 0,
+      "pursuit_shield": 0,
+      "weak": "electromagnetic",
+      "resist": "kinetic",
+      "sprite_id": "k218b_diver",
+      "tags": [
+        "mechanical",
+        "disruptor",
+        "weaken"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "深海压波",
+          "damage": 1450,
+          "push_player": -1,
+          "range_pattern": "line_left",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "富氢护膜",
+          "self_shield": 1400,
+          "range_pattern": "self",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 9,
+      "zone": 2,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/k218b_diver.png"
+    },
+    {
+      "id": "v3_subboss_k218_warden",
+      "name": "洋渊母巢总守卫",
+      "tier": "elite",
+      "is_sub_boss": true,
+      "hp": 24000,
+      "shield": 3600,
+      "size_tiles": 2,
+      "pursuit_steps": 1,
+      "pursuit_shield": 450,
+      "weak": "biochemical",
+      "resist": "pressure",
+      "sprite_id": "boss_d1",
+      "tags": [
+        "organic",
+        "multi_tile",
+        "tile_bio",
+        "sustain",
+        "weather_control"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "富氢深潜潮",
+          "damage": 1750,
+          "rewrite_weather": "deep_sea",
+          "place_tile": "blight_mat",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "front_3",
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "母巢再生液",
+          "heal_self": 1500,
+          "self_shield": 2400,
+          "range_pattern": "self",
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "甲烷毒瀑",
+          "damage": 2150,
+          "add_player_overload": 1400,
+          "range_pattern": "row",
+          "friendly_fire": false
+        },
+        {
+          "turn": 4,
+          "name": "洋渊吞噬",
+          "damage": 2450,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 9,
+      "zone": 2,
+      "is_mechanical": false,
+      "guaranteed_drop_card": "bio_enzyme_dissolve",
+      "guaranteed_drop_material": "mat_k218_spore_nucleus",
+      "guaranteed_drop_material_qty": 3,
+      "drop_credits": 275,
+      "drop_dust": 127,
+      "art_path": "res://assets/art/v3_expansion_b2/units/warden_k218_leviathan.png"
+    },
+    {
+      "id": "v3_k186_frost_sentinel",
+      "name": "冻岸霜甲兵",
+      "tier": "normal",
+      "hp": 4700,
+      "shield": 1500,
+      "size_tiles": 1,
+      "pursuit_steps": 1,
+      "pursuit_shield": 400,
+      "weak": "thermal",
+      "resist": "kinetic",
+      "sprite_id": "k186_coast_guard",
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "frostburn"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "冰沿重斩",
+          "damage": 1500,
+          "range_pattern": "front_2",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "寒壳凝盾",
+          "self_shield": 1600,
+          "range_pattern": "self",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 10,
+      "zone": 3,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/k186_coast_guard.png"
+    },
+    {
+      "id": "v3_k186_geyser_mortar",
+      "name": "赤泉融炉炮",
+      "tier": "normal",
+      "hp": 4400,
+      "shield": 1350,
+      "size_tiles": 1,
+      "pursuit_steps": 0,
+      "pursuit_shield": 0,
+      "weak": "gravity",
+      "resist": "thermal",
+      "sprite_id": "k186_reclaimer",
+      "tags": [
+        "mechanical",
+        "tile_fire",
+        "disruptor"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "霜火标定",
+          "mark_player_tiles": 2,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "赤泉齐射",
+          "damage": 1750,
+          "place_tile": "fire",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "locked_tiles",
+          "friendly_fire": true
+        }
+      ],
+      "chapter_num": 10,
+      "zone": 3,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/k186_reclaimer.png"
+    },
+    {
+      "id": "v3_subboss_k186_warden",
+      "name": "寒岸霜火总守卫",
+      "tier": "elite",
+      "is_sub_boss": true,
+      "hp": 25500,
+      "shield": 4000,
+      "size_tiles": 2,
+      "pursuit_steps": 1,
+      "pursuit_shield": 500,
+      "weak": "thermal",
+      "resist": "kinetic",
+      "sprite_id": "boss_furnace",
+      "tags": [
+        "mechanical",
+        "multi_tile",
+        "heavy_shield",
+        "frostburn",
+        "tile_fire",
+        "weather_control"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "霜火交锋",
+          "damage": 1850,
+          "rewrite_weather": "cold_shore",
+          "place_tile": "fire",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "front_3",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "红光冰压",
+          "damage": 2200,
+          "add_player_overload": -800,
+          "range_pattern": "row",
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "冻岸熔甲",
+          "self_shield": 3000,
+          "self_heat_stack": 1,
+          "range_pattern": "self",
+          "friendly_fire": false
+        },
+        {
+          "turn": 4,
+          "name": "恒星赤焰",
+          "damage": 2550,
+          "rewrite_weather": "heatwave",
+          "range_pattern": "player_and_adj",
+          "friendly_fire": true
+        }
+      ],
+      "chapter_num": 10,
+      "zone": 3,
+      "is_mechanical": true,
+      "guaranteed_drop_card": "stellar_burn",
+      "guaranteed_drop_material": "mat_k186_frostfire_ore",
+      "guaranteed_drop_material_qty": 3,
+      "drop_credits": 290,
+      "drop_dust": 135,
+      "art_path": "res://assets/art/v3_expansion_b2/units/warden_kepler186_crimson.png"
+    },
+    {
+      "id": "v3_k442_tide_lancer",
+      "name": "长庚潮汐骑兵",
+      "tier": "normal",
+      "hp": 4900,
+      "shield": 1600,
+      "size_tiles": 1,
+      "pursuit_steps": 2,
+      "pursuit_shield": 450,
+      "weak": "gravity",
+      "resist": "kinetic",
+      "sprite_id": "k442_long_guard",
+      "tags": [
+        "mechanical",
+        "displacement",
+        "tile_gravity"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "固体潮冲锋",
+          "damage": 1600,
+          "push_player": -1,
+          "move_toward_player": 1,
+          "range_pattern": "front_2",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "暮光折射甲",
+          "self_shield": 1650,
+          "range_pattern": "self",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 11,
+      "zone": 3,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/k442_long_guard.png"
+    },
+    {
+      "id": "v3_k442_prism_weaver",
+      "name": "棱镜谐振台",
+      "tier": "normal",
+      "hp": 4600,
+      "shield": 1500,
+      "size_tiles": 1,
+      "pursuit_steps": 0,
+      "pursuit_shield": 0,
+      "weak": "electromagnetic",
+      "resist": "kinetic",
+      "sprite_id": "k442_reclaimer",
+      "tags": [
+        "mechanical",
+        "disruptor",
+        "tile_gravity"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "相位引井",
+          "damage": 1400,
+          "place_tile": "gravity_well",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "琥珀脉冲",
+          "damage": 1550,
+          "add_player_overload": 1400,
+          "range_pattern": "line_left",
+          "friendly_fire": true
+        }
+      ],
+      "chapter_num": 11,
+      "zone": 3,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/k442_reclaimer.png"
+    },
+    {
+      "id": "v3_subboss_k442_warden",
+      "name": "古台相位总守卫",
+      "tier": "elite",
+      "is_sub_boss": true,
+      "hp": 27000,
+      "shield": 4200,
+      "size_tiles": 2,
+      "pursuit_steps": 1,
+      "pursuit_shield": 550,
+      "weak": "gravity",
+      "resist": "kinetic",
+      "sprite_id": "boss_k11",
+      "tags": [
+        "mechanical",
+        "multi_tile",
+        "heavy_shield",
+        "tile_gravity",
+        "weather_control",
+        "disruptor"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "长庚固体潮",
+          "damage": 1950,
+          "rewrite_weather": "long_dusk",
+          "random_wells": 2,
+          "random_wells_turns": 2,
+          "range_pattern": "front_3",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "棱镜断层",
+          "damage": 2300,
+          "push_player": -2,
+          "range_pattern": "row",
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "青铜潮汐盾",
+          "self_shield": 3200,
+          "self_anchor_turns": 1,
+          "range_pattern": "self",
+          "friendly_fire": false
+        },
+        {
+          "turn": 4,
+          "name": "深井共鸣波",
+          "damage": 2650,
+          "add_player_overload": 1600,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": true
+        }
+      ],
+      "chapter_num": 11,
+      "zone": 3,
+      "is_mechanical": true,
+      "guaranteed_drop_card": "phase_anchor",
+      "guaranteed_drop_material": "mat_k442_violet_prism",
+      "guaranteed_drop_material_qty": 3,
+      "drop_credits": 305,
+      "drop_dust": 143,
+      "art_path": "res://assets/art/v3_expansion_b2/units/warden_kepler442_relic.png"
+    },
+    {
+      "id": "v3_k452_chrono_warden",
+      "name": "古表时计卫兵",
+      "tier": "normal",
+      "hp": 5200,
+      "shield": 1750,
+      "size_tiles": 1,
+      "pursuit_steps": 1,
+      "pursuit_shield": 450,
+      "weak": "gravity",
+      "resist": "thermal",
+      "sprite_id": "k452_guard",
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "disruptor"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "日晷重劈",
+          "damage": 1700,
+          "range_pattern": "front_2",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "时计锁盾",
+          "self_shield": 1800,
+          "ep_drain": 1,
+          "range_pattern": "self",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 12,
+      "zone": 3,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/k452_guard.png"
+    },
+    {
+      "id": "v3_k452_void_reclaimer",
+      "name": "深空净除机",
+      "tier": "normal",
+      "hp": 4900,
+      "shield": 1600,
+      "size_tiles": 1,
+      "pursuit_steps": 1,
+      "pursuit_shield": 400,
+      "weak": "radiation",
+      "resist": "thermal",
+      "sprite_id": "k452_reclaimer",
+      "tags": [
+        "mechanical",
+        "tile_radiation",
+        "overload_pressure"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "相位辐射束",
+          "damage": 1650,
+          "place_tile": "radiation_field",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "line_left",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "污染过载",
+          "damage": 1400,
+          "add_player_overload": 1600,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": true
+        }
+      ],
+      "chapter_num": 12,
+      "zone": 3,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/k452_reclaimer.png"
+    },
+    {
+      "id": "v3_subboss_k452_warden",
+      "name": "古表日晷总守卫",
+      "tier": "elite",
+      "is_sub_boss": true,
+      "hp": 29000,
+      "shield": 4500,
+      "size_tiles": 2,
+      "pursuit_steps": 1,
+      "pursuit_shield": 550,
+      "weak": "gravity",
+      "resist": "thermal",
+      "sprite_id": "boss_p12",
+      "tags": [
+        "mechanical",
+        "multi_tile",
+        "heavy_shield",
+        "tile_radiation",
+        "weather_control",
+        "disruptor"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "古日耀压",
+          "damage": 2050,
+          "rewrite_weather": "ancient_sun",
+          "place_tile": "radiation_field",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "front_3",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "时计截流",
+          "damage": 2400,
+          "ep_drain": 1,
+          "range_pattern": "row",
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "四百年合金垒",
+          "self_shield": 3400,
+          "self_charge": 450,
+          "range_pattern": "self",
+          "friendly_fire": false
+        },
+        {
+          "turn": 4,
+          "name": "相位井震爆",
+          "damage": 2800,
+          "add_player_overload": 1800,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": true
+        }
+      ],
+      "chapter_num": 12,
+      "zone": 3,
+      "is_mechanical": true,
+      "guaranteed_drop_card": "rad_critical_harvest",
+      "guaranteed_drop_material": "mat_k452_chrono_alloy",
+      "guaranteed_drop_material_qty": 3,
+      "drop_credits": 320,
+      "drop_dust": 151,
+      "art_path": "res://assets/art/v3_expansion_b2/units/warden_kepler452_chronos.png"
+    },
+    {
+      "id": "v3_earth_dome_praetorian",
+      "name": "穹顶近卫重甲",
+      "tier": "normal",
+      "hp": 5500,
+      "shield": 1900,
+      "size_tiles": 1,
+      "pursuit_steps": 1,
+      "pursuit_shield": 500,
+      "weak": "electromagnetic",
+      "resist": "kinetic",
+      "sprite_id": "earth_guard",
+      "tags": [
+        "mechanical",
+        "heavy_shield",
+        "disruptor"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "寂光镇压戟",
+          "damage": 1800,
+          "push_player": -1,
+          "range_pattern": "front_2",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "穹顶力场盾",
+          "self_shield": 2000,
+          "range_pattern": "self",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 13,
+      "zone": 3,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/earth_guard.png"
+    },
+    {
+      "id": "v3_earth_relay_enforcer",
+      "name": "接收层裁决炮",
+      "tier": "normal",
+      "hp": 5200,
+      "shield": 1750,
+      "size_tiles": 1,
+      "pursuit_steps": 0,
+      "pursuit_shield": 0,
+      "weak": "radiation",
+      "resist": "kinetic",
+      "sprite_id": "earth_reclaimer",
+      "tags": [
+        "mechanical",
+        "tile_hazard",
+        "overload_pressure"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "中继标定",
+          "mark_player_tiles": 2,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "幕光净射",
+          "damage": 1950,
+          "add_player_overload": 1600,
+          "range_pattern": "locked_tiles",
+          "friendly_fire": true
+        }
+      ],
+      "chapter_num": 13,
+      "zone": 3,
+      "is_mechanical": true,
+      "art_path": "res://assets/art/units/earth_reclaimer.png"
+    },
+    {
+      "id": "v3_subboss_earth_warden",
+      "name": "穹顶十二节点总守卫",
+      "tier": "elite",
+      "is_sub_boss": true,
+      "hp": 32000,
+      "shield": 4800,
+      "size_tiles": 2,
+      "pursuit_steps": 1,
+      "pursuit_shield": 600,
+      "weak": "electromagnetic",
+      "resist": "kinetic",
+      "sprite_id": "boss_fann",
+      "tags": [
+        "mechanical",
+        "multi_tile",
+        "heavy_shield",
+        "weather_control",
+        "disruptor",
+        "overload_pressure"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "接收层帷幕",
+          "damage": 2150,
+          "rewrite_weather": "receiver_veil",
+          "place_tile": "emp_field",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "front_3",
+          "friendly_fire": true
+        },
+        {
+          "turn": 2,
+          "name": "十二节点齐射",
+          "damage": 2550,
+          "range_pattern": "row",
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "寂光统御壁",
+          "self_shield": 3600,
+          "self_charge": 500,
+          "range_pattern": "self",
+          "friendly_fire": false
+        },
+        {
+          "turn": 4,
+          "name": "高压回收律",
+          "damage": 2950,
+          "ep_drain": 1,
+          "add_player_overload": 1800,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": true
+        }
+      ],
+      "chapter_num": 13,
+      "zone": 3,
+      "is_mechanical": true,
+      "guaranteed_drop_card": "em_superconductor_core",
+      "guaranteed_drop_material": "mat_earth_tungsten_core",
+      "guaranteed_drop_material_qty": 3,
+      "drop_credits": 335,
+      "drop_dust": 159,
+      "art_path": "res://assets/art/v3_expansion/units/warden_earth_aegis.png"
+    },
+    {
+      "id": "v3_guichao_echo_sentinel",
+      "name": "静区银林守卫",
+      "tier": "normal",
+      "hp": 5600,
+      "shield": 1900,
+      "size_tiles": 1,
+      "pursuit_steps": 1,
+      "pursuit_shield": 450,
+      "weak": "kinetic",
+      "resist": "",
+      "sprite_id": "boss_keeper",
+      "tags": [
+        "organic",
+        "heavy_shield",
+        "sustain"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "银叶共振斩",
+          "damage": 1750,
+          "range_pattern": "front_2",
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "静区息盾",
+          "self_shield": 1900,
+          "heal_self": 600,
+          "range_pattern": "self",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 14,
+      "zone": 3,
+      "is_mechanical": false,
+      "art_path": "res://assets/art/units/rail_enforcer.png"
+    },
+    {
+      "id": "v3_guichao_amber_weaver",
+      "name": "琥珀谐律机",
+      "tier": "normal",
+      "hp": 5300,
+      "shield": 1800,
+      "size_tiles": 1,
+      "pursuit_steps": 0,
+      "pursuit_shield": 0,
+      "weak": "biochemical",
+      "resist": "",
+      "sprite_id": "boss_phase_hunter",
+      "tags": [
+        "organic",
+        "weather_control",
+        "disruptor"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "清风调频",
+          "damage": 1600,
+          "place_tile": "oxygen",
+          "place_tile_target": "target",
+          "place_tile_turns": 2,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "逆熵波纹",
+          "damage": 1850,
+          "range_pattern": "row",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 14,
+      "zone": 3,
+      "is_mechanical": false,
+      "art_path": "res://assets/art/units/steam_walker.png"
+    },
+    {
+      "id": "v3_subboss_guichao_warden",
+      "name": "白林边界共鸣者",
+      "tier": "elite",
+      "is_sub_boss": true,
+      "hp": 34000,
+      "shield": 5000,
+      "size_tiles": 2,
+      "pursuit_steps": 1,
+      "pursuit_shield": 550,
+      "weak": "kinetic",
+      "resist": "",
+      "sprite_id": "boss_keeper",
+      "tags": [
+        "organic",
+        "multi_tile",
+        "heavy_shield",
+        "sustain",
+        "weather_control"
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "name": "静区风潮",
+          "damage": 2100,
+          "rewrite_weather": "homecoming",
+          "range_pattern": "front_3",
+          "friendly_fire": false
+        },
+        {
+          "turn": 2,
+          "name": "银林试炼波",
+          "damage": 2500,
+          "push_player": -1,
+          "range_pattern": "row",
+          "friendly_fire": false
+        },
+        {
+          "turn": 3,
+          "name": "古树静珀盾",
+          "self_shield": 3500,
+          "heal_self": 1200,
+          "range_pattern": "self",
+          "friendly_fire": false
+        },
+        {
+          "turn": 4,
+          "name": "全频归律",
+          "damage": 2900,
+          "range_pattern": "player_and_adj",
+          "friendly_fire": false
+        }
+      ],
+      "chapter_num": 14,
+      "zone": 3,
+      "is_mechanical": false,
+      "guaranteed_drop_card": "inverse_entropy",
+      "guaranteed_drop_material": "mat_guichao_silver_amber",
+      "guaranteed_drop_material_qty": 3,
+      "drop_credits": 350,
+      "drop_dust": 167,
+      "art_path": "res://assets/art/v3_expansion_b2/units/warden_ross128_flare.png"
     }
   ]
 }

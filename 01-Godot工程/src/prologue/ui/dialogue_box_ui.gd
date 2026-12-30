@@ -31,9 +31,16 @@ var _hint_lbl: Label = null
 var _choices_box: HBoxContainer = null
 var _voice_player: AudioStreamPlayer = null
 var _has_voice_line: bool = false
+var last_resolved_voice_path: String = ""
+var last_resolved_voice_stream: AudioStream = null
 var _left_pid: String = ""
 var _right_pid: String = ""
 var _fit_token: int = 0
+var _active_side: String = ""
+var _portrait_anim_t: float = 0.0
+var _portrait_enter_t: float = 1.0
+var last_resolved_portrait_mood: String = "default"
+var last_resolved_portrait_path: String = ""
 
 
 func _ready() -> void:
@@ -41,6 +48,13 @@ func _ready() -> void:
 	theme = PrologueTheme.build_theme()
 	visible = false
 	_build_ui()
+
+
+func _exit_tree() -> void:
+	if _voice_player != null:
+		_voice_player.stop()
+		_voice_player.stream = null
+	last_resolved_voice_stream = null
 
 
 func _build_ui() -> void:
@@ -52,15 +66,15 @@ func _build_ui() -> void:
 	scrim.gui_input.connect(_on_scrim_gui_input)
 	add_child(scrim)
 
-	# Left & right 896px transparent half-body portraits
+	# Left & right 896x1152 transparent standing cutouts (v3.0.1 unified full-cast, zero box border, crisp aspect)
 	_left_portrait = TextureRect.new()
 	_left_portrait.anchor_left = 0.0
 	_left_portrait.anchor_bottom = 1.0
 	_left_portrait.anchor_top = 1.0
-	_left_portrait.offset_left = 36.0
-	_left_portrait.offset_right = 386.0
-	_left_portrait.offset_top = -610.0
-	_left_portrait.offset_bottom = -165.0
+	_left_portrait.offset_left = 28.0
+	_left_portrait.offset_right = 418.0
+	_left_portrait.offset_top = -658.0
+	_left_portrait.offset_bottom = -162.0
 	_left_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_left_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_left_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -71,10 +85,10 @@ func _build_ui() -> void:
 	_right_portrait.anchor_right = 1.0
 	_right_portrait.anchor_bottom = 1.0
 	_right_portrait.anchor_top = 1.0
-	_right_portrait.offset_left = -386.0
-	_right_portrait.offset_right = -36.0
-	_right_portrait.offset_top = -610.0
-	_right_portrait.offset_bottom = -165.0
+	_right_portrait.offset_left = -418.0
+	_right_portrait.offset_right = -28.0
+	_right_portrait.offset_top = -658.0
+	_right_portrait.offset_bottom = -162.0
 	_right_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_right_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_right_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -149,10 +163,14 @@ func _build_ui() -> void:
 	_choices_box.visible = false
 	vb.add_child(_choices_box)
 
-	# Full-sentence character voice (per dialogue node). Absent files fall back to a short bank line.
+	# Full-sentence character voice (per dialogue node).
+	# Routes through GameSettingsV3 5-channel audio buses so Voice volume works everywhere.
+	GameSettings.ensure_audio_buses()
+	GameSettingsV3.ensure_audio_buses()
 	_voice_player = AudioStreamPlayer.new()
 	_voice_player.name = "DialogueVoice"
-	_voice_player.volume_db = -6.0
+	_voice_player.bus = GameSettingsV3.BUS_VOICE
+	_voice_player.volume_db = -5.0
 	add_child(_voice_player)
 
 
@@ -216,12 +234,12 @@ func _show_current_node() -> void:
 	var nd: Dictionary = _nodes[_node_idx]
 	var ps: PrologueStateManager = get_node_or_null("/root/PrologueState") as PrologueStateManager
 	var raw_speaker: String = str(nd.get("speaker", "系统"))
-	var speaker: String = ps.display_speaker_name(raw_speaker) if ps != null else raw_speaker
+	var speaker: String = ps.resolve_speaker_title(raw_speaker) if ps != null else raw_speaker
 	var pid: String = str(nd.get("portrait_id", ""))
 	if pid == "":
 		pid = _infer_portrait_id(raw_speaker)
 	var raw_txt: String = str(nd.get("text", ""))
-	_full_text = ps.format_text(raw_txt) if ps != null else raw_txt
+	_full_text = ps.format_display_text(raw_txt, raw_speaker) if ps != null else raw_txt
 
 	var is_system: bool = (pid == "" or raw_speaker == "系统" or raw_speaker == "逆熵核心")
 	_speaker_lbl.text = speaker
@@ -231,30 +249,50 @@ func _show_current_node() -> void:
 		PrologueTheme.make_paper_panel(18, 14, Color(0.80, 0.98, 0.94, 1.0) if is_system else Color(1.0, 1.0, 1.0, 1.0))
 	)
 
-	# Portrait + Avatar display (417 on left, everyone else on right)
-	# When a large half-body portrait is shown, hide the duplicate bottom-left square avatar (only show avatar for radio / portrait-less speakers!)
+	# Portrait + Avatar display (417 on left, everyone else on right) with Region + Context Expression Director
+	# When a large standing cutout portrait is shown, hide the duplicate bottom-left square avatar (only show avatar for portrait-less radio lines!)
+	var area_id_ctx: String = ps.current_area if ps != null else ""
+	var weak_ctx: int = ps.weakness_stacks if ps != null else 0
+	var ch_ctx: int = ps.get_current_chapter_num() if (ps != null and ps.has_method("get_current_chapter_num")) else 0
+	var explicit_mood: String = str(nd.get("portrait_mood", ""))
+	last_resolved_portrait_mood = "default"
+	last_resolved_portrait_path = ""
 	if pid != "":
-		var ptex: Texture2D = PrologueTheme.load_portrait(pid)
-		var atex: Texture2D = PrologueTheme.load_avatar(pid)
+		var norm_pid: String = PrologueTheme.normalize_character_id(pid)
+		var mood: String = PrologueTheme.infer_dialogue_mood(norm_pid, _full_text, area_id_ctx, weak_ctx, explicit_mood, ch_ctx)
+		last_resolved_portrait_mood = mood
+		last_resolved_portrait_path = PrologueTheme.resolve_portrait_path(norm_pid, mood)
+		var ptex: Texture2D = PrologueTheme.load_portrait_for_mood(norm_pid, mood)
+		var atex: Texture2D = PrologueTheme.load_avatar(norm_pid)
 		_avatar_frame.visible = (ptex == null and atex != null)
 		_avatar_rect.texture = atex
-		if pid == "417":
-			_left_pid = pid
+		if norm_pid == "417":
+			var changed_l: bool = (_left_pid != norm_pid or _left_portrait.texture != ptex)
+			_left_pid = norm_pid
+			_active_side = "left"
 			_left_portrait.texture = ptex
 			_left_portrait.modulate = Color(1.0, 1.0, 1.0, 1.0)
 			_right_portrait.modulate = Color(0.58, 0.62, 0.72, 0.85)
+			if changed_l:
+				_portrait_enter_t = 1.0 if DisplayServer.get_name() == "headless" else 0.0
 		else:
-			_right_pid = pid
+			var changed_r: bool = (_right_pid != norm_pid or _right_portrait.texture != ptex)
+			_right_pid = norm_pid
+			_active_side = "right"
 			_right_portrait.texture = ptex
 			_right_portrait.modulate = Color(1.0, 1.0, 1.0, 1.0)
 			_left_portrait.modulate = Color(0.58, 0.62, 0.72, 0.85)
+			if changed_r:
+				_portrait_enter_t = 1.0 if DisplayServer.get_name() == "headless" else 0.0
 	else:
+		_active_side = ""
 		_avatar_frame.visible = false
 		_left_portrait.modulate = Color(0.55, 0.60, 0.70, 0.70)
 		_right_portrait.modulate = Color(0.55, 0.60, 0.70, 0.70)
 
 	_left_portrait.visible = (_left_portrait.texture != null)
 	_right_portrait.visible = (_right_portrait.texture != null)
+	_update_portrait_presence(0.0)
 
 	_shown_chars = 0.0
 	_display_text = _full_text
@@ -262,29 +300,77 @@ func _show_current_node() -> void:
 	_text_lbl.text = _display_text if _typing_done else ""
 	_refresh_choices_visibility()
 	_fit_box_to_text()
-	_play_line_voice(raw_speaker, pid, bool(nd.get("bank_fallback", true)))
+	_play_line_voice(nd, raw_speaker, pid, bool(nd.get("bank_fallback", true)))
 	node_event_triggered.emit(nd)
 
 
-func _voice_for_node(raw_speaker: String, pid: String, allow_bank: bool = true) -> AudioStream:
-	# 1. Per-line recording generated from dialogues.json: lines/<dialogue>_<node_index>.mp3
-	var line_path: String = "res://assets/prologue/voice/lines/%s_%d.mp3" % [_dialogue_id, _node_idx]
-	if _dialogue_id != "" and ResourceLoader.exists(line_path):
-		var s: AudioStream = load(line_path) as AudioStream
+static func load_audio_stream_from_path(res_path: String) -> AudioStream:
+	if res_path == "":
+		return null
+	if ResourceLoader.exists(res_path):
+		var s: AudioStream = ResourceLoader.load(res_path) as AudioStream
 		if s != null:
 			return s
+	if FileAccess.file_exists(res_path):
+		var abs_p: String = ProjectSettings.globalize_path(res_path)
+		if res_path.ends_with(".wav"):
+			return AudioStreamWAV.load_from_file(abs_p)
+		if res_path.ends_with(".mp3"):
+			return AudioStreamMP3.load_from_file(abs_p)
+		if res_path.ends_with(".ogg"):
+			return AudioStreamOggVorbis.load_from_file(abs_p)
+	return null
+
+
+static func resolve_voice_path_for_node(dialogue_id: String, node_index: int, nd: Dictionary = {}) -> String:
+	# 1. Direct "voice" / "voice_path" field on the dialogue line dictionary
+	var explicit_v: String = str(nd.get("voice", nd.get("voice_path", ""))).strip_edges()
+	if explicit_v != "" and (FileAccess.file_exists(explicit_v) or ResourceLoader.exists(explicit_v)):
+		return explicit_v
+	# 2. voice_manifest.json v3_index / voices_v3 / legacy lines lookup via ChapterCampaignDirector
+	if dialogue_id != "":
+		var resolved_v3: String = ChapterCampaignDirector.resolve_voice_path(dialogue_id, node_index, explicit_v)
+		if resolved_v3 != "":
+			return resolved_v3
+	# 3. Direct legacy MP3 path check
+	if dialogue_id != "":
+		var line_path: String = "res://assets/prologue/voice/lines/%s_%d.mp3" % [dialogue_id, node_index]
+		if ResourceLoader.exists(line_path) or FileAccess.file_exists(line_path):
+			return line_path
+	return ""
+
+
+func resolve_voice_stream_for_node(
+	dialogue_id: String,
+	node_index: int,
+	nd: Dictionary = {},
+	allow_bank: bool = true
+) -> AudioStream:
+	var vpath: String = resolve_voice_path_for_node(dialogue_id, node_index, nd)
+	if vpath != "":
+		var st: AudioStream = load_audio_stream_from_path(vpath)
+		if st != null:
+			return st
 	if not allow_bank:
 		return null
-	# 2. Fallback: short fixed voice bank for this character (for lines added later or missings)
+	var raw_speaker: String = str(nd.get("speaker", ""))
+	var pid: String = str(nd.get("portrait_id", ""))
+	if pid == "" and raw_speaker != "":
+		pid = _infer_portrait_id(raw_speaker)
 	var bank_id: String = _voice_bank_id(raw_speaker, pid)
 	if bank_id != "":
 		for i: int in range(3):
 			var p: String = "res://assets/prologue/voice/banks/%s_%d.mp3" % [bank_id, i]
-			if ResourceLoader.exists(p):
-				var s2: AudioStream = load(p) as AudioStream
+			if ResourceLoader.exists(p) or FileAccess.file_exists(p):
+				var s2: AudioStream = load_audio_stream_from_path(p)
 				if s2 != null:
 					return s2
 	return null
+
+
+func _voice_for_node(raw_speaker: String, pid: String, allow_bank: bool = true) -> AudioStream:
+	var nd: Dictionary = _nodes[_node_idx] if (_node_idx >= 0 and _node_idx < _nodes.size()) else { "speaker": raw_speaker, "portrait_id": pid }
+	return resolve_voice_stream_for_node(_dialogue_id, _node_idx, nd, allow_bank)
 
 
 func _voice_bank_id(raw_speaker: String, pid: String) -> String:
@@ -297,17 +383,26 @@ func _voice_bank_id(raw_speaker: String, pid: String) -> String:
 	return ""
 
 
-func _play_line_voice(raw_speaker: String, pid: String, allow_bank: bool = true) -> void:
+func stop_voice() -> void:
+	if _voice_player != null:
+		_voice_player.stop()
+
+
+func _play_line_voice(nd: Dictionary, raw_speaker: String, pid: String, allow_bank: bool = true) -> void:
 	_has_voice_line = false
+	last_resolved_voice_path = ""
+	last_resolved_voice_stream = null
 	if _voice_player == null:
 		return
 	_voice_player.stop()
-	if DisplayServer.get_name() == "headless":
-		return
-	var stream: AudioStream = _voice_for_node(raw_speaker, pid, allow_bank)
+	var vpath: String = resolve_voice_path_for_node(_dialogue_id, _node_idx, nd)
+	var stream: AudioStream = resolve_voice_stream_for_node(_dialogue_id, _node_idx, nd, allow_bank)
 	if stream == null:
+		var _unused_sp: String = raw_speaker + pid
 		return
 	_has_voice_line = true
+	last_resolved_voice_path = vpath
+	last_resolved_voice_stream = stream
 	_voice_player.stream = stream
 	_voice_player.play()
 
@@ -366,26 +461,28 @@ func _apply_box_fit(tok: int) -> void:
 
 
 func _infer_portrait_id(speaker: String) -> String:
-	if speaker.begins_with("417"):
+	if speaker.begins_with("417") or speaker.begins_with("江渡"):
 		return "417"
-	if speaker.begins_with("418"):
+	if speaker.begins_with("418") or speaker.begins_with("苏未晞") or speaker.begins_with("苏昧晞"):
 		return "418"
-	if speaker.begins_with("凡恩"):
+	if speaker.begins_with("凡恩") or speaker.begins_with("范恩"):
 		return "fann"
 	if speaker.begins_with("门房老李") or speaker == "老李":
 		return "old_li"
-	if speaker == "老陈":
+	if speaker.begins_with("老陈") or speaker.begins_with("陈守义"):
 		return "chen"
-	if speaker == "托马":
+	if speaker.begins_with("托马"):
 		return "toma"
-	if speaker == "伊内斯":
+	if speaker.begins_with("伊内斯"):
 		return "ines"
-	if speaker == "苗岚":
+	if speaker.begins_with("苗岚"):
 		return "miao"
-	if speaker == "7" or speaker == "7 号":
+	if speaker == "7" or speaker == "7 号" or speaker == "7号" or speaker == "七" or speaker.begins_with("7（") or speaker.begins_with("七（"):
 		return "seven"
 	if speaker.begins_with("林砚"):
 		return "linyan"
+	if speaker.begins_with("312"):
+		return "312"
 	if speaker == "老板" or speaker == "情报商":
 		return "merchant"
 	if speaker == "孩子":
@@ -395,12 +492,20 @@ func _infer_portrait_id(speaker: String) -> String:
 	# 第一章：园丁（旧环境控制主机）
 	if speaker == "园丁" or speaker.begins_with("园丁"):
 		return "gardener"
+	# 第十二/十三章：井主 / 天幕·牧者
+	if speaker == "井主" or speaker.begins_with("井主") or speaker.begins_with("天幕·牧者") or speaker.begins_with("牧者"):
+		return "well_master"
+	# 第十四章：守巢者
+	if speaker == "守巢者" or speaker.begins_with("守巢者"):
+		return "keeper"
 	return ""
 
 
-## 第一章：园丁/旧主机这类“不是人”的说话人，用右侧立绘位显示（而非 417 的左侧）
+## 非人/机关类说话人，用右侧立绘位显示（而非 417 的左侧）
 func _speaker_is_machine(speaker: String) -> bool:
-	return speaker == "园丁" or speaker.begins_with("园丁")
+	return speaker == "园丁" or speaker.begins_with("园丁") \
+		or speaker == "井主" or speaker.begins_with("井主") or speaker.begins_with("天幕·牧者") \
+		or speaker == "守巢者" or speaker.begins_with("守巢者")
 
 
 func _refresh_choices_visibility() -> void:
@@ -410,10 +515,12 @@ func _refresh_choices_visibility() -> void:
 	_choices_box.visible = show_choices
 	_hint_lbl.visible = not show_choices
 	if show_choices:
+		var ps_c: PrologueStateManager = get_node_or_null("/root/PrologueState") as PrologueStateManager
 		for c: Dictionary in _choices:
 			var cid: String = str(c.get("id", ""))
 			var btn: Button = Button.new()
-			btn.text = str(c.get("label", cid))
+			var raw_lbl: String = str(c.get("label", cid))
+			btn.text = ps_c.format_display_text(raw_lbl, "417", true) if ps_c != null else raw_lbl
 			PrologueTheme.style_primary_button(btn)
 			btn.pressed.connect(func() -> void:
 				_selected_choice_id = cid
@@ -432,8 +539,44 @@ func _finish() -> void:
 	dialogue_finished.emit(did, cid)
 
 
+func _update_portrait_presence(delta: float) -> void:
+	if _left_portrait == null or _right_portrait == null:
+		return
+	if DisplayServer.get_name() == "headless":
+		_portrait_enter_t = 1.0
+		_left_portrait.offset_left = 28.0
+		_left_portrait.offset_right = 418.0
+		_left_portrait.offset_top = -658.0
+		_left_portrait.offset_bottom = -162.0
+		_right_portrait.offset_left = -418.0
+		_right_portrait.offset_right = -28.0
+		_right_portrait.offset_top = -658.0
+		_right_portrait.offset_bottom = -162.0
+		return
+	_portrait_anim_t += delta
+	_portrait_enter_t = minf(1.0, _portrait_enter_t + delta * 5.2)
+	var ease_out: float = 1.0 - pow(1.0 - _portrait_enter_t, 3.0)
+	var slide_px: float = (1.0 - ease_out) * 26.0
+	var breathe_px: float = sin(_portrait_anim_t * 2.1) * 2.8
+	var l_slide: float = -slide_px if _active_side == "left" else 0.0
+	var l_bob: float = breathe_px if _active_side == "left" else 0.0
+	_left_portrait.offset_left = 28.0 + l_slide
+	_left_portrait.offset_right = 418.0 + l_slide
+	_left_portrait.offset_top = -658.0 + l_bob
+	_left_portrait.offset_bottom = -162.0 + l_bob
+	var r_slide: float = slide_px if _active_side == "right" else 0.0
+	var r_bob: float = breathe_px if _active_side == "right" else 0.0
+	_right_portrait.offset_left = -418.0 + r_slide
+	_right_portrait.offset_right = -28.0 + r_slide
+	_right_portrait.offset_top = -658.0 + r_bob
+	_right_portrait.offset_bottom = -162.0 + r_bob
+
+
 func _process(delta: float) -> void:
-	if not _is_open or _paused_for_modal or _typing_done:
+	if not _is_open or _paused_for_modal:
+		return
+	_update_portrait_presence(delta)
+	if _typing_done:
 		return
 	_shown_chars += chars_per_sec * delta
 	_blip_accum += delta

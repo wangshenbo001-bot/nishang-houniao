@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "lhs1140_six_failures",
+  "title": "LHS 1140 b · 高重",
+  "subtitle": "六次失败",
+  "bgm": "res://assets/audio/bgm/main_bgm.ogg",
+  "source": "依据 CH06_CH08_BATCH2_BLUEPRINT.md §2.4（6 格《六次失败》真实动态漫分镜，由 417 右臂核心经 L-1 总线本地解封触发；Stage 3A 已合入全部真实资产，0 回退）。",
+  "scenes": [
+    {
+      "bg": "res://assets/prologue/comic/lhs1140_six_failures/panel_01.png",
+      "lines": [
+        {
+          "text": "夜城第九层地下，一张没有编号的工作台。六排实验接口板烧得发黑，只剩一盏琥珀色的灯。",
+          "voice": "res://assets/prologue/voice/comic/lhs1140_01.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/lhs1140_six_failures/panel_02.png",
+      "lines": [
+        {
+          "text": "每一次都撑过了第一个月。然后，在第二个月熄灭。",
+          "voice": "res://assets/prologue/voice/comic/lhs1140_02.mp3",
+          "hold": 0.3,
+          "speaker": "312（旧录音）"
+        },
+        {
+          "text": "六条心电与相位波形，一条接一条，在暗屏上归零。",
+          "voice": "res://assets/prologue/voice/comic/lhs1140_03.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/lhs1140_six_failures/panel_03.png",
+      "lines": [
+        {
+          "text": "他摘下眼镜，按住额头。桌上那枚第七号核心，还在轻轻地鸣响。",
+          "voice": "res://assets/prologue/voice/comic/lhs1140_04.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/lhs1140_six_failures/panel_04.png",
+      "lines": [
+        {
+          "text": "保温摇篮里，婴儿睡得很沉。他把微型核心，轻轻放在那只小小的右臂旁。",
+          "voice": "res://assets/prologue/voice/comic/lhs1140_05.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/lhs1140_six_failures/panel_05.png",
+      "lines": [
+        {
+          "text": "两道光脉在婴儿手腕上重合。第一次，排异读数停在了零。",
+          "voice": "res://assets/prologue/voice/comic/lhs1140_06.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        },
+        {
+          "text": "先保命，后反抗。",
+          "voice": "res://assets/prologue/voice/comic/lhs1140_07.mp3",
+          "hold": 0.3,
+          "speaker": "312（旧录音）"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/lhs1140_six_failures/panel_06.png",
+      "lines": [
+        {
+          "text": "他不是第七个被选中的人。他是第七次，有人想要相信未来。",
+          "voice": "res://assets/prologue/voice/comic/lhs1140_08.mp3",
+          "hold": 1.0,
+          "speaker": "418"
+        }
+      ]
+    }
+  ]
+}

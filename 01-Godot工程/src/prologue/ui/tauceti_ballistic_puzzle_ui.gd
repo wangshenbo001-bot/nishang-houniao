@@ -2,8 +2,8 @@ class_name TaucetiBallisticPuzzleUI
 extends Control
 
 ## 第四章 Tau Ceti e《碎环》· 碎环弹道三偏转器定向控制台
-## 初始：D1=1(15°), D2=3(45°), D3=1(15°)
-## 旧弹射日志提示：「清道序列 2-1-3 —— 前级偏转器 2档(30°)、中继偏转器 1档(15°)、末端校准器 3档(45°)，发射质量探针贯通 3 处碎屑堵塞点。」
+## 4 档弹道偏角（1档 15°, 2档 30°, 3档 45°, 4档 60°）
+## 初始：D1=1, D2=4, D3=1；唯一全贯通解：D1=3, D2=2, D3=4
 ## 统一暖黄铜 focus/hover/normal 按钮风格，实时质量探针轨道预览与贯通进度条，可无限重试不卡死。
 
 signal puzzle_solved(result: Dictionary)
@@ -12,9 +12,9 @@ signal deflector_rotated_sfx
 signal probe_launch_sfx
 signal probe_ricochet_sfx
 
-const START_DEFLECTORS: Dictionary = { "D1": 1, "D2": 3, "D3": 1 }
-const TARGET_DEFLECTORS: Dictionary = { "D1": 2, "D2": 1, "D3": 3 }
-const ANGLE_LABELS: Array[String] = ["1档 (15°)", "2档 (30°)", "3档 (45°)"]
+const START_DEFLECTORS: Dictionary = { "D1": 1, "D2": 4, "D3": 1 }
+const TARGET_DEFLECTORS: Dictionary = { "D1": 3, "D2": 2, "D3": 4 }
+const ANGLE_LABELS: Array[String] = ["1档 15°", "2档 30°", "3档 45°", "4档 60°"]
 const DEFLECTOR_ORDER: Array[String] = ["D1", "D2", "D3"]
 const DEFLECTOR_TITLES: Dictionary = {
 	"D1": "偏转器 1 · 外环切入炮",
@@ -23,7 +23,7 @@ const DEFLECTOR_TITLES: Dictionary = {
 }
 
 var _state: PrologueStateManager = null
-var _deflectors: Dictionary = { "D1": 1, "D2": 3, "D3": 1 }
+var _deflectors: Dictionary = { "D1": 1, "D2": 4, "D3": 1 }
 var _error_count: int = 0
 var _ricochet_flash: float = 0.0
 
@@ -103,9 +103,9 @@ func _build_ui() -> void:
 	vb.add_child(clue_box)
 
 	var clue_lbl: Label = Label.new()
-	clue_lbl.text = "旧弹射日志与林砚解算：「清道偏角 2-1-3 —— 偏转器 1=2档(30°)、偏转器 2=1档(15°)、偏转器 3=3档(45°)，按『发射质量探针』。」"
+	clue_lbl.text = "轨道弹道测绘：外环岩核位于上象限，中继堵点沉在下象限，末端走廊需大仰角拉起。根据试射偏航遥测逐级校准。"
 	clue_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	clue_lbl.add_theme_font_size_override("font_size", 14)
+	clue_lbl.add_theme_font_size_override("font_size", 13)
 	clue_lbl.add_theme_color_override("font_color", Color("#F3D58D"))
 	clue_box.add_child(clue_lbl)
 
@@ -179,10 +179,10 @@ func _build_ui() -> void:
 		rhb.add_child(dtitle)
 
 		var btn_arr: Array[Button] = []
-		for av: int in range(1, 4):
+		for av: int in range(1, ANGLE_LABELS.size() + 1):
 			var b: Button = Button.new()
 			b.text = ANGLE_LABELS[av - 1]
-			b.custom_minimum_size = Vector2(118.0, 36.0)
+			b.custom_minimum_size = Vector2(92.0, 36.0)
 			var did_cap: String = did
 			var av_cap: int = av
 			b.pressed.connect(func() -> void: set_deflector(did_cap, av_cap))
@@ -255,10 +255,10 @@ func open_puzzle(p_state: PrologueStateManager) -> void:
 func set_deflector(defl_id: String, setting_idx: int) -> void:
 	if not DEFLECTOR_ORDER.has(defl_id):
 		return
-	_deflectors[defl_id] = clampi(setting_idx, 1, 3)
+	_deflectors[defl_id] = clampi(setting_idx, 1, ANGLE_LABELS.size())
 	deflector_rotated_sfx.emit()
 	if _status_lbl != null and not is_aligned():
-		_status_lbl.text = "偏转器角度已调整。确认 3 处堵塞点全部贯通后点击「发射质量探针」。"
+		_status_lbl.text = "偏转器角度已调整。试射质量探针以获取弹道遥测反馈。"
 		_status_lbl.add_theme_color_override("font_color", Color("#E9C77B"))
 	_refresh_visuals()
 
@@ -270,7 +270,7 @@ func get_deflector_setting(defl_id: String) -> int:
 func compute_cleared_count() -> int:
 	return PrologueStateManager.compute_tauceti_ballistic_hits(
 		int(_deflectors.get("D1", 1)),
-		int(_deflectors.get("D2", 3)),
+		int(_deflectors.get("D2", 4)),
 		int(_deflectors.get("D3", 1))
 	)
 
@@ -306,10 +306,17 @@ func confirm_launch() -> Dictionary:
 		_error_count += 1
 		_ricochet_flash = 0.45
 		probe_ricochet_sfx.emit()
-		if _error_count >= 2:
-			_status_lbl.text = "探针偏航弹回！提示：偏转器 1=2档(30°) / 偏转器 2=1档(15°) / 偏转器 3=3档(45°)。"
+		var d1: int = int(_deflectors.get("D1", 1))
+		var d2: int = int(_deflectors.get("D2", 4))
+		var d3: int = int(_deflectors.get("D3", 1))
+		if d1 != int(TARGET_DEFLECTORS["D1"]):
+			var dir1: String = "仰角偏低，探针从外环岩核下方擦飞" if d1 < int(TARGET_DEFLECTORS["D1"]) else "仰角过高，探针越过外环岩核顶缘"
+			_status_lbl.text = "遥测回传 [第 1 级偏航]：偏转器 1 %s。" % dir1
+		elif d2 != int(TARGET_DEFLECTORS["D2"]):
+			var dir2: String = "折流角偏小，探针提前坠入外缘暗区" if d2 < int(TARGET_DEFLECTORS["D2"]) else "折流角偏大，探针越过下象限中继岩团"
+			_status_lbl.text = "遥测回传 [第 2 级偏航]：已击穿外环，但偏转器 2 %s。" % dir2
 		else:
-			_status_lbl.text = "质量探针撞偏弹回！请参照弹射日志序列「2 - 1 - 3」重新校准。"
+			_status_lbl.text = "遥测回传 [第 3 级偏航]：已贯通前两级，但偏转器 3 仰角不足，未能拉起击中下降走廊岩堵。"
 		_status_lbl.add_theme_color_override("font_color", PrologueTheme.COL_RED)
 		_refresh_visuals()
 	return res
@@ -355,7 +362,7 @@ func _refresh_visuals() -> void:
 			b.add_theme_color_override("font_pressed_color", txt_col)
 			b.add_theme_color_override("font_focus_color", txt_col)
 		if _defl_state_lbls.has(did):
-			_defl_state_lbls[did].text = ANGLE_LABELS[clampi(cur_av - 1, 0, 2)]
+			_defl_state_lbls[did].text = ANGLE_LABELS[clampi(cur_av - 1, 0, ANGLE_LABELS.size() - 1)]
 
 	if _status_lbl != null and aligned:
 		if _state != null and _state.is_flag_true("ch4_ballistic_solved"):
@@ -441,26 +448,26 @@ class _TrajectoryPreviewCanvas extends Control:
 			draw_arc(bp, 14.0, 0.0, TAU, 20, bcol, 2.0, true)
 			draw_circle(bp, 5.0, bcol)
 
-		# Mass probe trajectory polyline
+		# Mass probe trajectory polyline (unique solution D1=3, D2=2, D3=4)
 		var line_col: Color = Color("#34D399") if _aligned else Color("#58A6FF")
 		draw_line(src, p1, line_col, 3.0, true)
-		if _d1 == 2:
+		if _d1 == 3:
 			draw_line(p1, b1, line_col, 3.0, true)
 			draw_line(b1, p2, line_col, 3.0, true)
-			if _d2 == 1:
+			if _d2 == 2:
 				draw_line(p2, b2, line_col, 3.0, true)
 				draw_line(b2, p3, line_col, 3.0, true)
-				if _d3 == 3:
+				if _d3 == 4:
 					draw_line(p3, b3, Color("#34D399"), 3.4, true)
 					draw_line(b3, exit_pt, Color("#34D399"), 3.4, true)
 				else:
-					var miss3: Vector2 = p3 + Vector2(74.0, 34.0 if _d3 == 1 else 6.0)
+					var miss3: Vector2 = p3 + Vector2(74.0, 36.0 - float(_d3) * 10.0)
 					draw_line(p3, miss3, Color("#F59E0B"), 2.4, true)
 			else:
-				var miss2: Vector2 = p2 + Vector2(88.0, -34.0 if _d2 == 2 else -10.0)
+				var miss2: Vector2 = p2 + Vector2(88.0, 34.0 if _d2 < 2 else -28.0)
 				draw_line(p2, miss2, Color("#F59E0B"), 2.4, true)
 		else:
-			var miss1: Vector2 = p1 + Vector2(92.0, 34.0 if _d1 == 1 else -44.0)
+			var miss1: Vector2 = p1 + Vector2(92.0, 34.0 if _d1 < 3 else -46.0)
 			draw_line(p1, miss1, Color("#F59E0B"), 2.4, true)
 
 		# 3 deflector turrets
@@ -468,7 +475,7 @@ class _TrajectoryPreviewCanvas extends Control:
 		var pts: Array[Vector2] = [p1, p2, p3]
 		for i: int in range(3):
 			var dp: Vector2 = pts[i]
-			var a_rad: float = -0.35 if vals[i] == 1 else (-0.75 if vals[i] == 2 else -1.15)
+			var a_rad: float = -0.25 - float(vals[i] - 1) * 0.30
 			var dir: Vector2 = Vector2(cos(a_rad), sin(a_rad)) * 20.0
 			draw_circle(dp, 20.0, Color(0.06, 0.08, 0.12, 0.88))
 			draw_arc(dp, 20.0, 0.0, TAU, 24, Color("#B88934"), 1.6, true)

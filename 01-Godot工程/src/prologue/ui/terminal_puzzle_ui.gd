@@ -72,7 +72,7 @@ func _build_ui() -> void:
 	crt_box.add_child(crt_vb)
 
 	_log_lbl = Label.new()
-	_log_lbl.text = "> [载具绑定] 请输入宿主编号\n> 提示：312 号工程 · 第七号载体\n> 状态：等待验证..."
+	_log_lbl.text = "> [权限核验] 请输入 3 位绑定宿主序列号\n> 档案索引：#312-ARCHIVE // 泊位：K-7\n> 状态：等待输入..."
 	_log_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_log_lbl.add_theme_font_size_override("font_size", 15)
 	_log_lbl.add_theme_color_override("font_color", PrologueTheme.COL_CRT_TEXT)
@@ -130,8 +130,8 @@ func open_terminal(p_state: PrologueStateManager) -> void:
 		_status_lbl.text = "K-7 船位闸锁已解除。"
 		_status_lbl.add_theme_color_override("font_color", PrologueTheme.COL_CRT_TEXT)
 	else:
-		_log_lbl.text = "> [载具绑定] 请输入宿主编号\n> 提示：312 号工程 · 第七号载体\n> 状态：等待验证..."
-		_status_lbl.text = "支持鼠标按键或实体键盘数字输入"
+		_log_lbl.text = "> [权限核验] 请输入 3 位绑定宿主序列号\n> 档案索引：#312-ARCHIVE // 泊位：K-7\n> 状态：等待输入..."
+		_status_lbl.text = "支持鼠标按键或实体键盘数字输入（可按 Tab 查阅线索板档案）"
 		_status_lbl.add_theme_color_override("font_color", Color("#5AA686"))
 	_refresh_code_label()
 	visible = true
@@ -175,10 +175,7 @@ func submit_password(override_code: String = "") -> Dictionary:
 		_code = ""
 		_refresh_code_label()
 		error_sfx.emit()
-		if _error_count >= 3:
-			_status_lbl.text = "密码错误。418 提示：417，你自己的编号。"
-		else:
-			_status_lbl.text = "校验失败，输入已清空。（提示：你的编号）"
+		_status_lbl.text = "[ERR-403] 宿主序列校验不匹配，闸锁保持闭锁（请核对记录板中的核心启动档案）。"
 		_status_lbl.add_theme_color_override("font_color", PrologueTheme.COL_RED)
 	return res
 

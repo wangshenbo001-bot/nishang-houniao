@@ -2,8 +2,8 @@ class_name TeegardenHeatPuzzleUI
 extends Control
 
 ## 第五章 蒂加登星 b《灼缘》· 热交换回路三联阀控制台
-## 初始：HF=2, CL=4, BP=3（冷却塔过热飙红）
-## 旧操作手册提示：「回路稳定档位 4-2-1 —— 高热进流 4 档、冷却回流 2 档、旁通泄压 1 档，三管同步落入绿色稳态区（50 ± 2）后确认合闸。」
+## 初始：HF=1, CL=1, BP=4（热力回路失衡）
+## 唯一稳态解：HF=4, CL=3, BP=2 -> [50, 50, 50]（三管同步落入绿色稳态区 50 ± 2）
 ## 统一暖黄铜 focus/hover/normal 按钮风格，三根联动温度梯度柱，即时已解状态更新，超温喷汽警告可无限重试。
 
 signal puzzle_solved(result: Dictionary)
@@ -12,8 +12,8 @@ signal valve_adjusted_sfx
 signal steam_overheat_sfx
 signal loop_stabilized_sfx
 
-const START_VALVES: Dictionary = { "HF": 2, "CL": 4, "BP": 3 }
-const TARGET_VALVES: Dictionary = { "HF": 4, "CL": 2, "BP": 1 }
+const START_VALVES: Dictionary = { "HF": 1, "CL": 1, "BP": 4 }
+const TARGET_VALVES: Dictionary = { "HF": 4, "CL": 3, "BP": 2 }
 const VALVE_ORDER: Array[String] = ["HF", "CL", "BP"]
 const VALVE_TITLES: Dictionary = {
 	"HF": "高热进流阀 (HF)",
@@ -23,7 +23,7 @@ const VALVE_TITLES: Dictionary = {
 const GAUGE_LABELS: Array[String] = ["核心炉温 · α", "冷却塔温 · β", "旁路温差 · γ"]
 
 var _state: PrologueStateManager = null
-var _valves: Dictionary = { "HF": 2, "CL": 4, "BP": 3 }
+var _valves: Dictionary = { "HF": 1, "CL": 1, "BP": 4 }
 var _error_count: int = 0
 var _steam_flash: float = 0.0
 
@@ -102,9 +102,9 @@ func _build_ui() -> void:
 	vb.add_child(clue_box)
 
 	var clue_lbl: Label = Label.new()
-	clue_lbl.text = "旧操作手册：「热边稳态序列 4-2-1 —— 高热进流 4 档、冷却回流 2 档、旁通泄压 1 档，三柱绿灯后按『合闸稳压』。」"
+	clue_lbl.text = "热力学耦合原理：调高 HF 升 α/γ 而降 β；调高 CL 降 α 而升 β/γ；调高 BP 升 α/β 而骤降 γ。观察三柱联动并配平至 50 ± 2°。"
 	clue_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	clue_lbl.add_theme_font_size_override("font_size", 14)
+	clue_lbl.add_theme_font_size_override("font_size", 13)
 	clue_lbl.add_theme_color_override("font_color", Color("#F3D58D"))
 	clue_box.add_child(clue_lbl)
 
@@ -240,7 +240,7 @@ func open_puzzle(p_state: PrologueStateManager) -> void:
 	_steam_flash = 0.0
 	if _state != null and _state.is_flag_true("ch5_heat_loop_solved"):
 		_valves = TARGET_VALVES.duplicate(true)
-		_status_lbl.text = "热交换回路已稳定（4-2-1 绿区锁定），控制室冷却管网保持开启。"
+		_status_lbl.text = "热交换回路已稳定（绿区锁定），控制室冷却管网保持开启。"
 		_status_lbl.add_theme_color_override("font_color", PrologueTheme.COL_GREEN)
 	else:
 		_valves = START_VALVES.duplicate(true)
@@ -267,9 +267,9 @@ func get_valve_level(valve_id: String) -> int:
 
 func get_temperatures() -> Array[int]:
 	return PrologueStateManager.compute_teegarden_heat_temps(
-		int(_valves.get("HF", 2)),
-		int(_valves.get("CL", 4)),
-		int(_valves.get("BP", 3))
+		int(_valves.get("HF", 1)),
+		int(_valves.get("CL", 1)),
+		int(_valves.get("BP", 4))
 	)
 
 
@@ -283,7 +283,7 @@ func is_stabilized() -> bool:
 func reset_valves() -> void:
 	_valves = START_VALVES.duplicate(true)
 	if _status_lbl != null:
-		_status_lbl.text = "三联阀门已复位至初始档位（2 - 4 - 3）。"
+		_status_lbl.text = "三联阀门已复位至初始工况。"
 		_status_lbl.add_theme_color_override("font_color", Color("#D8C398"))
 	_refresh_visuals()
 
@@ -291,6 +291,7 @@ func reset_valves() -> void:
 func confirm_loop() -> Dictionary:
 	if _state == null:
 		return { "ok": false, "solved": false, "reason": "no_state" }
+	var cur_temps: Array[int] = get_temperatures()
 	var res: Dictionary = _state.solve_teegarden_heat_loop(_valves)
 	if bool(res.get("ok", false)):
 		loop_stabilized_sfx.emit()
@@ -303,10 +304,14 @@ func confirm_loop() -> Dictionary:
 		_error_count += 1
 		_steam_flash = 0.45
 		steam_overheat_sfx.emit()
-		if _error_count >= 2:
-			_status_lbl.text = "管道超温喷汽！提示：高热进流 HF=4 档 / 冷却回流 CL=2 档 / 旁通泄压 BP=1 档。"
-		else:
-			_status_lbl.text = "回路超温喷汽警告！请参照旧操作手册序列「4 - 2 - 1」调整后重试。"
+		var diag: Array[String] = []
+		var cnames: Array[String] = ["核心炉温 α", "冷却塔温 β", "旁路温差 γ"]
+		for ci: int in range(3):
+			if cur_temps[ci] > 52:
+				diag.append("%s 过高(%d°)" % [cnames[ci], cur_temps[ci]])
+			elif cur_temps[ci] < 48:
+				diag.append("%s 偏低(%d°)" % [cnames[ci], cur_temps[ci]])
+		_status_lbl.text = "安全阀喷汽告警：%s。请结合热力学耦合方向重新配平。" % "、".join(diag)
 		_status_lbl.add_theme_color_override("font_color", PrologueTheme.COL_RED)
 		_refresh_visuals()
 	return res
@@ -351,7 +356,7 @@ func _refresh_visuals() -> void:
 
 	if _status_lbl != null and is_stabilized():
 		if _state != null and _state.is_flag_true("ch5_heat_loop_solved"):
-			_status_lbl.text = "热交换回路已稳定（4-2-1 绿区锁定），控制室冷却管网保持开启。"
+			_status_lbl.text = "热交换回路已稳定（绿区锁定），控制室冷却管网保持开启。"
 		else:
 			_status_lbl.text = "三根温度梯度柱已全部落入绿色稳态区（50 ± 2），请点击「合闸稳压」！"
 		_status_lbl.add_theme_color_override("font_color", PrologueTheme.COL_GREEN)

@@ -39,17 +39,11 @@ func _gui_input(event: InputEvent) -> void:
 func _draw() -> void:
 	var c: Vector2 = size * 0.5
 	var r: Rect2 = Rect2(1.0, 1.0, size.x - 2.0, size.y - 2.0)
-	var bg: Color = Color(0.18, 0.14, 0.09, 0.96) if _hovered else Color(0.04, 0.12, 0.13, 0.90)
-	var bd: Color = UiTheme.COL_GOLD if _hovered else Color(0.55, 0.43, 0.27, 0.80)
-	draw_rect(r, bg)
-	draw_rect(r, bd, false, 1.8 if _hovered else 1.2)
-	# Corner micro-rivets
-	draw_circle(r.position + Vector2(3.5, 3.5), 1.1, Color(0.75, 0.60, 0.36, 0.7))
-	draw_circle(Vector2(r.end.x - 3.5, r.position.y + 3.5), 1.1, Color(0.75, 0.60, 0.36, 0.7))
-	draw_circle(Vector2(r.position.x + 3.5, r.end.y - 3.5), 1.1, Color(0.75, 0.60, 0.36, 0.7))
-	draw_circle(r.end - Vector2(3.5, 3.5), 1.1, Color(0.75, 0.60, 0.36, 0.7))
+	var bg: Color = Color(0.10, 0.18, 0.30, 0.96) if _hovered else Color(0.032, 0.058, 0.118, 0.90)
+	var bd: Color = CommercialUiTheme.COL_CYBER_CYAN if _hovered else CommercialUiTheme.COL_GUNMETAL_BEVEL
+	CommercialUiTheme.draw_chamfered_frame(self, r, bd, bg, 6.0, true, false, 0.0)
 
-	var fg: Color = Color("#FFF4D6") if _hovered else Color("#D8C7A6")
+	var fg: Color = CommercialUiTheme.COL_CYAN_BRIGHT if _hovered else Color("#DCE6F2")
 	match _icon_kind:
 		"deck":
 			draw_rect(Rect2(c.x - 8.0, c.y - 9.0, 12.0, 15.0), Color(0.12, 0.15, 0.20))
@@ -68,6 +62,20 @@ func _draw() -> void:
 				var a: float = float(ti) * TAU / 8.0
 				draw_line(c + Vector2(cos(a) * 6.0, sin(a) * 6.0), c + Vector2(cos(a) * 9.0, sin(a) * 9.0), fg, 2.4)
 			draw_circle(c, 2.0, bg)
+		"retreat":
+			var r_col: Color = Color("#FB7185") if not _hovered else Color("#FDA4AF")
+			draw_polyline(PackedVector2Array([
+				Vector2(c.x - 1.0, c.y - 7.5),
+				Vector2(c.x - 7.5, c.y - 7.5),
+				Vector2(c.x - 7.5, c.y + 7.5),
+				Vector2(c.x - 1.0, c.y + 7.5),
+			]), fg, 1.8, true)
+			draw_line(Vector2(c.x - 2.0, c.y), Vector2(c.x + 8.0, c.y), r_col, 2.2, true)
+			draw_polyline(PackedVector2Array([
+				Vector2(c.x + 3.5, c.y - 4.5),
+				Vector2(c.x + 8.5, c.y),
+				Vector2(c.x + 3.5, c.y + 4.5),
+			]), r_col, 2.2, true)
 		_:
 			# Return / Config sliders
 			for si: int in range(3):

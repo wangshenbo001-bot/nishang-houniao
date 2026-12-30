@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "id": "earth_tide",
+  "title": "地球 · 逆潮",
+  "subtitle": "逆潮日出",
+  "bgm": "res://assets/audio/bgm/main_bgm.ogg",
+  "source": "依据 CH12_CH14_BATCH4_BLUEPRINT.md §2.4（6 格《逆潮日出》终局动态漫，含 12 条原生 BreezeBlue 配音，含井主新槽位 voc_hbnv799kc7bz；严守 CH14 闸门，0 泄露归巢/守巢者；Stage 3A 合入真实面板图后自动切真资产）。",
+  "scenes": [
+    {
+      "bg": "res://assets/prologue/comic/earth_tide/panel_01.png",
+      "lines": [
+        {
+          "text": "新历四百零四年春，K-7 逆着外频信道刺穿漆黑的寂光穹顶。下方夜城密密麻麻的冷蓝霓虹迎面扑来。",
+          "voice": "res://assets/prologue/voice/comic/earth_tide_01.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        },
+        {
+          "text": "我们回来了。不是回来认错，是回来把这四百年的天幕拆下来。",
+          "voice": "res://assets/prologue/voice/comic/earth_tide_02.mp3",
+          "hold": 0.35,
+          "speaker": "418"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/earth_tide/panel_02.png",
+      "lines": [
+        {
+          "text": "下层回廊里，父亲三一二当年的旧门已被拆成空框，广播塔仍一遍遍重复着名单秩序。",
+          "voice": "res://assets/prologue/voice/comic/earth_tide_03.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        },
+        {
+          "text": "所有旧监控频段都切干净了。整条暗街都在抬头看中央塔——他们在等我们。",
+          "voice": "res://assets/prologue/voice/comic/earth_tide_04.mp3",
+          "hold": 0.35,
+          "speaker": "7"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/earth_tide/panel_03.png",
+      "lines": [
+        {
+          "text": "中央塔王座厅里，隐藏之王凡恩独自坐在铁架王座上，四百年换体留下的苍白虚影在身后明灭。",
+          "voice": "res://assets/prologue/voice/comic/earth_tide_05.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        },
+        {
+          "text": "每任王都是我。我替夜城续了四百年的灯，现在告诉我，你真带得走所有人吗？",
+          "voice": "res://assets/prologue/voice/comic/earth_tide_06.mp3",
+          "hold": 0.35,
+          "speaker": "凡恩"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/earth_tide/panel_04.png",
+      "lines": [
+        {
+          "text": "带得走。你靠换体偷来的不是永生，只是把所有人关在暗处替你付账。",
+          "voice": "res://assets/prologue/voice/comic/earth_tide_07.mp3",
+          "hold": 0.35,
+          "speaker": "417"
+        },
+        {
+          "text": "三一二不是一串编号，他的名字叫顾长明。这一次，轮到我们来拆锁了。",
+          "voice": "res://assets/prologue/voice/comic/earth_tide_08.mp3",
+          "hold": 0.35,
+          "speaker": "418"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/earth_tide/panel_05.png",
+      "lines": [
+        {
+          "text": "接收层节点反相失衡。你们打碎了这枚投影，却无法抹去跨星系网络里的记录。",
+          "voice": "res://assets/prologue/voice/comic/earth_tide_09.mp3",
+          "hold": 0.35,
+          "speaker": "井主"
+        },
+        {
+          "text": "三座接收节点同时向天穹反冲，盘踞在云海之上的巨型几何星环在强光中寸寸碎裂。",
+          "voice": "res://assets/prologue/voice/comic/earth_tide_10.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/earth_tide/panel_06.png",
+      "lines": [
+        {
+          "text": "漆黑穹顶轰然裂开金色长缝，四百零四年来第一束真正温暖的朝阳倾泻进夜城街道。",
+          "voice": "res://assets/prologue/voice/comic/earth_tide_11.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        },
+        {
+          "text": "太阳一直都在。现在第 13 颗逆熵静区的完整坐标已经亮起——我们去带所有人走。",
+          "voice": "res://assets/prologue/voice/comic/earth_tide_12.mp3",
+          "hold": 1.0,
+          "speaker": "417"
+        }
+      ]
+    }
+  ]
+}

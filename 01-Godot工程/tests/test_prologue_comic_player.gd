@@ -85,7 +85,10 @@ func _run_all() -> void:
 	await _test_play_all_data()
 	await _test_stop_and_replay()
 	_test_skip_current()
+	_test_all_ch00_ch14_comics_advance_and_finish()
+	_test_all_comics_subtitle_balanced_no_widow()
 	_test_audio_bus_untouched(bus_count_before, bus_names_before, master_volume_before)
+	await _test_all_comic_presets_route_to_target_scenes()
 
 	_player.stop()
 	_player.queue_free()
@@ -260,6 +263,157 @@ func _test_skip_current() -> void:
 	_asset_eq(guard, total_lines, "one skip advances one line")
 	_asset_eq(_finished_count, before + 1, "skip path emits finished once")
 	_asset_eq(_player.get_node("ContinueHint").visible, false, "continue hint hidden after finish")
+
+
+const ALL_CH00_CH14_COMICS: Array[String] = [
+	"res://data/prologue/comics/opening.json",
+	"res://data/prologue/comics/departure.json",
+	"res://data/prologue/comics/mars_prelude.json",
+	"res://data/prologue/comics/venus_arrival.json",
+	"res://data/prologue/comics/proxima_arrival.json",
+	"res://data/prologue/comics/tauceti_arrival.json",
+	"res://data/prologue/comics/teegarden_arrival.json",
+	"res://data/prologue/comics/trappist_arrival.json",
+	"res://data/prologue/comics/lhs1140_six_failures.json",
+	"res://data/prologue/comics/toi700_arrival.json",
+	"res://data/prologue/comics/k218b_split.json",
+	"res://data/prologue/comics/kepler186_arrival.json",
+	"res://data/prologue/comics/kepler442_arrival.json",
+	"res://data/prologue/comics/k452_truth.json",
+	"res://data/prologue/comics/earth_tide.json",
+	"res://data/prologue/comics/homecoming_migrant.json",
+]
+
+const COMIC_PRESET_TARGETS: Array[Dictionary] = [
+	{ "preset": "venus_comic", "area": "venus_cloud" },
+	{ "preset": "proxima_comic", "area": "proxima_term" },
+	{ "preset": "tauceti_comic", "area": "tauceti_ring" },
+	{ "preset": "teegarden_comic", "area": "teegarden_hot" },
+	{ "preset": "trappist_comic", "area": "trappist_plain" },
+	{ "preset": "lhs1140_comic", "area": "lhs_mine" },
+	{ "preset": "toi700_comic", "area": "toi700_night" },
+	{ "preset": "k218b_comic", "area": "k218b_lab" },
+	{ "preset": "kepler186_comic", "area": "k186_coast" },
+	{ "preset": "kepler442_comic", "area": "k442_plateau" },
+	{ "preset": "kepler452_comic", "area": "k452_well" },
+	{ "preset": "earth_comic", "area": "earth_receiver" },
+	{ "preset": "homecoming_comic", "area": "home_tower" },
+]
+
+
+func _test_all_ch00_ch14_comics_advance_and_finish() -> void:
+	_asset_eq(ALL_CH00_CH14_COMICS.size(), 16, "ALL_CH00_CH14_COMICS covers all 16 comics across CH00-CH14")
+	for path: String in ALL_CH00_CH14_COMICS:
+		var data: Dictionary = _read_json(path)
+		_asset_true(not data.is_empty(), "CH00-CH14 comic JSON readable: %s" % path)
+		if data.is_empty():
+			continue
+		var total_lines: int = 0
+		for sc_v: Variant in (data.get("scenes", []) as Array):
+			if sc_v is Dictionary:
+				var sc_d: Dictionary = sc_v as Dictionary
+				var bg_p: String = str(sc_d.get("bg", ""))
+				_asset_true(bg_p != "" and ResourceLoader.exists(bg_p), "CH00-CH14 comic panel real art exists: %s" % bg_p)
+				_asset_eq(sc_d.has("bg_fallback"), false, "CH00-CH14 comic panel has zero bg_fallback: %s" % bg_p)
+				total_lines += (sc_d.get("lines", []) as Array).size()
+		_asset_true(total_lines >= 1, "CH00-CH14 comic has lines (%d): %s" % [total_lines, path])
+		var before: int = _finished_count
+		_player.play_data(path)
+		_asset_true(_player.is_playing(), "CH00-CH14 comic starts playing: %s" % path)
+		var steps: int = 0
+		while _player.is_playing() and steps < total_lines + 8:
+			_player.skip_current()
+			steps += 1
+		_asset_eq(steps, total_lines, "CH00-CH14 comic advances exactly %d lines to finish: %s" % [total_lines, path])
+		_asset_eq(_player.is_playing(), false, "CH00-CH14 comic stops playing on final panel click: %s" % path)
+		_asset_eq(_finished_count, before + 1, "CH00-CH14 comic emits finished exactly once: %s" % path)
+
+
+func _test_all_comics_subtitle_balanced_no_widow() -> void:
+	var font: Font = UiTheme.get_ui_font()
+	_asset_true(font != null, "P2-2: UI font loads for comic subtitle wrap check")
+	if font == null:
+		return
+	var line_size: int = 32
+	var max_w: float = 1280.0 - clampf(1280.0 * 0.055, 24.0, 140.0) * 2.0 - 8.0
+	var total_checked: int = 0
+	var widow_failures: Array[String] = []
+	var kinsoku_failures: Array[String] = []
+	var width_failures: Array[String] = []
+	var ch12_p6_ok: bool = false
+	var ch13_p6_ok: bool = false
+
+	for path: String in ALL_CH00_CH14_COMICS:
+		var data: Dictionary = _read_json(path)
+		var cid: String = str(data.get("id", path))
+		for sc_v: Variant in (data.get("scenes", []) as Array):
+			if not (sc_v is Dictionary):
+				continue
+			for ln_v: Variant in ((sc_v as Dictionary).get("lines", []) as Array):
+				if not (ln_v is Dictionary):
+					continue
+				var raw: String = str((ln_v as Dictionary).get("text", ""))
+				if raw == "":
+					continue
+				total_checked += 1
+				var wrapped: String = PrologueComicPlayer.format_subtitle_text(raw, font, line_size, max_w)
+				var raw_paras: PackedStringArray = raw.split("\n")
+				var w_lines: PackedStringArray = wrapped.split("\n")
+				for li: int in range(w_lines.size()):
+					var wl: String = w_lines[li]
+					if li >= 1 and wl != "" and UiTheme.CJK_NO_LINE_START.contains(wl[0]):
+						kinsoku_failures.append("%s:'%s'" % [cid, wl.left(8)])
+					var lw: float = font.get_string_size(wl, HORIZONTAL_ALIGNMENT_LEFT, -1, line_size).x
+					if lw > max_w + 1.0:
+						width_failures.append("%s(%.1f>%.1f)" % [cid, lw, max_w])
+				# Only check auto-wrapped multi-line paragraphs (not intentional manual line breaks in raw JSON)
+				if raw_paras.size() == 1 and w_lines.size() >= 2:
+					var tail: String = w_lines[w_lines.size() - 1]
+					var clean_n: int = UiTheme._line_clean_char_count(tail)
+					if clean_n <= 2:
+						widow_failures.append("%s(tail='%s')" % [cid, tail])
+				if cid == "k452_truth" and raw.contains("是因为井吃不到它"):
+					ch12_p6_ok = (w_lines.size() == 2 and UiTheme._line_clean_char_count(w_lines[1]) >= 4)
+				if cid == "earth_tide" and raw.contains("倾泻进夜城街道"):
+					ch13_p6_ok = (w_lines.size() == 2 and UiTheme._line_clean_char_count(w_lines[1]) >= 4)
+
+	_asset_true(total_checked >= 100, "P2-2: audited all %d comic subtitle lines across 16 comics" % total_checked)
+	_asset_true(ch12_p6_ok, "P2-2: CH12 Panel 6 (k452_truth) balances cleanly without 1-char '它。' widow")
+	_asset_true(ch13_p6_ok, "P2-2: CH13 Panel 6 (earth_tide) balances cleanly without 1-char '道。' widow")
+	_asset_eq(widow_failures.size(), 0, "P2-2: 0 comic subtitles end with 1-2 char CJK widow tail (%s)" % ", ".join(widow_failures))
+	_asset_eq(kinsoku_failures.size(), 0, "P2-2: 0 comic subtitle lines start with forbidden kinsoku punct (%s)" % ", ".join(kinsoku_failures))
+	_asset_eq(width_failures.size(), 0, "P2-2: 0 comic subtitle lines exceed 1280x720 safe width (%s)" % ", ".join(width_failures))
+
+
+func _test_all_comic_presets_route_to_target_scenes() -> void:
+	var packed: PackedScene = ResourceLoader.load("res://src/prologue/scenes/prologue_main.tscn") as PackedScene
+	_asset_true(packed != null, "prologue_main.tscn loads for comic preset routing test")
+	if packed == null:
+		return
+	var main_node: PrologueMain = packed.instantiate() as PrologueMain
+	root.add_child(main_node)
+	await process_frame
+
+	for spec: Dictionary in COMIC_PRESET_TARGETS:
+		var preset: String = str(spec["preset"])
+		var expected_area: String = str(spec["area"])
+		main_node.apply_stage_preset(preset)
+		await process_frame
+		_asset_true(main_node.comic_player != null and main_node.comic_player.is_playing(), "preset %s starts comic_player" % preset)
+		var guard: int = 0
+		while main_node.comic_player != null and main_node.comic_player.is_playing() and guard < 64:
+			main_node.comic_player.skip_current()
+			guard += 1
+		# Allow coroutine continuation after `await comic_player.finished` to route into target scene
+		for _f: int in range(4):
+			await process_frame
+		_asset_eq(main_node.comic_player.is_playing(), false, "preset %s finishes comic playback cleanly" % preset)
+		_asset_eq(main_node.comic_player.visible, false, "preset %s hides comic_player after final panel" % preset)
+		_asset_true(main_node.current_area != null, "preset %s loads a valid target area scene" % preset)
+		_asset_eq(main_node.p_state.current_area, expected_area, "preset %s transitions to %s" % [preset, expected_area])
+
+	main_node.queue_free()
+	await process_frame
 
 
 func _test_audio_bus_untouched(bus_count_before: int, bus_names_before: Array[String], master_volume_before: float) -> void:

@@ -70,7 +70,868 @@
           "boss_arbiter"
         ]
       }
-    ]
+    ],
+    "v2_ep_scaling": {
+      "5": {
+        "hp_pct": 112,
+        "dmg_pct": 105,
+        "shield_pct": 100
+      },
+      "6": {
+        "hp_pct": 135,
+        "dmg_pct": 120,
+        "shield_pct": 105
+      },
+      "7": {
+        "hp_pct": 150,
+        "dmg_pct": 130,
+        "shield_pct": 110
+      },
+      "8": {
+        "hp_pct": 165,
+        "dmg_pct": 140,
+        "shield_pct": 115
+      },
+      "9": {
+        "hp_pct": 175,
+        "dmg_pct": 148,
+        "shield_pct": 120
+      },
+      "10": {
+        "hp_pct": 185,
+        "dmg_pct": 152,
+        "shield_pct": 125
+      },
+      "11": {
+        "hp_pct": 195,
+        "dmg_pct": 160,
+        "shield_pct": 130
+      },
+      "12": {
+        "hp_pct": 205,
+        "dmg_pct": 165,
+        "shield_pct": 135
+      }
+    },
+    "v2_boss_overrides": {
+      "z1_boss_sweeper": {
+        "hp_pct": 140,
+        "dmg_pct": 158,
+        "shield_pct": 100
+      },
+      "m3_seeder": {
+        "hp_pct": 125,
+        "dmg_pct": 115,
+        "shield_pct": 100
+      },
+      "v2_boss_a1": {
+        "hp_pct": 235,
+        "dmg_pct": 152,
+        "shield_pct": 110
+      },
+      "p3_boss_b1": {
+        "hp_pct": 162,
+        "dmg_pct": 128,
+        "shield_pct": 105
+      },
+      "c4_boss_c1": {
+        "hp_pct": 195,
+        "dmg_pct": 146,
+        "shield_pct": 112
+      },
+      "t5_boss_t1": {
+        "hp_pct": 265,
+        "dmg_pct": 152,
+        "shield_pct": 115
+      },
+      "e6_boss_e1": {
+        "hp_pct": 275,
+        "dmg_pct": 200,
+        "shield_pct": 120
+      },
+      "l7_boss_l1": {
+        "hp_pct": 285,
+        "dmg_pct": 195,
+        "shield_pct": 120
+      },
+      "n8_boss_n1": {
+        "hp_pct": 205,
+        "dmg_pct": 158,
+        "shield_pct": 118
+      },
+      "d9_boss_d1": {
+        "hp_pct": 175,
+        "dmg_pct": 222,
+        "shield_pct": 115
+      },
+      "k10_boss_furnace": {
+        "hp_pct": 225,
+        "dmg_pct": 182,
+        "shield_pct": 120
+      },
+      "k11_boss_k11": {
+        "hp_pct": 240,
+        "dmg_pct": 165,
+        "shield_pct": 120
+      },
+      "k12_boss_p12": {
+        "hp_pct": 345,
+        "dmg_pct": 166,
+        "shield_pct": 126
+      },
+      "e13_boss_fann": {
+        "hp_pct": 205,
+        "dmg_pct": 205,
+        "shield_pct": 130
+      },
+      "e13_boss_shepherd": {
+        "hp_pct": 194,
+        "dmg_pct": 152,
+        "shield_pct": 126
+      },
+      "h14_boss_keeper": {
+        "hp_pct": 285,
+        "dmg_pct": 168,
+        "shield_pct": 130
+      }
+    },
+    "v3_encounter_overrides": {
+      "z1_riot_pair": {
+        "hp_pct": 189,
+        "dmg_pct": 100,
+        "shield_pct": 100
+      },
+      "z1_alley_ambush": {
+        "hp_pct": 182,
+        "dmg_pct": 100,
+        "shield_pct": 100
+      },
+      "z1_steam_elite": {
+        "hp_pct": 142,
+        "dmg_pct": 100,
+        "shield_pct": 100
+      },
+      "z2_mortar_squad": {
+        "hp_pct": 612,
+        "dmg_pct": 301,
+        "shield_pct": 126
+      },
+      "z2_rail_elite": {
+        "hp_pct": 451,
+        "dmg_pct": 392,
+        "shield_pct": 126
+      },
+      "z3_dual_elite": {
+        "hp_pct": 311,
+        "dmg_pct": 329,
+        "shield_pct": 138
+      },
+      "p_o01_cargo": {
+        "hp_pct": 196,
+        "dmg_pct": 100,
+        "shield_pct": 100
+      },
+      "p_o02_patrol": {
+        "hp_pct": 170,
+        "dmg_pct": 100,
+        "shield_pct": 100
+      },
+      "m1_sweeper_pair": {
+        "hp_pct": 379,
+        "dmg_pct": 314,
+        "shield_pct": 115
+      },
+      "m2_maintenance": {
+        "hp_pct": 406,
+        "dmg_pct": 314,
+        "shield_pct": 115
+      },
+      "v1_valve_pair": {
+        "hp_pct": 691,
+        "dmg_pct": 235,
+        "shield_pct": 121
+      },
+      "v1_furnace": {
+        "hp_pct": 1414,
+        "dmg_pct": 361,
+        "shield_pct": 121
+      },
+      "v1_recyclers": {
+        "hp_pct": 479,
+        "dmg_pct": 361,
+        "shield_pct": 121
+      },
+      "p3_day_guards": {
+        "hp_pct": 484,
+        "dmg_pct": 361,
+        "shield_pct": 121
+      },
+      "p3_stalker": {
+        "hp_pct": 1273,
+        "dmg_pct": 361,
+        "shield_pct": 121
+      },
+      "c4_sweepers": {
+        "hp_pct": 978,
+        "dmg_pct": 392,
+        "shield_pct": 126
+      },
+      "c4_reclaimer": {
+        "hp_pct": 865,
+        "dmg_pct": 392,
+        "shield_pct": 126
+      },
+      "t5_patrols": {
+        "hp_pct": 1030,
+        "dmg_pct": 301,
+        "shield_pct": 126
+      },
+      "t5_recycler": {
+        "hp_pct": 752,
+        "dmg_pct": 332,
+        "shield_pct": 126
+      },
+      "e6_mag_guards": {
+        "hp_pct": 647,
+        "dmg_pct": 323,
+        "shield_pct": 132
+      },
+      "e6_reclaimer": {
+        "hp_pct": 861,
+        "dmg_pct": 356,
+        "shield_pct": 132
+      },
+      "l7_ore_haulers": {
+        "hp_pct": 465,
+        "dmg_pct": 420,
+        "shield_pct": 132
+      },
+      "l7_mine_guard": {
+        "hp_pct": 736,
+        "dmg_pct": 420,
+        "shield_pct": 132
+      },
+      "n8_night_guards": {
+        "hp_pct": 758,
+        "dmg_pct": 445,
+        "shield_pct": 138
+      },
+      "n8_reclaimer": {
+        "hp_pct": 1864,
+        "dmg_pct": 445,
+        "shield_pct": 138
+      },
+      "d9_divers": {
+        "hp_pct": 413,
+        "dmg_pct": 428,
+        "shield_pct": 138
+      },
+      "d9_biomass": {
+        "hp_pct": 1186,
+        "dmg_pct": 445,
+        "shield_pct": 138
+      },
+      "k10_coast_guards": {
+        "hp_pct": 547,
+        "dmg_pct": 457,
+        "shield_pct": 144
+      },
+      "k10_reclaimer": {
+        "hp_pct": 590,
+        "dmg_pct": 457,
+        "shield_pct": 144
+      },
+      "k11_long_guards": {
+        "hp_pct": 547,
+        "dmg_pct": 199,
+        "shield_pct": 144
+      },
+      "k11_reclaimer": {
+        "hp_pct": 728,
+        "dmg_pct": 252,
+        "shield_pct": 144
+      },
+      "k12_guards": {
+        "hp_pct": 849,
+        "dmg_pct": 313,
+        "shield_pct": 150
+      },
+      "k12_reclaimer": {
+        "hp_pct": 760,
+        "dmg_pct": 313,
+        "shield_pct": 150
+      },
+      "e13_guards": {
+        "hp_pct": 543,
+        "dmg_pct": 421,
+        "shield_pct": 155
+      },
+      "e13_reclaimer": {
+        "hp_pct": 774,
+        "dmg_pct": 382,
+        "shield_pct": 155
+      },
+      "v3_ch01_vanguard": {
+        "hp_pct": 172,
+        "dmg_pct": 359,
+        "shield_pct": 115
+      },
+      "v3_ch01_crossfire": {
+        "hp_pct": 248,
+        "dmg_pct": 211,
+        "shield_pct": 115
+      },
+      "v3_ch01_siege": {
+        "hp_pct": 168,
+        "dmg_pct": 197,
+        "shield_pct": 115
+      },
+      "v3_ch01_anomaly": {
+        "hp_pct": 240,
+        "dmg_pct": 304,
+        "shield_pct": 115
+      },
+      "v3_ch01_subboss": {
+        "hp_pct": 218,
+        "dmg_pct": 233,
+        "shield_pct": 125
+      },
+      "v3_ch01_wild_pack": {
+        "hp_pct": 242,
+        "dmg_pct": 234,
+        "shield_pct": 115
+      },
+      "v3_ch01_apex_bounty": {
+        "hp_pct": 116,
+        "dmg_pct": 234,
+        "shield_pct": 100
+      },
+      "v3_ch02_vanguard": {
+        "hp_pct": 520,
+        "dmg_pct": 235,
+        "shield_pct": 121
+      },
+      "v3_ch02_crossfire": {
+        "hp_pct": 304,
+        "dmg_pct": 361,
+        "shield_pct": 121
+      },
+      "v3_ch02_siege": {
+        "hp_pct": 372,
+        "dmg_pct": 306,
+        "shield_pct": 121
+      },
+      "v3_ch02_anomaly": {
+        "hp_pct": 522,
+        "dmg_pct": 361,
+        "shield_pct": 121
+      },
+      "v3_ch02_subboss": {
+        "hp_pct": 359,
+        "dmg_pct": 185,
+        "shield_pct": 131
+      },
+      "v3_ch02_wild_pack": {
+        "hp_pct": 350,
+        "dmg_pct": 361,
+        "shield_pct": 121
+      },
+      "v3_ch02_apex_bounty": {
+        "hp_pct": 242,
+        "dmg_pct": 170,
+        "shield_pct": 121
+      },
+      "v3_ch03_vanguard": {
+        "hp_pct": 385,
+        "dmg_pct": 361,
+        "shield_pct": 121
+      },
+      "v3_ch03_crossfire": {
+        "hp_pct": 158,
+        "dmg_pct": 267,
+        "shield_pct": 105
+      },
+      "v3_ch03_siege": {
+        "hp_pct": 183,
+        "dmg_pct": 409,
+        "shield_pct": 105
+      },
+      "v3_ch03_anomaly": {
+        "hp_pct": 208,
+        "dmg_pct": 347,
+        "shield_pct": 121
+      },
+      "v3_ch03_subboss": {
+        "hp_pct": 302,
+        "dmg_pct": 233,
+        "shield_pct": 131
+      },
+      "v3_ch03_wild_pack": {
+        "hp_pct": 199,
+        "dmg_pct": 347,
+        "shield_pct": 105
+      },
+      "v3_ch03_apex_bounty": {
+        "hp_pct": 153,
+        "dmg_pct": 175,
+        "shield_pct": 105
+      },
+      "v3_ch04_vanguard": {
+        "hp_pct": 684,
+        "dmg_pct": 332,
+        "shield_pct": 126
+      },
+      "v3_ch04_crossfire": {
+        "hp_pct": 281,
+        "dmg_pct": 189,
+        "shield_pct": 126
+      },
+      "v3_ch04_siege": {
+        "hp_pct": 222,
+        "dmg_pct": 173,
+        "shield_pct": 126
+      },
+      "v3_ch04_anomaly": {
+        "hp_pct": 260,
+        "dmg_pct": 244,
+        "shield_pct": 126
+      },
+      "v3_ch04_subboss": {
+        "hp_pct": 465,
+        "dmg_pct": 419,
+        "shield_pct": 138
+      },
+      "v3_ch04_wild_pack": {
+        "hp_pct": 353,
+        "dmg_pct": 170,
+        "shield_pct": 126
+      },
+      "v3_ch04_apex_bounty": {
+        "hp_pct": 235,
+        "dmg_pct": 226,
+        "shield_pct": 126
+      },
+      "v3_ch05_vanguard": {
+        "hp_pct": 393,
+        "dmg_pct": 198,
+        "shield_pct": 126
+      },
+      "v3_ch05_crossfire": {
+        "hp_pct": 434,
+        "dmg_pct": 131,
+        "shield_pct": 126
+      },
+      "v3_ch05_siege": {
+        "hp_pct": 297,
+        "dmg_pct": 198,
+        "shield_pct": 126
+      },
+      "v3_ch05_anomaly": {
+        "hp_pct": 411,
+        "dmg_pct": 185,
+        "shield_pct": 126
+      },
+      "v3_ch05_subboss": {
+        "hp_pct": 557,
+        "dmg_pct": 107,
+        "shield_pct": 138
+      },
+      "v3_ch05_wild_pack": {
+        "hp_pct": 263,
+        "dmg_pct": 211,
+        "shield_pct": 126
+      },
+      "v3_ch05_apex_bounty": {
+        "hp_pct": 179,
+        "dmg_pct": 185,
+        "shield_pct": 110
+      },
+      "v3_ch06_vanguard": {
+        "hp_pct": 421,
+        "dmg_pct": 248,
+        "shield_pct": 132
+      },
+      "v3_ch06_crossfire": {
+        "hp_pct": 282,
+        "dmg_pct": 406,
+        "shield_pct": 115
+      },
+      "v3_ch06_siege": {
+        "hp_pct": 228,
+        "dmg_pct": 406,
+        "shield_pct": 115
+      },
+      "v3_ch06_anomaly": {
+        "hp_pct": 259,
+        "dmg_pct": 263,
+        "shield_pct": 132
+      },
+      "v3_ch06_subboss": {
+        "hp_pct": 317,
+        "dmg_pct": 163,
+        "shield_pct": 144
+      },
+      "v3_ch06_wild_pack": {
+        "hp_pct": 239,
+        "dmg_pct": 479,
+        "shield_pct": 115
+      },
+      "v3_ch06_apex_bounty": {
+        "hp_pct": 165,
+        "dmg_pct": 155,
+        "shield_pct": 115
+      },
+      "v3_ch07_vanguard": {
+        "hp_pct": 286,
+        "dmg_pct": 479,
+        "shield_pct": 132
+      },
+      "v3_ch07_crossfire": {
+        "hp_pct": 293,
+        "dmg_pct": 155,
+        "shield_pct": 132
+      },
+      "v3_ch07_siege": {
+        "hp_pct": 238,
+        "dmg_pct": 231,
+        "shield_pct": 115
+      },
+      "v3_ch07_anomaly": {
+        "hp_pct": 266,
+        "dmg_pct": 231,
+        "shield_pct": 132
+      },
+      "v3_ch07_subboss": {
+        "hp_pct": 360,
+        "dmg_pct": 190,
+        "shield_pct": 144
+      },
+      "v3_ch07_wild_pack": {
+        "hp_pct": 296,
+        "dmg_pct": 312,
+        "shield_pct": 132
+      },
+      "v3_ch07_apex_bounty": {
+        "hp_pct": 203,
+        "dmg_pct": 263,
+        "shield_pct": 115
+      },
+      "v3_ch08_vanguard": {
+        "hp_pct": 452,
+        "dmg_pct": 445,
+        "shield_pct": 138
+      },
+      "v3_ch08_crossfire": {
+        "hp_pct": 431,
+        "dmg_pct": 290,
+        "shield_pct": 138
+      },
+      "v3_ch08_siege": {
+        "hp_pct": 391,
+        "dmg_pct": 220,
+        "shield_pct": 138
+      },
+      "v3_ch08_anomaly": {
+        "hp_pct": 394,
+        "dmg_pct": 278,
+        "shield_pct": 138
+      },
+      "v3_ch08_subboss": {
+        "hp_pct": 434,
+        "dmg_pct": 299,
+        "shield_pct": 150
+      },
+      "v3_ch08_wild_pack": {
+        "hp_pct": 356,
+        "dmg_pct": 189,
+        "shield_pct": 138
+      },
+      "v3_ch08_apex_bounty": {
+        "hp_pct": 202,
+        "dmg_pct": 210,
+        "shield_pct": 120
+      },
+      "v3_ch09_vanguard": {
+        "hp_pct": 287,
+        "dmg_pct": 428,
+        "shield_pct": 120
+      },
+      "v3_ch09_crossfire": {
+        "hp_pct": 305,
+        "dmg_pct": 505,
+        "shield_pct": 138
+      },
+      "v3_ch09_siege": {
+        "hp_pct": 258,
+        "dmg_pct": 329,
+        "shield_pct": 120
+      },
+      "v3_ch09_anomaly": {
+        "hp_pct": 263,
+        "dmg_pct": 278,
+        "shield_pct": 138
+      },
+      "v3_ch09_subboss": {
+        "hp_pct": 228,
+        "dmg_pct": 403,
+        "shield_pct": 150
+      },
+      "v3_ch09_wild_pack": {
+        "hp_pct": 307,
+        "dmg_pct": 329,
+        "shield_pct": 138
+      },
+      "v3_ch09_apex_bounty": {
+        "hp_pct": 166,
+        "dmg_pct": 185,
+        "shield_pct": 120
+      },
+      "v3_ch10_vanguard": {
+        "hp_pct": 419,
+        "dmg_pct": 298,
+        "shield_pct": 144
+      },
+      "v3_ch10_crossfire": {
+        "hp_pct": 216,
+        "dmg_pct": 216,
+        "shield_pct": 125
+      },
+      "v3_ch10_siege": {
+        "hp_pct": 220,
+        "dmg_pct": 286,
+        "shield_pct": 125
+      },
+      "v3_ch10_anomaly": {
+        "hp_pct": 196,
+        "dmg_pct": 339,
+        "shield_pct": 125
+      },
+      "v3_ch10_subboss": {
+        "hp_pct": 144,
+        "dmg_pct": 216,
+        "shield_pct": 156
+      },
+      "v3_ch10_wild_pack": {
+        "hp_pct": 281,
+        "dmg_pct": 152,
+        "shield_pct": 144
+      },
+      "v3_ch10_apex_bounty": {
+        "hp_pct": 163,
+        "dmg_pct": 156,
+        "shield_pct": 125
+      },
+      "v3_ch11_vanguard": {
+        "hp_pct": 623,
+        "dmg_pct": 77,
+        "shield_pct": 144
+      },
+      "v3_ch11_crossfire": {
+        "hp_pct": 398,
+        "dmg_pct": 133,
+        "shield_pct": 144
+      },
+      "v3_ch11_siege": {
+        "hp_pct": 356,
+        "dmg_pct": 130,
+        "shield_pct": 144
+      },
+      "v3_ch11_anomaly": {
+        "hp_pct": 334,
+        "dmg_pct": 117,
+        "shield_pct": 144
+      },
+      "v3_ch11_subboss": {
+        "hp_pct": 325,
+        "dmg_pct": 134,
+        "shield_pct": 156
+      },
+      "v3_ch11_wild_pack": {
+        "hp_pct": 358,
+        "dmg_pct": 167,
+        "shield_pct": 144
+      },
+      "v3_ch11_apex_bounty": {
+        "hp_pct": 191,
+        "dmg_pct": 123,
+        "shield_pct": 125
+      },
+      "v3_ch12_vanguard": {
+        "hp_pct": 698,
+        "dmg_pct": 184,
+        "shield_pct": 150
+      },
+      "v3_ch12_crossfire": {
+        "hp_pct": 556,
+        "dmg_pct": 257,
+        "shield_pct": 150
+      },
+      "v3_ch12_siege": {
+        "hp_pct": 606,
+        "dmg_pct": 166,
+        "shield_pct": 150
+      },
+      "v3_ch12_anomaly": {
+        "hp_pct": 512,
+        "dmg_pct": 181,
+        "shield_pct": 150
+      },
+      "v3_ch12_subboss": {
+        "hp_pct": 390,
+        "dmg_pct": 181,
+        "shield_pct": 165
+      },
+      "v3_ch12_wild_pack": {
+        "hp_pct": 416,
+        "dmg_pct": 288,
+        "shield_pct": 150
+      },
+      "v3_ch12_apex_bounty": {
+        "hp_pct": 272,
+        "dmg_pct": 90,
+        "shield_pct": 130
+      },
+      "v3_ch13_vanguard": {
+        "hp_pct": 430,
+        "dmg_pct": 324,
+        "shield_pct": 155
+      },
+      "v3_ch13_crossfire": {
+        "hp_pct": 491,
+        "dmg_pct": 274,
+        "shield_pct": 155
+      },
+      "v3_ch13_siege": {
+        "hp_pct": 457,
+        "dmg_pct": 274,
+        "shield_pct": 155
+      },
+      "v3_ch13_anomaly": {
+        "hp_pct": 533,
+        "dmg_pct": 274,
+        "shield_pct": 155
+      },
+      "v3_ch13_subboss": {
+        "hp_pct": 213,
+        "dmg_pct": 206,
+        "shield_pct": 169
+      },
+      "v3_ch13_wild_pack": {
+        "hp_pct": 418,
+        "dmg_pct": 187,
+        "shield_pct": 155
+      },
+      "v3_ch13_apex_bounty": {
+        "hp_pct": 154,
+        "dmg_pct": 180,
+        "shield_pct": 135
+      },
+      "v3_ch14_vanguard": {
+        "hp_pct": 383,
+        "dmg_pct": 421,
+        "shield_pct": 155
+      },
+      "v3_ch14_crossfire": {
+        "hp_pct": 330,
+        "dmg_pct": 212,
+        "shield_pct": 155
+      },
+      "v3_ch14_siege": {
+        "hp_pct": 430,
+        "dmg_pct": 199,
+        "shield_pct": 155
+      },
+      "v3_ch14_anomaly": {
+        "hp_pct": 405,
+        "dmg_pct": 190,
+        "shield_pct": 155
+      },
+      "v3_ch14_subboss": {
+        "hp_pct": 307,
+        "dmg_pct": 206,
+        "shield_pct": 169
+      },
+      "v3_ch14_wild_pack": {
+        "hp_pct": 454,
+        "dmg_pct": 240,
+        "shield_pct": 155
+      },
+      "v3_ch14_apex_bounty": {
+        "hp_pct": 154,
+        "dmg_pct": 165,
+        "shield_pct": 135
+      },
+      "z1_boss_sweeper": {
+        "hp_pct": 210,
+        "dmg_pct": 158,
+        "shield_pct": 100
+      },
+      "z2_boss_smelter": {
+        "hp_pct": 225,
+        "dmg_pct": 153,
+        "shield_pct": 110
+      },
+      "z2_boss_phase_hunter": {
+        "hp_pct": 150,
+        "dmg_pct": 153,
+        "shield_pct": 110
+      },
+      "z3_boss_arbiter": {
+        "hp_pct": 175,
+        "dmg_pct": 175,
+        "shield_pct": 120
+      },
+      "m3_seeder": {
+        "hp_pct": 171,
+        "dmg_pct": 136,
+        "shield_pct": 100
+      },
+      "p3_boss_b1": {
+        "hp_pct": 154,
+        "dmg_pct": 115,
+        "shield_pct": 105
+      },
+      "c4_boss_c1": {
+        "hp_pct": 195,
+        "dmg_pct": 172,
+        "shield_pct": 112
+      },
+      "t5_boss_t1": {
+        "hp_pct": 332,
+        "dmg_pct": 152,
+        "shield_pct": 115
+      },
+      "e6_boss_e1": {
+        "hp_pct": 275,
+        "dmg_pct": 200,
+        "shield_pct": 120
+      },
+      "l7_boss_l1": {
+        "hp_pct": 285,
+        "dmg_pct": 230,
+        "shield_pct": 120
+      },
+      "n8_boss_n1": {
+        "hp_pct": 205,
+        "dmg_pct": 186,
+        "shield_pct": 118
+      },
+      "d9_boss_d1": {
+        "hp_pct": 175,
+        "dmg_pct": 262,
+        "shield_pct": 115
+      },
+      "k10_boss_furnace": {
+        "hp_pct": 225,
+        "dmg_pct": 182,
+        "shield_pct": 120
+      },
+      "k11_boss_k11": {
+        "hp_pct": 291,
+        "dmg_pct": 165,
+        "shield_pct": 120
+      }
+    }
   },
   "encounters": [
     {
@@ -107,7 +968,7 @@
       "enemies": [
         {
           "enemy_id": "raider_unit",
-          "tile": 9
+          "tile": 4
         },
         {
           "enemy_id": "hound_unit",
@@ -126,7 +987,7 @@
       "enemies": [
         {
           "enemy_id": "steam_walker",
-          "tile": 9
+          "tile": 4
         },
         {
           "enemy_id": "riot_unit",
@@ -342,7 +1203,7 @@
       "enemies": [
         {
           "enemy_id": "mars_sweeper",
-          "tile": 9
+          "tile": 4
         },
         {
           "enemy_id": "mars_sweeper",
@@ -603,6 +1464,3473 @@
         }
       ],
       "obstacles": []
+    }
+  ],
+  "trappist_encounters": [
+    {
+      "id": "e6_mag_guards",
+      "name": "磁暴守卫×2",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "trappist_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "trappist_mag_guard",
+          "tile": 4
+        },
+        {
+          "enemy_id": "trappist_mag_guard",
+          "tile": 15
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "e6_reclaimer",
+      "name": "磁暴回收机",
+      "zone": 1,
+      "tier": "elite",
+      "weather_pool": "trappist_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "trappist_reclaimer",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "e6_boss_e1",
+      "name": "磁暴中继 E-1",
+      "zone": 1,
+      "tier": "boss",
+      "weather_pool": "trappist_boss_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "boss_e1",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    }
+  ],
+  "lhs1140_encounters": [
+    {
+      "id": "l7_ore_haulers",
+      "name": "高重矿机×2",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "lhs1140_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "lhs_ore_hauler",
+          "tile": 4
+        },
+        {
+          "enemy_id": "lhs_ore_hauler",
+          "tile": 15
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "l7_mine_guard",
+      "name": "旧矿站守卫",
+      "zone": 1,
+      "tier": "elite",
+      "weather_pool": "lhs1140_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "lhs_mine_guard",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "l7_boss_l1",
+      "name": "沉锚 L-1",
+      "zone": 1,
+      "tier": "boss",
+      "weather_pool": "lhs1140_boss_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "boss_l1",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    }
+  ],
+  "toi700_encounters": [
+    {
+      "id": "n8_night_guards",
+      "name": "夜航守卫×2",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "toi700_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "toi700_night_guard",
+          "tile": 4
+        },
+        {
+          "enemy_id": "toi700_night_guard",
+          "tile": 15
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "n8_reclaimer",
+      "name": "风带回收机",
+      "zone": 1,
+      "tier": "elite",
+      "weather_pool": "toi700_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "toi700_reclaimer",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "n8_boss_n1",
+      "name": "夜航守卫 N-1",
+      "zone": 1,
+      "tier": "boss",
+      "weather_pool": "toi700_boss_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "boss_n1",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    }
+  ],
+  "k218b_encounters": [
+    {
+      "id": "d9_divers",
+      "name": "深海潜航机×2",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "k218b_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "k218b_diver",
+          "tile": 4
+        },
+        {
+          "enemy_id": "k218b_diver",
+          "tile": 15
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "d9_biomass",
+      "name": "深海有机物群",
+      "zone": 1,
+      "tier": "elite",
+      "weather_pool": "k218b_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "k218b_biomass",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "d9_boss_d1",
+      "name": "深海主机 D-1",
+      "zone": 1,
+      "tier": "boss",
+      "weather_pool": "k218b_boss_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "boss_d1",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    }
+  ],
+  "kepler186_encounters": [
+    {
+      "id": "k10_coast_guards",
+      "name": "寒岸守卫×2",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "kepler186_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "k186_coast_guard",
+          "tile": 4
+        },
+        {
+          "enemy_id": "k186_coast_guard",
+          "tile": 15
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "k10_reclaimer",
+      "name": "冰原回收机",
+      "zone": 1,
+      "tier": "elite",
+      "weather_pool": "kepler186_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "k186_reclaimer",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "k10_boss_furnace",
+      "name": "寒岸守炉者",
+      "zone": 1,
+      "tier": "boss",
+      "weather_pool": "kepler186_boss_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "boss_furnace",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    }
+  ],
+  "kepler442_encounters": [
+    {
+      "id": "k11_long_guards",
+      "name": "长庚守卫×2",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "kepler442_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "k442_long_guard",
+          "tile": 4
+        },
+        {
+          "enemy_id": "k442_long_guard",
+          "tile": 15
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "k11_reclaimer",
+      "name": "观测台回收机",
+      "zone": 1,
+      "tier": "elite",
+      "weather_pool": "kepler442_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "k442_reclaimer",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "k11_boss_k11",
+      "name": "长庚台 K-11",
+      "zone": 1,
+      "tier": "boss",
+      "weather_pool": "kepler442_boss_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "boss_k11",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    }
+  ],
+  "kepler452_encounters": [
+    {
+      "id": "k12_guards",
+      "name": "初航守卫×2",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "kepler452_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "k452_guard",
+          "tile": 4
+        },
+        {
+          "enemy_id": "k452_guard",
+          "tile": 15
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "k12_reclaimer",
+      "name": "深空回收机",
+      "zone": 1,
+      "tier": "elite",
+      "weather_pool": "kepler452_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "k452_reclaimer",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "k12_boss_p12",
+      "name": "初航之锚 P-12",
+      "zone": 1,
+      "tier": "boss",
+      "weather_pool": "kepler452_boss_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "boss_p12",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    }
+  ],
+  "earth_final_encounters": [
+    {
+      "id": "e13_guards",
+      "name": "夜城禁卫机兵×2",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "earth_final_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "earth_guard",
+          "tile": 4
+        },
+        {
+          "enemy_id": "earth_guard",
+          "tile": 15
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "e13_reclaimer",
+      "name": "中央塔回收机",
+      "zone": 1,
+      "tier": "elite",
+      "weather_pool": "earth_final_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "earth_reclaimer",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "e13_boss_fann",
+      "name": "凡恩·王",
+      "zone": 1,
+      "tier": "boss",
+      "weather_pool": "earth_fann_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "boss_fann",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "e13_boss_shepherd",
+      "name": "天幕·牧者",
+      "zone": 1,
+      "tier": "boss",
+      "weather_pool": "earth_shepherd_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "boss_shepherd",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    }
+  ],
+  "homecoming_encounters": [
+    {
+      "id": "h14_boss_keeper",
+      "name": "守巢者",
+      "zone": 1,
+      "tier": "boss",
+      "weather_pool": "homecoming_boss_pool",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "boss_keeper",
+          "tile": 10
+        }
+      ],
+      "obstacles": []
+    }
+  ],
+  "campaign_v3_version": "3.0",
+  "campaign_v3_encounters": [
+    {
+      "id": "v3_ch01_vanguard",
+      "name": "火星前线尖兵",
+      "chapter_num": 1,
+      "role": "vanguard_patrol",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "ch01_deep_mars",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_mars_sand_skirmisher",
+          "tile": 9
+        },
+        {
+          "enemy_id": "mars_sweeper",
+          "tile": 4
+        },
+        {
+          "enemy_id": "mars_sweeper",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 10
+        }
+      ]
+    },
+    {
+      "id": "v3_ch01_crossfire",
+      "name": "火星交叉伏击",
+      "chapter_num": 1,
+      "role": "crossfire_ambush",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "ch01_deep_mars",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_mars_sand_skirmisher",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_mars_rail_mortar",
+          "tile": 11
+        },
+        {
+          "enemy_id": "v3_mars_rail_mortar",
+          "tile": 17
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch01_siege",
+      "name": "火星高危突围",
+      "chapter_num": 1,
+      "role": "siege_holdout",
+      "zone": 1,
+      "tier": "elite",
+      "weather_pool": "ch01_deep_mars",
+      "player_tile": 6,
+      "enemies": [
+        {
+          "enemy_id": "mars_maintenance",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_mars_sand_skirmisher",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_mars_rail_mortar",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 3
+        }
+      ]
+    },
+    {
+      "id": "v3_ch01_anomaly",
+      "name": "火星异常群落",
+      "chapter_num": 1,
+      "role": "elemental_anomaly",
+      "zone": 1,
+      "tier": "elite",
+      "weather_pool": "ch01_deep_mars",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_mars_sand_skirmisher",
+          "tile": 4
+        },
+        {
+          "enemy_id": "v3_mars_rail_mortar",
+          "tile": 10
+        },
+        {
+          "enemy_id": "mars_maintenance",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch01_subboss",
+      "name": "裂脊闸门守卫",
+      "chapter_num": 1,
+      "role": "sub_boss_warden",
+      "zone": 1,
+      "tier": "elite",
+      "is_sub_boss": true,
+      "weather_pool": "ch01_deep_mars",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_mars_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_mars_rail_mortar",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch01_wild_pack",
+      "name": "火星游荡野群",
+      "chapter_num": 1,
+      "role": "wild_pack_alpha",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "ch01_deep_mars",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_mars_sand_skirmisher",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_mars_sand_skirmisher",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_mars_rail_mortar",
+          "tile": 11
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        }
+      ]
+    },
+    {
+      "id": "v3_ch01_apex_bounty",
+      "name": "火星异变霸主",
+      "chapter_num": 1,
+      "role": "apex_mutated_bounty",
+      "zone": 1,
+      "tier": "elite",
+      "is_apex_wild": true,
+      "weather_pool": "ch01_deep_mars",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_mars_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_mars_sand_skirmisher",
+          "tile": 3
+        },
+        {
+          "enemy_id": "mars_maintenance",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 4
+        }
+      ]
+    },
+    {
+      "id": "v3_ch02_vanguard",
+      "name": "金星前线尖兵",
+      "chapter_num": 2,
+      "role": "vanguard_patrol",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "ch02_deep_venus",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_venus_acid_condenser",
+          "tile": 9
+        },
+        {
+          "enemy_id": "venus_pressure_valve",
+          "tile": 4
+        },
+        {
+          "enemy_id": "venus_pressure_valve",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 10
+        }
+      ]
+    },
+    {
+      "id": "v3_ch02_crossfire",
+      "name": "金星交叉伏击",
+      "chapter_num": 2,
+      "role": "crossfire_ambush",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "ch02_deep_venus",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_venus_acid_condenser",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_venus_steam_lancer",
+          "tile": 11
+        },
+        {
+          "enemy_id": "v3_venus_steam_lancer",
+          "tile": 17
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch02_siege",
+      "name": "金星高危突围",
+      "chapter_num": 2,
+      "role": "siege_holdout",
+      "zone": 1,
+      "tier": "elite",
+      "weather_pool": "ch02_deep_venus",
+      "player_tile": 6,
+      "enemies": [
+        {
+          "enemy_id": "venus_furnace_unit",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_venus_acid_condenser",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_venus_steam_lancer",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 3
+        }
+      ]
+    },
+    {
+      "id": "v3_ch02_anomaly",
+      "name": "金星异常群落",
+      "chapter_num": 2,
+      "role": "elemental_anomaly",
+      "zone": 1,
+      "tier": "elite",
+      "weather_pool": "ch02_deep_venus",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_venus_acid_condenser",
+          "tile": 4
+        },
+        {
+          "enemy_id": "v3_venus_steam_lancer",
+          "tile": 10
+        },
+        {
+          "enemy_id": "venus_furnace_unit",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch02_subboss",
+      "name": "超临界总阀守卫",
+      "chapter_num": 2,
+      "role": "sub_boss_warden",
+      "zone": 1,
+      "tier": "elite",
+      "is_sub_boss": true,
+      "weather_pool": "ch02_deep_venus",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_venus_arbiter",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_venus_steam_lancer",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch02_wild_pack",
+      "name": "金星游荡野群",
+      "chapter_num": 2,
+      "role": "wild_pack_alpha",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "ch02_deep_venus",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_venus_acid_condenser",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_venus_acid_condenser",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_venus_steam_lancer",
+          "tile": 11
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        }
+      ]
+    },
+    {
+      "id": "v3_ch02_apex_bounty",
+      "name": "金星异变霸主",
+      "chapter_num": 2,
+      "role": "apex_mutated_bounty",
+      "zone": 1,
+      "tier": "elite",
+      "is_apex_wild": true,
+      "weather_pool": "ch02_deep_venus",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_venus_arbiter",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_venus_acid_condenser",
+          "tile": 3
+        },
+        {
+          "enemy_id": "venus_furnace_unit",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 4
+        }
+      ]
+    },
+    {
+      "id": "v3_ch03_vanguard",
+      "name": "比邻星 b前线尖兵",
+      "chapter_num": 3,
+      "role": "vanguard_patrol",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "ch03_deep_proxima",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_proxima_flare_drone",
+          "tile": 9
+        },
+        {
+          "enemy_id": "proxima_day_guard",
+          "tile": 4
+        },
+        {
+          "enemy_id": "proxima_day_guard",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 10
+        }
+      ]
+    },
+    {
+      "id": "v3_ch03_crossfire",
+      "name": "比邻星 b交叉伏击",
+      "chapter_num": 3,
+      "role": "crossfire_ambush",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "ch03_deep_proxima",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_proxima_flare_drone",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_proxima_shadow_hound",
+          "tile": 11
+        },
+        {
+          "enemy_id": "v3_proxima_shadow_hound",
+          "tile": 17
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch03_siege",
+      "name": "比邻星 b高危突围",
+      "chapter_num": 3,
+      "role": "siege_holdout",
+      "zone": 1,
+      "tier": "elite",
+      "weather_pool": "ch03_deep_proxima",
+      "player_tile": 6,
+      "enemies": [
+        {
+          "enemy_id": "proxima_stalker",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_proxima_flare_drone",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_proxima_shadow_hound",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 3
+        }
+      ]
+    },
+    {
+      "id": "v3_ch03_anomaly",
+      "name": "比邻星 b异常群落",
+      "chapter_num": 3,
+      "role": "elemental_anomaly",
+      "zone": 1,
+      "tier": "elite",
+      "weather_pool": "ch03_deep_proxima",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_proxima_flare_drone",
+          "tile": 4
+        },
+        {
+          "enemy_id": "v3_proxima_shadow_hound",
+          "tile": 10
+        },
+        {
+          "enemy_id": "proxima_stalker",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch03_subboss",
+      "name": "晨昏镜阵守卫",
+      "chapter_num": 3,
+      "role": "sub_boss_warden",
+      "zone": 1,
+      "tier": "elite",
+      "is_sub_boss": true,
+      "weather_pool": "ch03_deep_proxima",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_proxima_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_proxima_shadow_hound",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch03_wild_pack",
+      "name": "比邻星 b游荡野群",
+      "chapter_num": 3,
+      "role": "wild_pack_alpha",
+      "zone": 1,
+      "tier": "normal",
+      "weather_pool": "ch03_deep_proxima",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_proxima_flare_drone",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_proxima_flare_drone",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_proxima_shadow_hound",
+          "tile": 11
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        }
+      ]
+    },
+    {
+      "id": "v3_ch03_apex_bounty",
+      "name": "比邻星 b异变霸主",
+      "chapter_num": 3,
+      "role": "apex_mutated_bounty",
+      "zone": 1,
+      "tier": "elite",
+      "is_apex_wild": true,
+      "weather_pool": "ch03_deep_proxima",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_proxima_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_proxima_flare_drone",
+          "tile": 3
+        },
+        {
+          "enemy_id": "proxima_stalker",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 4
+        }
+      ]
+    },
+    {
+      "id": "v3_ch04_vanguard",
+      "name": "天仓五 e前线尖兵",
+      "chapter_num": 4,
+      "role": "vanguard_patrol",
+      "zone": 2,
+      "tier": "normal",
+      "weather_pool": "ch04_deep_tauceti",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_tauceti_shrapnel_ram",
+          "tile": 9
+        },
+        {
+          "enemy_id": "tauceti_sweeper",
+          "tile": 4
+        },
+        {
+          "enemy_id": "tauceti_sweeper",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 10
+        }
+      ]
+    },
+    {
+      "id": "v3_ch04_crossfire",
+      "name": "天仓五 e交叉伏击",
+      "chapter_num": 4,
+      "role": "crossfire_ambush",
+      "zone": 2,
+      "tier": "normal",
+      "weather_pool": "ch04_deep_tauceti",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_tauceti_shrapnel_ram",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_tauceti_sling_turret",
+          "tile": 11
+        },
+        {
+          "enemy_id": "v3_tauceti_sling_turret",
+          "tile": 17
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch04_siege",
+      "name": "天仓五 e高危突围",
+      "chapter_num": 4,
+      "role": "siege_holdout",
+      "zone": 2,
+      "tier": "elite",
+      "weather_pool": "ch04_deep_tauceti",
+      "player_tile": 6,
+      "enemies": [
+        {
+          "enemy_id": "tauceti_reclaimer",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_tauceti_shrapnel_ram",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_tauceti_sling_turret",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 3
+        }
+      ]
+    },
+    {
+      "id": "v3_ch04_anomaly",
+      "name": "天仓五 e异常群落",
+      "chapter_num": 4,
+      "role": "elemental_anomaly",
+      "zone": 2,
+      "tier": "elite",
+      "weather_pool": "ch04_deep_tauceti",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_tauceti_shrapnel_ram",
+          "tile": 4
+        },
+        {
+          "enemy_id": "v3_tauceti_sling_turret",
+          "tile": 10
+        },
+        {
+          "enemy_id": "tauceti_reclaimer",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch04_subboss",
+      "name": "弹射环重锤守卫",
+      "chapter_num": 4,
+      "role": "sub_boss_warden",
+      "zone": 2,
+      "tier": "elite",
+      "is_sub_boss": true,
+      "weather_pool": "ch04_deep_tauceti",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_tauceti_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_tauceti_sling_turret",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch04_wild_pack",
+      "name": "天仓五 e游荡野群",
+      "chapter_num": 4,
+      "role": "wild_pack_alpha",
+      "zone": 2,
+      "tier": "normal",
+      "weather_pool": "ch04_deep_tauceti",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_tauceti_shrapnel_ram",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_tauceti_shrapnel_ram",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_tauceti_sling_turret",
+          "tile": 11
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        }
+      ]
+    },
+    {
+      "id": "v3_ch04_apex_bounty",
+      "name": "天仓五 e异变霸主",
+      "chapter_num": 4,
+      "role": "apex_mutated_bounty",
+      "zone": 2,
+      "tier": "elite",
+      "is_apex_wild": true,
+      "weather_pool": "ch04_deep_tauceti",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_tauceti_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_tauceti_shrapnel_ram",
+          "tile": 3
+        },
+        {
+          "enemy_id": "tauceti_reclaimer",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 4
+        }
+      ]
+    },
+    {
+      "id": "v3_ch05_vanguard",
+      "name": "蒂加登星 b前线尖兵",
+      "chapter_num": 5,
+      "role": "vanguard_patrol",
+      "zone": 2,
+      "tier": "normal",
+      "weather_pool": "ch05_deep_teegarden",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_teegarden_magma_strider",
+          "tile": 9
+        },
+        {
+          "enemy_id": "teegarden_patrol",
+          "tile": 4
+        },
+        {
+          "enemy_id": "teegarden_patrol",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 10
+        }
+      ]
+    },
+    {
+      "id": "v3_ch05_crossfire",
+      "name": "蒂加登星 b交叉伏击",
+      "chapter_num": 5,
+      "role": "crossfire_ambush",
+      "zone": 2,
+      "tier": "normal",
+      "weather_pool": "ch05_deep_teegarden",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_teegarden_magma_strider",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_teegarden_vent_blaster",
+          "tile": 11
+        },
+        {
+          "enemy_id": "v3_teegarden_vent_blaster",
+          "tile": 17
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch05_siege",
+      "name": "蒂加登星 b高危突围",
+      "chapter_num": 5,
+      "role": "siege_holdout",
+      "zone": 2,
+      "tier": "elite",
+      "weather_pool": "ch05_deep_teegarden",
+      "player_tile": 6,
+      "enemies": [
+        {
+          "enemy_id": "teegarden_recycler",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_teegarden_magma_strider",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_teegarden_vent_blaster",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 3
+        }
+      ]
+    },
+    {
+      "id": "v3_ch05_anomaly",
+      "name": "蒂加登星 b异常群落",
+      "chapter_num": 5,
+      "role": "elemental_anomaly",
+      "zone": 2,
+      "tier": "elite",
+      "weather_pool": "ch05_deep_teegarden",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_teegarden_magma_strider",
+          "tile": 4
+        },
+        {
+          "enemy_id": "v3_teegarden_vent_blaster",
+          "tile": 10
+        },
+        {
+          "enemy_id": "teegarden_recycler",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch05_subboss",
+      "name": "灼缘冷却塔守卫",
+      "chapter_num": 5,
+      "role": "sub_boss_warden",
+      "zone": 2,
+      "tier": "elite",
+      "is_sub_boss": true,
+      "weather_pool": "ch05_deep_teegarden",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_teegarden_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_teegarden_vent_blaster",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch05_wild_pack",
+      "name": "蒂加登星 b游荡野群",
+      "chapter_num": 5,
+      "role": "wild_pack_alpha",
+      "zone": 2,
+      "tier": "normal",
+      "weather_pool": "ch05_deep_teegarden",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_teegarden_magma_strider",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_teegarden_magma_strider",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_teegarden_vent_blaster",
+          "tile": 11
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        }
+      ]
+    },
+    {
+      "id": "v3_ch05_apex_bounty",
+      "name": "蒂加登星 b异变霸主",
+      "chapter_num": 5,
+      "role": "apex_mutated_bounty",
+      "zone": 2,
+      "tier": "elite",
+      "is_apex_wild": true,
+      "weather_pool": "ch05_deep_teegarden",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_teegarden_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_teegarden_magma_strider",
+          "tile": 3
+        },
+        {
+          "enemy_id": "teegarden_recycler",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 4
+        }
+      ]
+    },
+    {
+      "id": "v3_ch06_vanguard",
+      "name": "TRAPPIST-1e前线尖兵",
+      "chapter_num": 6,
+      "role": "vanguard_patrol",
+      "zone": 2,
+      "tier": "normal",
+      "weather_pool": "ch06_deep_trappist",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_trappist_arc_pylon",
+          "tile": 9
+        },
+        {
+          "enemy_id": "trappist_mag_guard",
+          "tile": 4
+        },
+        {
+          "enemy_id": "trappist_mag_guard",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 10
+        }
+      ]
+    },
+    {
+      "id": "v3_ch06_crossfire",
+      "name": "TRAPPIST-1e交叉伏击",
+      "chapter_num": 6,
+      "role": "crossfire_ambush",
+      "zone": 2,
+      "tier": "normal",
+      "weather_pool": "ch06_deep_trappist",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_trappist_arc_pylon",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_trappist_pulse_hound",
+          "tile": 11
+        },
+        {
+          "enemy_id": "v3_trappist_pulse_hound",
+          "tile": 17
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch06_siege",
+      "name": "TRAPPIST-1e高危突围",
+      "chapter_num": 6,
+      "role": "siege_holdout",
+      "zone": 2,
+      "tier": "elite",
+      "weather_pool": "ch06_deep_trappist",
+      "player_tile": 6,
+      "enemies": [
+        {
+          "enemy_id": "trappist_reclaimer",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_trappist_arc_pylon",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_trappist_pulse_hound",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 3
+        }
+      ]
+    },
+    {
+      "id": "v3_ch06_anomaly",
+      "name": "TRAPPIST-1e异常群落",
+      "chapter_num": 6,
+      "role": "elemental_anomaly",
+      "zone": 2,
+      "tier": "elite",
+      "weather_pool": "ch06_deep_trappist",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_trappist_arc_pylon",
+          "tile": 4
+        },
+        {
+          "enemy_id": "v3_trappist_pulse_hound",
+          "tile": 10
+        },
+        {
+          "enemy_id": "trappist_reclaimer",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch06_subboss",
+      "name": "磁层线圈总守卫",
+      "chapter_num": 6,
+      "role": "sub_boss_warden",
+      "zone": 2,
+      "tier": "elite",
+      "is_sub_boss": true,
+      "weather_pool": "ch06_deep_trappist",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_trappist_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_trappist_pulse_hound",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch06_wild_pack",
+      "name": "TRAPPIST-1e游荡野群",
+      "chapter_num": 6,
+      "role": "wild_pack_alpha",
+      "zone": 2,
+      "tier": "normal",
+      "weather_pool": "ch06_deep_trappist",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_trappist_arc_pylon",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_trappist_arc_pylon",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_trappist_pulse_hound",
+          "tile": 11
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        }
+      ]
+    },
+    {
+      "id": "v3_ch06_apex_bounty",
+      "name": "TRAPPIST-1e异变霸主",
+      "chapter_num": 6,
+      "role": "apex_mutated_bounty",
+      "zone": 2,
+      "tier": "elite",
+      "is_apex_wild": true,
+      "weather_pool": "ch06_deep_trappist",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_trappist_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_trappist_arc_pylon",
+          "tile": 3
+        },
+        {
+          "enemy_id": "trappist_reclaimer",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 4
+        }
+      ]
+    },
+    {
+      "id": "v3_ch07_vanguard",
+      "name": "LHS 1140 b前线尖兵",
+      "chapter_num": 7,
+      "role": "vanguard_patrol",
+      "zone": 2,
+      "tier": "normal",
+      "weather_pool": "ch07_deep_lhs1140",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_lhs_grav_crusher",
+          "tile": 9
+        },
+        {
+          "enemy_id": "lhs_ore_hauler",
+          "tile": 4
+        },
+        {
+          "enemy_id": "lhs_ore_hauler",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 10
+        }
+      ]
+    },
+    {
+      "id": "v3_ch07_crossfire",
+      "name": "LHS 1140 b交叉伏击",
+      "chapter_num": 7,
+      "role": "crossfire_ambush",
+      "zone": 2,
+      "tier": "normal",
+      "weather_pool": "ch07_deep_lhs1140",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_lhs_grav_crusher",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_lhs_anchor_drone",
+          "tile": 11
+        },
+        {
+          "enemy_id": "v3_lhs_anchor_drone",
+          "tile": 17
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch07_siege",
+      "name": "LHS 1140 b高危突围",
+      "chapter_num": 7,
+      "role": "siege_holdout",
+      "zone": 2,
+      "tier": "elite",
+      "weather_pool": "ch07_deep_lhs1140",
+      "player_tile": 6,
+      "enemies": [
+        {
+          "enemy_id": "lhs_mine_guard",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_lhs_grav_crusher",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_lhs_anchor_drone",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 3
+        }
+      ]
+    },
+    {
+      "id": "v3_ch07_anomaly",
+      "name": "LHS 1140 b异常群落",
+      "chapter_num": 7,
+      "role": "elemental_anomaly",
+      "zone": 2,
+      "tier": "elite",
+      "weather_pool": "ch07_deep_lhs1140",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_lhs_grav_crusher",
+          "tile": 4
+        },
+        {
+          "enemy_id": "v3_lhs_anchor_drone",
+          "tile": 10
+        },
+        {
+          "enemy_id": "lhs_mine_guard",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch07_subboss",
+      "name": "竖井承重总守卫",
+      "chapter_num": 7,
+      "role": "sub_boss_warden",
+      "zone": 2,
+      "tier": "elite",
+      "is_sub_boss": true,
+      "weather_pool": "ch07_deep_lhs1140",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_lhs_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_lhs_anchor_drone",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch07_wild_pack",
+      "name": "LHS 1140 b游荡野群",
+      "chapter_num": 7,
+      "role": "wild_pack_alpha",
+      "zone": 2,
+      "tier": "normal",
+      "weather_pool": "ch07_deep_lhs1140",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_lhs_grav_crusher",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_lhs_grav_crusher",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_lhs_anchor_drone",
+          "tile": 11
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        }
+      ]
+    },
+    {
+      "id": "v3_ch07_apex_bounty",
+      "name": "LHS 1140 b异变霸主",
+      "chapter_num": 7,
+      "role": "apex_mutated_bounty",
+      "zone": 2,
+      "tier": "elite",
+      "is_apex_wild": true,
+      "weather_pool": "ch07_deep_lhs1140",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_lhs_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_lhs_grav_crusher",
+          "tile": 3
+        },
+        {
+          "enemy_id": "lhs_mine_guard",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 4
+        }
+      ]
+    },
+    {
+      "id": "v3_ch08_vanguard",
+      "name": "TOI-700 d前线尖兵",
+      "chapter_num": 8,
+      "role": "vanguard_patrol",
+      "zone": 2,
+      "tier": "normal",
+      "weather_pool": "ch08_deep_toi700",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_toi700_frost_blade",
+          "tile": 9
+        },
+        {
+          "enemy_id": "toi700_night_guard",
+          "tile": 4
+        },
+        {
+          "enemy_id": "toi700_night_guard",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 10
+        }
+      ]
+    },
+    {
+      "id": "v3_ch08_crossfire",
+      "name": "TOI-700 d交叉伏击",
+      "chapter_num": 8,
+      "role": "crossfire_ambush",
+      "zone": 2,
+      "tier": "normal",
+      "weather_pool": "ch08_deep_toi700",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_toi700_frost_blade",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_toi700_crystal_turret",
+          "tile": 11
+        },
+        {
+          "enemy_id": "v3_toi700_crystal_turret",
+          "tile": 17
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch08_siege",
+      "name": "TOI-700 d高危突围",
+      "chapter_num": 8,
+      "role": "siege_holdout",
+      "zone": 2,
+      "tier": "elite",
+      "weather_pool": "ch08_deep_toi700",
+      "player_tile": 6,
+      "enemies": [
+        {
+          "enemy_id": "toi700_reclaimer",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_toi700_frost_blade",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_toi700_crystal_turret",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 3
+        }
+      ]
+    },
+    {
+      "id": "v3_ch08_anomaly",
+      "name": "TOI-700 d异常群落",
+      "chapter_num": 8,
+      "role": "elemental_anomaly",
+      "zone": 2,
+      "tier": "elite",
+      "weather_pool": "ch08_deep_toi700",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_toi700_frost_blade",
+          "tile": 4
+        },
+        {
+          "enemy_id": "v3_toi700_crystal_turret",
+          "tile": 10
+        },
+        {
+          "enemy_id": "toi700_reclaimer",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch08_subboss",
+      "name": "紫晶风带总守卫",
+      "chapter_num": 8,
+      "role": "sub_boss_warden",
+      "zone": 2,
+      "tier": "elite",
+      "is_sub_boss": true,
+      "weather_pool": "ch08_deep_toi700",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_toi700_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_toi700_crystal_turret",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch08_wild_pack",
+      "name": "TOI-700 d游荡野群",
+      "chapter_num": 8,
+      "role": "wild_pack_alpha",
+      "zone": 2,
+      "tier": "normal",
+      "weather_pool": "ch08_deep_toi700",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_toi700_frost_blade",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_toi700_frost_blade",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_toi700_crystal_turret",
+          "tile": 11
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        }
+      ]
+    },
+    {
+      "id": "v3_ch08_apex_bounty",
+      "name": "TOI-700 d异变霸主",
+      "chapter_num": 8,
+      "role": "apex_mutated_bounty",
+      "zone": 2,
+      "tier": "elite",
+      "is_apex_wild": true,
+      "weather_pool": "ch08_deep_toi700",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_toi700_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_toi700_frost_blade",
+          "tile": 3
+        },
+        {
+          "enemy_id": "toi700_reclaimer",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 4
+        }
+      ]
+    },
+    {
+      "id": "v3_ch09_vanguard",
+      "name": "K2-18b前线尖兵",
+      "chapter_num": 9,
+      "role": "vanguard_patrol",
+      "zone": 2,
+      "tier": "normal",
+      "weather_pool": "ch09_deep_k218b",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_k218_abyss_leech",
+          "tile": 9
+        },
+        {
+          "enemy_id": "k218b_diver",
+          "tile": 4
+        },
+        {
+          "enemy_id": "k218b_diver",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 10
+        }
+      ]
+    },
+    {
+      "id": "v3_ch09_crossfire",
+      "name": "K2-18b交叉伏击",
+      "chapter_num": 9,
+      "role": "crossfire_ambush",
+      "zone": 2,
+      "tier": "normal",
+      "weather_pool": "ch09_deep_k218b",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_k218_abyss_leech",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_k218_hydro_turret",
+          "tile": 11
+        },
+        {
+          "enemy_id": "v3_k218_hydro_turret",
+          "tile": 17
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch09_siege",
+      "name": "K2-18b高危突围",
+      "chapter_num": 9,
+      "role": "siege_holdout",
+      "zone": 2,
+      "tier": "elite",
+      "weather_pool": "ch09_deep_k218b",
+      "player_tile": 6,
+      "enemies": [
+        {
+          "enemy_id": "k218b_biomass",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_k218_abyss_leech",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_k218_hydro_turret",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 3
+        }
+      ]
+    },
+    {
+      "id": "v3_ch09_anomaly",
+      "name": "K2-18b异常群落",
+      "chapter_num": 9,
+      "role": "elemental_anomaly",
+      "zone": 2,
+      "tier": "elite",
+      "weather_pool": "ch09_deep_k218b",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_k218_abyss_leech",
+          "tile": 4
+        },
+        {
+          "enemy_id": "v3_k218_hydro_turret",
+          "tile": 10
+        },
+        {
+          "enemy_id": "k218b_biomass",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch09_subboss",
+      "name": "洋渊母巢总守卫",
+      "chapter_num": 9,
+      "role": "sub_boss_warden",
+      "zone": 2,
+      "tier": "elite",
+      "is_sub_boss": true,
+      "weather_pool": "ch09_deep_k218b",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_k218_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_k218_hydro_turret",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch09_wild_pack",
+      "name": "K2-18b游荡野群",
+      "chapter_num": 9,
+      "role": "wild_pack_alpha",
+      "zone": 2,
+      "tier": "normal",
+      "weather_pool": "ch09_deep_k218b",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_k218_abyss_leech",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_k218_abyss_leech",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_k218_hydro_turret",
+          "tile": 11
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        }
+      ]
+    },
+    {
+      "id": "v3_ch09_apex_bounty",
+      "name": "K2-18b异变霸主",
+      "chapter_num": 9,
+      "role": "apex_mutated_bounty",
+      "zone": 2,
+      "tier": "elite",
+      "is_apex_wild": true,
+      "weather_pool": "ch09_deep_k218b",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_k218_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_k218_abyss_leech",
+          "tile": 3
+        },
+        {
+          "enemy_id": "k218b_biomass",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 4
+        }
+      ]
+    },
+    {
+      "id": "v3_ch10_vanguard",
+      "name": "Kepler-186f前线尖兵",
+      "chapter_num": 10,
+      "role": "vanguard_patrol",
+      "zone": 3,
+      "tier": "normal",
+      "weather_pool": "ch10_deep_k186",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_k186_frost_sentinel",
+          "tile": 9
+        },
+        {
+          "enemy_id": "k186_coast_guard",
+          "tile": 4
+        },
+        {
+          "enemy_id": "k186_coast_guard",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 10
+        }
+      ]
+    },
+    {
+      "id": "v3_ch10_crossfire",
+      "name": "Kepler-186f交叉伏击",
+      "chapter_num": 10,
+      "role": "crossfire_ambush",
+      "zone": 3,
+      "tier": "normal",
+      "weather_pool": "ch10_deep_k186",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_k186_frost_sentinel",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_k186_geyser_mortar",
+          "tile": 11
+        },
+        {
+          "enemy_id": "v3_k186_geyser_mortar",
+          "tile": 17
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch10_siege",
+      "name": "Kepler-186f高危突围",
+      "chapter_num": 10,
+      "role": "siege_holdout",
+      "zone": 3,
+      "tier": "elite",
+      "weather_pool": "ch10_deep_k186",
+      "player_tile": 6,
+      "enemies": [
+        {
+          "enemy_id": "k186_reclaimer",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_k186_frost_sentinel",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_k186_geyser_mortar",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 3
+        }
+      ]
+    },
+    {
+      "id": "v3_ch10_anomaly",
+      "name": "Kepler-186f异常群落",
+      "chapter_num": 10,
+      "role": "elemental_anomaly",
+      "zone": 3,
+      "tier": "elite",
+      "weather_pool": "ch10_deep_k186",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_k186_frost_sentinel",
+          "tile": 4
+        },
+        {
+          "enemy_id": "v3_k186_geyser_mortar",
+          "tile": 10
+        },
+        {
+          "enemy_id": "k186_reclaimer",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch10_subboss",
+      "name": "寒岸霜火总守卫",
+      "chapter_num": 10,
+      "role": "sub_boss_warden",
+      "zone": 3,
+      "tier": "elite",
+      "is_sub_boss": true,
+      "weather_pool": "ch10_deep_k186",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_k186_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_k186_geyser_mortar",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch10_wild_pack",
+      "name": "Kepler-186f游荡野群",
+      "chapter_num": 10,
+      "role": "wild_pack_alpha",
+      "zone": 3,
+      "tier": "normal",
+      "weather_pool": "ch10_deep_k186",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_k186_frost_sentinel",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_k186_frost_sentinel",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_k186_geyser_mortar",
+          "tile": 11
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        }
+      ]
+    },
+    {
+      "id": "v3_ch10_apex_bounty",
+      "name": "Kepler-186f异变霸主",
+      "chapter_num": 10,
+      "role": "apex_mutated_bounty",
+      "zone": 3,
+      "tier": "elite",
+      "is_apex_wild": true,
+      "weather_pool": "ch10_deep_k186",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_k186_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_k186_frost_sentinel",
+          "tile": 3
+        },
+        {
+          "enemy_id": "k186_reclaimer",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 4
+        }
+      ]
+    },
+    {
+      "id": "v3_ch11_vanguard",
+      "name": "Kepler-442b前线尖兵",
+      "chapter_num": 11,
+      "role": "vanguard_patrol",
+      "zone": 3,
+      "tier": "normal",
+      "weather_pool": "ch11_deep_k442",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_k442_tide_lancer",
+          "tile": 9
+        },
+        {
+          "enemy_id": "k442_long_guard",
+          "tile": 4
+        },
+        {
+          "enemy_id": "k442_long_guard",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 10
+        }
+      ]
+    },
+    {
+      "id": "v3_ch11_crossfire",
+      "name": "Kepler-442b交叉伏击",
+      "chapter_num": 11,
+      "role": "crossfire_ambush",
+      "zone": 3,
+      "tier": "normal",
+      "weather_pool": "ch11_deep_k442",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_k442_tide_lancer",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_k442_prism_weaver",
+          "tile": 11
+        },
+        {
+          "enemy_id": "v3_k442_prism_weaver",
+          "tile": 17
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch11_siege",
+      "name": "Kepler-442b高危突围",
+      "chapter_num": 11,
+      "role": "siege_holdout",
+      "zone": 3,
+      "tier": "elite",
+      "weather_pool": "ch11_deep_k442",
+      "player_tile": 6,
+      "enemies": [
+        {
+          "enemy_id": "k442_reclaimer",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_k442_tide_lancer",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_k442_prism_weaver",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 3
+        }
+      ]
+    },
+    {
+      "id": "v3_ch11_anomaly",
+      "name": "Kepler-442b异常群落",
+      "chapter_num": 11,
+      "role": "elemental_anomaly",
+      "zone": 3,
+      "tier": "elite",
+      "weather_pool": "ch11_deep_k442",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_k442_tide_lancer",
+          "tile": 4
+        },
+        {
+          "enemy_id": "v3_k442_prism_weaver",
+          "tile": 10
+        },
+        {
+          "enemy_id": "k442_reclaimer",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch11_subboss",
+      "name": "古台相位总守卫",
+      "chapter_num": 11,
+      "role": "sub_boss_warden",
+      "zone": 3,
+      "tier": "elite",
+      "is_sub_boss": true,
+      "weather_pool": "ch11_deep_k442",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_k442_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_k442_prism_weaver",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch11_wild_pack",
+      "name": "Kepler-442b游荡野群",
+      "chapter_num": 11,
+      "role": "wild_pack_alpha",
+      "zone": 3,
+      "tier": "normal",
+      "weather_pool": "ch11_deep_k442",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_k442_tide_lancer",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_k442_tide_lancer",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_k442_prism_weaver",
+          "tile": 11
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        }
+      ]
+    },
+    {
+      "id": "v3_ch11_apex_bounty",
+      "name": "Kepler-442b异变霸主",
+      "chapter_num": 11,
+      "role": "apex_mutated_bounty",
+      "zone": 3,
+      "tier": "elite",
+      "is_apex_wild": true,
+      "weather_pool": "ch11_deep_k442",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_k442_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_k442_tide_lancer",
+          "tile": 3
+        },
+        {
+          "enemy_id": "k442_reclaimer",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 4
+        }
+      ]
+    },
+    {
+      "id": "v3_ch12_vanguard",
+      "name": "Kepler-452b前线尖兵",
+      "chapter_num": 12,
+      "role": "vanguard_patrol",
+      "zone": 3,
+      "tier": "normal",
+      "weather_pool": "ch12_deep_k452",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_k452_chrono_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "k452_guard",
+          "tile": 4
+        },
+        {
+          "enemy_id": "k452_guard",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 10
+        }
+      ]
+    },
+    {
+      "id": "v3_ch12_crossfire",
+      "name": "Kepler-452b交叉伏击",
+      "chapter_num": 12,
+      "role": "crossfire_ambush",
+      "zone": 3,
+      "tier": "normal",
+      "weather_pool": "ch12_deep_k452",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_k452_chrono_warden",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_k452_void_reclaimer",
+          "tile": 11
+        },
+        {
+          "enemy_id": "v3_k452_void_reclaimer",
+          "tile": 17
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch12_siege",
+      "name": "Kepler-452b高危突围",
+      "chapter_num": 12,
+      "role": "siege_holdout",
+      "zone": 3,
+      "tier": "elite",
+      "weather_pool": "ch12_deep_k452",
+      "player_tile": 6,
+      "enemies": [
+        {
+          "enemy_id": "k452_reclaimer",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_k452_chrono_warden",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_k452_void_reclaimer",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 3
+        }
+      ]
+    },
+    {
+      "id": "v3_ch12_anomaly",
+      "name": "Kepler-452b异常群落",
+      "chapter_num": 12,
+      "role": "elemental_anomaly",
+      "zone": 3,
+      "tier": "elite",
+      "weather_pool": "ch12_deep_k452",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_k452_chrono_warden",
+          "tile": 4
+        },
+        {
+          "enemy_id": "v3_k452_void_reclaimer",
+          "tile": 10
+        },
+        {
+          "enemy_id": "k452_reclaimer",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch12_subboss",
+      "name": "古表日晷总守卫",
+      "chapter_num": 12,
+      "role": "sub_boss_warden",
+      "zone": 3,
+      "tier": "elite",
+      "is_sub_boss": true,
+      "weather_pool": "ch12_deep_k452",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_k452_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_k452_void_reclaimer",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch12_wild_pack",
+      "name": "Kepler-452b游荡野群",
+      "chapter_num": 12,
+      "role": "wild_pack_alpha",
+      "zone": 3,
+      "tier": "normal",
+      "weather_pool": "ch12_deep_k452",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_k452_chrono_warden",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_k452_chrono_warden",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_k452_void_reclaimer",
+          "tile": 11
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        }
+      ]
+    },
+    {
+      "id": "v3_ch12_apex_bounty",
+      "name": "Kepler-452b异变霸主",
+      "chapter_num": 12,
+      "role": "apex_mutated_bounty",
+      "zone": 3,
+      "tier": "elite",
+      "is_apex_wild": true,
+      "weather_pool": "ch12_deep_k452",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_k452_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_k452_chrono_warden",
+          "tile": 3
+        },
+        {
+          "enemy_id": "k452_reclaimer",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 4
+        }
+      ]
+    },
+    {
+      "id": "v3_ch13_vanguard",
+      "name": "地球回航前线尖兵",
+      "chapter_num": 13,
+      "role": "vanguard_patrol",
+      "zone": 3,
+      "tier": "normal",
+      "weather_pool": "ch13_deep_earth",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_earth_dome_praetorian",
+          "tile": 9
+        },
+        {
+          "enemy_id": "earth_guard",
+          "tile": 4
+        },
+        {
+          "enemy_id": "earth_guard",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 10
+        }
+      ]
+    },
+    {
+      "id": "v3_ch13_crossfire",
+      "name": "地球回航交叉伏击",
+      "chapter_num": 13,
+      "role": "crossfire_ambush",
+      "zone": 3,
+      "tier": "normal",
+      "weather_pool": "ch13_deep_earth",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_earth_dome_praetorian",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_earth_relay_enforcer",
+          "tile": 11
+        },
+        {
+          "enemy_id": "v3_earth_relay_enforcer",
+          "tile": 17
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch13_siege",
+      "name": "地球回航高危突围",
+      "chapter_num": 13,
+      "role": "siege_holdout",
+      "zone": 3,
+      "tier": "elite",
+      "weather_pool": "ch13_deep_earth",
+      "player_tile": 6,
+      "enemies": [
+        {
+          "enemy_id": "earth_reclaimer",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_earth_dome_praetorian",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_earth_relay_enforcer",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 3
+        }
+      ]
+    },
+    {
+      "id": "v3_ch13_anomaly",
+      "name": "地球回航异常群落",
+      "chapter_num": 13,
+      "role": "elemental_anomaly",
+      "zone": 3,
+      "tier": "elite",
+      "weather_pool": "ch13_deep_earth",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_earth_dome_praetorian",
+          "tile": 4
+        },
+        {
+          "enemy_id": "v3_earth_relay_enforcer",
+          "tile": 10
+        },
+        {
+          "enemy_id": "earth_reclaimer",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch13_subboss",
+      "name": "穹顶十二节点总守卫",
+      "chapter_num": 13,
+      "role": "sub_boss_warden",
+      "zone": 3,
+      "tier": "elite",
+      "is_sub_boss": true,
+      "weather_pool": "ch13_deep_earth",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_earth_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_earth_relay_enforcer",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch13_wild_pack",
+      "name": "地球回航游荡野群",
+      "chapter_num": 13,
+      "role": "wild_pack_alpha",
+      "zone": 3,
+      "tier": "normal",
+      "weather_pool": "ch13_deep_earth",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_earth_dome_praetorian",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_earth_dome_praetorian",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_earth_relay_enforcer",
+          "tile": 11
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        }
+      ]
+    },
+    {
+      "id": "v3_ch13_apex_bounty",
+      "name": "地球回航异变霸主",
+      "chapter_num": 13,
+      "role": "apex_mutated_bounty",
+      "zone": 3,
+      "tier": "elite",
+      "is_apex_wild": true,
+      "weather_pool": "ch13_deep_earth",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_earth_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_earth_dome_praetorian",
+          "tile": 3
+        },
+        {
+          "enemy_id": "earth_reclaimer",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 4
+        }
+      ]
+    },
+    {
+      "id": "v3_ch14_vanguard",
+      "name": "归巢前线尖兵",
+      "chapter_num": 14,
+      "role": "vanguard_patrol",
+      "zone": 3,
+      "tier": "normal",
+      "weather_pool": "ch14_deep_guichao",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_guichao_echo_sentinel",
+          "tile": 9
+        },
+        {
+          "enemy_id": "earth_guard",
+          "tile": 4
+        },
+        {
+          "enemy_id": "earth_guard",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 10
+        }
+      ]
+    },
+    {
+      "id": "v3_ch14_crossfire",
+      "name": "归巢交叉伏击",
+      "chapter_num": 14,
+      "role": "crossfire_ambush",
+      "zone": 3,
+      "tier": "normal",
+      "weather_pool": "ch14_deep_guichao",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_guichao_echo_sentinel",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_guichao_amber_weaver",
+          "tile": 11
+        },
+        {
+          "enemy_id": "v3_guichao_amber_weaver",
+          "tile": 17
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch14_siege",
+      "name": "归巢高危突围",
+      "chapter_num": 14,
+      "role": "siege_holdout",
+      "zone": 3,
+      "tier": "elite",
+      "weather_pool": "ch14_deep_guichao",
+      "player_tile": 6,
+      "enemies": [
+        {
+          "enemy_id": "k452_reclaimer",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_guichao_echo_sentinel",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_guichao_amber_weaver",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "force_wall",
+          "tile": 3
+        }
+      ]
+    },
+    {
+      "id": "v3_ch14_anomaly",
+      "name": "归巢异常群落",
+      "chapter_num": 14,
+      "role": "elemental_anomaly",
+      "zone": 3,
+      "tier": "elite",
+      "weather_pool": "ch14_deep_guichao",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_guichao_echo_sentinel",
+          "tile": 4
+        },
+        {
+          "enemy_id": "v3_guichao_amber_weaver",
+          "tile": 10
+        },
+        {
+          "enemy_id": "k452_reclaimer",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        },
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch14_subboss",
+      "name": "白林边界共鸣者",
+      "chapter_num": 14,
+      "role": "sub_boss_warden",
+      "zone": 3,
+      "tier": "elite",
+      "is_sub_boss": true,
+      "weather_pool": "ch14_deep_guichao",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_guichao_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_guichao_amber_weaver",
+          "tile": 5
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 15
+        }
+      ]
+    },
+    {
+      "id": "v3_ch14_wild_pack",
+      "name": "归巢游荡野群",
+      "chapter_num": 14,
+      "role": "wild_pack_alpha",
+      "zone": 3,
+      "tier": "normal",
+      "weather_pool": "ch14_deep_guichao",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_guichao_echo_sentinel",
+          "tile": 3
+        },
+        {
+          "enemy_id": "v3_guichao_echo_sentinel",
+          "tile": 15
+        },
+        {
+          "enemy_id": "v3_guichao_amber_weaver",
+          "tile": 11
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 9
+        }
+      ]
+    },
+    {
+      "id": "v3_ch14_apex_bounty",
+      "name": "归巢异变霸主",
+      "chapter_num": 14,
+      "role": "apex_mutated_bounty",
+      "zone": 3,
+      "tier": "elite",
+      "is_apex_wild": true,
+      "weather_pool": "ch14_deep_guichao",
+      "player_tile": 7,
+      "enemies": [
+        {
+          "enemy_id": "v3_subboss_guichao_warden",
+          "tile": 9
+        },
+        {
+          "enemy_id": "v3_guichao_echo_sentinel",
+          "tile": 3
+        },
+        {
+          "enemy_id": "k452_reclaimer",
+          "tile": 16
+        }
+      ],
+      "obstacles": [
+        {
+          "obstacle_id": "barrel",
+          "tile": 4
+        }
+      ]
     }
   ]
 }

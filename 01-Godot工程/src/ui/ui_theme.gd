@@ -154,11 +154,168 @@ static func wrap_cjk_kinsoku(text: String, font: Font, font_size: int, max_width
 	return "\n".join(out_lines)
 
 
+## Balanced CJK kinsoku wrapper for cinematic subtitles & compact multi-line UI copy.
+## Uses minimum required line count (never inflates 1-line text into 2 lines), strictly
+## preserves all CJK kinsoku token boundaries (never starts a line with `。，！？；：…—`),
+## and balances line widths via dynamic programming so 2+ line subtitles never end with
+## awkward 1-2 character CJK widow tails (e.g. `它。` or `道。`).
+static func wrap_cjk_kinsoku_balanced(text: String, font: Font, font_size: int, max_width: float) -> String:
+	if text == "" or font == null or max_width <= 40.0:
+		return text
+	var paragraphs: PackedStringArray = text.split("\n")
+	var out_lines: PackedStringArray = PackedStringArray()
+	for para: String in paragraphs:
+		if para == "":
+			out_lines.append("")
+			continue
+		if font.get_string_size(para, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x <= max_width:
+			out_lines.append(para)
+			continue
+		var tokens: Array[String] = _tokenize_cjk_kinsoku(para)
+		var greedy: PackedStringArray = _greedy_wrap_tokens(tokens, font, font_size, max_width)
+		var target_lines: int = greedy.size()
+		if target_lines <= 1 or tokens.size() <= 2:
+			for gl: String in greedy:
+				out_lines.append(gl)
+			continue
+		var balanced: PackedStringArray = _dp_balance_tokens(tokens, target_lines, font, font_size, max_width)
+		if balanced.is_empty():
+			for gl2: String in greedy:
+				out_lines.append(gl2)
+		else:
+			for bl: String in balanced:
+				out_lines.append(bl)
+	return "\n".join(out_lines)
+
+
+static func _greedy_wrap_tokens(tokens: Array[String], font: Font, font_size: int, max_width: float) -> PackedStringArray:
+	var lines: PackedStringArray = PackedStringArray()
+	var cur: String = ""
+	for tok: String in tokens:
+		if cur == "":
+			cur = tok
+			continue
+		var cand: String = cur + tok
+		if font.get_string_size(cand, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x <= max_width:
+			cur = cand
+		else:
+			lines.append(cur.strip_edges(false, true))
+			cur = tok.strip_edges(true, false)
+	if cur != "":
+		lines.append(cur)
+	return lines
+
+
+static func _line_clean_char_count(line: String) -> int:
+	var count: int = 0
+	for i: int in range(line.length()):
+		var ch: String = line[i]
+		if ch != " " and ch != "\t" and not CJK_NO_LINE_START.contains(ch) and not CJK_NO_LINE_END.contains(ch):
+			count += 1
+	return count
+
+
+static func _dp_balance_tokens(tokens: Array[String], num_lines: int, font: Font, font_size: int, max_width: float) -> PackedStringArray:
+	var n: int = tokens.size()
+	if n == 0 or num_lines <= 1:
+		return PackedStringArray()
+	var total_w: float = font.get_string_size("".join(tokens), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+	var ideal_w: float = total_w / float(num_lines)
+	var major_stops: String = "。！？；：—"
+	var minor_stops: String = "，、,"
+	const INF: float = 1e18
+
+	# dp[k][j] = minimum cost to pack tokens[0..j) into k lines (1..num_lines)
+	# Use plain Array (reference-semantic) rather than Packed*Array (copy-on-write).
+	var dp: Array = []
+	var prev: Array = []
+	for _k: int in range(num_lines + 1):
+		var row_c: Array = []
+		var row_p: Array = []
+		row_c.resize(n + 1)
+		row_p.resize(n + 1)
+		for idx: int in range(n + 1):
+			row_c[idx] = INF
+			row_p[idx] = -1
+		dp.append(row_c)
+		prev.append(row_p)
+	(dp[0] as Array)[0] = 0.0
+
+	for k: int in range(1, num_lines + 1):
+		var cur_dp: Array = dp[k] as Array
+		var pre_dp: Array = dp[k - 1] as Array
+		var cur_prev: Array = prev[k] as Array
+		for i: int in range(k - 1, n):
+			if float(pre_dp[i]) >= INF * 0.5:
+				continue
+			var seg: String = ""
+			for j: int in range(i + 1, n + 1):
+				var tok: String = tokens[j - 1]
+				seg = tok.strip_edges(true, false) if seg == "" else (seg + tok)
+				var trimmed: String = seg.strip_edges(false, true)
+				var sw: float = font.get_string_size(trimmed, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+				if sw > max_width and j > i + 1:
+					break
+				var diff: float = sw - ideal_w
+				var cost: float = diff * diff
+				# Strong penalty against 1-2 char CJK orphan tails (e.g. `它。` / `道。` / `达。`)
+				var clean_chars: int = _line_clean_char_count(trimmed)
+				if clean_chars <= 1:
+					cost += 1.2e7
+				elif clean_chars == 2:
+					cost += 4.5e6
+				elif clean_chars == 3 and k == num_lines:
+					cost += 8.0e5
+				# Natural clause break preference on non-final lines (when still reasonably balanced)
+				if k < num_lines and trimmed.length() > 0:
+					var last_ch: String = trimmed[trimmed.length() - 1]
+					if major_stops.contains(last_ch):
+						cost -= ideal_w * ideal_w * 0.14
+					elif minor_stops.contains(last_ch):
+						cost -= ideal_w * ideal_w * 0.08
+				var cand_total: float = float(pre_dp[i]) + cost
+				if cand_total < float(cur_dp[j]):
+					cur_dp[j] = cand_total
+					cur_prev[j] = i
+
+	if float((dp[num_lines] as Array)[n]) >= INF * 0.5:
+		return PackedStringArray()
+
+	var result: Array[String] = []
+	var end_idx: int = n
+	for k: int in range(num_lines, 0, -1):
+		var start_idx: int = int((prev[k] as Array)[end_idx])
+		if start_idx < 0:
+			return PackedStringArray()
+		var line_str: String = ""
+		for t_i: int in range(start_idx, end_idx):
+			var tk: String = tokens[t_i]
+			line_str = tk.strip_edges(true, false) if line_str == "" else (line_str + tk)
+		result.push_front(line_str.strip_edges(false, true))
+		end_idx = start_idx
+	return PackedStringArray(result)
+
+
+static func _is_ascii_digit(ch: String) -> bool:
+	if ch.length() != 1:
+		return false
+	var cp: int = ch.unicode_at(0)
+	return cp >= 48 and cp <= 57
+
+
 static func _is_ascii_word_char(ch: String) -> bool:
 	if ch.length() != 1:
 		return false
 	var cp: int = ch.unicode_at(0)
 	return (cp >= 48 and cp <= 57) or (cp >= 65 and cp <= 90) or (cp >= 97 and cp <= 122) or cp == 45 or cp == 46 or cp == 95 or cp == 37
+
+
+static func _is_numeric_prefix_sign(ch: String) -> bool:
+	return ch == "+" or ch == "-" or ch == "≥" or ch == "≤"
+
+
+static func _is_numeric_joiner(ch: String) -> bool:
+	return ch == "×" or ch == "~" or ch == "+"
 
 
 static func _tokenize_cjk_kinsoku(para: String) -> Array[String]:
@@ -171,10 +328,26 @@ static func _tokenize_cjk_kinsoku(para: String) -> Array[String]:
 		if (ch == "—" or ch == "…") and i + 1 < n and para[i + 1] == ch:
 			raw_units.append(para.substr(i, 2))
 			i += 2
-		elif _is_ascii_word_char(ch):
+		# Keep Chinese ordinal counts like 第1次 / 第10次 intact so they never split across lines
+		elif ch == "第" and i + 1 < n and _is_ascii_digit(para[i + 1]):
+			var j_ord: int = i + 1
+			while j_ord < n and _is_ascii_digit(para[j_ord]):
+				j_ord += 1
+			if j_ord < n and para[j_ord] == "次":
+				j_ord += 1
+			raw_units.append(para.substr(i, j_ord - i))
+			i = j_ord
+		# Keep signed/compound numeric & alphanumeric+% tokens intact (e.g. 50%, +40%, ≥60%, 250×2T, 1~2, K-11)
+		elif _is_ascii_word_char(ch) or (_is_numeric_prefix_sign(ch) and i + 1 < n and _is_ascii_digit(para[i + 1])):
 			var j: int = i + 1
-			while j < n and _is_ascii_word_char(para[j]):
-				j += 1
+			while j < n:
+				var c2: String = para[j]
+				if _is_ascii_word_char(c2):
+					j += 1
+				elif _is_numeric_joiner(c2) and j + 1 < n and _is_ascii_digit(para[j + 1]):
+					j += 1
+				else:
+					break
 			raw_units.append(para.substr(i, j - i))
 			i = j
 		else:
@@ -190,7 +363,12 @@ static func _tokenize_cjk_kinsoku(para: String) -> Array[String]:
 			pending_prefix += u
 		elif CJK_NO_LINE_START.contains(first_ch):
 			if not glued.is_empty():
-				glued[glued.size() - 1] = glued[glued.size() - 1] + pending_prefix + u
+				# Avoid gluing closing punctuation onto a bare space token (which could strip to orphan punct on wrap)
+				if glued[glued.size() - 1].strip_edges() == "" and glued.size() >= 2:
+					var trailing_ws: String = glued.pop_back()
+					glued[glued.size() - 1] = glued[glued.size() - 1] + trailing_ws + pending_prefix + u
+				else:
+					glued[glued.size() - 1] = glued[glued.size() - 1] + pending_prefix + u
 				pending_prefix = ""
 			else:
 				glued.append(pending_prefix + u)
@@ -273,7 +451,7 @@ static func make_tooltip_box(border_col: Color = COL_BORDER) -> StyleBoxFlat:
 static func format_card_compact_desc(cdef: Dictionary) -> String:
 	var raw: String = str(cdef.get("desc", "")).strip_edges()
 	var prefixes: Array[String] = [
-		"通用·消耗：", "状态·消耗：", "通用：", "热能：", "动能：", "重力：", "气压：", "辐射：", "生化：",
+		"通用·消耗：", "状态·消耗：", "通用：", "热能：", "动能：", "重力：", "电磁：", "气压：", "辐射：", "生化：",
 	]
 	for p: String in prefixes:
 		if raw.begins_with(p):
@@ -285,17 +463,42 @@ static func format_card_compact_desc(cdef: Dictionary) -> String:
 		var end_idx: int = raw.find("）", ex_idx)
 		if end_idx >= 0:
 			raw = raw.left(ex_idx) + raw.substr(end_idx + 1)
+	raw = raw.replace("主元素为动能时触发元素特质「贴脸压制」：相邻目标 +40%，每远 1 格递减 20%。", "动能贴脸+40%(每格-20%)")
+	raw = raw.replace("（沙暴视距归零时护盾牌不受影响，仍可打出）", "(沙暴可打)")
 	raw = raw.replace("；按主元素附加效果。", "；按主元素附加。")
 	raw = raw.replace("按主元素附加击退/点燃铺火/削盾铺井。", "按元素击退/点燃/铺井")
 	raw = raw.replace("按主元素附加击退/点燃 250×2/额外 400 盾。", "按元素击退/点燃/护盾")
+	raw = raw.replace("按主元素附加击退/点燃 150×2/削 150 盾。", "按元素推/燃/削盾。")
+	raw = raw.replace("按主元素附加击退/点燃/拉近。", "按元素推/燃/拉。")
+	raw = raw.replace("（不击退）；按主元素获盾/点燃/拉近。", "(不推)；按元素盾/燃/拉。")
+	raw = raw.replace("朝最近敌人前移 1 格（不会撞伤）再造成 ", "前移1格(免撞)造成")
+	raw = raw.replace("（不会撞伤）后造成 ", "(免撞)造成")
+	raw = raw.replace("选曼哈顿距离 1~2 内任意空位移动并获 ", "移1~2格空位+获")
+	raw = raw.replace("；若向敌前压，本回合下张攻击牌 +25% 伤。", "；前压下攻+25%。")
+	raw = raw.replace("接下来 2 回合未用完的 EP 存入电容，到期按 125% 释放；获 ", "2T余EP存电容到期125%释放；")
+	raw = raw.replace("在空格生成力场壁障（2 回合，可挡攻击/撞击），获 ", "空格造2T壁障(挡攻/撞)，")
+	raw = raw.replace("召唤轨道单位「", "召唤「")
+	raw = raw.replace("，回合初对最近敌人 ", "，回初近敌")
+	raw = raw.replace("，回合初全体", "，回初全体")
+	raw = raw.replace("将当前星象改写为", "改星象为")
+	raw = raw.replace("（同象超频为", "(超频:")
+	raw = raw.replace("在目标格铺设重力井（叠放升为奇点井），并把井周围 1 格内的敌人向井心拖拽 1 格。", "铺重力井(叠升奇点)，拉周1格敌入井。")
+	raw = raw.replace("目标格铺 3 回合重力井（已有升 4 回合奇点井），造成 300 伤。", "铺3T重力井(已有升4T奇点)，300伤。")
+	raw = raw.replace("本回合接下来 2 张造成伤害的气压牌伤害 +40%；抽 1 张。", "下2张气压攻牌+40%伤；抽1。")
+	raw = raw.replace("本回合下张电磁牌伤 +50% 且连锁 +2（每次 250）。", "下张电磁牌+50%伤且连锁+2。")
+	raw = raw.replace("目标每有 1 层电荷，伤害 +30%（强起电），命中后叠层。", "每层电荷+30%伤，命中叠层。")
+	raw = raw.replace("，并把磁砂吸起来——给全体敌人各叠 1 层电荷。", "，全体敌叠1层电荷。")
+	raw = raw.replace("自身过载 ≥60% 时无视护盾。", "过载≥60%无视盾。")
+	raw = raw.replace("若本回合切换过元素，则同时结算前后双元素附加效果。", "本回合切态则双元素同结算。")
 	raw = raw.replace("额外点燃 1 回合。", "额外点燃1T。")
 	raw = raw.replace("（遇氧或叠火直接触发反应/升阶）", "(遇氧爆燃/叠火升熔岩)")
 	raw = raw.replace("（无盾目标 +50%）", "(无盾+50%)")
 	raw = raw.replace("（目标在井内则翻倍）", "(井内翻倍)")
 	raw = raw.replace("（单场限 1 次）", "(限1次)")
+	raw = raw.replace("获得 ", "").replace(" 护盾", "盾").replace("无视护盾", "无视盾")
 	# Eliminate awkward orphan wraps like "500\n伤；" or "550\n盾" on compact card faces
-	raw = raw.replace(" 伤", "伤").replace(" 盾", "盾").replace(" 格", "格")
-	raw = raw.replace(" 回合", "T").replace(" + ", "+").replace(" × ", "×")
+	raw = raw.replace(" 伤", "伤").replace(" 盾", "盾").replace(" 格", "格").replace(" 张", "张").replace(" 层", "层").replace(" 次", "次")
+	raw = raw.replace(" 回合", "T").replace(" + ", "+").replace(" +", "+").replace(" × ", "×")
 	return raw.strip_edges()
 
 
@@ -449,6 +652,10 @@ static func tile_badge_text(te: Dictionary) -> String:
 			return "碎屑 %dT" % turns
 		"thermal_fissure":
 			return "裂隙 %dT" % turns
+		"charged_field":
+			return "磁暴格 %dT" % turns
+		"blight_mat":
+			return "菌毯 %dT" % turns
 		_:
 			return "%s %dT" % [kind, turns]
 
@@ -474,6 +681,10 @@ static func tile_badge_color(te: Dictionary) -> Color:
 			return Color("#D4A359")
 		"thermal_fissure":
 			return COL_THERMAL
+		"charged_field":
+			return Color("#3FE0C8")
+		"blight_mat":
+			return COL_BIOCHEMICAL
 		_:
 			return COL_MUTED
 
@@ -514,6 +725,10 @@ static func status_cn(status_key: String, info: Dictionary = {}) -> String:
 			return "热能延燃+%dT%s" % [ex, t_suf]
 		"anchor_self":
 			return "稳态锚定%s" % t_suf
+		"anchored":
+			return "沉锚锁地%s" % t_suf
+		"channel_transfer":
+			return "相位换体蓄力%s" % t_suf
 		"burn":
 			return ("点燃%d%s" % [val, t_suf]) if val > 0 else ("点燃%s" % t_suf)
 		"weaken":
@@ -539,6 +754,10 @@ static func status_cn(status_key: String, info: Dictionary = {}) -> String:
 		"pressure_boost":
 			var pbp: int = val if val > 0 else 30
 			return "压缩增压+%d%%%s" % [pbp, t_suf]
+		"next_turn_draw":
+			return "下回抽+%d" % maxi(1, val)
+		"warm_core":
+			return "暖核%s" % t_suf
 		"collapse":
 			return ("坍缩×%d" % maxi(1, val)) + t_suf
 		"dodge":
@@ -557,7 +776,7 @@ static func status_icon_id(status_key: String) -> String:
 			return "stat_emp"
 		"burn", "burn_mult_turn", "next_thermal_extra_turn":
 			return "stat_burn"
-		"anchor_self", "resist":
+		"anchor_self", "resist", "anchored", "channel_transfer":
 			return "stat_resist"
 		"weaken", "weak", "vulnerable":
 			return "stat_weak"

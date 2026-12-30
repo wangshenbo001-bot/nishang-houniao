@@ -8,8 +8,6 @@
   "scenes": [
     {
       "bg": "res://assets/prologue/comic/venus_arrival/panel_01.png",
-      "bg_fallback": "res://assets/prologue/comic/mars/m2_01_space.png",
-      "bg_fallback_tint": "#FFD08A",
       "lines": [
         {
           "text": "新历 399 年，春。离开火星第二十三天。",
@@ -27,8 +25,6 @@
     },
     {
       "bg": "res://assets/prologue/comic/venus_arrival/panel_02.png",
-      "bg_fallback": "res://assets/prologue/comic/departure/08_leave.png",
-      "bg_fallback_tint": "#FFD08A",
       "lines": [
         {
           "text": "那是 A-1。它还在发压力信号——一下，又一下。",
@@ -40,8 +36,6 @@
     },
     {
       "bg": "res://assets/prologue/comic/venus_arrival/panel_03.png",
-      "bg_fallback": "res://assets/prologue/comic/mars/06_outpost.png",
-      "bg_fallback_tint": "#FFD08A",
       "lines": [
         {
           "text": "锚站里有两层旧痕迹。一层很早，一层没那么早。",
@@ -53,8 +47,6 @@
     },
     {
       "bg": "res://assets/prologue/comic/venus_arrival/panel_04.png",
-      "bg_fallback": "res://assets/prologue/comic/mars/m2_09_nav.png",
-      "bg_fallback_tint": "#FFD08A",
       "lines": [
         {
           "text": "压力表在狂转。三只阀，三只表，要一只一只调回平衡。",
@@ -66,8 +58,6 @@
     },
     {
       "bg": "res://assets/prologue/comic/venus_arrival/panel_05.png",
-      "bg_fallback": "res://assets/prologue/comic/departure/05_core.png",
-      "bg_fallback_tint": "#FFD08A",
       "lines": [
         {
           "text": "它醒了。它只会做一件事：锚住。",
@@ -79,8 +69,6 @@
     },
     {
       "bg": "res://assets/prologue/comic/venus_arrival/panel_06.png",
-      "bg_fallback": "res://assets/prologue/comic/departure/03_launch.png",
-      "bg_fallback_tint": "#FFD08A",
       "lines": [
         {
           "text": "锚站深处，有我们要的第二段星图。",

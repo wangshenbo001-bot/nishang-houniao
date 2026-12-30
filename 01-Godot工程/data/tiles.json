@@ -122,6 +122,30 @@
       "anchor": false,
       "same_upgrade_to": "thermal_fissure",
       "desc": "回合末站立其上受 150 无视盾热伤；玩家额外 +5% 过载。"
+    },
+    {
+      "id": "charged_field",
+      "name": "磁暴脉冲格",
+      "element": "electromagnetic",
+      "default_turns": 2,
+      "dot_dmg": 150,
+      "ep_penalty": 1,
+      "em_vuln_pct": 20,
+      "anchor": false,
+      "same_upgrade_to": "charged_field",
+      "desc": "玩家回合初站立其上 EP -1（保底 1），回合末受 150 伤并 +5% 过载；敌人回合末叠 1 层电荷且受电磁伤 +20%。"
+    },
+    {
+      "id": "blight_mat",
+      "name": "菌毯",
+      "element": "biochemical",
+      "default_turns": 2,
+      "dot_dmg": 0,
+      "player_shield_end_turn": 200,
+      "vuln_pct": 15,
+      "anchor": false,
+      "same_upgrade_to": "blight_mat",
+      "desc": "我方回合末站立其上自动获 200 护盾；敌人站立其上承受的所有伤害 +15%。"
     }
   ],
   "obstacles": [

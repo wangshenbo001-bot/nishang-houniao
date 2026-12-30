@@ -26,11 +26,13 @@ func _init() -> void:
 
 
 func setup_order(order: Array[String]) -> void:
-	if order.size() < 3:
+	if order.is_empty():
 		return
 	var trimmed: Array[String] = []
 	for i: int in range(mini(order.size(), MAX_SLOTS)):
 		trimmed.append(order[i])
+	if trimmed == _order:
+		return
 	_build(trimmed)
 
 
@@ -73,10 +75,13 @@ func _layout() -> void:
 	var w: float = size.x if size.x > 1.0 else 114.0
 	var h: float = size.y if size.y > 1.0 else 128.0
 	if not _compact:
+		var row_h: float = LIST_ROW_H
+		if n <= 3 and h >= 92.0:
+			row_h = floorf((h - LIST_SEP * float(maxi(0, n - 1))) / float(n))
 		for i: int in range(n):
 			var sw: _ElementSwitch = _switches[_order[i]]
-			sw.position = Vector2(0.0, float(i) * (LIST_ROW_H + LIST_SEP))
-			sw.size = Vector2(w, LIST_ROW_H)
+			sw.position = Vector2(0.0, float(i) * (row_h + LIST_SEP))
+			sw.size = Vector2(w, row_h)
 		return
 	var cols: int = ROW_SPLIT
 	var rows: int = ceili(float(n) / float(cols))
@@ -116,6 +121,13 @@ func is_switch_clickable(elem: String) -> bool:
 	return sw != null and sw.is_clickable()
 
 
+## Pulses a specific element switch when Auto-Element Resonance Shift triggers.
+func pulse_resonance(elem: String) -> void:
+	var sw: _ElementSwitch = _switches.get(elem, null) as _ElementSwitch
+	if sw != null:
+		sw.trigger_resonance_pulse()
+
+
 class _ElementSwitch extends Control:
 	signal pressed_sw
 	signal hovered_sw(entering: bool)
@@ -130,6 +142,11 @@ class _ElementSwitch extends Control:
 	var _hovered: bool = false
 	var _pressed: bool = false
 	var _anim_t: float = 0.0
+	var _resonance_pulse: float = 0.0
+
+	func trigger_resonance_pulse() -> void:
+		_resonance_pulse = 1.0
+		queue_redraw()
 
 	func _init(elem: String, keycap: String, compact: bool = false) -> void:
 		_elem = elem
@@ -187,7 +204,10 @@ class _ElementSwitch extends Control:
 		if DisplayServer.get_name() == "headless":
 			return
 		_anim_t += delta
-		if _is_active or _hovered:
+		if _resonance_pulse > 0.0:
+			_resonance_pulse = maxf(0.0, _resonance_pulse - delta * 1.8)
+			queue_redraw()
+		elif _is_active or _hovered:
 			queue_redraw()
 
 	func _draw() -> void:
@@ -201,7 +221,9 @@ class _ElementSwitch extends Control:
 		var bd: Color = Color(0.42, 0.36, 0.28, 0.85)
 		if _is_active:
 			bg = Color(col.r * 0.24, col.g * 0.24, col.b * 0.24, 0.96)
-			bd = col.lerp(Color.WHITE, 0.20)
+			bd = col.lerp(Color.WHITE, 0.20 + _resonance_pulse * 0.55)
+			if _resonance_pulse > 0.05:
+				bg = bg.lerp(col, _resonance_pulse * 0.35)
 		elif _locked:
 			bg = Color(0.05, 0.06, 0.07, 0.86)
 			bd = Color(0.20, 0.19, 0.18, 0.70)
@@ -264,10 +286,7 @@ class _ElementSwitch extends Control:
 		var r: Rect2 = Rect2(1.0, 1.0 + press_y, w - 2.0, h - 3.0)
 		var col: Color = UiTheme.element_color(_elem)
 		var cols: Array[Color] = _plate_colors(col)
-		draw_rect(Rect2(r.position.x, r.position.y + 2.0, r.size.x, r.size.y), Color(0.0, 0.0, 0.0, 0.55))
-		draw_rect(r, cols[0])
-		draw_line(r.position + Vector2(1, 1), Vector2(r.end.x - 1, r.position.y + 1), Color(1.0, 0.94, 0.82, 0.14), 1.0)
-		draw_rect(r, cols[1], false, 2.0 if _is_active else 1.1)
+		CommercialUiTheme.draw_chamfered_frame(self, r, cols[1], cols[0], 5.0, false, false, _anim_t)
 		# Bottom plasma strip (element colour)
 		var strip_a: float = 0.92 if _is_active else (0.55 if (_hovered and _can_shift and not _locked) else (0.08 if _locked else 0.18))
 		if _is_active:
@@ -278,16 +297,18 @@ class _ElementSwitch extends Control:
 		_draw_badge(ic, isz, col)
 		if _locked:
 			_draw_lock_glyph(ic + Vector2(isz * 0.32, isz * 0.30), 8.0)
-		var font: Font = UiTheme.get_ui_font()
+		var font: Font = CommercialUiTheme.get_tactical_font(true)
+		var dfont: Font = CommercialUiTheme.get_display_font()
 		if font != null:
-			var label_col: Color = Color("#FFF8EB") if _is_active else (Color("#5E5A52") if _locked else (Color("#F2E8D6") if _can_shift else Color("#7A766D")))
+			var label_col: Color = Color("#FFFDF5") if _is_active else (Color("#526075") if _locked else (Color("#F2F6FC") if _can_shift else Color("#6E7D92")))
 			var name_y: float = minf(r.end.y - 7.0, ic.y + isz * 0.5 + 12.0)
 			draw_string(font, Vector2(r.position.x, name_y), UiTheme.element_cn(_elem), HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 10, label_col)
-			draw_string(font, Vector2(r.position.x + 3.0, r.position.y + 8.0), _keycap, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(0.85, 0.80, 0.68, 0.70 if not _locked else 0.35))
+			if dfont != null:
+				draw_string(dfont, Vector2(r.position.x + 3.0, r.position.y + 8.0), _keycap, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(CommercialUiTheme.COL_CYAN_BRIGHT.r, CommercialUiTheme.COL_CYAN_BRIGHT.g, CommercialUiTheme.COL_CYAN_BRIGHT.b, 0.78 if not _locked else 0.35))
 			if _is_active:
-				draw_circle(Vector2(r.end.x - 4.5, r.position.y + 5.0), 2.2, col.lerp(Color.WHITE, 0.3))
-			elif _cost == 0 and _can_shift and not _locked:
-				draw_string(font, Vector2(r.end.x - 9.0, r.position.y + 8.0), "0", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, UiTheme.COL_TARGET)
+				draw_circle(Vector2(r.end.x - 4.5, r.position.y + 5.0), 2.2, col.lerp(Color.WHITE, 0.35))
+			elif _cost == 0 and _can_shift and not _locked and dfont != null:
+				draw_string(dfont, Vector2(r.end.x - 9.0, r.position.y + 8.0), "0", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, CommercialUiTheme.COL_EMERALD)
 
 	func _draw_list() -> void:
 		var w: float = size.x
@@ -297,11 +318,7 @@ class _ElementSwitch extends Control:
 		var col: Color = UiTheme.element_color(_elem)
 		var cols: Array[Color] = _plate_colors(col)
 
-		draw_rect(Rect2(r.position.x, r.position.y + 2.0, r.size.x, r.size.y), Color(0.0, 0.0, 0.0, 0.55))
-		draw_rect(r, cols[0])
-		# Metallic top catchlight & recessed bottom edge
-		draw_line(r.position + Vector2(1, 1), Vector2(r.end.x - 1, r.position.y + 1), Color(1.0, 0.94, 0.82, 0.16), 1.0)
-		draw_rect(r, cols[1], false, 2.0 if _is_active else 1.2)
+		CommercialUiTheme.draw_chamfered_frame(self, r, cols[1], cols[0], 6.0, false, false, _anim_t)
 
 		# Backlit plasma indicator strip on left edge
 		var strip_a: float = 0.92 if _is_active else (0.55 if (_hovered and _can_shift) else 0.16)
@@ -322,13 +339,15 @@ class _ElementSwitch extends Control:
 		draw_circle(Vector2(r.end.x - 4.0, r.position.y + 4.0), 1.4, Color(0.75, 0.58, 0.34, 0.7))
 		draw_circle(Vector2(r.end.x - 4.0, r.end.y - 4.0), 1.4, Color(0.75, 0.58, 0.34, 0.7))
 
-		var font: Font = UiTheme.get_ui_font()
+		var font: Font = CommercialUiTheme.get_tactical_font(true)
+		var dfont: Font = CommercialUiTheme.get_display_font()
 		if font != null:
-			var label_col: Color = Color("#FFF8EB") if (_is_active or _can_shift) else Color("#6E6A61")
+			var label_col: Color = Color("#FFFDF5") if (_is_active or _can_shift) else Color("#66748A")
 			draw_string(font, Vector2(r.position.x + 31.0, r.position.y + r.size.y * 0.5 + 4.0), UiTheme.element_cn(_elem), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, label_col)
 			# Small right keycap or cost chip
 			var tag: String = "●" if _is_active else ("锁" if _locked else ("0" if _cost == 0 else "%dEP" % _cost))
-			var tag_col: Color = col if _is_active else (UiTheme.COL_TARGET if (_cost == 0 and _can_shift) else (UiTheme.COL_GOLD if _can_shift else Color("#5A564E")))
-			draw_string(font, Vector2(r.end.x - 36.0, r.position.y + r.size.y * 0.5 + 4.0), tag, HORIZONTAL_ALIGNMENT_RIGHT, 28.0, 10, tag_col)
+			var tag_col: Color = col if _is_active else (CommercialUiTheme.COL_EMERALD if (_cost == 0 and _can_shift) else (CommercialUiTheme.COL_ENTROPY_GOLD if _can_shift else Color("#526074")))
+			draw_string(dfont if (dfont != null and not _is_active and not _locked) else font, Vector2(r.end.x - 38.0, r.position.y + r.size.y * 0.5 + 4.0), tag, HORIZONTAL_ALIGNMENT_RIGHT, 30.0, 9, tag_col)
 			# Tiny corner keycap number
-			draw_string(font, Vector2(r.position.x + 8.0, r.position.y + 8.5), _keycap, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(0.85, 0.80, 0.68, 0.65))
+			if dfont != null:
+				draw_string(dfont, Vector2(r.position.x + 8.0, r.position.y + 8.5), _keycap, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(CommercialUiTheme.COL_CYAN_BRIGHT.r, CommercialUiTheme.COL_CYAN_BRIGHT.g, CommercialUiTheme.COL_CYAN_BRIGHT.b, 0.72))

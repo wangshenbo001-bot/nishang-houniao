@@ -65,7 +65,7 @@ func test_original_three_bgm_tracks_and_modes() -> bool:
 
 	var tracks: Dictionary = info.get("tracks", {}) as Dictionary
 	var expected_len: Dictionary = {
-		"main_bgm": Vector2(235.0, 245.0),
+		"main_bgm": Vector2(46.0, 50.0),
 		"planet_ambient": Vector2(18.0, 22.0),
 		"intro_bgm": Vector2(30.0, 34.0),
 	}

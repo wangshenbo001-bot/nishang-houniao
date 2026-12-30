@@ -6,6 +6,7 @@ const POOL_SIZE: int = 8
 const BUS_PROLOGUE_BGM: StringName = &"PrologueBgm"
 const BUS_PROLOGUE_AMB: StringName = &"PrologueAmb"
 const BUS_PROLOGUE_SFX: StringName = &"PrologueSfx"
+const BUS_PROLOGUE_VOICE: StringName = &"PrologueVoice"
 
 const BGM_PATHS: Dictionary = {
 	"main_bgm": "res://assets/audio/bgm/main_bgm.ogg",
@@ -14,7 +15,55 @@ const BGM_PATHS: Dictionary = {
 	"proxima_ambient": "res://assets/audio/bgm/proxima_ambient.ogg",
 	"tauceti_ambient": "res://assets/audio/bgm/tauceti_ambient.ogg",
 	"teegarden_ambient": "res://assets/audio/bgm/teegarden_ambient.ogg",
+	"trappist_ambient": "res://assets/audio/bgm/trappist_ambient.ogg",
+	"lhs1140_ambient": "res://assets/audio/bgm/lhs1140_ambient.ogg",
+	"toi700_ambient": "res://assets/audio/bgm/toi700_ambient.ogg",
+	"k218b_ambient": "res://assets/audio/bgm/k218b_ambient.ogg",
+	"kepler186_ambient": "res://assets/audio/bgm/kepler186_ambient.ogg",
+	"kepler442_ambient": "res://assets/audio/bgm/kepler442_ambient.ogg",
+	"kepler452_ambient": "res://assets/audio/bgm/kepler452_ambient.ogg",
+	"earth_final_ambient": "res://assets/audio/bgm/earth_final_ambient.ogg",
+	"homecoming_theme": "res://assets/audio/bgm/homecoming_theme.ogg",
 	"intro_bgm": "res://assets/audio/bgm/intro_bgm.wav",
+	# v2.0 Commercial Deluxe stereo themes
+	"tactical_warroom_theme": "res://assets/audio/bgm_v2/tactical_warroom_theme.ogg",
+	"pink_purple_twilight_ambient": "res://assets/audio/bgm_v2/pink_purple_twilight_ambient.ogg",
+	"interstellar_bazaar_theme": "res://assets/audio/bgm_v2/interstellar_bazaar_theme.ogg",
+	"crew_arcade_lounge_theme": "res://assets/audio/bgm_v2/crew_arcade_lounge_theme.ogg",
+	"boss_overdrive_climax": "res://assets/audio/bgm_v2/boss_overdrive_climax.ogg",
+	# v3.0 Original 48kHz Stereo Planetary Deep-Sector & Sub-Boss Warden Themes
+	"mars_iron_foundry": "res://assets/audio/bgm_v3/mars_iron_foundry.ogg",
+	"venus_acid_pressure": "res://assets/audio/bgm_v3/venus_acid_pressure.ogg",
+	"cryo_exoplanet_void": "res://assets/audio/bgm_v3/cryo_exoplanet_void.ogg",
+	"orbital_cyber_corsair": "res://assets/audio/bgm_v3/orbital_cyber_corsair.ogg",
+	"toi700_twilight_sanctum": "res://assets/audio/bgm_v3/toi700_twilight_sanctum.ogg",
+	"abyssal_ocean_storm": "res://assets/audio/bgm_v3/abyssal_ocean_storm.ogg",
+	"subboss_warden_assault": "res://assets/audio/bgm_v3/subboss_warden_assault.ogg",
+	"earth_aegis_finale": "res://assets/audio/bgm_v3/earth_aegis_finale.ogg",
+}
+
+const SFX_V3_PATHS: Dictionary = {
+	"prosthetic_kinetic_slam": "res://assets/audio/sfx_v3/prosthetic_kinetic_slam.wav",
+	"prosthetic_plasma_torch": "res://assets/audio/sfx_v3/prosthetic_plasma_torch.wav",
+	"prosthetic_gravity_crush": "res://assets/audio/sfx_v3/prosthetic_gravity_crush.wav",
+	"prosthetic_em_arc": "res://assets/audio/sfx_v3/prosthetic_em_arc.wav",
+	"prosthetic_pressure_cannon": "res://assets/audio/sfx_v3/prosthetic_pressure_cannon.wav",
+	"prosthetic_rad_spike": "res://assets/audio/sfx_v3/prosthetic_rad_spike.wav",
+	"prosthetic_bio_blade": "res://assets/audio/sfx_v3/prosthetic_bio_blade.wav",
+	"prosthetic_overdrive_ready": "res://assets/audio/sfx_v3/prosthetic_overdrive_ready.wav",
+	"mulligan_card_swap": "res://assets/audio/sfx_v3/mulligan_card_swap.wav",
+	"tactical_retreat_siren": "res://assets/audio/sfx_v3/tactical_retreat_siren.wav",
+	"medical_serum_heal": "res://assets/audio/sfx_v3/medical_serum_heal.wav",
+	"subboss_core_forged": "res://assets/audio/sfx_v3/subboss_core_forged.wav",
+}
+
+const SFX_V2_PATHS: Dictionary = {
+	"overcap_ultimate_awaken": "res://assets/audio/sfx_v2/overcap_ultimate_awaken.ogg",
+	"thermal_shock_shatter": "res://assets/audio/sfx_v2/thermal_shock_shatter.ogg",
+	"singularity_implode": "res://assets/audio/sfx_v2/singularity_implode.ogg",
+	"kinetic_gather_vortex": "res://assets/audio/sfx_v2/kinetic_gather_vortex.ogg",
+	"ep_cap_breakthrough": "res://assets/audio/sfx_v2/ep_cap_breakthrough.ogg",
+	"sealed_vein_crack": "res://assets/audio/sfx_v2/sealed_vein_crack.ogg",
 }
 
 # BGM 分区（2026-12-24 用户确认）：
@@ -34,11 +83,16 @@ var current_area_id: String = ""
 var current_bgm_track: String = ""
 var active_bgm_mode: String = "title" # title | explore | battle | ending | star_map
 var battle_ducked: bool = false
+var _boss_battle_bgm: bool = false
+var _subboss_battle_bgm: bool = false
+var _overlay_bgm_mode: String = "" # "" | "warroom" | "bazaar" | "arcade"
 var _external_music_active: bool = false
 var _star_map_active: bool = false
 var _active_zone_bed: String = ""
 
 var _bgm_streams: Dictionary[String, AudioStream] = {}
+var _sfx_v2_streams: Dictionary[String, AudioStream] = {}
+var _sfx_v3_streams: Dictionary[String, AudioStream] = {}
 var _amb_beds: Dictionary[String, AudioStreamWAV] = {}
 var _sfx_streams: Dictionary[String, AudioStreamWAV] = {}
 var _footstep_takes: Array[AudioStreamWAV] = []
@@ -50,6 +104,7 @@ var _bgm_active_is_a: bool = true
 var _amb_a: AudioStreamPlayer = null
 var _amb_b: AudioStreamPlayer = null
 var _amb_active_is_a: bool = true
+var _voice_player: AudioStreamPlayer = null
 var _bgm_xfade_tw: Tween = null
 var _xfade_tw: Tween = null
 var _noise_state: int = 20261224
@@ -61,6 +116,8 @@ func _ready() -> void:
 	_ensure_buses()
 	_build_players()
 	_load_original_bgm_tracks()
+	_load_v2_sfx_streams()
+	_load_v3_sfx_streams()
 	_generate_all_streams()
 	_apply_bus_volumes()
 
@@ -71,12 +128,13 @@ func _ensure_buses() -> void:
 		var lim: AudioEffectLimiter = AudioEffectLimiter.new()
 		lim.ceiling_db = -1.0
 		AudioServer.add_bus_effect(master_idx, lim)
-	for bname: StringName in [BUS_PROLOGUE_BGM, BUS_PROLOGUE_AMB, BUS_PROLOGUE_SFX]:
+	for bname: StringName in [BUS_PROLOGUE_BGM, BUS_PROLOGUE_AMB, BUS_PROLOGUE_SFX, BUS_PROLOGUE_VOICE]:
 		if AudioServer.get_bus_index(bname) == -1:
 			AudioServer.add_bus()
 			var idx: int = AudioServer.bus_count - 1
 			AudioServer.set_bus_name(idx, bname)
 			AudioServer.set_bus_send(idx, &"Master")
+	GameSettingsV3.ensure_audio_buses()
 
 
 func _build_players() -> void:
@@ -101,6 +159,30 @@ func _build_players() -> void:
 	_amb_b = AudioStreamPlayer.new()
 	_amb_b.bus = BUS_PROLOGUE_AMB
 	add_child(_amb_b)
+
+	_voice_player = AudioStreamPlayer.new()
+	_voice_player.name = "BarkVoicePlayer"
+	_voice_player.bus = GameSettingsV3.BUS_VOICE
+	_voice_player.volume_db = -4.0
+	add_child(_voice_player)
+
+
+func play_voice_clip(res_path: String, volume_db: float = -4.0) -> bool:
+	if muted or _voice_player == null or res_path == "":
+		return false
+	var st: AudioStream = PrologueDialogueBox.load_audio_stream_from_path(res_path)
+	if st == null:
+		return false
+	_voice_player.stop()
+	_voice_player.stream = st
+	_voice_player.volume_db = volume_db
+	_voice_player.play()
+	return true
+
+
+func stop_voice_clip() -> void:
+	if _voice_player != null:
+		_voice_player.stop()
 
 
 func _load_original_bgm_tracks() -> void:
@@ -129,6 +211,46 @@ func _load_original_bgm_tracks() -> void:
 				if sample_cnt > 0:
 					wav.loop_end = sample_cnt
 			_bgm_streams[key] = stream
+
+
+func _load_v2_sfx_streams() -> void:
+	_sfx_v2_streams.clear()
+	for key_var: Variant in SFX_V2_PATHS.keys():
+		var key: String = str(key_var)
+		var path: String = str(SFX_V2_PATHS[key_var])
+		var stream: AudioStream = null
+		if ResourceLoader.exists(path):
+			stream = ResourceLoader.load(path) as AudioStream
+		if stream == null and FileAccess.file_exists(path):
+			var abs_p: String = ProjectSettings.globalize_path(path)
+			if path.ends_with(".ogg"):
+				stream = AudioStreamOggVorbis.load_from_file(abs_p)
+		if stream != null:
+			if stream is AudioStreamOggVorbis:
+				(stream as AudioStreamOggVorbis).loop = false
+			_sfx_v2_streams[key] = stream
+
+
+func _load_v3_sfx_streams() -> void:
+	_sfx_v3_streams.clear()
+	for key_var: Variant in SFX_V3_PATHS.keys():
+		var key: String = str(key_var)
+		var path: String = str(SFX_V3_PATHS[key_var])
+		var stream: AudioStream = null
+		if ResourceLoader.exists(path):
+			stream = ResourceLoader.load(path) as AudioStream
+		if stream == null and FileAccess.file_exists(path):
+			var abs_p: String = ProjectSettings.globalize_path(path)
+			if path.ends_with(".wav"):
+				stream = AudioStreamWAV.load_from_file(abs_p)
+			elif path.ends_with(".ogg"):
+				stream = AudioStreamOggVorbis.load_from_file(abs_p)
+		if stream != null:
+			if stream is AudioStreamWAV:
+				(stream as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_DISABLED
+			elif stream is AudioStreamOggVorbis:
+				(stream as AudioStreamOggVorbis).loop = false
+			_sfx_v3_streams[key] = stream
 
 
 func get_bgm_track_info() -> Dictionary:
@@ -249,27 +371,71 @@ func _switch_bgm_track(track_key: String, target_db: float, fade_sec: float = 1.
 
 
 func _desired_mode() -> String:
-	# 优先级：战斗 > 标题/结局 > 星际地图 > 普通探索。
+	# 优先级：战斗 > 标题/结局 > v2.0 商业界面覆盖曲（战前简报/星际商人/娱乐舱）> 星际地图 > 普通探索。
 	if battle_ducked:
-		return "battle"
+		if _subboss_battle_bgm:
+			return "battle_subboss"
+		return "battle_boss" if _boss_battle_bgm else "battle"
 	if current_area_id == "title":
 		return "title"
+	if current_area_id == "ending_migrant":
+		return "ending_migrant"
 	if current_area_id == "ending":
 		return "ending"
+	if _overlay_bgm_mode != "":
+		return _overlay_bgm_mode
 	if _star_map_active:
 		return "star_map"
 	return "explore"
 
 
 func _explore_bgm_for_area(area_id: String) -> String:
-	if (area_id == "venus_cloud" or area_id == "venus_anchor") and _bgm_streams.has("venus_ambient"):
+	if area_id.begins_with("deep_ch"):
+		var parts: PackedStringArray = area_id.split("_")
+		if parts.size() >= 2:
+			var ch_str: String = parts[1].replace("ch", "")
+			var ch_n: int = int(ch_str)
+			match ch_n:
+				1, 7: return "mars_iron_foundry" if _bgm_streams.has("mars_iron_foundry") else "planet_ambient"
+				2, 5: return "venus_acid_pressure" if _bgm_streams.has("venus_acid_pressure") else "venus_ambient"
+				3, 10: return "cryo_exoplanet_void" if _bgm_streams.has("cryo_exoplanet_void") else "proxima_ambient"
+				4, 6: return "orbital_cyber_corsair" if _bgm_streams.has("orbital_cyber_corsair") else "tauceti_ambient"
+				8, 11:
+					if _bgm_streams.has("toi700_twilight_sanctum"):
+						return "toi700_twilight_sanctum"
+					return "pink_purple_twilight_ambient" if _bgm_streams.has("pink_purple_twilight_ambient") else "toi700_ambient"
+				9: return "abyssal_ocean_storm" if _bgm_streams.has("abyssal_ocean_storm") else "k218b_ambient"
+				12, 13, 14: return "earth_aegis_finale" if _bgm_streams.has("earth_aegis_finale") else "earth_final_ambient"
+				_: return "mars_iron_foundry" if _bgm_streams.has("mars_iron_foundry") else "planet_ambient"
+	if (area_id == "venus_cloud" or area_id == "venus_anchor" or area_id == "venus_wild") and _bgm_streams.has("venus_ambient"):
 		return "venus_ambient"
-	if (area_id == "proxima_term" or area_id == "proxima_base") and _bgm_streams.has("proxima_ambient"):
+	if (area_id == "proxima_term" or area_id == "proxima_base" or area_id == "proxima_wild") and _bgm_streams.has("proxima_ambient"):
 		return "proxima_ambient"
-	if (area_id == "tauceti_ring" or area_id == "tauceti_surface") and _bgm_streams.has("tauceti_ambient"):
+	if (area_id == "tauceti_ring" or area_id == "tauceti_surface" or area_id == "tauceti_wild") and _bgm_streams.has("tauceti_ambient"):
 		return "tauceti_ambient"
-	if (area_id == "teegarden_hot" or area_id == "teegarden_station") and _bgm_streams.has("teegarden_ambient"):
+	if (area_id == "teegarden_hot" or area_id == "teegarden_station" or area_id == "teegarden_wild") and _bgm_streams.has("teegarden_ambient"):
 		return "teegarden_ambient"
+	if (area_id == "trappist_plain" or area_id == "trappist_relay" or area_id == "trappist_wild") and _bgm_streams.has("trappist_ambient"):
+		return "trappist_ambient"
+	if (area_id == "lhs_canyon" or area_id == "lhs_mine" or area_id == "lhs_wild") and _bgm_streams.has("lhs1140_ambient"):
+		return "lhs1140_ambient"
+	if area_id == "toi700_night" or area_id == "toi700_tower" or area_id == "toi700_wild":
+		if _bgm_streams.has("pink_purple_twilight_ambient"):
+			return "pink_purple_twilight_ambient"
+		if _bgm_streams.has("toi700_ambient"):
+			return "toi700_ambient"
+	if (area_id == "k218b_sea" or area_id == "k218b_lab" or area_id == "k218b_wild") and _bgm_streams.has("k218b_ambient"):
+		return "k218b_ambient"
+	if (area_id == "k186_coast" or area_id == "k186_station" or area_id == "k186_wild") and _bgm_streams.has("kepler186_ambient"):
+		return "kepler186_ambient"
+	if (area_id == "k442_plateau" or area_id == "k442_observatory" or area_id == "k442_wild") and _bgm_streams.has("kepler442_ambient"):
+		return "kepler442_ambient"
+	if (area_id == "k452_plain" or area_id == "k452_well" or area_id == "k452_wild") and _bgm_streams.has("kepler452_ambient"):
+		return "kepler452_ambient"
+	if (area_id == "earth_return" or area_id == "earth_tower" or area_id == "earth_receiver" or area_id == "earth_wild") and _bgm_streams.has("earth_final_ambient"):
+		return "earth_final_ambient"
+	if (area_id == "home_coast" or area_id == "home_tower" or area_id == "guichao_wild") and _bgm_streams.has("homecoming_theme"):
+		return "homecoming_theme"
 	return "planet_ambient"
 
 
@@ -285,6 +451,18 @@ func _apply_desired_bgm(fade_sec: float) -> void:
 		"explore":
 			# 正常探索只放当前星球安静环境循环，不叠 main_bgm。
 			_switch_bgm_track(_explore_bgm_for_area(current_area_id), BGM_EXPLORE_DB, fade_sec)
+		"ending_migrant":
+			_switch_bgm_track("homecoming_theme" if _bgm_streams.has("homecoming_theme") else "main_bgm", BGM_MAIN_DB, fade_sec)
+		"warroom":
+			_switch_bgm_track("tactical_warroom_theme" if _bgm_streams.has("tactical_warroom_theme") else "main_bgm", BGM_MAIN_DB, fade_sec)
+		"bazaar":
+			_switch_bgm_track("interstellar_bazaar_theme" if _bgm_streams.has("interstellar_bazaar_theme") else "planet_ambient", BGM_EXPLORE_DB, fade_sec)
+		"arcade":
+			_switch_bgm_track("crew_arcade_lounge_theme" if _bgm_streams.has("crew_arcade_lounge_theme") else "planet_ambient", BGM_EXPLORE_DB, fade_sec)
+		"battle_subboss":
+			_switch_bgm_track("subboss_warden_assault" if _bgm_streams.has("subboss_warden_assault") else "boss_overdrive_climax", BGM_BATTLE_DB, fade_sec)
+		"battle_boss":
+			_switch_bgm_track("boss_overdrive_climax" if _bgm_streams.has("boss_overdrive_climax") else "main_bgm", BGM_BATTLE_DB, fade_sec)
 		"battle":
 			_switch_bgm_track("main_bgm", BGM_BATTLE_DB, fade_sec)
 		_:
@@ -383,6 +561,10 @@ func set_ending_music(fade_sec: float = 1.1) -> void:
 	set_area_ambience("ending", fade_sec)
 
 
+func set_homecoming_ending_music(fade_sec: float = 1.1) -> void:
+	set_area_ambience("ending_migrant", fade_sec)
+
+
 ## 供主场景在打开/关闭星际地图时调用：打开→激昂 main_bgm，关闭→恢复当前区域（探索即安静循环）。
 func set_star_map_active(active: bool) -> void:
 	if _star_map_active == active:
@@ -414,11 +596,23 @@ func set_area_ambience(area_id: String, fade_sec: float = 1.0) -> void:
 	_switch_zone_bed(area_id, fade_sec)
 
 
-func set_battle_ducked(active: bool) -> void:
+## 供主场景在打开/关闭 v2.0 商业功能页（战前简报 warroom / 星际商人 bazaar / 娱乐舱 arcade）时切换 BGM。
+func set_overlay_music(mode: String, fade_sec: float = 0.65) -> void:
+	var clean_mode: String = mode if mode in ["warroom", "bazaar", "arcade"] else ""
+	if _overlay_bgm_mode == clean_mode:
+		return
+	_overlay_bgm_mode = clean_mode
+	_apply_desired_bgm(fade_sec)
+
+
+func set_battle_ducked(active: bool, is_boss_or_elite: bool = false, is_subboss: bool = false) -> void:
 	battle_ducked = active
+	_boss_battle_bgm = active and is_boss_or_elite
+	_subboss_battle_bgm = active and is_subboss
 	if active:
 		_star_map_active = false
-	# 战斗：main_bgm 并抬高 1.5 dB；结束：回到当前区域（探索→planet_ambient）。
+		_overlay_bgm_mode = ""
+	# 常规战斗：main_bgm 并抬高 1.5 dB；副首领守卫：subboss_warden_assault (136 BPM)；章节Boss：boss_overdrive_climax；结束：回到探索音。
 	_apply_desired_bgm(0.85 if active else 0.95)
 	_apply_bus_volumes()
 
@@ -435,6 +629,12 @@ func get_sfx_names() -> Array[String]:
 	var out: Array[String] = []
 	for k: String in _sfx_streams.keys():
 		out.append(k)
+	for k2: String in _sfx_v2_streams.keys():
+		if not out.has(k2):
+			out.append(k2)
+	for k3: String in _sfx_v3_streams.keys():
+		if not out.has(k3):
+			out.append(k3)
 	out.sort()
 	return out
 
@@ -442,16 +642,20 @@ func get_sfx_names() -> Array[String]:
 func play_sfx(sfx_name: String, volume_db: float = -8.0, pitch_mult: float = 1.0) -> void:
 	if muted or DisplayServer.get_name() == "headless":
 		return
-	var wav: AudioStreamWAV = null
+	var stream_to_play: AudioStream = null
 	if sfx_name == "footstep" and not _footstep_takes.is_empty():
 		var pick: int = _rng.randi_range(0, _footstep_takes.size() - 1)
 		if pick == _last_step_idx and _footstep_takes.size() > 1:
 			pick = (pick + 1) % _footstep_takes.size()
 		_last_step_idx = pick
-		wav = _footstep_takes[pick]
+		stream_to_play = _footstep_takes[pick]
+	elif _sfx_v3_streams.has(sfx_name):
+		stream_to_play = _sfx_v3_streams[sfx_name]
+	elif _sfx_v2_streams.has(sfx_name):
+		stream_to_play = _sfx_v2_streams[sfx_name]
 	elif _sfx_streams.has(sfx_name):
-		wav = _sfx_streams[sfx_name]
-	if wav == null:
+		stream_to_play = _sfx_streams[sfx_name]
+	if stream_to_play == null:
 		return
 	var chosen: AudioStreamPlayer = null
 	for p: AudioStreamPlayer in _players:
@@ -463,9 +667,9 @@ func play_sfx(sfx_name: String, volume_db: float = -8.0, pitch_mult: float = 1.0
 	if chosen == null:
 		return
 	chosen.bus = BUS_PROLOGUE_SFX
-	chosen.stream = wav
+	chosen.stream = stream_to_play
 	chosen.volume_db = volume_db
-	var jitter_span: float = 0.06 if sfx_name == "footstep" else 0.04
+	var jitter_span: float = 0.06 if sfx_name == "footstep" else (0.015 if _sfx_v2_streams.has(sfx_name) else 0.04)
 	chosen.pitch_scale = clampf(pitch_mult * _rng.randf_range(1.0 - jitter_span, 1.0 + jitter_span), 0.5, 2.0)
 	chosen.play()
 
@@ -513,6 +717,26 @@ func _generate_all_streams() -> void:
 	_amb_beds["tauceti_surface"] = _make_bed_tauceti(2.8, 0.18)
 	_amb_beds["teegarden_hot"] = _make_bed_teegarden(2.8, 0.17)
 	_amb_beds["teegarden_station"] = _make_bed_teegarden(2.8, 0.19)
+	_amb_beds["trappist_plain"] = _make_bed_trappist(2.8, 0.16)
+	_amb_beds["trappist_relay"] = _make_bed_trappist(2.8, 0.18)
+	_amb_beds["lhs_canyon"] = _make_bed_lhs1140(2.8, 0.17)
+	_amb_beds["lhs_mine"] = _make_bed_lhs1140(2.8, 0.19)
+	_amb_beds["toi700_night"] = _make_bed_toi700(2.8, 0.16)
+	_amb_beds["toi700_tower"] = _make_bed_toi700(2.8, 0.18)
+	_amb_beds["k218b_sea"] = _make_bed_k218b(2.8, 0.17)
+	_amb_beds["k218b_lab"] = _make_bed_k218b(2.8, 0.19)
+	_amb_beds["k186_coast"] = _make_bed_kepler186(2.8, 0.17)
+	_amb_beds["k186_station"] = _make_bed_kepler186(2.8, 0.19)
+	_amb_beds["k442_plateau"] = _make_bed_kepler442(2.8, 0.17)
+	_amb_beds["k442_observatory"] = _make_bed_kepler442(2.8, 0.19)
+	_amb_beds["k452_plain"] = _make_bed_kepler452(2.8, 0.17)
+	_amb_beds["k452_well"] = _make_bed_kepler452(2.8, 0.19)
+	_amb_beds["earth_return"] = _make_bed_earth_final(2.8, 0.17)
+	_amb_beds["earth_tower"] = _make_bed_earth_final(2.8, 0.18)
+	_amb_beds["earth_receiver"] = _make_bed_earth_final(2.8, 0.19)
+	_amb_beds["home_coast"] = _make_bed_homecoming(2.8, 0.16)
+	_amb_beds["home_tower"] = _make_bed_homecoming(2.8, 0.17)
+	_amb_beds["ending_migrant"] = _make_bed_homecoming(2.8, 0.15)
 
 	# 3 varied metal-grate footsteps
 	_footstep_takes = []
@@ -546,6 +770,33 @@ func _generate_all_streams() -> void:
 	_sfx_streams["thermal_hiss"] = _make_thermal_hiss(0.34, 0.38)
 	_sfx_streams["coolant_valve"] = _make_coolant_valve(0.24, 0.34)
 	_sfx_streams["fissure_flare"] = _make_fissure_flare(0.40, 0.42)
+	_sfx_streams["magnet_pulse"] = _make_magnet_pulse(0.38, 0.40)
+	_sfx_streams["coil_switch"] = _make_coil_switch(0.22, 0.34)
+	_sfx_streams["fuse_pop"] = _make_fuse_pop(0.32, 0.42)
+	_sfx_streams["heavy_thud"] = _make_heavy_thud(0.42, 0.46)
+	_sfx_streams["chain_clank"] = _make_chain_clank(0.30, 0.36)
+	_sfx_streams["core_unlock"] = _make_core_unlock(0.62, 0.40)
+	_sfx_streams["wind_gust"] = _make_wind_gust(0.44, 0.48)
+	_sfx_streams["blade_pitch"] = _make_blade_pitch(0.24, 0.44)
+	_sfx_streams["aurora_shimmer"] = _make_aurora_shimmer(0.56, 0.46)
+	_sfx_streams["bio_bubble"] = _make_bio_bubble(0.42, 0.44)
+	_sfx_streams["vat_mix"] = _make_vat_mix(0.24, 0.42)
+	_sfx_streams["ocean_surge"] = _make_ocean_surge(0.56, 0.46)
+	_sfx_streams["furnace_ignite"] = _make_furnace_ignite(0.54, 0.46)
+	_sfx_streams["valve_turn"] = _make_valve_turn(0.24, 0.42)
+	_sfx_streams["steam_hiss"] = _make_steam_hiss(0.44, 0.44)
+	_sfx_streams["lens_ring_shift"] = _make_lens_ring_shift(0.28, 0.44)
+	_sfx_streams["tidal_hum"] = _make_tidal_hum(0.56, 0.44)
+	_sfx_streams["gate_warp"] = _make_gate_warp(0.48, 0.48)
+	_sfx_streams["well_pulse"] = _make_well_pulse(0.58, 0.46)
+	_sfx_streams["channel_tune"] = _make_channel_tune(0.26, 0.44)
+	_sfx_streams["anchor_lock"] = _make_anchor_lock(0.46, 0.50)
+	_sfx_streams["dome_crack"] = _make_dome_crack(0.64, 0.50)
+	_sfx_streams["node_flip"] = _make_node_flip(0.26, 0.46)
+	_sfx_streams["pulse_interrupt"] = _make_pulse_interrupt(0.48, 0.52)
+	_sfx_streams["beacon_chime"] = _make_beacon_chime(0.44, 0.44)
+	_sfx_streams["gate_open"] = _make_gate_open(0.76, 0.48)
+	_sfx_streams["flock_rise"] = _make_flock_rise(0.68, 0.44)
 
 
 func _make_bed_title(dur: float, amp: float) -> AudioStreamWAV:
@@ -1096,6 +1347,669 @@ func _make_fissure_flare(dur: float, amp: float) -> AudioStreamWAV:
 		var flare: float = (sin(ph) * 0.54 + sin(ph * 2.0) * 0.22 + _next_noise() * exp(-7.5 * t) * 0.36) * env * amp
 		bl[i] = flare * (1.06 - 0.14 * t)
 		br[i] = flare * (0.94 + 0.14 * t)
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_bed_trappist(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	var hp_l: float = 0.0
+	var hp_r: float = 0.0
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var nzl: float = _next_noise()
+		var nzr: float = _next_noise()
+		hp_l = hp_l * 0.84 + nzl * 0.16
+		hp_r = hp_r * 0.84 + nzr * 0.16
+		var hum: float = sin(TAU * 60.0 * sec) * 0.30 + sin(TAU * 120.0 * sec) * 0.14 + sin(TAU * 240.0 * sec) * 0.06
+		var pulse: float = 0.78 + 0.22 * sin(t * TAU * 2.0)
+		bl[i] = (hum * pulse + (nzl - hp_l) * 0.36) * amp
+		br[i] = (hum * 0.96 * pulse + (nzr - hp_r) * 0.36) * amp
+	return _pack_wav_stereo(bl, br, true)
+
+
+func _make_magnet_pulse(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	var ph: float = 0.0
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		ph += TAU * lerpf(110.0, 580.0, pow(t, 0.45)) / float(MIX_RATE)
+		var env: float = minf(1.0, t * 20.0) * exp(-3.6 * t)
+		var arc: float = (sin(ph) * 0.52 + sin(ph * 2.5) * 0.24 + _next_noise() * exp(-10.0 * t) * 0.34) * env * amp
+		bl[i] = arc * (1.05 - 0.12 * t)
+		br[i] = arc * (0.95 + 0.12 * t)
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_coil_switch(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var env: float = minf(1.0, float(i) / 18.0) * exp(-8.0 * t)
+		var tone: float = sin(TAU * 520.0 * sec) * 0.40 + sin(TAU * 1040.0 * sec) * 0.24 + _next_noise() * exp(-30.0 * t) * 0.34
+		bl[i] = tone * env * amp
+		br[i] = tone * 0.96 * env * amp
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_fuse_pop(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var pop: float = (_next_noise() * exp(-16.0 * t) * 0.65 + sin(TAU * 150.0 * sec) * exp(-6.5 * t) * 0.42) * amp
+		bl[i] = pop
+		br[i] = pop * 0.94
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_bed_lhs1140(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	var lp_l: float = 0.0
+	var lp_r: float = 0.0
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		lp_l = lp_l * 0.985 + _next_noise() * 0.015
+		lp_r = lp_r * 0.985 + _next_noise() * 0.015
+		var drone: float = sin(TAU * 41.25 * sec) * 0.42 + sin(TAU * 82.5 * sec) * 0.16 + sin(TAU * 123.75 * sec) * 0.05
+		var press: float = 0.82 + 0.18 * sin(t * TAU)
+		bl[i] = (drone * press + lp_l * 2.4) * amp
+		br[i] = (drone * 0.97 * press + lp_r * 2.4) * amp
+	return _pack_wav_stereo(bl, br, true)
+
+
+func _make_heavy_thud(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	var ph: float = 0.0
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		ph += TAU * lerpf(92.0, 38.0, pow(t, 0.6)) / float(MIX_RATE)
+		var env: float = minf(1.0, float(i) / 40.0) * exp(-5.2 * t)
+		var body: float = (sin(ph) * 0.78 + _next_noise() * exp(-24.0 * t) * 0.36) * env * amp
+		bl[i] = body
+		br[i] = body * 0.96
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_chain_clank(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var hit2: float = 0.0
+		if t > 0.34:
+			var t2: float = (t - 0.34) / 0.66
+			hit2 = (sin(TAU * 1310.0 * sec) * 0.30 + sin(TAU * 2140.0 * sec) * 0.16) * exp(-14.0 * t2) * 0.8
+		var hit1: float = (sin(TAU * 1180.0 * sec) * 0.34 + sin(TAU * 1960.0 * sec) * 0.18 + _next_noise() * exp(-60.0 * t) * 0.30) * exp(-16.0 * t)
+		var v: float = (hit1 + hit2) * amp
+		bl[i] = v * 1.04
+		br[i] = v * 0.94
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_core_unlock(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var env: float = minf(1.0, t * 14.0) * exp(-2.6 * t)
+		var f1: float = lerpf(440.0, 660.0, minf(1.0, t * 2.2))
+		var tone: float = sin(TAU * f1 * sec) * 0.36 + sin(TAU * f1 * 1.5 * sec) * 0.18 + sin(TAU * 32.0 * sec) * 0.10
+		bl[i] = tone * env * amp
+		br[i] = tone * env * amp * (0.92 + 0.08 * sin(t * TAU * 3.0))
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_bed_toi700(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	var lp_l: float = 0.0
+	var lp_r: float = 0.0
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		lp_l = lp_l * 0.94 + _next_noise() * 0.06
+		lp_r = lp_r * 0.94 + _next_noise() * 0.06
+		var shimmer: float = sin(TAU * 587.33 * sec) * 0.06 + sin(TAU * 880.0 * sec) * 0.04
+		var base_d: float = sin(TAU * 73.42 * sec) * 0.24
+		var gust: float = 0.72 + 0.28 * sin(t * TAU)
+		bl[i] = (base_d + shimmer * (0.6 + 0.4 * sin(t * TAU)) + lp_l * 1.8 * gust) * amp
+		br[i] = (base_d * 0.98 + shimmer * (0.6 + 0.4 * cos(t * TAU)) + lp_r * 1.8 * gust) * amp
+	return _pack_wav_stereo(bl, br, true)
+
+
+func _make_wind_gust(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	var lp: float = 0.0
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		lp = lp * 0.86 + _next_noise() * 0.14
+		var env: float = sin(PI * clampf(t, 0.0, 1.0)) * exp(-1.6 * t)
+		var whistle: float = sin(TAU * lerpf(260.0, 520.0, t) * sec) * 0.18
+		var v: float = (lp * 1.9 + whistle) * env * amp
+		bl[i] = v * (1.1 - 0.3 * t)
+		br[i] = v * (0.8 + 0.3 * t)
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_blade_pitch(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var env: float = minf(1.0, t * 24.0) * exp(-12.0 * t)
+		var clack: float = sin(TAU * 620.0 * sec) * 0.35 + sin(TAU * 1240.0 * sec) * 0.18 + _next_noise() * exp(-48.0 * t) * 0.28
+		var v: float = clack * env * amp
+		bl[i] = v * 1.02
+		br[i] = v * 0.96
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_aurora_shimmer(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var env: float = minf(1.0, t * 12.0) * exp(-3.2 * t)
+		var f1: float = lerpf(587.33, 880.0, minf(1.0, t * 1.8))
+		var tone: float = sin(TAU * f1 * sec) * 0.34 + sin(TAU * f1 * 1.5 * sec) * 0.18 + sin(TAU * f1 * 2.0 * sec) * 0.10
+		bl[i] = tone * env * amp
+		br[i] = tone * env * amp * (0.90 + 0.10 * sin(t * TAU * 4.0))
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_bed_k218b(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	var lp_l: float = 0.0
+	var lp_r: float = 0.0
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		lp_l = lp_l * 0.96 + _next_noise() * 0.04
+		lp_r = lp_r * 0.96 + _next_noise() * 0.04
+		var swell: float = 0.65 + 0.35 * sin(t * TAU)
+		var heartbeat: float = sin(TAU * 48.0 * sec) * (0.28 + 0.14 * sin(t * TAU * 2.0))
+		var hum: float = sin(TAU * 96.0 * sec) * 0.10 + sin(TAU * 144.0 * sec) * 0.05
+		bl[i] = (heartbeat + hum * swell + lp_l * 2.2 * swell) * amp
+		br[i] = (heartbeat * 0.96 + hum * (0.65 + 0.35 * cos(t * TAU)) + lp_r * 2.2 * swell) * amp
+	return _pack_wav_stereo(bl, br, true)
+
+
+func _make_bio_bubble(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var p1: float = fmod(t * 3.0, 1.0)
+		var f: float = lerpf(180.0, 520.0, p1 * p1)
+		var env: float = sin(PI * p1) * exp(-1.8 * t)
+		var v: float = (sin(TAU * f * sec) * 0.42 + sin(TAU * f * 1.5 * sec) * 0.14) * env * amp
+		bl[i] = v * (0.92 + 0.08 * sin(t * TAU * 3.0))
+		br[i] = v * (0.92 - 0.08 * sin(t * TAU * 3.0))
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_vat_mix(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var env: float = minf(1.0, t * 20.0) * exp(-9.0 * t)
+		var v: float = (sin(TAU * 360.0 * sec) * 0.32 + sin(TAU * 540.0 * sec) * 0.18 + _next_noise() * exp(-36.0 * t) * 0.22) * env * amp
+		bl[i] = v * 1.04
+		br[i] = v * 0.94
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_ocean_surge(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	var lp: float = 0.0
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		lp = lp * 0.92 + _next_noise() * 0.08
+		var env: float = sin(PI * clampf(t, 0.0, 1.0)) * exp(-1.2 * t)
+		var deep_t: float = sin(TAU * lerpf(68.0, 112.0, t) * sec) * 0.34 + sin(TAU * 224.0 * sec) * 0.14
+		var v: float = (deep_t + lp * 2.1) * env * amp
+		bl[i] = v * (1.06 - 0.2 * t)
+		br[i] = v * (0.86 + 0.2 * t)
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_bed_kepler186(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	var lp_l: float = 0.0
+	var lp_r: float = 0.0
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		lp_l = lp_l * 0.95 + _next_noise() * 0.05
+		lp_r = lp_r * 0.95 + _next_noise() * 0.05
+		var gust: float = 0.62 + 0.38 * sin(t * TAU)
+		var cold_wind: float = sin(TAU * 55.0 * sec) * 0.24 + sin(TAU * 82.4 * sec) * 0.12
+		var hearth: float = sin(TAU * 73.42 * sec) * 0.12 * (0.72 + 0.28 * cos(t * TAU * 2.0))
+		bl[i] = (cold_wind * gust + hearth + lp_l * 1.9 * gust) * amp
+		br[i] = (cold_wind * (0.62 + 0.38 * cos(t * TAU)) + hearth + lp_r * 1.9 * gust) * amp
+	return _pack_wav_stereo(bl, br, true)
+
+
+func _make_furnace_ignite(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	var lp: float = 0.0
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		lp = lp * 0.88 + _next_noise() * 0.12
+		var env: float = minf(1.0, t * 14.0) * exp(-2.2 * t)
+		var bloom: float = sin(TAU * lerpf(62.0, 148.0, minf(1.0, t * 1.6)) * sec) * 0.38 + sin(TAU * 220.0 * sec) * 0.16
+		var v: float = (bloom + lp * 1.8) * env * amp
+		bl[i] = v * 1.04
+		br[i] = v * 0.94
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_valve_turn(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var env: float = minf(1.0, t * 24.0) * exp(-10.0 * t)
+		var iron: float = sin(TAU * lerpf(240.0, 410.0, t) * sec) * 0.34 + sin(TAU * 620.0 * sec) * 0.16 + _next_noise() * exp(-32.0 * t) * 0.25
+		var v: float = iron * env * amp
+		bl[i] = v * 1.05
+		br[i] = v * 0.93
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_steam_hiss(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	var lp: float = 0.0
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var wn: float = _next_noise()
+		lp = lp * 0.72 + wn * 0.28
+		var hp: float = wn - lp
+		var env: float = minf(1.0, t * 20.0) * exp(-4.2 * t)
+		var v: float = (hp * 0.72 + sin(TAU * lerpf(980.0, 420.0, t) * sec) * 0.14) * env * amp
+		bl[i] = v * (0.94 + 0.06 * sin(t * TAU * 4.0))
+		br[i] = v * (0.94 - 0.06 * sin(t * TAU * 4.0))
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_bed_kepler442(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	var lp_l: float = 0.0
+	var lp_r: float = 0.0
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		lp_l = lp_l * 0.96 + _next_noise() * 0.04
+		lp_r = lp_r * 0.96 + _next_noise() * 0.04
+		var swell: float = 0.68 + 0.32 * sin(t * TAU)
+		var drone: float = sin(TAU * 46.2 * sec) * 0.28 + sin(TAU * 69.3 * sec) * 0.12
+		var chime: float = sin(TAU * 185.0 * sec) * 0.08 * (0.5 + 0.5 * cos(t * TAU))
+		bl[i] = (drone * swell + chime + lp_l * 1.45 * swell) * amp
+		br[i] = (drone * (0.68 + 0.32 * cos(t * TAU)) + chime + lp_r * 1.45 * swell) * amp
+	return _pack_wav_stereo(bl, br, true)
+
+
+func _make_lens_ring_shift(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var env: float = minf(1.0, t * 22.0) * exp(-7.2 * t)
+		var bronze: float = sin(TAU * lerpf(310.0, 465.0, t) * sec) * 0.36 + sin(TAU * 698.0 * sec) * 0.18 + sin(TAU * 1046.0 * sec) * 0.08 * exp(-12.0 * t)
+		var v: float = bronze * env * amp
+		bl[i] = v * 1.04
+		br[i] = v * 0.94
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_tidal_hum(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var env: float = sin(PI * t) * (0.85 + 0.15 * sin(TAU * 3.0 * t))
+		var low: float = sin(TAU * lerpf(58.0, 44.0, t) * sec) * 0.48 + sin(TAU * lerpf(116.0, 92.0, t) * sec) * 0.22 + sin(TAU * 232.0 * sec) * 0.08
+		var v: float = low * env * amp
+		bl[i] = v * (0.94 + 0.06 * cos(TAU * 2.0 * t))
+		br[i] = v * (0.94 - 0.06 * cos(TAU * 2.0 * t))
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_gate_warp(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var env: float = minf(1.0, t * 18.0) * exp(-3.4 * t)
+		var sweep: float = sin(TAU * lerpf(180.0, 520.0, pow(t, 0.7)) * sec) * 0.34 + sin(TAU * lerpf(90.0, 52.0, t) * sec) * 0.30
+		var shimmer: float = sin(TAU * 880.0 * sec) * 0.12 * sin(TAU * 9.0 * t)
+		var v: float = (sweep + shimmer) * env * amp
+		bl[i] = v * (0.95 + 0.05 * sin(TAU * 5.0 * t))
+		br[i] = v * (0.95 - 0.05 * sin(TAU * 5.0 * t))
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_bed_kepler452(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	var lp_l: float = 0.0
+	var lp_r: float = 0.0
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		lp_l = lp_l * 0.96 + _next_noise() * 0.04
+		lp_r = lp_r * 0.96 + _next_noise() * 0.04
+		var swell: float = 0.65 + 0.35 * sin(t * TAU)
+		var drone: float = sin(TAU * 49.0 * sec) * 0.28 + sin(TAU * 73.5 * sec) * 0.14
+		var well_sub: float = sin(TAU * 36.75 * sec) * 0.10 * (0.5 + 0.5 * cos(t * TAU))
+		bl[i] = (drone * swell + well_sub + lp_l * 1.35 * swell) * amp
+		br[i] = (drone * (0.65 + 0.35 * cos(t * TAU)) + well_sub + lp_r * 1.35 * swell) * amp
+	return _pack_wav_stereo(bl, br, true)
+
+
+func _make_well_pulse(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var env: float = sin(PI * t) * (0.82 + 0.18 * sin(TAU * 4.0 * t))
+		var sub: float = sin(TAU * lerpf(54.0, 36.0, t) * sec) * 0.50 + sin(TAU * 108.0 * sec) * 0.20 + sin(TAU * 216.0 * sec) * 0.08
+		var v: float = sub * env * amp
+		bl[i] = v * (0.94 + 0.06 * sin(TAU * 3.0 * t))
+		br[i] = v * (0.94 - 0.06 * sin(TAU * 3.0 * t))
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_channel_tune(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var env: float = minf(1.0, t * 24.0) * exp(-7.8 * t)
+		var dial: float = sin(TAU * lerpf(360.0, 540.0, t) * sec) * 0.36 + sin(TAU * 720.0 * sec) * 0.16 + sin(TAU * 1080.0 * sec) * 0.07 * exp(-14.0 * t)
+		var v: float = dial * env * amp
+		bl[i] = v * 1.03
+		br[i] = v * 0.95
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_anchor_lock(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var env: float = minf(1.0, t * 28.0) * exp(-4.2 * t)
+		var thud: float = sin(TAU * lerpf(145.0, 48.0, pow(t, 0.55)) * sec) * 0.46
+		var lock_ring: float = sin(TAU * 440.0 * sec) * 0.18 * exp(-8.0 * t) + sin(TAU * 660.0 * sec) * 0.12 * exp(-10.0 * t)
+		var v: float = (thud + lock_ring) * env * amp
+		bl[i] = v * 1.02
+		br[i] = v * 0.98
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_bed_earth_final(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	var lp_l: float = 0.0
+	var lp_r: float = 0.0
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		lp_l = lp_l * 0.96 + _next_noise() * 0.04
+		lp_r = lp_r * 0.96 + _next_noise() * 0.04
+		var swell: float = 0.68 + 0.32 * sin(t * TAU)
+		var grid_hum: float = sin(TAU * 55.0 * sec) * 0.28 + sin(TAU * 110.0 * sec) * 0.12
+		var dawn_pad: float = sin(TAU * 164.81 * sec) * 0.08 * (0.5 + 0.5 * cos(t * TAU))
+		bl[i] = (grid_hum * swell + dawn_pad + lp_l * 1.25 * swell) * amp
+		br[i] = (grid_hum * (0.68 + 0.32 * cos(t * TAU)) + dawn_pad + lp_r * 1.25 * swell) * amp
+	return _pack_wav_stereo(bl, br, true)
+
+
+func _make_dome_crack(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var env: float = minf(1.0, t * 26.0) * exp(-3.4 * t)
+		var boom: float = sin(TAU * lerpf(120.0, 32.0, pow(t, 0.5)) * sec) * 0.52
+		var glass: float = _next_noise() * 0.32 * exp(-10.0 * t) + sin(TAU * 1480.0 * sec) * 0.14 * exp(-12.0 * t)
+		var v: float = (boom + glass) * env * amp
+		bl[i] = v * (0.96 + 0.04 * sin(TAU * 6.0 * t))
+		br[i] = v * (0.96 - 0.04 * sin(TAU * 6.0 * t))
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_node_flip(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var env: float = minf(1.0, t * 30.0) * exp(-8.0 * t)
+		var snap: float = sin(TAU * lerpf(420.0, 680.0, t) * sec) * 0.36 + sin(TAU * 1020.0 * sec) * 0.14 * exp(-14.0 * t)
+		var v: float = snap * env * amp
+		bl[i] = v * 1.04
+		br[i] = v * 0.94
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_pulse_interrupt(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var env: float = minf(1.0, t * 24.0) * exp(-3.8 * t)
+		var shatter: float = sin(TAU * lerpf(640.0, 140.0, pow(t, 0.45)) * sec) * 0.44 + sin(TAU * 960.0 * sec) * 0.20 * exp(-7.5 * t)
+		var ring: float = sin(TAU * 220.0 * sec) * 0.24
+		var v: float = (shatter + ring) * env * amp
+		bl[i] = v * 1.02
+		br[i] = v * 0.98
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_bed_homecoming(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	var lp_l: float = 0.0
+	var lp_r: float = 0.0
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		lp_l = lp_l * 0.985 + _next_noise() * 0.015
+		lp_r = lp_r * 0.985 + _next_noise() * 0.015
+		var tide: float = 0.62 + 0.38 * sin(t * TAU)
+		var chord: float = sin(TAU * 130.81 * sec) * 0.20 + sin(TAU * 196.0 * sec) * 0.14 + sin(TAU * 246.94 * sec) * 0.09
+		bl[i] = (chord * 0.72 + lp_l * 1.45 * tide) * amp
+		br[i] = (chord * 0.72 + lp_r * 1.45 * (0.62 + 0.38 * cos(t * TAU))) * amp
+	return _pack_wav_stereo(bl, br, true)
+
+
+func _make_beacon_chime(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var env: float = minf(1.0, t * 28.0) * exp(-4.8 * t)
+		var chime: float = sin(TAU * 523.25 * sec) * 0.36 + sin(TAU * 659.25 * sec) * 0.24 + sin(TAU * 783.99 * sec) * 0.18
+		var v: float = chime * env * amp
+		bl[i] = v * (0.96 + 0.04 * sin(TAU * 5.0 * t))
+		br[i] = v * (0.96 - 0.04 * sin(TAU * 5.0 * t))
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_gate_open(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		var env: float = minf(1.0, t * 12.0) * exp(-2.2 * t)
+		var sweep: float = sin(TAU * lerpf(130.81, 261.63, pow(t, 0.6)) * sec) * 0.34
+		var choir: float = sin(TAU * 329.63 * sec) * 0.22 + sin(TAU * 392.0 * sec) * 0.20 + sin(TAU * 523.25 * sec) * 0.16
+		var v: float = (sweep + choir) * env * amp
+		bl[i] = v * 1.03
+		br[i] = v * 0.97
+	return _pack_wav_stereo(bl, br)
+
+
+func _make_flock_rise(dur: float, amp: float) -> AudioStreamWAV:
+	var n: int = maxi(1, int(roundf(dur * float(MIX_RATE))))
+	var bl: PackedFloat32Array = PackedFloat32Array()
+	var br: PackedFloat32Array = PackedFloat32Array()
+	bl.resize(n)
+	br.resize(n)
+	var lp: float = 0.0
+	for i: int in range(n):
+		var t: float = float(i) / float(n)
+		var sec: float = float(i) / float(MIX_RATE)
+		lp = lp * 0.94 + _next_noise() * 0.06
+		var env: float = sin(t * PI) * exp(-1.2 * t)
+		var shimmer: float = sin(TAU * lerpf(392.0, 784.0, t) * sec) * 0.22 + sin(TAU * 587.33 * sec) * 0.14
+		var v: float = (lp * 1.35 + shimmer) * env * amp
+		bl[i] = v * (0.85 + 0.15 * (1.0 - t))
+		br[i] = v * (0.85 + 0.15 * t)
 	return _pack_wav_stereo(bl, br)
 
 

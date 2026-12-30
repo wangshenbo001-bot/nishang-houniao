@@ -1,0 +1,846 @@
+{
+  "version": "2.0",
+  "description": "八名候鸟船员多章节交织支线故事架构（8 条人物弧线 × 3 阶段 = 24 个叙事与探索节点，严格遵守五阶认知门控、17岁同龄设定、417义体右臂与零废弃旧草稿词）",
+  "quests": [
+    {
+      "id": "cq_418_origami_atlas",
+      "crew_id": "418",
+      "crew_name": "418 · 苏未晞",
+      "title": "十七岁的星图折纸与未寄出的晨昏坐标",
+      "theme": "在漫长航行中把沿途未被记住的坐标折进《名字簿》，确认十七岁的同龄人也能为后人标出归路。",
+      "perk_id": "bond_418_star_atlas",
+      "perk_name": "星图折痕校准",
+      "stages": [
+        {
+          "stage_index": 1,
+          "chapter_num": 1,
+          "planet_id": "mars",
+          "wild_area_id": "mars_wild",
+          "pos": [
+            1960,
+            420
+          ],
+          "title": "乌托邦赤沙上的光学标尺",
+          "speaker": "418",
+          "summary": "418 在火星赤沙裂脊拾回一枚启航前预置的光学标尺，和你并肩核对十七岁离港后记下的第一道航迹折痕。",
+          "dialogue": [
+            {
+              "speaker": "418",
+              "text": "我们两个今年才十七岁，却已经比夜城档案库里大多数人走得更远了。帮我扶住这根光学标尺，我想把乌托邦的日落角度折进《名字簿》第一页。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_418_origami_atlas_s1_0.wav"
+            },
+            {
+              "speaker": "417",
+              "text": "右臂感应读数已经稳住了。你记角度，我替你挡住北坡吹过来的赤沙。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_418_origami_atlas_s1_1.wav"
+            },
+            {
+              "speaker": "418",
+              "text": "这样以后不管谁沿着赤沙裂脊经过，都能顺着折痕找到风最小的那条路。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_418_origami_atlas_s1_2.wav"
+            }
+          ],
+          "reward_card": "magnet_sand_shield",
+          "reward_material_id": "mat_mars_hematite_core",
+          "reward_material_qty": 2,
+          "reward_credits": 35,
+          "reward_dust": 20,
+          "reward_singularity_cores": 0
+        },
+        {
+          "stage_index": 2,
+          "chapter_num": 3,
+          "planet_id": "proxima_b",
+          "wild_area_id": "proxima_wild",
+          "requires_flag": "ch3_linyan_rescued",
+          "pos": [
+            1960,
+            420
+          ],
+          "title": "晨昏线上的未寄出坐标笺",
+          "speaker": "418",
+          "summary": "在比邻星 b 永昼与永夜交界的岩缝里，418 用光敏晶石重绘晨昏带安全走廊，救出林砚后首次补全双人联测星图。",
+          "dialogue": [
+            {
+              "speaker": "418",
+              "text": "红矮星的耀斑把露天岩石烤得寸草不生，可晨昏线这几百米阴影里，竟然还留着旧勘测队未寄出的手绘坐标笺。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_418_origami_atlas_s2_0.wav"
+            },
+            {
+              "speaker": "418",
+              "text": "我把它们抄进新折页了。和你一样十七岁出港时我只敢记编号，现在我想把每一个真实名字都写清楚。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_418_origami_atlas_s2_1.wav"
+            }
+          ],
+          "reward_card": "spectrum_bastion_form",
+          "reward_material_id": "mat_proxima_flarestone",
+          "reward_material_qty": 2,
+          "reward_credits": 45,
+          "reward_dust": 30,
+          "reward_singularity_cores": 0
+        },
+        {
+          "stage_index": 3,
+          "chapter_num": 8,
+          "planet_id": "toi_700_d",
+          "wild_area_id": "toi700_wild",
+          "pos": [
+            1835,
+            455
+          ],
+          "title": "粉紫极光崖的第十三道折痕",
+          "speaker": "418",
+          "summary": "在 TOI-700 d 粉紫暮光晶峡的极光悬崖上，418 折出指向被删第十三颗星表的星图折纸，与你立下同行到底的约定。",
+          "dialogue": [
+            {
+              "speaker": "418",
+              "text": "你看粉紫极光透进冰晶时的折射角——档案里原来有十三颗，被抹掉的那一格不是空白，是有人刻意藏起来的远方。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_418_origami_atlas_s3_0.wav"
+            },
+            {
+              "speaker": "418",
+              "text": "这张折纸留给你装进卡槽护套。无论前面还要跨越几座星系，我们一起把最后那一格补回来。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_418_origami_atlas_s3_1.wav"
+            }
+          ],
+          "reward_card": "apex_shift_form",
+          "reward_material_id": "mat_toi700_aurora_frost",
+          "reward_material_qty": 3,
+          "reward_credits": 65,
+          "reward_dust": 45,
+          "reward_singularity_cores": 1
+        }
+      ]
+    },
+    {
+      "id": "cq_chen_old_beacon_plate",
+      "crew_id": "chen",
+      "crew_name": "老陈 · 陈守义",
+      "title": "老领航员的旧航标铭牌",
+      "theme": "循着第三车间防松焊的工艺记号回收旧航标黑匣，老陈把对女儿的愧疚化作护送年轻人活下去的沉稳誓言。",
+      "perk_id": "bond_chen_third_shop_weld",
+      "perk_name": "第三车间防松焊补强",
+      "stages": [
+        {
+          "stage_index": 1,
+          "chapter_num": 2,
+          "planet_id": "venus",
+          "wild_area_id": "venus_wild",
+          "pos": [
+            1960,
+            420
+          ],
+          "title": "云海桁架上的腐蚀航标箱",
+          "speaker": "老陈",
+          "summary": "老陈在金星 50 千米硫酸云外环桁架拆下被酸雾啃蚀的航标黑匣，认出十年前船厂老伙计的焊缝。",
+          "dialogue": [
+            {
+              "speaker": "老陈",
+              "text": "金星这地方五十千米高空压根没有活人，可这只腐蚀透了的航标黑匣上，三道并排最后往回勾的防松焊我闭着眼都认得。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_chen_old_beacon_plate_s1_0.wav"
+            },
+            {
+              "speaker": "老陈",
+              "text": "十年前闺女上了名单登船，我当时只会埋头焊管线。现在船上这群娃子，老头子怎么着也得一个不少带去稳当地方。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_chen_old_beacon_plate_s1_1.wav"
+            }
+          ],
+          "reward_card": "impact_plate",
+          "reward_material_id": "mat_venus_sulfur_crystal",
+          "reward_material_qty": 2,
+          "reward_credits": 40,
+          "reward_dust": 25,
+          "reward_singularity_cores": 0
+        },
+        {
+          "stage_index": 2,
+          "chapter_num": 4,
+          "planet_id": "tau_ceti_e",
+          "wild_area_id": "tauceti_wild",
+          "pos": [
+            1960,
+            420
+          ],
+          "title": "碎环残骸里的铜铭牌",
+          "speaker": "老陈",
+          "summary": "在天仓五碎环陨坑中，老陈找回被微陨石击弯的旧航标铜铭牌，确认两层着陆架的时间断层。",
+          "dialogue": [
+            {
+              "speaker": "老陈",
+              "text": "瞧这铭牌背面的冲压批号，比夜城船坞档案早了不止一代人。碎环砸不烂实心铜板，也砸不散咱们 K-7 的龙骨。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_chen_old_beacon_plate_s2_0.wav"
+            },
+            {
+              "speaker": "老陈",
+              "text": "拿去给你的蓄能电容加一道防松垫片，碰上大风大浪也不会掉链子。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_chen_old_beacon_plate_s2_1.wav"
+            }
+          ],
+          "reward_card": "capacitor_array_v2",
+          "reward_material_id": "mat_tauceti_meteor_alloy",
+          "reward_material_qty": 2,
+          "reward_credits": 50,
+          "reward_dust": 35,
+          "reward_singularity_cores": 0
+        },
+        {
+          "stage_index": 3,
+          "chapter_num": 7,
+          "planet_id": "lhs_1140_b",
+          "wild_area_id": "lhs_wild",
+          "pos": [
+            1960,
+            420
+          ],
+          "title": "高重矿坑的承重锚记",
+          "speaker": "老陈",
+          "summary": "在 1.87g 的 LHS 1140 b 深矿坑边，老陈用高重铱核重焊 K-7 主承力环，把旧航标铭牌擦亮挂在驾驶舱门框上。",
+          "dialogue": [
+            {
+              "speaker": "老陈",
+              "text": "一点八七倍重力把旧钢梁压得弯了腰，可咱们这回焊上去的承力环扛得住。铭牌擦干净了，闺女的名字我记在心里，活人的命我攥在手里。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_chen_old_beacon_plate_s3_0.wav"
+            },
+            {
+              "speaker": "老陈",
+              "text": "小子，你的右臂核心别总硬扛过载，这套三相连通管装好，余熵就能稳稳存进电容。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_chen_old_beacon_plate_s3_1.wav"
+            }
+          ],
+          "reward_card": "tri_phase_conduit",
+          "reward_material_id": "mat_lhs_heavy_iridium",
+          "reward_material_qty": 3,
+          "reward_credits": 65,
+          "reward_dust": 45,
+          "reward_singularity_cores": 1
+        }
+      ]
+    },
+    {
+      "id": "cq_toma_heavy_wrench",
+      "crew_id": "toma",
+      "crew_name": "托马",
+      "title": "重工扳手与逆熵蓄能阀",
+      "theme": "前夜城治安队机械师托马在高压与高重矿区实测改装泄压阀，将昔日执行命令的沉重铁腕化作守护船员的盾牌。",
+      "perk_id": "bond_toma_pressure_valve",
+      "perk_name": "重工泄压撞角",
+      "stages": [
+        {
+          "stage_index": 1,
+          "chapter_num": 2,
+          "planet_id": "venus",
+          "wild_area_id": "venus_wild",
+          "pos": [
+            1320,
+            1080
+          ],
+          "title": "超临界管道压力实测",
+          "speaker": "托马",
+          "summary": "托马带着重工扳手在金星云海桁架拆下完好的超临界旁通阀，准备改装给 K-7 气闸与 417 的战甲减震。",
+          "dialogue": [
+            {
+              "speaker": "托马",
+              "text": "以前在夜城治安队，我天天修防暴机甲的液压阀，从来不敢问门后面是谁。今天这把扳手只拧救命的螺丝。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_toma_heavy_wrench_s1_0.wav"
+            },
+            {
+              "speaker": "托马",
+              "text": "这组超临界泄压阀耐得住硫酸云压，装进你的气压回路，够把前面拦路的铁疙瘩全掀翻。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_toma_heavy_wrench_s1_1.wav"
+            }
+          ],
+          "reward_card": "asphyxia_field",
+          "reward_material_id": "mat_venus_sulfur_crystal",
+          "reward_material_qty": 2,
+          "reward_credits": 40,
+          "reward_dust": 25,
+          "reward_singularity_cores": 0
+        },
+        {
+          "stage_index": 2,
+          "chapter_num": 4,
+          "planet_id": "tau_ceti_e",
+          "wild_area_id": "tauceti_wild",
+          "pos": [
+            1320,
+            1080
+          ],
+          "title": "碎环动量导流板",
+          "speaker": "托马",
+          "summary": "在天仓五碎环矿带，托马用陨铁合金锻出一块动量导流护板，亲自演示如何借敌人冲势反推破阵。",
+          "dialogue": [
+            {
+              "speaker": "托马",
+              "text": "夜城回收机的序列号我一眼就认得出来——他们惯用正面重撞。拿碎环陨铁打个斜角导流板，撞过来正好借力还回去。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_toma_heavy_wrench_s2_0.wav"
+            },
+            {
+              "speaker": "托马",
+              "text": "来，试试这块动量驱进模块，以后进野区巡猎你站前排也不吃亏。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_toma_heavy_wrench_s2_1.wav"
+            }
+          ],
+          "reward_card": "kinetic_momentum_drive",
+          "reward_material_id": "mat_tauceti_meteor_alloy",
+          "reward_material_qty": 2,
+          "reward_credits": 50,
+          "reward_dust": 35,
+          "reward_singularity_cores": 0
+        },
+        {
+          "stage_index": 3,
+          "chapter_num": 7,
+          "planet_id": "lhs_1140_b",
+          "wild_area_id": "lhs_wild",
+          "pos": [
+            1320,
+            1080
+          ],
+          "title": "深矿蓄能总阀落成",
+          "speaker": "托马",
+          "summary": "在 LHS 1140 b 高重矿坑底部，托马完成全船逆熵蓄能总阀的极限负载测试，将重工轨炮组件托付给 417。",
+          "dialogue": [
+            {
+              "speaker": "托马",
+              "text": "一点八七倍重力下连扳手都重得像铁砧，可总阀一丝漏气都没有。老陈护龙骨，我守外舱，你负责把路打穿。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_toma_heavy_wrench_s3_0.wav"
+            },
+            {
+              "speaker": "托马",
+              "text": "收好这门重轨冲击模组——只要咱们还在一艘船上，就没人能再把我们关回地下九层。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_toma_heavy_wrench_s3_1.wav"
+            }
+          ],
+          "reward_card": "kinetic_rail_colossus",
+          "reward_material_id": "mat_lhs_heavy_iridium",
+          "reward_material_qty": 3,
+          "reward_credits": 65,
+          "reward_dust": 45,
+          "reward_singularity_cores": 1
+        }
+      ]
+    },
+    {
+      "id": "cq_ines_star_greenhouse",
+      "crew_id": "ines",
+      "crew_name": "伊内斯",
+      "title": "跨星系温室食谱与故乡种子",
+      "theme": "伊内斯沿途采集安全矿物盐与耐极境菌群营养液，用热气腾腾的饭菜和发芽的青菜为全船守住活下去的烟火气。",
+      "perk_id": "bond_ines_hot_broth",
+      "perk_name": "候鸟温室热汤补给",
+      "stages": [
+        {
+          "stage_index": 1,
+          "chapter_num": 5,
+          "planet_id": "teegarden_b",
+          "wild_area_id": "teegarden_wild",
+          "pos": [
+            1960,
+            420
+          ],
+          "title": "灼缘玄武矿物盐筛选",
+          "speaker": "伊内斯",
+          "summary": "伊内斯在蒂加登星 b 玄武熔裂盆地外缘采集低硫矿物盐，给全船补充电解质并测试便携温室隔热层。",
+          "dialogue": [
+            {
+              "speaker": "伊内斯",
+              "text": "光啃压缩营养膏可走不到星海尽头。我从热边背风处筛出半罐无毒矿物盐，晚上给你们煮一锅带咸味的脱水菜汤。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_ines_star_greenhouse_s1_0.wav"
+            },
+            {
+              "speaker": "伊内斯",
+              "text": "顺手把多出来的隔热片塞给你，你那条义体右臂天热时容易发烫，别总硬撑。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_ines_star_greenhouse_s1_1.wav"
+            }
+          ],
+          "reward_card": "heat_sink",
+          "reward_material_id": "mat_teegarden_basalt_core",
+          "reward_material_qty": 2,
+          "reward_credits": 45,
+          "reward_dust": 30,
+          "reward_singularity_cores": 0
+        },
+        {
+          "stage_index": 2,
+          "chapter_num": 6,
+          "planet_id": "trappist_1e",
+          "wild_area_id": "trappist_wild",
+          "pos": [
+            1960,
+            420
+          ],
+          "title": "低气压封舱育苗盘",
+          "speaker": "伊内斯",
+          "summary": "在 TRAPPIST-1e 稀薄大气的黑岩谷，伊内斯借磁暴稳压加热器搭起三层密封育苗盘，故乡菜籽第一次抽出嫩绿芽尖。",
+          "dialogue": [
+            {
+              "speaker": "伊内斯",
+              "text": "外面气压低得连水都在五十度就开了，可你看密封盒里——这几粒从夜城食堂带出来的青菜籽，真抽芽了。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_ines_star_greenhouse_s2_0.wav"
+            },
+            {
+              "speaker": "伊内斯",
+              "text": "能种出青菜、能烧热一锅水的地方才算家。带上这份轨道补给包，打完巡逻记得回来喝热汤。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_ines_star_greenhouse_s2_1.wav"
+            }
+          ],
+          "reward_card": "orbital_supply_drop",
+          "reward_material_id": "mat_trappist_magnet_coil",
+          "reward_material_qty": 2,
+          "reward_credits": 55,
+          "reward_dust": 40,
+          "reward_singularity_cores": 0
+        },
+        {
+          "stage_index": 3,
+          "chapter_num": 9,
+          "planet_id": "k2_18b",
+          "wild_area_id": "k218b_wild",
+          "pos": [
+            1960,
+            420
+          ],
+          "title": "深蓝浮环上的热汤与绿苗",
+          "speaker": "伊内斯",
+          "summary": "在全海洋零陆地的 K2-18b 外浮环上，伊内斯用多重过滤深海孢核蛋白配出高能营养液，让全船在漫长深空重拾笑声。",
+          "dialogue": [
+            {
+              "speaker": "伊内斯",
+              "text": "脚底下连一寸干土都没有，苗岚帮我把这批过滤孢核验过三遍，零毒性、高蛋白，做成温室培养液比旧船仓的强十倍。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_ines_star_greenhouse_s3_0.wav"
+            },
+            {
+              "speaker": "伊内斯",
+              "text": "等你哪天真的踩上能长满树林的黑土，伊内斯阿姨请全船吃一顿真正的新鲜热菜。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_ines_star_greenhouse_s3_1.wav"
+            }
+          ],
+          "reward_card": "regrow",
+          "reward_material_id": "mat_k218_spore_nucleus",
+          "reward_material_qty": 3,
+          "reward_credits": 70,
+          "reward_dust": 50,
+          "reward_singularity_cores": 1
+        }
+      ]
+    },
+    {
+      "id": "cq_miao_cryo_heartbeat",
+      "crew_id": "miaolan",
+      "crew_name": "苗岚",
+      "title": "冻眠舱里的心跳回声",
+      "theme": "神经义体兼容科医生苗岚横跨辐射与深海采集生物适应样本，竭力守护 417 义体右臂的神经接口不被逆熵过载灼伤。",
+      "perk_id": "bond_miao_neural_shield",
+      "perk_name": "义体右臂神经稳态液",
+      "stages": [
+        {
+          "stage_index": 1,
+          "chapter_num": 3,
+          "planet_id": "proxima_b",
+          "wild_area_id": "proxima_wild",
+          "requires_flag": "ch3_linyan_rescued",
+          "pos": [
+            1320,
+            1080
+          ],
+          "title": "零宜居地表的低温回声监测",
+          "speaker": "苗岚",
+          "summary": "救出在零下 196 度低温舱沉睡七年的林砚后，苗岚在比邻星 b 晨昏断崖采回辐射屏蔽样本，同时暗中记录 417 右臂核心的异常零排异曲线。",
+          "dialogue": [
+            {
+              "speaker": "苗岚",
+              "text": "比邻星露天宜居度是零，林砚全靠铅屏蔽层和低温舱才撑过七年。可真正让我夜里睡不着的，是你义体右臂的同步率——高辐射下依然稳在百分之九十九点七。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_miao_cryo_heartbeat_s1_0.wav"
+            },
+            {
+              "speaker": "苗岚",
+              "text": "我先把这份同位素缓冲剂写进你的战术配置里。按医嘱用，别让神经接口替核心吃过载。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_miao_cryo_heartbeat_s1_1.wav"
+            }
+          ],
+          "reward_card": "isotope",
+          "reward_material_id": "mat_proxima_flarestone",
+          "reward_material_qty": 2,
+          "reward_credits": 45,
+          "reward_dust": 30,
+          "reward_singularity_cores": 0
+        },
+        {
+          "stage_index": 2,
+          "chapter_num": 9,
+          "planet_id": "k2_18b",
+          "wild_area_id": "k218b_wild",
+          "pos": [
+            1320,
+            1080
+          ],
+          "title": "深海共生膜与右臂神经接口",
+          "speaker": "苗岚",
+          "summary": "在 K2-18b 洋渊外浮环，苗岚提取耐压共生菌膜为 417 的右臂神经接口包覆生物护层，防止高费超容释放时神经灼痛。",
+          "dialogue": [
+            {
+              "speaker": "苗岚",
+              "text": "把义体右臂伸过来。这层深海共生膜能吸收高频熵能反冲，哪怕你连续释放高费爆发牌，神经接驳点也不会再像针扎一样发麻。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_miao_cryo_heartbeat_s2_0.wav"
+            },
+            {
+              "speaker": "苗岚",
+              "text": "作为医生，我救得了休眠后的心跳，也绝不会眼睁睁看着你的身体变成只管耗能的耗材。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_miao_cryo_heartbeat_s2_1.wav"
+            }
+          ],
+          "reward_card": "bio_armor",
+          "reward_material_id": "mat_k218_spore_nucleus",
+          "reward_material_qty": 2,
+          "reward_credits": 60,
+          "reward_dust": 45,
+          "reward_singularity_cores": 0
+        },
+        {
+          "stage_index": 3,
+          "chapter_num": 10,
+          "planet_id": "kepler_186f",
+          "wild_area_id": "k186_wild",
+          "pos": [
+            1960,
+            420
+          ],
+          "title": "霜火平衡与完整临床报告",
+          "speaker": "苗岚",
+          "summary": "在 Kepler-186f 寒岸赤光泉谷，苗岚利用霜火矿珀完成低温与地热双相稳态校准，彻底稳定 417 的右臂核心循环。",
+          "dialogue": [
+            {
+              "speaker": "苗岚",
+              "text": "低温压住热漂移，地热稳住生物膜活性——这是我从夜城逃出来以后写过最踏实的一份临床报告。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_miao_cryo_heartbeat_s3_0.wav"
+            },
+            {
+              "speaker": "苗岚",
+              "text": "这副菌丝护甲模块带在身上。以后不论前面站着多强的敌人，你的心跳都要和我们所有人一样稳。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_miao_cryo_heartbeat_s3_1.wav"
+            }
+          ],
+          "reward_card": "bio_mycelium_carapace",
+          "reward_material_id": "mat_k186_frostfire_ore",
+          "reward_material_qty": 3,
+          "reward_credits": 75,
+          "reward_dust": 55,
+          "reward_singularity_cores": 1
+        }
+      ]
+    },
+    {
+      "id": "cq_seven_ghost_static",
+      "crew_id": "seven",
+      "crew_name": "7",
+      "title": "幽灵频段的十七秒杂音",
+      "theme": "十九岁黑客 7 嘴硬心软，一边用尖锐玩笑遮掩害怕被丢下的不安，一边在幽灵频段里拼出被抹掉的名字与真相。",
+      "perk_id": "bond_seven_ghost_bus",
+      "perk_name": "幽灵频段超频解码",
+      "stages": [
+        {
+          "stage_index": 1,
+          "chapter_num": 4,
+          "planet_id": "tau_ceti_e",
+          "wild_area_id": "tauceti_wild",
+          "pos": [
+            1680,
+            1080
+          ],
+          "title": "碎环反射波里的加密包",
+          "speaker": "7",
+          "summary": "7 在天仓五碎环矿带截获一段反复循环十七秒的自动化中继杂音，顺手黑掉附近回收机的识别码。",
+          "dialogue": [
+            {
+              "speaker": "7",
+              "text": "先说好，别叫我编号，我就叫 7。听见没？碎环岩石反射回来一段恰好十七秒的幽灵杂音，编码风格跟夜城旧网一模一样。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_seven_ghost_static_s1_0.wav"
+            },
+            {
+              "speaker": "7",
+              "text": "我顺手把它的电磁瘫痪指令拆下来做成卡了，省得你老被铁罐头追着跑。别谢我，我是怕船没了没地方睡觉。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_seven_ghost_static_s1_1.wav"
+            }
+          ],
+          "reward_card": "em_emp_paralyzer",
+          "reward_material_id": "mat_tauceti_meteor_alloy",
+          "reward_material_qty": 2,
+          "reward_credits": 45,
+          "reward_dust": 35,
+          "reward_singularity_cores": 0
+        },
+        {
+          "stage_index": 2,
+          "chapter_num": 6,
+          "planet_id": "trappist_1e",
+          "wild_area_id": "trappist_wild",
+          "pos": [
+            1320,
+            1080
+          ],
+          "title": "磁暴脉冲里的旧网备份",
+          "speaker": "7",
+          "summary": "在 TRAPPIST-1e 磁暴共振谷，7 借助超导丝重构被干扰撕碎的数据包，找回下城区被划掉的旧邻里名录。",
+          "dialogue": [
+            {
+              "speaker": "7",
+              "text": "磁暴差点把我便携终端烤成铁板烧，但好消息是——那十七秒杂音根本不是乱码，是被压进载波缝里的求救和点名表。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_seven_ghost_static_s2_0.wav"
+            },
+            {
+              "speaker": "7",
+              "text": "他们当年把我名字从配给单划掉时，我就发誓绝不再让认识的人悄悄消失。拿着这张超频放电卡，咱们继续追源头。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_seven_ghost_static_s2_1.wav"
+            }
+          ],
+          "reward_card": "em_overclock_discharge",
+          "reward_material_id": "mat_trappist_magnet_coil",
+          "reward_material_qty": 2,
+          "reward_credits": 55,
+          "reward_dust": 45,
+          "reward_singularity_cores": 0
+        },
+        {
+          "stage_index": 3,
+          "chapter_num": 8,
+          "planet_id": "toi_700_d",
+          "wild_area_id": "toi700_wild",
+          "pos": [
+            1295,
+            855
+          ],
+          "title": "粉紫晶峡的十七秒完整译码",
+          "speaker": "7",
+          "summary": "在 TOI-700 d 粉紫暮光晶峡的低温低噪风带里，7 彻底译出十七秒幽灵杂音——指向被抹除的第十三颗星表索引。",
+          "dialogue": [
+            {
+              "speaker": "7",
+              "text": "低温加紫晶谐振把底噪压到几乎为零……译出来了！这十七秒杂音是旧网自动备份的第十三颗星表校验头，有人当年强行删库前偷偷甩进了深空中继。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_seven_ghost_static_s3_0.wav"
+            },
+            {
+              "speaker": "7",
+              "text": "喂，417……不管前面多远，K-7 起飞时别把我落下。这套超导核心蓝图给你，算我入股。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_seven_ghost_static_s3_1.wav"
+            }
+          ],
+          "reward_card": "em_superconductor_core",
+          "reward_material_id": "mat_toi700_aurora_frost",
+          "reward_material_qty": 3,
+          "reward_credits": 70,
+          "reward_dust": 50,
+          "reward_singularity_cores": 1
+        }
+      ]
+    },
+    {
+      "id": "cq_v312_silent_watch",
+      "crew_id": "v312",
+      "crew_name": "312 · 顾长明（遗留记录）",
+      "title": "测绘官的沉默怀表",
+      "theme": "顺着父亲 312 生前留在多颗行星观测桩里的机械怀表刻痕与加密录音，拼合他当年孤身返航前的最后测绘轨迹。",
+      "perk_id": "bond_v312_chrono_calibration",
+      "perk_name": "沉默怀表相位校时",
+      "stages": [
+        {
+          "stage_index": 1,
+          "chapter_num": 6,
+          "planet_id": "trappist_1e",
+          "wild_area_id": "trappist_wild",
+          "pos": [
+            1680,
+            1080
+          ],
+          "title": "黑岩谷的停摆表盖刻痕",
+          "speaker": "312（旧录音）",
+          "summary": "在 TRAPPIST-1e 磁暴黑岩谷的观测桩夹层中，417 找到父亲 312 留下的防磁怀表盖拓片与潮汐周期校时笔记。",
+          "dialogue": [
+            {
+              "speaker": "312（旧录音）",
+              "text": "如果你走到七星共振带还能听见这段低频附注，说明核心已经撑过了气压与磁暴两道关。别信航线表上的自动报时，要看实体摆轮的相位漂移。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_v312_silent_watch_s1_0.wav"
+            },
+            {
+              "speaker": "418",
+              "text": "表盖内侧刻着你的出生年份——新历三八一年。他当年在这片黑岩上就已经在替你算回程的裕度了。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_v312_silent_watch_s1_1.wav"
+            }
+          ],
+          "reward_card": "pressure_cyclone_wall",
+          "reward_material_id": "mat_trappist_magnet_coil",
+          "reward_material_qty": 2,
+          "reward_credits": 55,
+          "reward_dust": 40,
+          "reward_singularity_cores": 0
+        },
+        {
+          "stage_index": 2,
+          "chapter_num": 11,
+          "planet_id": "kepler_442b",
+          "wild_area_id": "k442_wild",
+          "pos": [
+            1960,
+            420
+          ],
+          "title": "固体潮与沉默摆轮的共振",
+          "speaker": "312（旧录音）",
+          "summary": "在 Kepler-442b 暮光棱镜高原，怀表摆轮随固体潮自行起振，揭示 312 当年首次察觉那口井异常引力拖曳的夜晚。",
+          "dialogue": [
+            {
+              "speaker": "312（旧录音）",
+              "text": "长庚高原的固体潮每逢整数周就会多出一道不属于恒星的微弱拖曳——就像深空远处有一口看不见的井，在把整片星域的时间往里拽。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_v312_silent_watch_s2_0.wav"
+            },
+            {
+              "speaker": "417",
+              "text": "怀表指针停在了和观测台透镜完全一致的刻度上。老爸，这一段路我们接上了。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_v312_silent_watch_s2_1.wav"
+            }
+          ],
+          "reward_card": "phase_anchor",
+          "reward_material_id": "mat_k442_violet_prism",
+          "reward_material_qty": 3,
+          "reward_credits": 70,
+          "reward_dust": 55,
+          "reward_singularity_cores": 0
+        },
+        {
+          "stage_index": 3,
+          "chapter_num": 12,
+          "planet_id": "kepler_452b",
+          "wild_area_id": "k452_wild",
+          "pos": [
+            1960,
+            420
+          ],
+          "title": "古表日晷下的最后校验码",
+          "speaker": "312（旧录音）",
+          "summary": "在 Kepler-452b 古表日晷废环，林砚与 418 协助 417 解开怀表最后一道校验码，确认 312 为打破井主枷锁预留的逆熵超载配方。",
+          "dialogue": [
+            {
+              "speaker": "312（旧录音）",
+              "text": "我把账本藏回夜城，把钥匙留给第七号载体。面对井主与四百年的旧枷锁，不要替我复仇——先活着，把被封死的门彻底推开。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_v312_silent_watch_s3_0.wav"
+            },
+            {
+              "speaker": "418",
+              "text": "表芯里封存的最后一段超容催化序列已经导入完毕。他留给你的不是遗书，是一张通往明天的船票。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_v312_silent_watch_s3_1.wav"
+            }
+          ],
+          "reward_card": "rad_core_overdrive",
+          "reward_material_id": "mat_k452_chrono_alloy",
+          "reward_material_qty": 3,
+          "reward_credits": 85,
+          "reward_dust": 65,
+          "reward_singularity_cores": 1
+        }
+      ]
+    },
+    {
+      "id": "cq_linyan_belated_compass",
+      "crew_id": "linyan",
+      "crew_name": "林砚（E-04）",
+      "title": "冰封测量员的迟到罗盘",
+      "theme": "自 CH03 比邻星 b 地下低温舱获救入队后，林砚沿途重测失落多年的三角测绘基桩，完成一场迟到七年的同行承诺。",
+      "perk_id": "bond_linyan_survey_compass",
+      "perk_name": "地质三角测绘校核",
+      "requires_flag": "ch3_proxima_complete",
+      "stages": [
+        {
+          "stage_index": 1,
+          "chapter_num": 7,
+          "planet_id": "lhs_1140_b",
+          "wild_area_id": "lhs_wild",
+          "pos": [
+            1680,
+            1080
+          ],
+          "title": "高重岩层的三角基桩",
+          "speaker": "林砚",
+          "summary": "康复归队后的林砚在 LHS 1140 b 高重矿坑找到当年同伴布设的铜质三角基桩，校核出整条航线的地质基准误差。",
+          "dialogue": [
+            {
+              "speaker": "林砚",
+              "text": "我在零下一百九十六度的舱里睡了七个日历年，醒来时以为全队的测绘桩早就被风化干净了。你看这枚 5.9 克每立方厘米岩层里的铜桩，刻线居然还清晰着。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_linyan_belated_compass_s1_0.wav"
+            },
+            {
+              "speaker": "林砚",
+              "text": "把这组反应堆抽能回路收好，这是我们地质队当年用来在极端辐射区应急供电的法子。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_linyan_belated_compass_s1_1.wav"
+            }
+          ],
+          "reward_card": "rad_reactor_tap",
+          "reward_material_id": "mat_lhs_heavy_iridium",
+          "reward_material_qty": 2,
+          "reward_credits": 55,
+          "reward_dust": 40,
+          "reward_singularity_cores": 0
+        },
+        {
+          "stage_index": 2,
+          "chapter_num": 10,
+          "planet_id": "kepler_186f",
+          "wild_area_id": "k186_wild",
+          "pos": [
+            1320,
+            1080
+          ],
+          "title": "红矮星冰崖的迟到罗盘",
+          "speaker": "林砚",
+          "summary": "在 Kepler-186f 寒岸赤光泉谷，林砚用防冻罗盘对接旧测绘网，把失散队友留下的冰岸热源图完整收编进 K-7 导航库。",
+          "dialogue": [
+            {
+              "speaker": "林砚",
+              "text": "零点三二倍地球日照的红光下，肉眼根本分不清冰缝和黑海。可这只迟到了七年的罗盘一转起来，每口地热泉的位置都准得惊人。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_linyan_belated_compass_s2_0.wav"
+            },
+            {
+              "speaker": "林砚",
+              "text": "老队员没能走完的测绘表，如今由咱们八个人接着画完。这块暖核组件给你，寒岸风硬，护住体温。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_linyan_belated_compass_s2_1.wav"
+            }
+          ],
+          "reward_card": "warm_core",
+          "reward_material_id": "mat_k186_frostfire_ore",
+          "reward_material_qty": 2,
+          "reward_credits": 65,
+          "reward_dust": 50,
+          "reward_singularity_cores": 0
+        },
+        {
+          "stage_index": 3,
+          "chapter_num": 12,
+          "planet_id": "kepler_452b",
+          "wild_area_id": "k452_wild",
+          "pos": [
+            1320,
+            1080
+          ],
+          "title": "古表平原的闭合三角网",
+          "speaker": "林砚",
+          "summary": "在 Kepler-452b 古表日晷废环，林砚将三颗行星的三角测绘数据闭合，精准标出通往真相与未来净土的残缺相位误差。",
+          "dialogue": [
+            {
+              "speaker": "林砚",
+              "text": "三组三角测绘网终于在一点八八倍重力的古表平原闭合了！残缺坐标的漂移角误差被压到千分之一以内，足够给 418 和 7 当回航校验基准。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_linyan_belated_compass_s3_0.wav"
+            },
+            {
+              "speaker": "林砚",
+              "text": "谢谢你们当年在比邻星那道铅门外把我拖出来。这支中子穿透矛模组拿着——这一趟，谁也不用再一个人留在低温舱里。",
+              "voice": "res://assets/audio/voices_v3/crew_quests/cq_linyan_belated_compass_s3_1.wav"
+            }
+          ],
+          "reward_card": "rad_neutron_lance",
+          "reward_material_id": "mat_k452_chrono_alloy",
+          "reward_material_qty": 3,
+          "reward_credits": 85,
+          "reward_dust": 65,
+          "reward_singularity_cores": 1
+        }
+      ]
+    }
+  ]
+}

@@ -82,7 +82,33 @@
     "C4-BOSS": 40049,
     "T5-01": 40051,
     "T5-O1": 40052,
-    "T5-BOSS": 40059
+    "T5-BOSS": 40059,
+    "E6-01": 40061,
+    "E6-O1": 40062,
+    "E6-BOSS": 40069,
+    "L7-01": 40071,
+    "L7-O1": 40072,
+    "L7-BOSS": 40079,
+    "N8-01": 40081,
+    "N8-O1": 40082,
+    "N8-BOSS": 40089,
+    "D9-01": 40091,
+    "D9-O1": 40092,
+    "D9-BOSS": 40099,
+    "K10-01": 40101,
+    "K10-O1": 40102,
+    "K10-BOSS": 40109,
+    "K11-01": 40111,
+    "K11-O1": 40112,
+    "K11-BOSS": 40119,
+    "K12-01": 40121,
+    "K12-O1": 40122,
+    "K12-BOSS": 40129,
+    "E13-01": 40131,
+    "E13-O1": 40132,
+    "E13-BOSS-FANN": 40138,
+    "E13-BOSS-SHEPHERD": 40139,
+    "H14-BOSS-KEEPER": 40149
   },
   "required_supplies": {
     "oxygen": 2,
@@ -90,9 +116,9 @@
     "biomaterial": 1
   },
   "p4_wiring_solution": {
-    "lighting": "red",
-    "power": "yellow",
-    "access": "blue"
+    "lighting": "yellow",
+    "power": "blue",
+    "access": "red"
   },
   "p4_wiring_reward_shards": 20,
   "p4_wiring_reward_key": "P4_WIRING",
@@ -149,5 +175,29 @@
   "ch3_radiation_unlock_reward_key": "CH3_RADIATION_UNLOCK",
   "ch3_phase_battery_reward_key": "CH3_PHASE_BATTERY",
   "ch4_supply_cache_reward_key": "CH4_SUPPLY_CACHE",
-  "ch5_cooling_room_reward_key": "CH5_COOLING_ROOM"
+  "ch5_cooling_room_reward_key": "CH5_COOLING_ROOM",
+  "ch6_capacitor_room_reward_key": "CH6_CAPACITOR_ROOM",
+  "ch6_resonance_capacitor_reward_key": "CH6_RESONANCE_CAPACITOR",
+  "ch7_core_bus_reward_key": "CH7_CORE_BUS",
+  "ch8_nav_cabinet_reward_key": "CH8_NAV_CABINET",
+  "ch9_biochemical_unlock_cards": [
+    "bite",
+    "corrode",
+    "blight",
+    "spore_burst"
+  ],
+  "ch9_biochemical_unlock_reward_key": "CH9_BIOCHEMICAL_UNLOCK",
+  "ch9_split_comms_reward_key": "CH9_SPLIT_COMMS",
+  "ch9_bio_reactor_reward_key": "CH9_BIO_REACTOR",
+  "ch10_hash_cabinet_reward_key": "CH10_HASH_CABINET",
+  "ch11_photo_log_reward_key": "CH11_PHOTO_LOG",
+  "ch12_ledger_reward_key": "CH12_LEDGER",
+  "ch12_phase_sink_reward_key": "CH12_PHASE_SINK",
+  "ch13_receiver_coord_reward_key": "CH13_RECEIVER_COORD",
+  "ch14_coast_support_cards": [
+    "all_hands",
+    "homecoming"
+  ],
+  "ch14_coast_support_reward_key": "CH14_COAST_SUPPORT",
+  "ch14_nest_card_reward_key": "CH14_NEST_CARD"
 }

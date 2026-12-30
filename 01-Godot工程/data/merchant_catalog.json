@@ -1,0 +1,790 @@
+{
+  "version": "3.0",
+  "pricing_tiers": {
+    "common_card": {
+      "star_credits": 40,
+      "entropy_dust": 20,
+      "local_mat": 2
+    },
+    "uncommon_card": {
+      "star_credits": 70,
+      "entropy_dust": 40,
+      "local_mat": 3
+    },
+    "rare_card": {
+      "star_credits": 115,
+      "entropy_dust": 75,
+      "local_mat": 4,
+      "cross_mat": 2
+    },
+    "mythic_ultimate": {
+      "star_credits": 220,
+      "entropy_dust": 150,
+      "singularity_cores": 2,
+      "cross_mats": 3
+    }
+  },
+  "catalog_items": [
+    {
+      "id": "shop_kinetic_gather",
+      "planet_id": "mars",
+      "unlock_chapter": 1,
+      "kind": "card",
+      "target_id": "kinetic_gather_hook",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 45,
+      "cost_dust": 25,
+      "cost_materials": {
+        "mat_mars_hematite_core": 2
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_kinetic_swap",
+      "planet_id": "mars",
+      "unlock_chapter": 1,
+      "kind": "card",
+      "target_id": "kinetic_swap_step",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 65,
+      "cost_dust": 35,
+      "cost_materials": {
+        "mat_mars_hematite_core": 3
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_em_conductor",
+      "planet_id": "mars",
+      "unlock_chapter": 1,
+      "kind": "card",
+      "target_id": "em_arc_conductor",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 45,
+      "cost_dust": 25,
+      "cost_materials": {
+        "mat_mars_hematite_core": 2
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_thermal_cryo",
+      "planet_id": "mars",
+      "unlock_chapter": 1,
+      "kind": "card",
+      "target_id": "thermal_cryo_lance",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 50,
+      "cost_dust": 25,
+      "cost_materials": {
+        "mat_earth_tungsten_core": 2,
+        "mat_mars_hematite_core": 2
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_overcap_cell",
+      "planet_id": "venus",
+      "unlock_chapter": 2,
+      "kind": "card",
+      "target_id": "overcap_surge_cell",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 70,
+      "cost_dust": 40,
+      "cost_materials": {
+        "mat_venus_sulfur_crystal": 3
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_pressure_oxy",
+      "planet_id": "venus",
+      "unlock_chapter": 2,
+      "kind": "card",
+      "target_id": "pressure_oxy_vent",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 50,
+      "cost_dust": 30,
+      "cost_materials": {
+        "mat_venus_sulfur_crystal": 2
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_pressure_vac",
+      "planet_id": "venus",
+      "unlock_chapter": 2,
+      "kind": "card",
+      "target_id": "pressure_vacuum_strip",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 75,
+      "cost_dust": 45,
+      "cost_materials": {
+        "mat_venus_sulfur_crystal": 3,
+        "mat_mars_hematite_core": 2
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_tri_sync",
+      "planet_id": "venus",
+      "unlock_chapter": 2,
+      "kind": "card",
+      "target_id": "tri_sync_strike",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 75,
+      "cost_dust": 45,
+      "cost_materials": {
+        "mat_venus_sulfur_crystal": 3
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_rad_fission",
+      "planet_id": "proxima_b",
+      "unlock_chapter": 3,
+      "kind": "card",
+      "target_id": "rad_fission_spread",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 75,
+      "cost_dust": 45,
+      "cost_materials": {
+        "mat_proxima_flarestone": 3
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_thermal_cryo_field",
+      "planet_id": "proxima_b",
+      "unlock_chapter": 3,
+      "kind": "card",
+      "target_id": "thermal_cryo_field",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 80,
+      "cost_dust": 50,
+      "cost_materials": {
+        "mat_proxima_flarestone": 3,
+        "mat_mars_hematite_core": 2
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_em_paralyzer",
+      "planet_id": "proxima_b",
+      "unlock_chapter": 3,
+      "kind": "card",
+      "target_id": "em_emp_paralyzer",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 80,
+      "cost_dust": 50,
+      "cost_materials": {
+        "mat_proxima_flarestone": 2,
+        "mat_venus_sulfur_crystal": 2
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_cap_array",
+      "planet_id": "tau_ceti_e",
+      "unlock_chapter": 4,
+      "kind": "card",
+      "target_id": "capacitor_array_v2",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 105,
+      "cost_dust": 65,
+      "cost_materials": {
+        "mat_tauceti_meteor_alloy": 3,
+        "mat_earth_tungsten_core": 2
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_kinetic_momentum",
+      "planet_id": "tau_ceti_e",
+      "unlock_chapter": 4,
+      "kind": "card",
+      "target_id": "kinetic_momentum_drive",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 85,
+      "cost_dust": 55,
+      "cost_materials": {
+        "mat_tauceti_meteor_alloy": 3
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_rad_reactor_tap",
+      "planet_id": "tau_ceti_e",
+      "unlock_chapter": 4,
+      "kind": "card",
+      "target_id": "rad_reactor_tap",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 85,
+      "cost_dust": 55,
+      "cost_materials": {
+        "mat_tauceti_meteor_alloy": 2,
+        "mat_proxima_flarestone": 2
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_thermal_shock_brk",
+      "planet_id": "teegarden_b",
+      "unlock_chapter": 5,
+      "kind": "card",
+      "target_id": "thermal_shock_breaker",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 115,
+      "cost_dust": 75,
+      "cost_materials": {
+        "mat_teegarden_basalt_core": 4,
+        "mat_proxima_flarestone": 2
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_grav_mass_barrier",
+      "planet_id": "teegarden_b",
+      "unlock_chapter": 5,
+      "kind": "card",
+      "target_id": "gravity_mass_barrier",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 95,
+      "cost_dust": 60,
+      "cost_materials": {
+        "mat_teegarden_basalt_core": 3,
+        "mat_tauceti_meteor_alloy": 2
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_em_overclock",
+      "planet_id": "trappist_1e",
+      "unlock_chapter": 6,
+      "kind": "card",
+      "target_id": "em_overclock_discharge",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 115,
+      "cost_dust": 75,
+      "cost_materials": {
+        "mat_trappist_magnet_coil": 4,
+        "mat_mars_hematite_core": 2
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_rad_breeder",
+      "planet_id": "trappist_1e",
+      "unlock_chapter": 6,
+      "kind": "card",
+      "target_id": "rad_breeder_core",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 115,
+      "cost_dust": 75,
+      "cost_materials": {
+        "mat_trappist_magnet_coil": 3,
+        "mat_proxima_flarestone": 3
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_grav_mass_crush",
+      "planet_id": "lhs_1140_b",
+      "unlock_chapter": 7,
+      "kind": "card",
+      "target_id": "gravity_mass_crush",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 125,
+      "cost_dust": 85,
+      "cost_materials": {
+        "mat_lhs_heavy_iridium": 4,
+        "mat_tauceti_meteor_alloy": 2
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_thermal_cryo_nova",
+      "planet_id": "toi_700_d",
+      "unlock_chapter": 8,
+      "kind": "card",
+      "target_id": "thermal_cryo_nova",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 125,
+      "cost_dust": 85,
+      "cost_materials": {
+        "mat_toi700_aurora_frost": 4,
+        "mat_teegarden_basalt_core": 2
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_bio_acid_spit",
+      "planet_id": "k2_18b",
+      "unlock_chapter": 9,
+      "kind": "card",
+      "target_id": "bio_acid_spit",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 60,
+      "cost_dust": 35,
+      "cost_materials": {
+        "mat_k218_spore_nucleus": 2
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_bio_spore_turret",
+      "planet_id": "k2_18b",
+      "unlock_chapter": 9,
+      "kind": "card",
+      "target_id": "bio_spore_turret_card",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 90,
+      "cost_dust": 55,
+      "cost_materials": {
+        "mat_k218_spore_nucleus": 3
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_bio_hive",
+      "planet_id": "kepler_186f",
+      "unlock_chapter": 10,
+      "kind": "card",
+      "target_id": "bio_hive_colony",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 130,
+      "cost_dust": 90,
+      "cost_materials": {
+        "mat_k186_frostfire_ore": 3,
+        "mat_k218_spore_nucleus": 3
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "shop_horizon_form",
+      "planet_id": "kepler_442b",
+      "unlock_chapter": 11,
+      "kind": "card",
+      "target_id": "horizon_overture_form",
+      "qty": 1,
+      "stock": 2,
+      "cost_credits": 145,
+      "cost_dust": 100,
+      "cost_materials": {
+        "mat_k442_violet_prism": 4,
+        "mat_lhs_heavy_iridium": 2
+      },
+      "cost_cores": 0
+    },
+    {
+      "id": "mythic_kinetic_drop",
+      "planet_id": "tau_ceti_e",
+      "unlock_chapter": 6,
+      "kind": "card",
+      "target_id": "ult_kinetic_orbital_drop",
+      "qty": 1,
+      "stock": 1,
+      "cost_credits": 200,
+      "cost_dust": 140,
+      "cost_materials": {
+        "mat_tauceti_meteor_alloy": 4,
+        "mat_mars_hematite_core": 3,
+        "mat_trappist_magnet_coil": 2
+      },
+      "cost_cores": 2
+    },
+    {
+      "id": "mythic_thermal_nova",
+      "planet_id": "kepler_186f",
+      "unlock_chapter": 10,
+      "kind": "card",
+      "target_id": "ult_thermal_supernova",
+      "qty": 1,
+      "stock": 1,
+      "cost_credits": 220,
+      "cost_dust": 150,
+      "cost_materials": {
+        "mat_k186_frostfire_ore": 4,
+        "mat_teegarden_basalt_core": 3,
+        "mat_toi700_aurora_frost": 3
+      },
+      "cost_cores": 2
+    },
+    {
+      "id": "mythic_gravity_horizon",
+      "planet_id": "kepler_442b",
+      "unlock_chapter": 11,
+      "kind": "card",
+      "target_id": "ult_gravity_event_horizon",
+      "qty": 1,
+      "stock": 1,
+      "cost_credits": 230,
+      "cost_dust": 160,
+      "cost_materials": {
+        "mat_k442_violet_prism": 4,
+        "mat_lhs_heavy_iridium": 4,
+        "mat_venus_sulfur_crystal": 2
+      },
+      "cost_cores": 2
+    },
+    {
+      "id": "mythic_em_blackout",
+      "planet_id": "trappist_1e",
+      "unlock_chapter": 7,
+      "kind": "card",
+      "target_id": "ult_em_global_blackout",
+      "qty": 1,
+      "stock": 1,
+      "cost_credits": 210,
+      "cost_dust": 145,
+      "cost_materials": {
+        "mat_trappist_magnet_coil": 4,
+        "mat_mars_hematite_core": 3,
+        "mat_earth_tungsten_core": 3
+      },
+      "cost_cores": 2
+    },
+    {
+      "id": "mythic_pressure_collapse",
+      "planet_id": "venus",
+      "unlock_chapter": 8,
+      "kind": "card",
+      "target_id": "ult_pressure_hyperbaric_collapse",
+      "qty": 1,
+      "stock": 1,
+      "cost_credits": 210,
+      "cost_dust": 145,
+      "cost_materials": {
+        "mat_venus_sulfur_crystal": 4,
+        "mat_toi700_aurora_frost": 3,
+        "mat_tauceti_meteor_alloy": 2
+      },
+      "cost_cores": 2
+    },
+    {
+      "id": "mythic_rad_critical",
+      "planet_id": "proxima_b",
+      "unlock_chapter": 9,
+      "kind": "card",
+      "target_id": "ult_radiation_critical_core",
+      "qty": 1,
+      "stock": 1,
+      "cost_credits": 220,
+      "cost_dust": 150,
+      "cost_materials": {
+        "mat_proxima_flarestone": 4,
+        "mat_k218_spore_nucleus": 2,
+        "mat_trappist_magnet_coil": 3
+      },
+      "cost_cores": 2
+    },
+    {
+      "id": "mythic_bio_bloom",
+      "planet_id": "k2_18b",
+      "unlock_chapter": 11,
+      "kind": "card",
+      "target_id": "ult_bio_apex_bloom",
+      "qty": 1,
+      "stock": 1,
+      "cost_credits": 220,
+      "cost_dust": 155,
+      "cost_materials": {
+        "mat_k218_spore_nucleus": 4,
+        "mat_k442_violet_prism": 3,
+        "mat_k186_frostfire_ore": 2
+      },
+      "cost_cores": 2
+    },
+    {
+      "id": "mythic_uni_reversal",
+      "planet_id": "kepler_452b",
+      "unlock_chapter": 12,
+      "kind": "card",
+      "target_id": "ult_uni_entropy_reversal",
+      "qty": 1,
+      "stock": 1,
+      "cost_credits": 250,
+      "cost_dust": 180,
+      "cost_materials": {
+        "mat_k452_chrono_alloy": 4,
+        "mat_k442_violet_prism": 3,
+        "mat_earth_tungsten_core": 3
+      },
+      "cost_cores": 2
+    },
+    {
+      "id": "mythic_uni_ark",
+      "planet_id": "guichao",
+      "unlock_chapter": 13,
+      "kind": "card",
+      "target_id": "ult_uni_migratory_ark",
+      "qty": 1,
+      "stock": 1,
+      "cost_credits": 260,
+      "cost_dust": 190,
+      "cost_materials": {
+        "mat_k452_chrono_alloy": 3,
+        "mat_k442_violet_prism": 3,
+        "mat_mars_hematite_core": 3
+      },
+      "cost_cores": 2
+    }
+  ],
+  "crew_commissions": [
+    {
+      "id": "comm_chen_capacitor_weld",
+      "crew_id": "chen",
+      "crew_name": "老陈",
+      "unlock_chapter": 2,
+      "title": "第三车间防松焊 · 电容扩容",
+      "story_note": "老陈用三道并排回勾焊加固蓄容模块，顺口提起女儿十年前登船前留下的铜扳手。",
+      "cost_credits": 60,
+      "cost_dust": 30,
+      "cost_materials": {
+        "mat_mars_hematite_core": 2,
+        "mat_venus_sulfur_crystal": 2
+      },
+      "reward_cards": [
+        "capacitor_array_v2"
+      ],
+      "reward_singularity_cores": 1,
+      "reward_skill_points": 1
+    },
+    {
+      "id": "comm_toma_riot_retrofit",
+      "crew_id": "toma",
+      "crew_name": "托马",
+      "unlock_chapter": 4,
+      "title": "前治安队破阵改装",
+      "story_note": "托马把碎环陨铁打磨成配重撞角，讲述夜城旧巡防队如何在断光夜里护送底层撤离。",
+      "cost_credits": 70,
+      "cost_dust": 40,
+      "cost_materials": {
+        "mat_earth_tungsten_core": 2,
+        "mat_tauceti_meteor_alloy": 3
+      },
+      "reward_cards": [
+        "kinetic_momentum_drive"
+      ],
+      "reward_singularity_cores": 1,
+      "reward_skill_points": 1
+    },
+    {
+      "id": "comm_linyan_cryo_optic",
+      "crew_id": "linyan",
+      "crew_name": "林砚",
+      "unlock_chapter": 5,
+      "title": "低温光学热冲击腔",
+      "story_note": "入队后的林砚结合比邻星低温舱经验与蒂加登地热核，造出双温热冲击发射腔。",
+      "cost_credits": 85,
+      "cost_dust": 50,
+      "cost_materials": {
+        "mat_proxima_flarestone": 3,
+        "mat_teegarden_basalt_core": 3
+      },
+      "reward_cards": [
+        "thermal_shock_breaker"
+      ],
+      "reward_singularity_cores": 1,
+      "reward_skill_points": 1
+    },
+    {
+      "id": "comm_seven_blueprint_decrypt",
+      "crew_id": "seven",
+      "crew_name": "7",
+      "unlock_chapter": 7,
+      "title": "旧网黑市蓝图破译",
+      "story_note": "7 用超导丝重接加密总线，从旧时代航行日志中复原出超导电容核心蓝图。",
+      "cost_credits": 95,
+      "cost_dust": 60,
+      "cost_materials": {
+        "mat_trappist_magnet_coil": 3,
+        "mat_lhs_heavy_iridium": 2
+      },
+      "reward_cards": [
+        "em_superconductor_core"
+      ],
+      "reward_singularity_cores": 1,
+      "reward_skill_points": 1
+    },
+    {
+      "id": "comm_ines_star_rations",
+      "crew_id": "ines",
+      "crew_name": "伊内斯",
+      "unlock_chapter": 9,
+      "title": "星际厨房战前热汤口粮",
+      "story_note": "伊内斯拿极夜凝冰盐和过滤孢核蛋白煮出一锅滚烫热汤——能烧热一锅水的地方就离家不远。",
+      "cost_credits": 95,
+      "cost_dust": 60,
+      "cost_materials": {
+        "mat_toi700_aurora_frost": 3,
+        "mat_k218_spore_nucleus": 2
+      },
+      "reward_cards": [
+        "orbital_supply_drop"
+      ],
+      "reward_singularity_cores": 1,
+      "reward_skill_points": 1
+    },
+    {
+      "id": "comm_miao_bio_serum",
+      "crew_id": "miaolan",
+      "crew_name": "苗岚",
+      "unlock_chapter": 10,
+      "title": "义体兼容抗蚀血清",
+      "story_note": "苗岚一边调配菌丝兼容血清，一边在私密病历里记录 417 右臂核心 99.7% 同步率的异样平稳。",
+      "cost_credits": 110,
+      "cost_dust": 70,
+      "cost_materials": {
+        "mat_k218_spore_nucleus": 3,
+        "mat_k186_frostfire_ore": 3
+      },
+      "reward_cards": [
+        "bio_biosphere_surge"
+      ],
+      "reward_singularity_cores": 1,
+      "reward_skill_points": 1
+    },
+    {
+      "id": "comm_418_star_atlas",
+      "crew_id": "418",
+      "crew_name": "418",
+      "unlock_chapter": 11,
+      "title": "《名字簿》长庚星图校核",
+      "story_note": "418 用长庚暮光棱镜折射出整条航线的光谱折痕，在《名字簿》空白页添上每一位同行者的名字。",
+      "cost_credits": 120,
+      "cost_dust": 80,
+      "cost_materials": {
+        "mat_proxima_flarestone": 2,
+        "mat_k442_violet_prism": 3
+      },
+      "reward_cards": [
+        "apex_shift_form"
+      ],
+      "reward_singularity_cores": 1,
+      "reward_skill_points": 1
+    },
+    {
+      "id": "comm_312_beacon_archive",
+      "crew_id": "v312",
+      "crew_name": "312 遗留档案解密台",
+      "unlock_chapter": 12,
+      "title": "312 旧航迹加密扇区复原",
+      "story_note": "418 与林砚协力以古表时计合金唤醒 312 遗留记录仪最后一段校验码，解封逆熵终极律。",
+      "cost_credits": 140,
+      "cost_dust": 100,
+      "cost_materials": {
+        "mat_k452_chrono_alloy": 3,
+        "mat_k442_violet_prism": 2
+      },
+      "reward_cards": [
+        "rad_core_overdrive"
+      ],
+      "reward_singularity_cores": 2,
+      "reward_skill_points": 2
+    }
+  ],
+  "medical_supplies": [
+    {
+      "id": "med_negentropy_restorer",
+      "name": "逆熵活性修复剂",
+      "category": "medical_supplies",
+      "category_label": "医疗与战术补给",
+      "kind": "consumable_medical",
+      "unlock_chapter": 0,
+      "repeatable": true,
+      "stock": 99,
+      "cost_credits": 65,
+      "cost_dust": 25,
+      "cost_materials": {},
+      "cost_cores": 0,
+      "requires_any_planet_specialty": 0,
+      "effect": {
+        "cure_weakness": 1,
+        "restore_hp_permille": 250
+      },
+      "desc": "解除 1 层【熵蚀虚弱】，并恢复 25% 持久化生命值。"
+    },
+    {
+      "id": "med_full_neural_purge",
+      "name": "深空义体全维重构剂",
+      "category": "medical_supplies",
+      "category_label": "医疗与战术补给",
+      "kind": "consumable_medical",
+      "unlock_chapter": 0,
+      "repeatable": true,
+      "stock": 99,
+      "cost_credits": 130,
+      "cost_dust": 0,
+      "cost_materials": {},
+      "cost_cores": 0,
+      "requires_any_planet_specialty": 1,
+      "effect": {
+        "cure_weakness": 99,
+        "restore_hp_permille": 1000
+      },
+      "desc": "清空全部【熵蚀虚弱】层数，并将持久化生命值完全恢复至 100%（需消耗 1 份当地行星特产）。"
+    },
+    {
+      "id": "stim_overcap_cell",
+      "name": "战前超容蓄能针",
+      "category": "medical_supplies",
+      "category_label": "医疗与战术补给",
+      "kind": "consumable_stimulant",
+      "unlock_chapter": 0,
+      "repeatable": true,
+      "stock": 99,
+      "cost_credits": 55,
+      "cost_dust": 20,
+      "cost_materials": {},
+      "cost_cores": 0,
+      "requires_any_planet_specialty": 0,
+      "effect": {
+        "battle_stored_ep": 2
+      },
+      "desc": "战前注射：下一场战斗开局额外获得 +2 超容蓄能 EP。"
+    },
+    {
+      "id": "stim_aegis_coating",
+      "name": "纳米装甲预涂剂",
+      "category": "medical_supplies",
+      "category_label": "医疗与战术补给",
+      "kind": "consumable_stimulant",
+      "unlock_chapter": 0,
+      "repeatable": true,
+      "stock": 99,
+      "cost_credits": 50,
+      "cost_dust": 15,
+      "cost_materials": {},
+      "cost_cores": 0,
+      "requires_any_planet_specialty": 0,
+      "effect": {
+        "battle_starting_shield": 1200
+      },
+      "desc": "战前涂覆：下一场战斗开局直接获得 +1200 护盾。"
+    }
+  ]
+}

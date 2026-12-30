@@ -5,10 +5,14 @@ signal closed
 signal return_to_title_requested
 signal text_speed_changed(chars_per_sec: float)
 signal arrow_toggled(enabled: bool)
+signal save_slot_requested(slot_idx: int)
+signal load_slot_requested(slot_idx: int)
+signal keybinds_changed
 
 var _audio: PrologueAudio = null
 var _show_pause_section: bool = true
 
+var _panel: PanelContainer = null
 var _title_lbl: Label = null
 var _close_btn: Button = null
 var _status_panel: PanelContainer = null
@@ -16,18 +20,8 @@ var _core_lbl: Label = null
 var _supplies_lbl: Label = null
 var _deck_lbl: Label = null
 var _return_btn: Button = null
-
-var _master_slider: HSlider = null
-var _bgm_slider: HSlider = null
-var _sfx_slider: HSlider = null
-var _amb_slider: HSlider = null
+var settings_content: SettingsPanelContent = null
 var _master_pct_lbl: Label = null
-var _bgm_pct_lbl: Label = null
-var _sfx_pct_lbl: Label = null
-var _amb_pct_lbl: Label = null
-var _mute_chk: CheckButton = null
-var _arrow_chk: CheckButton = null
-var _speed_opt: OptionButton = null
 
 
 func _ready() -> void:
@@ -42,7 +36,7 @@ func _ready() -> void:
 func _build_ui() -> void:
 	var dim: ColorRect = ColorRect.new()
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	dim.color = Color(0.012, 0.040, 0.045, 0.82)
+	dim.color = Color(0.010, 0.018, 0.038, 0.82)
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(dim)
 
@@ -50,23 +44,27 @@ func _build_ui() -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 
-	var panel: PanelContainer = PanelContainer.new()
-	panel.custom_minimum_size = Vector2(780.0, 500.0)
-	panel.add_theme_stylebox_override("panel", PrologueTheme.make_panel(Color(0.030, 0.105, 0.115, 0.98), PrologueTheme.COL_GOLD, 2, 10, 22, 18))
-	center.add_child(panel)
+	_panel = V2MetaUiChrome.CyberArmorPanel.new()
+	_panel.custom_minimum_size = Vector2(930.0, 570.0)
+	(_panel as V2MetaUiChrome.CyberArmorPanel).header_plate_enabled = true
+	(_panel as V2MetaUiChrome.CyberArmorPanel).configure(
+		V2MetaUiChrome.COL_CYBER_CYAN,
+		V2MetaUiChrome.COL_ENTROPY_GOLD,
+		Color(0.022, 0.044, 0.084, 0.86),
+		22, 18, 20.0, 24.0, "// ARK.SYS.PAUSE", true, true
+	)
+	center.add_child(_panel)
 
 	var vb: VBoxContainer = VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
-	panel.add_child(vb)
+	_panel.add_child(vb)
 
 	var hdr: HBoxContainer = HBoxContainer.new()
 	vb.add_child(hdr)
 
 	_title_lbl = Label.new()
 	_title_lbl.text = "暂停菜单 · 状态与设置"
-	_title_lbl.add_theme_font_override("font", UiTheme.get_ui_font_bold())
-	_title_lbl.add_theme_font_size_override("font_size", 22)
-	_title_lbl.add_theme_color_override("font_color", PrologueTheme.COL_GOLD_BRIGHT)
+	V2MetaUiChrome.style_cyber_title(_title_lbl, 23, V2MetaUiChrome.COL_ENTROPY_GOLD, V2MetaUiChrome.COL_CYBER_CYAN)
 	hdr.add_child(_title_lbl)
 
 	var sp: Control = Control.new()
@@ -84,10 +82,17 @@ func _build_ui() -> void:
 	body_hb.add_theme_constant_override("separation", 14)
 	vb.add_child(body_hb)
 
-	# Left: Deck / Core / Modules / Supplies status panel
-	_status_panel = PanelContainer.new()
+	# Left: Deck / Core / Modules / Supplies status panel (shown during Exploration pause)
+	_status_panel = V2MetaUiChrome.CyberArmorPanel.new()
+	_status_panel.custom_minimum_size = Vector2(316.0, 0.0)
 	_status_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_status_panel.add_theme_stylebox_override("panel", PrologueTheme.make_panel(Color(0.032, 0.120, 0.130, 0.96), PrologueTheme.COL_GOLD_DIM, 1, 8, 14, 12))
+	_status_panel.size_flags_stretch_ratio = 0.78
+	(_status_panel as V2MetaUiChrome.CyberArmorPanel).configure(
+		V2MetaUiChrome.COL_ENTROPY_GOLD,
+		V2MetaUiChrome.COL_CYBER_CYAN,
+		Color(0.024, 0.050, 0.096, 0.84),
+		14, 12, 14.0, 16.0, "// LOADOUT.STATUS", false, false
+	)
 	body_hb.add_child(_status_panel)
 
 	var st_vb: VBoxContainer = VBoxContainer.new()
@@ -96,20 +101,17 @@ func _build_ui() -> void:
 
 	var st_hdr: Label = Label.new()
 	st_hdr.text = "当前携带状态"
-	st_hdr.add_theme_font_override("font", UiTheme.get_ui_font_bold())
-	st_hdr.add_theme_font_size_override("font_size", 16)
-	st_hdr.add_theme_color_override("font_color", PrologueTheme.COL_GOLD_BRIGHT)
+	V2MetaUiChrome.style_cyber_title(st_hdr, 16, V2MetaUiChrome.COL_ENTROPY_GOLD, V2MetaUiChrome.COL_CYBER_CYAN)
 	st_vb.add_child(st_hdr)
 
 	_core_lbl = Label.new()
 	_core_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_core_lbl.add_theme_font_size_override("font_size", 14)
+	V2MetaUiChrome.style_cyber_label(_core_lbl, 13, Color("#EFF7FF"), false)
 	st_vb.add_child(_core_lbl)
 
 	_supplies_lbl = Label.new()
 	_supplies_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_supplies_lbl.add_theme_font_size_override("font_size", 14)
-	_supplies_lbl.add_theme_color_override("font_color", PrologueTheme.COL_CYAN)
+	V2MetaUiChrome.style_cyber_label(_supplies_lbl, 13, V2MetaUiChrome.COL_CYBER_CYAN, true)
 	st_vb.add_child(_supplies_lbl)
 
 	var deck_scroll: ScrollContainer = ScrollContainer.new()
@@ -119,106 +121,45 @@ func _build_ui() -> void:
 	_deck_lbl = Label.new()
 	_deck_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_deck_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_deck_lbl.add_theme_font_size_override("font_size", 13)
-	_deck_lbl.add_theme_color_override("font_color", PrologueTheme.COL_TEXT)
+	V2MetaUiChrome.style_cyber_label(_deck_lbl, 13, Color("#E4F2FC"), false)
 	deck_scroll.add_child(_deck_lbl)
 
-	# Right: Audio & gameplay settings
-	var set_panel: PanelContainer = PanelContainer.new()
+	# Right: Full unified Display / Quality / VSync / FPS / Audio / Gameplay Settings
+	var set_panel: V2MetaUiChrome.CyberArmorPanel = V2MetaUiChrome.CyberArmorPanel.new()
 	set_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	set_panel.add_theme_stylebox_override("panel", PrologueTheme.make_panel(Color(0.032, 0.120, 0.130, 0.96), PrologueTheme.COL_GOLD_DIM, 1, 8, 14, 12))
+	set_panel.size_flags_stretch_ratio = 1.22
+	set_panel.configure(
+		V2MetaUiChrome.COL_CYBER_CYAN,
+		V2MetaUiChrome.COL_COSMIC_VIOLET,
+		Color(0.024, 0.050, 0.096, 0.84),
+		16, 12, 14.0, 16.0, "// SYS.CONFIG", false, false
+	)
 	body_hb.add_child(set_panel)
 
-	var set_vb: VBoxContainer = VBoxContainer.new()
-	set_vb.add_theme_constant_override("separation", 10)
-	set_panel.add_child(set_vb)
-
-	var set_hdr: Label = Label.new()
-	set_hdr.text = "音频与体验设置"
-	set_hdr.add_theme_font_override("font", UiTheme.get_ui_font_bold())
-	set_hdr.add_theme_font_size_override("font_size", 16)
-	set_hdr.add_theme_color_override("font_color", PrologueTheme.COL_GOLD_BRIGHT)
-	set_vb.add_child(set_hdr)
-
-	var m_row: Array = _add_slider_row(set_vb, "主音量", 0.85, func(v: float) -> void:
-		if _audio != null:
-			_audio.set_master_volume(v)
-	)
-	_master_slider = m_row[0] as HSlider
-	_master_pct_lbl = m_row[1] as Label
-
-	var b_row: Array = _add_slider_row(set_vb, "背景音乐", 0.80, func(v: float) -> void:
-		if _audio != null:
-			_audio.set_bgm_volume(v)
-	)
-	_bgm_slider = b_row[0] as HSlider
-	_bgm_pct_lbl = b_row[1] as Label
-
-	var s_row: Array = _add_slider_row(set_vb, "交互音效", 0.85, func(v: float) -> void:
-		if _audio != null:
-			_audio.set_sfx_volume(v)
-	)
-	_sfx_slider = s_row[0] as HSlider
-	_sfx_pct_lbl = s_row[1] as Label
-
-	var a_row: Array = _add_slider_row(set_vb, "环境氛围", 0.60, func(v: float) -> void:
-		if _audio != null:
-			_audio.set_ambience_volume(v)
-	)
-	_amb_slider = a_row[0] as HSlider
-	_amb_pct_lbl = a_row[1] as Label
-
-	_mute_chk = CheckButton.new()
-	_mute_chk.text = "全局静音"
-	_mute_chk.toggled.connect(func(on: bool) -> void:
-		if _audio != null:
-			_audio.set_muted(on)
-	)
-	set_vb.add_child(_mute_chk)
-
-	_arrow_chk = CheckButton.new()
-	_arrow_chk.text = "显示屏幕边缘目标方向指引"
-	_arrow_chk.button_pressed = true
-	_arrow_chk.toggled.connect(func(on: bool) -> void: arrow_toggled.emit(on))
-	set_vb.add_child(_arrow_chk)
-
-	var spd_hb: HBoxContainer = HBoxContainer.new()
-	spd_hb.add_theme_constant_override("separation", 10)
-	set_vb.add_child(spd_hb)
-
-	var spd_lbl: Label = Label.new()
-	spd_lbl.text = "对话文字速度"
-	spd_lbl.add_theme_font_size_override("font_size", 14)
-	spd_hb.add_child(spd_lbl)
-
-	_speed_opt = OptionButton.new()
-	_speed_opt.add_item("慢（28 字/秒）", 0)
-	_speed_opt.add_item("中（48 字/秒）", 1)
-	_speed_opt.add_item("快（88 字/秒）", 2)
-	_speed_opt.add_item("瞬显", 3)
-	_speed_opt.selected = 1
-	_speed_opt.item_selected.connect(func(idx: int) -> void:
-		var rates: Array[float] = [28.0, 48.0, 88.0, 999.0]
-		text_speed_changed.emit(rates[clampi(idx, 0, rates.size() - 1)])
-	)
-	spd_hb.add_child(_speed_opt)
+	settings_content = SettingsPanelContent.new(true, true)
+	settings_content.name = "SettingsPanelContent"
+	settings_content.text_speed_changed.connect(func(rate: float) -> void: text_speed_changed.emit(rate))
+	settings_content.arrow_toggled.connect(func(en: bool) -> void: arrow_toggled.emit(en))
+	settings_content.save_slot_requested.connect(func(slot_idx: int) -> void: save_slot_requested.emit(slot_idx))
+	settings_content.load_slot_requested.connect(func(slot_idx: int) -> void: load_slot_requested.emit(slot_idx))
+	settings_content.keybinds_changed.connect(func() -> void: keybinds_changed.emit())
+	set_panel.add_child(settings_content)
+	_master_pct_lbl = settings_content._pct_lbls.get("master", null) as Label
 
 	var foot: HBoxContainer = HBoxContainer.new()
 	foot.add_theme_constant_override("separation", 12)
 	vb.add_child(foot)
 
-	# Sleek keyboard shortcut quick-reference strip in footer
-	var key_pill: PanelContainer = PanelContainer.new()
+	var key_pill: V2MetaUiChrome.CyberArmorPanel = V2MetaUiChrome.CyberArmorPanel.new()
 	key_pill.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	key_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	key_pill.add_theme_stylebox_override("panel", PrologueTheme.make_pill(Color(0.032, 0.120, 0.130, 0.88), PrologueTheme.COL_GOLD_DIM, 14, 6))
+	key_pill.configure(V2MetaUiChrome.COL_CYBER_CYAN, V2MetaUiChrome.COL_ENTROPY_GOLD, Color(0.024, 0.052, 0.096, 0.82), 14, 6, 9.0, 10.0, "", false, false)
 	foot.add_child(key_pill)
 
 	var key_lbl: Label = Label.new()
-	key_lbl.text = "WASD 移动  /  E 交互  /  M 地图  /  Tab 线索  /  Esc 菜单"
+	key_lbl.text = "WASD 移动 / E 交互 / B 军需库 / K 科技树 / M 星图 / Tab 线索 / Alt+Enter 全屏 / Esc 菜单"
 	key_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	key_lbl.add_theme_font_size_override("font_size", 12)
-	key_lbl.add_theme_color_override("font_color", PrologueTheme.COL_MUTED)
+	V2MetaUiChrome.style_cyber_telemetry(key_lbl, 12, Color("#A4C6DC"))
 	key_pill.add_child(key_lbl)
 
 	_return_btn = Button.new()
@@ -231,68 +172,30 @@ func _build_ui() -> void:
 	foot.add_child(_return_btn)
 
 
-func _add_slider_row(parent: VBoxContainer, label_txt: String, init_val: float, cb: Callable) -> Array:
-	var hb: HBoxContainer = HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 10)
-	parent.add_child(hb)
-
-	var lbl: Label = Label.new()
-	lbl.text = label_txt
-	lbl.custom_minimum_size = Vector2(88.0, 0.0)
-	lbl.add_theme_font_size_override("font_size", 14)
-	hb.add_child(lbl)
-
-	var sl: HSlider = HSlider.new()
-	sl.min_value = 0.0
-	sl.max_value = 1.0
-	sl.step = 0.05
-	sl.value = init_val
-	sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(sl)
-
-	var pct_lbl: Label = Label.new()
-	pct_lbl.text = "%d%%" % int(roundf(init_val * 100.0))
-	pct_lbl.custom_minimum_size = Vector2(44.0, 0.0)
-	pct_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	pct_lbl.add_theme_font_override("font", UiTheme.get_ui_font_bold())
-	pct_lbl.add_theme_font_size_override("font_size", 13)
-	pct_lbl.add_theme_color_override("font_color", PrologueTheme.COL_GOLD_BRIGHT)
-	hb.add_child(pct_lbl)
-
-	sl.value_changed.connect(func(v: float) -> void:
-		pct_lbl.text = "%d%%" % int(roundf(v * 100.0))
-		cb.call(v)
-	)
-	return [sl, pct_lbl]
-
-
 func bind_audio(audio: PrologueAudio) -> void:
 	_audio = audio
-	if _audio != null and _master_slider != null:
-		_master_slider.set_value_no_signal(_audio.master_volume)
-		if _master_pct_lbl != null:
-			_master_pct_lbl.text = "%d%%" % int(roundf(_audio.master_volume * 100.0))
-		if _bgm_slider != null:
-			_bgm_slider.set_value_no_signal(_audio.bgm_volume)
-		if _bgm_pct_lbl != null:
-			_bgm_pct_lbl.text = "%d%%" % int(roundf(_audio.bgm_volume * 100.0))
-		_sfx_slider.set_value_no_signal(_audio.sfx_volume)
-		if _sfx_pct_lbl != null:
-			_sfx_pct_lbl.text = "%d%%" % int(roundf(_audio.sfx_volume * 100.0))
-		_amb_slider.set_value_no_signal(_audio.ambience_volume)
-		if _amb_pct_lbl != null:
-			_amb_pct_lbl.text = "%d%%" % int(roundf(_audio.ambience_volume * 100.0))
-		_mute_chk.set_pressed_no_signal(_audio.muted)
+	if settings_content != null:
+		settings_content.bind_targets(_audio, null, null)
+
+
+func sync_from_settings() -> void:
+	if settings_content != null:
+		settings_content.sync_from_settings()
 
 
 func open_menu(p_state: PrologueStateManager, gd: GameData, in_game: bool) -> void:
 	_show_pause_section = in_game
 	_status_panel.visible = in_game
 	_return_btn.visible = in_game
+	if _panel != null:
+		_panel.custom_minimum_size = Vector2(920.0, 560.0) if in_game else Vector2(680.0, 520.0)
 	_title_lbl.text = "暂停菜单 · 状态与设置" if in_game else "系统设置"
 	if _close_btn != null:
 		_close_btn.text = "继续 [Esc]" if in_game else "返回 [Esc]"
 	if in_game and p_state != null:
+		var core_name: String = _resolve_core_cn_name(p_state.core_id, gd)
+		var ch_now: int = V2MetaUiChrome.infer_chapter_num(p_state)
+		var ep_max_now: int = EpProgression.compute_ep_max("ch%02d" % ch_now, p_state.flags, p_state.modules, p_state.skills, gd)
 		var mods_str: String = "无"
 		if not p_state.modules.is_empty():
 			var mod_names: Array[String] = []
@@ -300,23 +203,78 @@ func open_menu(p_state: PrologueStateManager, gd: GameData, in_game: bool) -> vo
 				var mdef: Dictionary = gd.get_module(mid) if gd != null else {}
 				mod_names.append(str(mdef.get("name", mid)))
 			mods_str = "、".join(mod_names)
-		_core_lbl.text = "核心：%s · 模块：%s\n主角：%s · 同伴：%s" % [p_state.core_id, mods_str, p_state.hero_name, p_state.guide_name]
-		_supplies_lbl.text = "光铸点：%d | 氧气罐：%d/2 | 燃料棒：%d/4 | 生物材料：%d/1" % [
+		_core_lbl.text = "核心：%s · 熵值上限：%d EP\n模块：%s\n主角：%s · 同伴：%s" % [core_name, ep_max_now, mods_str, p_state.get_hero_display_name(), p_state.get_companion_display_name()]
+
+		# v2.0 3-Tier Resources + Active 3 Equipped Elements
+		var preset: Dictionary = p_state.get_active_preset(gd) if gd != null else {}
+		var eq_elems: Array = preset.get("elements", []) as Array
+		if eq_elems.is_empty():
+			eq_elems = p_state.get_unlocked_elements().slice(0, 3)
+		var el_cn_list: Array[String] = []
+		for ev: Variant in eq_elems:
+			el_cn_list.append(V2MetaUiChrome.get_element_name(str(ev)))
+		var res_line: String = "星际信用点：%d ｜ 逆熵晶尘：%d ｜ 奇点母核：%d" % [
 			p_state.shards,
-			int(p_state.supplies.get("oxygen", 0)),
-			int(p_state.supplies.get("fuel", 0)),
-			int(p_state.supplies.get("biomaterial", 0)),
+			p_state.entropy_dust,
+			p_state.singularity_cores,
 		]
+		var elem_line: String = "已挂载三元素：%s" % (" / ".join(el_cn_list) if not el_cn_list.is_empty() else "动能 / 热能 / 重力")
+		_supplies_lbl.text = "%s\n%s" % [res_line, elem_line]
+
+		# v2.0 Active 30-Card Tactical Preset & 192-Card Codex Progress
+		var preset_cards: Array = preset.get("cards", []) as Array
+		var preset_name: String = str(preset.get("name", "战术预设 I"))
+		var owned_unique: int = 0
+		var total_codex: int = gd.cards.size() if gd != null else 192
+		if gd != null:
+			for cid_k: String in gd.card_order:
+				if int(p_state.card_collection.get(cid_k, 0)) > 0:
+					owned_unique += 1
 		var counts: Dictionary[String, int] = {}
-		for entry: Dictionary in p_state.deck_entries:
-			var cid: String = str(entry.get("card_id", ""))
-			counts[cid] = int(counts.get(cid, 0)) + 1
-		var lines: Array[String] = ["当前持久牌组（共 %d 张）：" % p_state.deck_entries.size()]
-		for cid: String in counts.keys():
-			var cdef: Dictionary = gd.get_card(cid) if gd != null else {}
-			lines.append(" · %s ×%d" % [str(cdef.get("name", cid)), int(counts[cid])])
+		var lines: Array[String] = []
+		if not preset_cards.is_empty():
+			for cv: Variant in preset_cards:
+				var cid: String = str(cv)
+				counts[cid] = int(counts.get(cid, 0)) + 1
+			lines.append("当前战术预设「%s」（%d/30 张 · 图鉴收集 %d/%d）：" % [preset_name, preset_cards.size(), owned_unique, total_codex])
+		else:
+			for entry: Dictionary in p_state.deck_entries:
+				var cid2: String = str(entry.get("card_id", ""))
+				counts[cid2] = int(counts.get(cid2, 0)) + 1
+			lines.append("当前战术牌组（共 %d 张 · 图鉴收集 %d/%d）：" % [p_state.deck_entries.size(), owned_unique, total_codex])
+		var sorted_cids: Array[String] = []
+		for ck: String in counts.keys():
+			sorted_cids.append(ck)
+		sorted_cids.sort_custom(func(a: String, b: String) -> bool:
+			var ca: int = int(roundf(float(gd.get_card(a).get("cost", 0)))) if gd != null else 0
+			var cb: int = int(roundf(float(gd.get_card(b).get("cost", 0)))) if gd != null else 0
+			return ca < cb if ca != cb else a < b
+		)
+		for cid3: String in sorted_cids:
+			var cdef: Dictionary = gd.get_card(cid3) if gd != null else {}
+			lines.append(" · %s ×%d" % [str(cdef.get("name", cid3)), int(counts[cid3])])
 		_deck_lbl.text = "\n".join(lines)
+	if settings_content != null:
+		settings_content.set_context(false, p_state, p_state.weakness_stacks if p_state != null else 0)
+	sync_from_settings()
 	visible = true
+
+
+static func _resolve_core_cn_name(core_id: String, gd: GameData) -> String:
+	if gd != null:
+		var cdef: Dictionary = gd.get_starter_core(core_id)
+		var nm: String = str(cdef.get("name", ""))
+		if nm != "":
+			return "逆熵" + nm if not nm.begins_with("逆熵") else nm
+	match core_id:
+		"furnace":
+			return "逆熵熔炉核心"
+		"capacitor":
+			return "逆熵蓄容核心"
+		"prism":
+			return "逆熵棱镜核心"
+		_:
+			return "逆熵熔炉核心"
 
 
 func _close() -> void:
@@ -326,6 +284,11 @@ func _close() -> void:
 
 func _unhandled_input(ev: InputEvent) -> void:
 	if not visible:
+		return
+	if GameSettings.is_fullscreen_toggle_event(ev):
+		get_viewport().set_input_as_handled()
+		GameSettings.toggle_fullscreen(get_window())
+		sync_from_settings()
 		return
 	if ev is InputEventKey:
 		var ke: InputEventKey = ev as InputEventKey

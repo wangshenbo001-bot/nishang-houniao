@@ -410,6 +410,398 @@
         "overload_build",
         "tile_hazard"
       ]
+    },
+    {
+      "id": "thin_air",
+      "name": "稀薄大气",
+      "overclock_id": "hyper_thin_air",
+      "element_mult_pct": {
+        "kinetic": 75,
+        "thermal": 100,
+        "gravity": 100,
+        "electromagnetic": 180,
+        "pressure": 60,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "bonus_draw": 0,
+      "ep_delta": 0,
+      "overload_per_play": 0,
+      "end_turn_hazard_dmg": 0,
+      "end_turn_overload": 0,
+      "shield_gain_pct": 100,
+      "displacement_mult": 1,
+      "shift_ep_cost_override": 0,
+      "phase_bonus_mult": 1,
+      "fire_bonus_turns": 0,
+      "collision_splash_pct": 0,
+      "desc": "TRAPPIST-1e 稀薄大气：电磁 ×180%、切态 0 熵；气压 ×60%、动能 ×75%，重力不受影响。",
+      "tags": [
+        "electromagnetic",
+        "phase_shift",
+        "ep_economy"
+      ]
+    },
+    {
+      "id": "magnet_storm",
+      "name": "磁暴",
+      "overclock_id": "hyper_magnet_storm",
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 100,
+        "gravity": 100,
+        "electromagnetic": 200,
+        "pressure": 80,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "bonus_draw": 0,
+      "ep_delta": 0,
+      "overload_per_play": 0,
+      "end_turn_hazard_dmg": 0,
+      "end_turn_overload": 0,
+      "shield_gain_pct": 100,
+      "displacement_mult": 1,
+      "shift_ep_cost_override": -1,
+      "phase_bonus_mult": 1,
+      "fire_bonus_turns": 0,
+      "collision_splash_pct": 0,
+      "charged_spawn_period": 2,
+      "charged_spawn_min": 1,
+      "charged_spawn_max": 2,
+      "charged_tile_turns": 2,
+      "desc": "TRAPPIST-1e 磁暴：电磁 ×200%、气压 ×80%，每 2 回合随机落 1–2 格磁暴脉冲格。",
+      "tags": [
+        "electromagnetic",
+        "charge",
+        "tile_hazard"
+      ]
+    },
+    {
+      "id": "high_gravity",
+      "name": "高重压境",
+      "overclock_id": "hyper_high_gravity",
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 100,
+        "gravity": 200,
+        "electromagnetic": 100,
+        "pressure": 100,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "bonus_draw": 0,
+      "ep_delta": 0,
+      "overload_per_play": 0,
+      "end_turn_hazard_dmg": 0,
+      "end_turn_overload": 0,
+      "shield_gain_pct": 100,
+      "displacement_mult": 1,
+      "shift_ep_cost_override": -1,
+      "phase_bonus_mult": 1,
+      "fire_bonus_turns": 0,
+      "collision_splash_pct": 0,
+      "displacement_penalty": 1,
+      "desc": "LHS 1140 b 高重压境：重力 ×200%；敌人被推拉 -1 格，自身位移保底 1 格且每次 +5% 过载。",
+      "tags": [
+        "gravity",
+        "displacement",
+        "tile_gravity"
+      ]
+    },
+    {
+      "id": "eternal_frost",
+      "name": "长夜冰原",
+      "overclock_id": "hyper_eternal_frost",
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 50,
+        "gravity": 100,
+        "electromagnetic": 100,
+        "pressure": 100,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "bonus_draw": 1,
+      "ep_delta": 0,
+      "overload_per_play": 0,
+      "end_turn_hazard_dmg": 0,
+      "end_turn_overload": 0,
+      "shield_gain_pct": 100,
+      "displacement_mult": 1,
+      "shift_ep_cost_override": 0,
+      "phase_bonus_mult": 1,
+      "fire_bonus_turns": 0,
+      "collision_splash_pct": 0,
+      "desc": "TOI-700 d 长夜冰原：0 熵切态、每回合多抽 1 张；热能 ×50%。",
+      "tags": [
+        "phase_shift",
+        "draw",
+        "ep_economy"
+      ]
+    },
+    {
+      "id": "wind_band",
+      "name": "极夜风带",
+      "overclock_id": "hyper_wind_band",
+      "element_mult_pct": {
+        "kinetic": 180,
+        "thermal": 100,
+        "gravity": 100,
+        "electromagnetic": 100,
+        "pressure": 100,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "bonus_draw": 0,
+      "ep_delta": 0,
+      "overload_per_play": 0,
+      "end_turn_hazard_dmg": 0,
+      "end_turn_overload": 0,
+      "shield_gain_pct": 100,
+      "displacement_mult": 1,
+      "shift_ep_cost_override": -1,
+      "phase_bonus_mult": 1,
+      "fire_bonus_turns": 0,
+      "collision_splash_pct": 30,
+      "wind_push_per_turn": 1,
+      "desc": "TOI-700 d 极夜风带：动能 ×180%、碰撞溅射 30%；回合末顺风推 1 名未锚定敌人 1 格（玩家无盾亦漂移）。",
+      "tags": [
+        "kinetic",
+        "displacement",
+        "collision"
+      ]
+    },
+    {
+      "id": "deep_sea",
+      "name": "深蓝洋面",
+      "overclock_id": "hyper_deep_sea",
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 100,
+        "gravity": 100,
+        "electromagnetic": 100,
+        "pressure": 120,
+        "radiation": 100,
+        "biochemical": 200
+      },
+      "bonus_draw": 1,
+      "ep_delta": 0,
+      "overload_per_play": 0,
+      "end_turn_hazard_dmg": 0,
+      "end_turn_overload": 0,
+      "shield_gain_pct": 100,
+      "displacement_mult": 1,
+      "displacement_penalty": 1,
+      "displacement_penalty_exempt_elements": [
+        "biochemical"
+      ],
+      "shift_ep_cost_override": -1,
+      "phase_bonus_mult": 1,
+      "fire_bonus_turns": 0,
+      "collision_splash_pct": 0,
+      "desc": "K2-18b 深蓝洋面：生化 ×200%、气压 ×120%、每回合多抽 1 张；全海洋浮台令非生化位移 -1 格。",
+      "tags": [
+        "biochemical",
+        "pressure",
+        "draw",
+        "displacement"
+      ]
+    },
+    {
+      "id": "cold_shore",
+      "name": "寒岸极寒",
+      "overclock_id": "hyper_cold_shore",
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 50,
+        "gravity": 100,
+        "electromagnetic": 100,
+        "pressure": 100,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "warm_core_thermal_mult_pct": 100,
+      "bonus_draw": 0,
+      "ep_delta": -1,
+      "overload_per_play": -1000,
+      "end_turn_hazard_dmg": 0,
+      "end_turn_overload": 0,
+      "shield_gain_pct": 100,
+      "displacement_mult": 1,
+      "shift_ep_cost_override": -1,
+      "phase_bonus_mult": 1,
+      "fire_bonus_turns": 0,
+      "collision_splash_pct": 0,
+      "desc": "Kepler-186f 寒岸极寒：热能 ×50%（暖核状态回正至 100%）、熵上限 -1、每次出牌过载 -10%。",
+      "tags": [
+        "thermal",
+        "overload_vent",
+        "sustain"
+      ]
+    },
+    {
+      "id": "long_dusk",
+      "name": "长庚潮汐",
+      "overclock_id": "hyper_long_dusk",
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 150,
+        "gravity": 150,
+        "electromagnetic": 100,
+        "pressure": 100,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "bonus_draw": 0,
+      "ep_delta": 0,
+      "overload_per_play": 0,
+      "end_turn_hazard_dmg": 0,
+      "end_turn_overload": 0,
+      "shield_gain_pct": 100,
+      "displacement_mult": 1,
+      "tidal_pull_per_turn": 1,
+      "shift_ep_cost_override": -1,
+      "phase_bonus_mult": 1,
+      "fire_bonus_turns": 0,
+      "collision_splash_pct": 0,
+      "desc": "Kepler-442b 长庚潮汐：重力 ×150%、热能 ×150%；回合末潮汐周期推拉未锚定敌方 1 格（井内免疫）。",
+      "tags": [
+        "gravity",
+        "thermal",
+        "displacement",
+        "tile_gravity"
+      ]
+    },
+    {
+      "id": "ancient_sun",
+      "name": "古日",
+      "overclock_id": "hyper_ancient_sun",
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 150,
+        "gravity": 150,
+        "electromagnetic": 100,
+        "pressure": 100,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "bonus_draw": 0,
+      "ep_delta": 0,
+      "overload_per_play": 0,
+      "end_turn_hazard_dmg": 0,
+      "end_turn_overload": 0,
+      "periodic_hazard_period": 3,
+      "periodic_hazard_dmg": 300,
+      "shield_gain_pct": 100,
+      "displacement_mult": 1,
+      "shift_ep_cost_override": -1,
+      "phase_bonus_mult": 1,
+      "fire_bonus_turns": 0,
+      "collision_splash_pct": 0,
+      "desc": "Kepler-452b 古日湿温室：重力 ×150%、热能 ×150%，每 3 回合末全场古日灼烧 300 无视盾。",
+      "tags": [
+        "gravity",
+        "thermal",
+        "tile_hazard",
+        "overload_build"
+      ]
+    },
+    {
+      "id": "receiver_veil",
+      "name": "天幕接收",
+      "overclock_id": "hyper_receiver_veil",
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 100,
+        "gravity": 100,
+        "electromagnetic": 100,
+        "pressure": 100,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "bonus_draw": 0,
+      "ep_delta": 0,
+      "overload_per_play": 0,
+      "end_turn_hazard_dmg": 0,
+      "end_turn_overload": 0,
+      "receiver_drain_period": 2,
+      "receiver_drain_shield_pct": 25,
+      "receiver_drain_ep": 1,
+      "shield_gain_pct": 100,
+      "displacement_mult": 1,
+      "shift_ep_cost_override": -1,
+      "phase_bonus_mult": 1,
+      "fire_bonus_turns": 0,
+      "collision_splash_pct": 0,
+      "desc": "地球寂光穹顶：全系 ×100%，每 2 回合末吸取 25% 护盾并削下回合 1 EP（释放三节点后抑制）。",
+      "tags": [
+        "tile_hazard",
+        "ep_economy",
+        "shield"
+      ]
+    },
+    {
+      "id": "solar_wind",
+      "name": "破幕日光",
+      "overclock_id": "hyper_solar_wind",
+      "element_mult_pct": {
+        "kinetic": 125,
+        "thermal": 125,
+        "gravity": 125,
+        "electromagnetic": 125,
+        "pressure": 125,
+        "radiation": 125,
+        "biochemical": 125
+      },
+      "bonus_draw": 0,
+      "ep_delta": 0,
+      "overload_per_play": 0,
+      "end_turn_hazard_dmg": 0,
+      "end_turn_overload": 500,
+      "shield_gain_pct": 100,
+      "displacement_mult": 1,
+      "shift_ep_cost_override": 0,
+      "phase_bonus_mult": 1,
+      "fire_bonus_turns": 0,
+      "collision_splash_pct": 0,
+      "desc": "破幕日光：七系全 ×125%，切主元素 0 熵，回合末过载 +5%。",
+      "tags": [
+        "phase_shift",
+        "adaptive_form",
+        "overload_build"
+      ]
+    },
+    {
+      "id": "homecoming",
+      "name": "归巢静区",
+      "overclock_id": "hyper_homecoming",
+      "element_mult_pct": {
+        "kinetic": 125,
+        "thermal": 125,
+        "gravity": 125,
+        "electromagnetic": 125,
+        "pressure": 125,
+        "radiation": 125,
+        "biochemical": 125
+      },
+      "bonus_draw": 1,
+      "ep_delta": 0,
+      "overload_per_play": 0,
+      "end_turn_hazard_dmg": 0,
+      "end_turn_overload": 0,
+      "shield_gain_pct": 100,
+      "displacement_mult": 1,
+      "shift_ep_cost_override": 0,
+      "phase_bonus_mult": 2,
+      "fire_bonus_turns": 0,
+      "collision_splash_pct": 0,
+      "desc": "逆熵静区：七系全 ×125%、切态 0 熵、相变红利翻倍且每回合多抽 1 张。",
+      "tags": [
+        "phase_shift",
+        "draw",
+        "sustain"
+      ]
     }
   ],
   "overclocks": [
@@ -716,6 +1108,307 @@
         "overload_build",
         "tile_hazard"
       ]
+    },
+    {
+      "id": "hyper_thin_air",
+      "base_id": "thin_air",
+      "name": "超频·电离稀界",
+      "duration_turns": 2,
+      "element_mult_pct": {
+        "kinetic": 80,
+        "thermal": 100,
+        "gravity": 100,
+        "electromagnetic": 260,
+        "pressure": 60,
+        "radiation": 120,
+        "biochemical": 100
+      },
+      "shift_ep_cost_override": 0,
+      "phase_bonus_mult": 2,
+      "desc": "电磁 ×260%、辐射 ×120%；0 熵切态且相变红利翻倍；气压 ×60%、动能 ×80%。",
+      "tags": [
+        "electromagnetic",
+        "phase_shift",
+        "ep_economy"
+      ]
+    },
+    {
+      "id": "hyper_magnet_storm",
+      "base_id": "magnet_storm",
+      "name": "超频·超导雷域",
+      "duration_turns": 2,
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 100,
+        "gravity": 100,
+        "electromagnetic": 300,
+        "pressure": 80,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "charged_spawn_period": 1,
+      "charged_spawn_min": 2,
+      "charged_spawn_max": 2,
+      "charged_tile_turns": 2,
+      "desc": "电磁 ×300%，每回合落 2 格磁暴脉冲格，高压雷暴全场跳弧。",
+      "tags": [
+        "electromagnetic",
+        "charge",
+        "tile_hazard",
+        "aoe"
+      ]
+    },
+    {
+      "id": "hyper_high_gravity",
+      "base_id": "high_gravity",
+      "name": "超频·沉锚重域",
+      "duration_turns": 2,
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 100,
+        "gravity": 300,
+        "electromagnetic": 100,
+        "pressure": 100,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "displacement_penalty": 1,
+      "well_crush_dmg": 250,
+      "overload_per_play": 1000,
+      "desc": "重力 ×300%，推拉 -1 格；重力井内敌人回合末再受 250 压伤；每次出牌过载 +10%。",
+      "tags": [
+        "gravity",
+        "tile_gravity",
+        "overload_build"
+      ]
+    },
+    {
+      "id": "hyper_eternal_frost",
+      "base_id": "eternal_frost",
+      "name": "超频·永夜冰镜",
+      "duration_turns": 2,
+      "element_mult_pct": {
+        "kinetic": 125,
+        "thermal": 75,
+        "gravity": 125,
+        "electromagnetic": 125,
+        "pressure": 125,
+        "radiation": 125,
+        "biochemical": 125
+      },
+      "shift_ep_cost_override": 0,
+      "phase_bonus_mult": 2,
+      "bonus_draw": 2,
+      "desc": "全系 ×125%（热能 ×75%）；0 熵切态、相变红利翻倍、每回合多抽 2 张。",
+      "tags": [
+        "universal",
+        "phase_shift",
+        "draw",
+        "ep_economy"
+      ]
+    },
+    {
+      "id": "hyper_wind_band",
+      "base_id": "wind_band",
+      "name": "超频·极夜狂岚",
+      "duration_turns": 2,
+      "element_mult_pct": {
+        "kinetic": 280,
+        "thermal": 100,
+        "gravity": 100,
+        "electromagnetic": 100,
+        "pressure": 100,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "collision_splash_pct": 75,
+      "wind_push_per_turn": 1,
+      "wind_push_all_enemies": true,
+      "desc": "动能 ×280%、碰撞溅射 75%；回合末顺风推全体未锚定敌人 1 格。",
+      "tags": [
+        "kinetic",
+        "displacement",
+        "collision",
+        "aoe"
+      ]
+    },
+    {
+      "id": "hyper_deep_sea",
+      "base_id": "deep_sea",
+      "name": "超频·深渊增殖",
+      "duration_turns": 2,
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 100,
+        "gravity": 100,
+        "electromagnetic": 100,
+        "pressure": 130,
+        "radiation": 100,
+        "biochemical": 300
+      },
+      "bonus_draw": 2,
+      "displacement_penalty": 1,
+      "displacement_penalty_exempt_elements": [
+        "biochemical"
+      ],
+      "biochemical_lifesteal_bonus_pct": 15,
+      "desc": "生化 ×300%、每回合多抽 2 张；全生化牌吸血比例额外 +15%。",
+      "tags": [
+        "biochemical",
+        "sustain",
+        "draw"
+      ]
+    },
+    {
+      "id": "hyper_cold_shore",
+      "base_id": "cold_shore",
+      "name": "超频·寒岸绝冻",
+      "duration_turns": 2,
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 50,
+        "gravity": 100,
+        "electromagnetic": 100,
+        "pressure": 100,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "warm_core_thermal_mult_pct": 125,
+      "bonus_draw": 0,
+      "ep_delta": -1,
+      "overload_per_play": -2000,
+      "shield_gain_pct": 130,
+      "desc": "热能 ×50%（暖核回正至 125%）、熵上限 -1、每次出牌过载 -20%、获盾 ×130%。",
+      "tags": [
+        "thermal",
+        "overload_vent",
+        "shield"
+      ]
+    },
+    {
+      "id": "hyper_long_dusk",
+      "base_id": "long_dusk",
+      "name": "超频·长庚合潮",
+      "duration_turns": 2,
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 200,
+        "gravity": 250,
+        "electromagnetic": 100,
+        "pressure": 100,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "tidal_pull_per_turn": 1,
+      "well_crush_dmg": 250,
+      "desc": "重力 ×250%、热能 ×200%；回合末潮汐周期推拉 1 格，重力井内敌人回合末额外受 250 压伤。",
+      "tags": [
+        "gravity",
+        "thermal",
+        "displacement",
+        "tile_gravity"
+      ]
+    },
+    {
+      "id": "hyper_ancient_sun",
+      "base_id": "ancient_sun",
+      "name": "超频·古日焚天",
+      "duration_turns": 2,
+      "element_mult_pct": {
+        "kinetic": 100,
+        "thermal": 200,
+        "gravity": 250,
+        "electromagnetic": 100,
+        "pressure": 100,
+        "radiation": 100,
+        "biochemical": 100
+      },
+      "periodic_hazard_period": 2,
+      "periodic_hazard_dmg": 400,
+      "well_crush_dmg": 250,
+      "desc": "重力 ×250%、热能 ×200%；每 2 回合末全场灼烧 400 无视盾，重力井内敌人回合末额外受 250 压伤。",
+      "tags": [
+        "gravity",
+        "thermal",
+        "tile_gravity",
+        "tile_hazard"
+      ]
+    },
+    {
+      "id": "hyper_receiver_veil",
+      "base_id": "receiver_veil",
+      "name": "超频·高压天幕",
+      "duration_turns": 2,
+      "element_mult_pct": {
+        "kinetic": 110,
+        "thermal": 110,
+        "gravity": 110,
+        "electromagnetic": 110,
+        "pressure": 110,
+        "radiation": 110,
+        "biochemical": 110
+      },
+      "overload_per_play": 500,
+      "receiver_drain_period": 1,
+      "receiver_drain_shield_pct": 25,
+      "receiver_drain_ep": 1,
+      "desc": "全系 ×110%；每回合末吸取 25% 护盾且出牌过载 +5%（释放三节点后抑制吸取）。",
+      "tags": [
+        "tile_hazard",
+        "overload_build",
+        "ep_economy"
+      ]
+    },
+    {
+      "id": "hyper_solar_wind",
+      "base_id": "solar_wind",
+      "name": "超频·耀阳破穹",
+      "duration_turns": 2,
+      "element_mult_pct": {
+        "kinetic": 160,
+        "thermal": 160,
+        "gravity": 160,
+        "electromagnetic": 160,
+        "pressure": 160,
+        "radiation": 160,
+        "biochemical": 160
+      },
+      "bonus_draw": 1,
+      "shift_ep_cost_override": 0,
+      "phase_bonus_mult": 2,
+      "end_turn_overload": 500,
+      "desc": "七系全 ×160%、切态 0 熵、相变红利翻倍且每回合多抽 1 张。",
+      "tags": [
+        "phase_shift",
+        "draw",
+        "adaptive_form"
+      ]
+    },
+    {
+      "id": "hyper_homecoming",
+      "base_id": "homecoming",
+      "name": "超频·归巢长晴",
+      "duration_turns": 2,
+      "element_mult_pct": {
+        "kinetic": 150,
+        "thermal": 150,
+        "gravity": 150,
+        "electromagnetic": 150,
+        "pressure": 150,
+        "radiation": 150,
+        "biochemical": 150
+      },
+      "bonus_draw": 2,
+      "shield_gain_pct": 125,
+      "shift_ep_cost_override": 0,
+      "phase_bonus_mult": 3,
+      "desc": "七系全 ×150%、切态 0 熵、相变红利三倍、获盾 ×125% 且多抽 2 张。",
+      "tags": [
+        "phase_shift",
+        "draw",
+        "shield",
+        "sustain"
+      ]
     }
   ],
   "zone_pools": {
@@ -801,6 +1494,190 @@
       "rich_oxygen": 4,
       "heatwave": 3,
       "cold_snap": 2
+    },
+    "trappist_pool": {
+      "magnet_storm": 5,
+      "thin_air": 4,
+      "aurora": 2,
+      "cold_snap": 1
+    },
+    "trappist_boss_pool": {
+      "magnet_storm": 6,
+      "thin_air": 4,
+      "aurora": 2
+    },
+    "lhs1140_pool": {
+      "high_gravity": 6,
+      "calm": 2,
+      "aurora": 2,
+      "cold_snap": 2
+    },
+    "lhs1140_boss_pool": {
+      "high_gravity": 7,
+      "cold_snap": 3,
+      "aurora": 2
+    },
+    "toi700_pool": {
+      "wind_band": 5,
+      "eternal_frost": 3,
+      "gale": 2,
+      "aurora": 2,
+      "cold_snap": 1
+    },
+    "toi700_boss_pool": {
+      "wind_band": 5,
+      "aurora": 4,
+      "eternal_frost": 3
+    },
+    "k218b_pool": {
+      "deep_sea": 5,
+      "high_pressure": 3,
+      "gale": 2,
+      "aurora": 2
+    },
+    "k218b_boss_pool": {
+      "deep_sea": 6,
+      "high_pressure": 4,
+      "aurora": 2
+    },
+    "kepler186_pool": {
+      "cold_shore": 5,
+      "calm": 3,
+      "aurora": 2,
+      "heatwave": 2
+    },
+    "kepler186_boss_pool": {
+      "cold_shore": 6,
+      "heatwave": 3,
+      "aurora": 3
+    },
+    "kepler442_pool": {
+      "long_dusk": 5,
+      "high_gravity": 3,
+      "calm": 2,
+      "aurora": 2
+    },
+    "kepler442_boss_pool": {
+      "long_dusk": 6,
+      "high_gravity": 3,
+      "aurora": 3
+    },
+    "kepler452_pool": {
+      "ancient_sun": 5,
+      "high_gravity": 3,
+      "aurora": 2,
+      "calm": 2
+    },
+    "kepler452_boss_pool": {
+      "ancient_sun": 6,
+      "high_gravity": 4,
+      "aurora": 2
+    },
+    "earth_final_pool": {
+      "receiver_veil": 6,
+      "calm": 3,
+      "aurora": 3
+    },
+    "earth_fann_pool": {
+      "receiver_veil": 7,
+      "aurora": 3,
+      "calm": 2
+    },
+    "earth_shepherd_pool": {
+      "receiver_veil": 5,
+      "solar_wind": 4,
+      "aurora": 3
+    },
+    "homecoming_pool": {
+      "homecoming": 9,
+      "aurora": 3
+    },
+    "homecoming_boss_pool": {
+      "homecoming": 9,
+      "aurora": 3
+    },
+    "ch01_deep_mars": {
+      "duststorm": 5,
+      "heatwave": 3,
+      "cold_snap": 2,
+      "calm": 2
+    },
+    "ch02_deep_venus": {
+      "high_pressure": 5,
+      "heatwave": 3,
+      "rich_oxygen": 2,
+      "calm": 2
+    },
+    "ch03_deep_proxima": {
+      "eternal_day": 4,
+      "eternal_night": 3,
+      "flare": 3,
+      "aurora": 2
+    },
+    "ch04_deep_tauceti": {
+      "debris_storm": 5,
+      "gale": 3,
+      "heavy_gravity": 2,
+      "calm": 2
+    },
+    "ch05_deep_teegarden": {
+      "hot_edge": 5,
+      "heatwave": 3,
+      "rich_oxygen": 2,
+      "cold_snap": 2
+    },
+    "ch06_deep_trappist": {
+      "magnet_storm": 5,
+      "thin_air": 4,
+      "aurora": 2,
+      "calm": 1
+    },
+    "ch07_deep_lhs1140": {
+      "high_gravity": 5,
+      "heavy_gravity": 4,
+      "cold_snap": 2,
+      "calm": 1
+    },
+    "ch08_deep_toi700": {
+      "wind_band": 5,
+      "eternal_frost": 3,
+      "aurora": 2,
+      "gale": 2
+    },
+    "ch09_deep_k218b": {
+      "deep_sea": 5,
+      "high_pressure": 3,
+      "aurora": 2,
+      "calm": 2
+    },
+    "ch10_deep_k186": {
+      "cold_shore": 5,
+      "cold_snap": 3,
+      "heatwave": 2,
+      "aurora": 2
+    },
+    "ch11_deep_k442": {
+      "long_dusk": 5,
+      "heavy_gravity": 3,
+      "aurora": 2,
+      "calm": 2
+    },
+    "ch12_deep_k452": {
+      "ancient_sun": 5,
+      "high_gravity": 3,
+      "aurora": 2,
+      "flare": 2
+    },
+    "ch13_deep_earth": {
+      "receiver_veil": 5,
+      "solar_wind": 3,
+      "magnet_storm": 2,
+      "aurora": 2
+    },
+    "ch14_deep_guichao": {
+      "homecoming": 7,
+      "aurora": 3,
+      "calm": 2
     }
   }
 }

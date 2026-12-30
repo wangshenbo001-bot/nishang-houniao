@@ -1,0 +1,1895 @@
+{
+  "version": "2.0",
+  "map_defaults": {
+    "width": 2560,
+    "height": 1440,
+    "return_portal_pos": [
+      210,
+      740
+    ],
+    "default_spawn": [
+      340,
+      740
+    ],
+    "merchant_pos": [
+      520,
+      560
+    ],
+    "arcade_pos": [
+      540,
+      930
+    ],
+    "commission_pos": [
+      760,
+      740
+    ]
+  },
+  "pink_planet_art": {
+    "planet_id": "toi_700_d",
+    "sphere": "res://assets/art/v2_commercial/pink_planet/pink_planet_sphere.png",
+    "explore_main": "res://assets/art/v2_commercial/pink_planet/pink_planet_explore_main.png",
+    "explore_wild": "res://assets/art/v2_commercial/pink_planet/pink_planet_explore_wild.png",
+    "battle_deck": "res://assets/art/v2_commercial/pink_planet/pink_planet_battle_deck.png"
+  },
+  "sectors": [
+    {
+      "id": "earth_wild",
+      "planet_id": "earth",
+      "chapter_num": 0,
+      "name": "夜城外围 · 废弃高压暗渠",
+      "subtitle": "外围深层勘探区",
+      "hub_area_id": "p5_dock",
+      "hub_portal_pos": [
+        695,
+        810
+      ],
+      "hub_return_spawn": "from_p4",
+      "hub_portal_label": "外围勘探：废弃高压暗渠",
+      "map_size": [
+        2560,
+        1440
+      ],
+      "bg_path": "res://assets/prologue/map/p5_dock/background.png",
+      "battle_bg": "bg_prologue_p5_dock",
+      "start_weather": "calm",
+      "particle_mode": "sparks",
+      "biome_palette": {
+        "ground": "#141D28",
+        "terrace": "#1D2A3A",
+        "accent": "#4AA7B8",
+        "glow": "#64D2E8"
+      },
+      "material_id": "mat_earth_tungsten_core",
+      "patrol_encounter_id": "z1_riot_pair",
+      "elite_encounter_id": "z1_steam_elite",
+      "patrol_label": "游荡巡逻：废渠治安机甲",
+      "elite_label": "异变悬赏：高压蒸汽首领",
+      "commission_crew_id": "toma",
+      "specialty_veins": [
+        {
+          "id": "wv_earth_01",
+          "label": "废灯钨丝矿簇 · 西段",
+          "pos": [
+            1160,
+            390
+          ],
+          "base_yield": 2
+        },
+        {
+          "id": "wv_earth_02",
+          "label": "高纯配电管残脉 · 东段",
+          "pos": [
+            1680,
+            440
+          ],
+          "base_yield": 2
+        }
+      ],
+      "sealed_vein": {
+        "id": "vein_earth_subgrid",
+        "label": "封锁矿脉：暗渠高压残箱",
+        "pos": [
+          1440,
+          250
+        ],
+        "lore_log": "暗渠夹层封存着旧船坞备用的高纯钨丝管芯，箱盖内侧留有第三车间防松焊的检验印记。"
+      },
+      "patrol_pos": [
+        1980,
+        690
+      ],
+      "elite_pos": [
+        2240,
+        980
+      ],
+      "merchant_pos": [
+        520,
+        560
+      ],
+      "arcade_pos": [
+        540,
+        930
+      ],
+      "commission_pos": [
+        760,
+        740
+      ],
+      "return_periodic_spawns": {
+        "unlock_flag": "ch12_kepler452_complete",
+        "chapter_num": 13,
+        "slot_count": 3,
+        "respawn_seconds": 90.0,
+        "respawn_battles": 1,
+        "apex_trigger_clears": 3,
+        "apex_encounter_id": "v3_ch13_apex_bounty",
+        "apex_label": "异变霸主：穹顶十二节点异变群",
+        "blueprint_shard_pool": [
+          "em_superconductor_core",
+          "kinetic_rail_colossus",
+          "inverse_entropy",
+          "final_directive",
+          "collapse_form"
+        ],
+        "spawn_slots": [
+          {
+            "slot_index": 0,
+            "id": "ps_earth_0",
+            "pos": [
+              1296,
+              739
+            ],
+            "encounter_id": "v3_ch13_wild_pack",
+            "label": "周期野怪：穹顶外环游荡队"
+          },
+          {
+            "slot_index": 1,
+            "id": "ps_earth_1",
+            "pos": [
+              2184,
+              811
+            ],
+            "encounter_id": "v3_ch13_vanguard",
+            "label": "周期野怪：禁卫尖兵巡逻"
+          },
+          {
+            "slot_index": 2,
+            "id": "ps_earth_2",
+            "pos": [
+              1180,
+              1020
+            ],
+            "encounter_id": "v3_ch13_anomaly",
+            "label": "周期野怪：接收层异常编队"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mars_wild",
+      "planet_id": "mars",
+      "chapter_num": 1,
+      "name": "火星外围 · 水手谷赤沙裂脊",
+      "subtitle": "外围深层勘探区",
+      "hub_area_id": "m1_utopia",
+      "hub_portal_pos": [
+        1340,
+        955
+      ],
+      "hub_return_spawn": "start",
+      "hub_portal_label": "外围勘探：赤沙裂脊野区",
+      "map_size": [
+        2560,
+        1440
+      ],
+      "bg_path": "res://assets/prologue/map/m1_utopia/background.png",
+      "battle_bg": "bg_mars_utopia_2d",
+      "start_weather": "duststorm",
+      "particle_mode": "warm_dust",
+      "biome_palette": {
+        "ground": "#2B1812",
+        "terrace": "#3E2319",
+        "accent": "#C06A3B",
+        "glow": "#F09A58"
+      },
+      "material_id": "mat_mars_hematite_core",
+      "patrol_encounter_id": "m1_sweeper_pair",
+      "elite_encounter_id": "m3_seeder",
+      "patrol_label": "游荡巡逻：沙暴清扫编队",
+      "elite_label": "异变悬赏：过载播撒机甲",
+      "commission_crew_id": "chen",
+      "specialty_veins": [
+        {
+          "id": "wv_mars_01",
+          "label": "赤铁磁核露头 · 北坡",
+          "pos": [
+            1140,
+            380
+          ],
+          "base_yield": 2
+        },
+        {
+          "id": "wv_mars_02",
+          "label": "静电赤沙沉积带 · 中脊",
+          "pos": [
+            1660,
+            460
+          ],
+          "base_yield": 2
+        }
+      ],
+      "sealed_vein": {
+        "id": "vein_mars_canyon_deep",
+        "label": "封锁矿脉：水手谷沙封富矿",
+        "pos": [
+          1460,
+          240
+        ],
+        "lore_log": "高压风壁吹开三米厚赤沙，显出早期地质勘察留下的高纯赤铁磁核富集层与校准桩编号。"
+      },
+      "patrol_pos": [
+        1960,
+        720
+      ],
+      "elite_pos": [
+        2230,
+        1020
+      ],
+      "merchant_pos": [
+        520,
+        560
+      ],
+      "arcade_pos": [
+        540,
+        930
+      ],
+      "commission_pos": [
+        760,
+        740
+      ],
+      "periodic_spawns": {
+        "chapter_num": 1,
+        "slot_count": 3,
+        "respawn_seconds": 90.0,
+        "respawn_battles": 1,
+        "apex_trigger_clears": 3,
+        "apex_encounter_id": "v3_ch01_apex_bounty",
+        "apex_label": "异变霸主：火星高危异变体",
+        "blueprint_shard_pool": [
+          "magnet_sand_shield",
+          "arc_lance",
+          "emp_cannon",
+          "surge_coil",
+          "kinetic_gather_hook"
+        ],
+        "spawn_slots": [
+          {
+            "slot_index": 0,
+            "id": "ps_ch01_0",
+            "pos": [
+              1368,
+              955
+            ],
+            "encounter_id": "v3_ch01_wild_pack",
+            "label": "周期野怪：火星游荡野群"
+          },
+          {
+            "slot_index": 1,
+            "id": "ps_ch01_1",
+            "pos": [
+              1848,
+              979
+            ],
+            "encounter_id": "v3_ch01_vanguard",
+            "label": "周期野怪：火星前线尖兵"
+          },
+          {
+            "slot_index": 2,
+            "id": "ps_ch01_2",
+            "pos": [
+              1180,
+              1020
+            ],
+            "encounter_id": "v3_ch01_anomaly",
+            "label": "周期野怪：火星异常群落"
+          }
+        ]
+      }
+    },
+    {
+      "id": "venus_wild",
+      "planet_id": "venus",
+      "chapter_num": 2,
+      "name": "金星外围 · 硫酸云外环桁架",
+      "subtitle": "外围深层勘探区",
+      "hub_area_id": "venus_cloud",
+      "hub_portal_pos": [
+        595,
+        965
+      ],
+      "hub_return_spawn": "start",
+      "hub_portal_label": "外围勘探：云海桁架野区",
+      "map_size": [
+        2560,
+        1440
+      ],
+      "bg_path": "res://assets/prologue/map/venus_cloud/background.png",
+      "battle_bg": "bg_venus_cloud_2d",
+      "start_weather": "high_pressure",
+      "particle_mode": "steam",
+      "biome_palette": {
+        "ground": "#2A2112",
+        "terrace": "#3E311A",
+        "accent": "#D9A14A",
+        "glow": "#F6C86E"
+      },
+      "material_id": "mat_venus_sulfur_crystal",
+      "patrol_encounter_id": "v1_valve_pair",
+      "elite_encounter_id": "v1_furnace",
+      "patrol_label": "游荡巡逻：高压阀守卫队",
+      "elite_label": "异变悬赏：超临界熔炉核心",
+      "commission_crew_id": "chen",
+      "specialty_veins": [
+        {
+          "id": "wv_venus_01",
+          "label": "超临界硫晶析出壁 · 北廊",
+          "pos": [
+            1160,
+            390
+          ],
+          "base_yield": 2
+        },
+        {
+          "id": "wv_venus_02",
+          "label": "耐压云锚结晶簇 · 东梁",
+          "pos": [
+            1710,
+            440
+          ],
+          "base_yield": 2
+        }
+      ],
+      "sealed_vein": {
+        "id": "vein_venus_acid_vault",
+        "label": "封锁矿脉：耐酸盲区结晶舱",
+        "pos": [
+          1460,
+          240
+        ],
+        "lore_log": "辐射探测穿透耐酸隔离壁，找到无人值守的旧锚结晶库——50 千米高空空无活人，只剩百年凝结的硫晶。"
+      },
+      "patrol_pos": [
+        1990,
+        700
+      ],
+      "elite_pos": [
+        2240,
+        1000
+      ],
+      "merchant_pos": [
+        520,
+        560
+      ],
+      "arcade_pos": [
+        540,
+        930
+      ],
+      "commission_pos": [
+        760,
+        740
+      ],
+      "periodic_spawns": {
+        "chapter_num": 2,
+        "slot_count": 3,
+        "respawn_seconds": 90.0,
+        "respawn_battles": 1,
+        "apex_trigger_clears": 3,
+        "apex_encounter_id": "v3_ch02_apex_bounty",
+        "apex_label": "异变霸主：金星高危异变体",
+        "blueprint_shard_pool": [
+          "pressure_valve",
+          "compressed_chamber",
+          "sonic_cannon",
+          "asphyxia_field",
+          "pressure_implosion_seal"
+        ],
+        "spawn_slots": [
+          {
+            "slot_index": 0,
+            "id": "ps_ch02_0",
+            "pos": [
+              1360,
+              560
+            ],
+            "encounter_id": "v3_ch02_wild_pack",
+            "label": "周期野怪：金星游荡野群"
+          },
+          {
+            "slot_index": 1,
+            "id": "ps_ch02_1",
+            "pos": [
+              1940,
+              820
+            ],
+            "encounter_id": "v3_ch02_vanguard",
+            "label": "周期野怪：金星前线尖兵"
+          },
+          {
+            "slot_index": 2,
+            "id": "ps_ch02_2",
+            "pos": [
+              1180,
+              1020
+            ],
+            "encounter_id": "v3_ch02_anomaly",
+            "label": "周期野怪：金星异常群落"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proxima_wild",
+      "planet_id": "proxima_b",
+      "chapter_num": 3,
+      "name": "比邻星 b 外围 · 耀斑晨昏断崖",
+      "subtitle": "外围深层勘探区",
+      "hub_area_id": "proxima_term",
+      "hub_portal_pos": [
+        1180,
+        935
+      ],
+      "hub_return_spawn": "start",
+      "hub_portal_label": "外围勘探：耀斑晨昏断崖",
+      "map_size": [
+        2560,
+        1440
+      ],
+      "bg_path": "res://assets/prologue/map/proxima_term/background.png",
+      "battle_bg": "bg_proxima_term_2d",
+      "start_weather": "eternal_day",
+      "particle_mode": "dust",
+      "biome_palette": {
+        "ground": "#25141A",
+        "terrace": "#391D26",
+        "accent": "#A85A4A",
+        "glow": "#E57A66"
+      },
+      "material_id": "mat_proxima_flarestone",
+      "patrol_encounter_id": "p3_day_guards",
+      "elite_encounter_id": "p3_stalker",
+      "patrol_label": "游荡巡逻：永昼辐射守卫",
+      "elite_label": "异变悬赏：暗区潜伏猎手",
+      "commission_crew_id": "linyan",
+      "specialty_veins": [
+        {
+          "id": "wv_proxima_01",
+          "label": "晨昏耀斑晶脉 · 光界线",
+          "pos": [
+            1140,
+            390
+          ],
+          "base_yield": 2
+        },
+        {
+          "id": "wv_proxima_02",
+          "label": "红矮星炙烤晶簇 · 东崖",
+          "pos": [
+            1690,
+            450
+          ],
+          "base_yield": 2
+        }
+      ],
+      "sealed_vein": {
+        "id": "vein_proxima_flare_pit",
+        "label": "封锁矿脉：永昼耀斑塌方槽",
+        "pos": [
+          1460,
+          240
+        ],
+        "lore_log": "重力锚稳固塌方岩桥后，从地下十八米铅屏蔽层外侧采出高纯光敏耀斑晶石。"
+      },
+      "patrol_pos": [
+        1990,
+        710
+      ],
+      "elite_pos": [
+        2240,
+        1010
+      ],
+      "merchant_pos": [
+        520,
+        560
+      ],
+      "arcade_pos": [
+        540,
+        930
+      ],
+      "commission_pos": [
+        760,
+        740
+      ],
+      "periodic_spawns": {
+        "chapter_num": 3,
+        "slot_count": 3,
+        "respawn_seconds": 90.0,
+        "respawn_battles": 1,
+        "apex_trigger_clears": 3,
+        "apex_encounter_id": "v3_ch03_apex_bounty",
+        "apex_label": "异变霸主：比邻星 b高危异变体",
+        "blueprint_shard_pool": [
+          "irradiate",
+          "decay_field",
+          "rad_fission_spread",
+          "penetrating_beam",
+          "rad_neutron_lance"
+        ],
+        "spawn_slots": [
+          {
+            "slot_index": 0,
+            "id": "ps_ch03_0",
+            "pos": [
+              1368,
+              619
+            ],
+            "encounter_id": "v3_ch03_wild_pack",
+            "label": "周期野怪：比邻星 b游荡野群"
+          },
+          {
+            "slot_index": 1,
+            "id": "ps_ch03_1",
+            "pos": [
+              1940,
+              820
+            ],
+            "encounter_id": "v3_ch03_vanguard",
+            "label": "周期野怪：比邻星 b前线尖兵"
+          },
+          {
+            "slot_index": 2,
+            "id": "ps_ch03_2",
+            "pos": [
+              1180,
+              1020
+            ],
+            "encounter_id": "v3_ch03_anomaly",
+            "label": "周期野怪：比邻星 b异常群落"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tauceti_wild",
+      "planet_id": "tau_ceti_e",
+      "chapter_num": 4,
+      "name": "天仓五外围 · 碎环陨坑矿带",
+      "subtitle": "外围深层勘探区",
+      "hub_area_id": "tauceti_surface",
+      "hub_portal_pos": [
+        785,
+        945
+      ],
+      "hub_return_spawn": "from_ring",
+      "hub_portal_label": "外围勘探：碎环陨坑矿带",
+      "map_size": [
+        2560,
+        1440
+      ],
+      "bg_path": "res://assets/prologue/map/tauceti_surface/background.png",
+      "battle_bg": "bg_tauceti_surface_2d",
+      "start_weather": "debris_storm",
+      "particle_mode": "dust",
+      "biome_palette": {
+        "ground": "#16202B",
+        "terrace": "#223142",
+        "accent": "#7AA6C2",
+        "glow": "#A4D2EE"
+      },
+      "material_id": "mat_tauceti_meteor_alloy",
+      "patrol_encounter_id": "c4_sweepers",
+      "elite_encounter_id": "c4_reclaimer",
+      "patrol_label": "游荡巡逻：碎环清理机群",
+      "elite_label": "异变悬赏：偏轨重装回收机",
+      "commission_crew_id": "toma",
+      "specialty_veins": [
+        {
+          "id": "wv_tauceti_01",
+          "label": "烧结陨铁矿坑 · 西缘",
+          "pos": [
+            1160,
+            380
+          ],
+          "base_yield": 2
+        },
+        {
+          "id": "wv_tauceti_02",
+          "label": "高密度碎环合金堆 · 东坪",
+          "pos": [
+            1700,
+            460
+          ],
+          "base_yield": 2
+        }
+      ],
+      "sealed_vein": {
+        "id": "vein_tauceti_orbital_net",
+        "label": "封锁矿脉：残环偏轨富铁带",
+        "pos": [
+          1460,
+          240
+        ],
+        "lore_log": "电磁捕网牵引住掠过陨坑的高速高纯陨铁核，外壳仍留有早年着陆架的撞击擦痕。"
+      },
+      "patrol_pos": [
+        1990,
+        710
+      ],
+      "elite_pos": [
+        2240,
+        1000
+      ],
+      "merchant_pos": [
+        520,
+        560
+      ],
+      "arcade_pos": [
+        540,
+        930
+      ],
+      "commission_pos": [
+        760,
+        740
+      ],
+      "periodic_spawns": {
+        "chapter_num": 4,
+        "slot_count": 3,
+        "respawn_seconds": 90.0,
+        "respawn_battles": 1,
+        "apex_trigger_clears": 3,
+        "apex_encounter_id": "v3_ch04_apex_bounty",
+        "apex_label": "异变霸主：天仓五 e高危异变体",
+        "blueprint_shard_pool": [
+          "debris_sling",
+          "mass_driver",
+          "kinetic_pinball_barrage",
+          "kinetic_rail_colossus",
+          "gravity_anchor"
+        ],
+        "spawn_slots": [
+          {
+            "slot_index": 0,
+            "id": "ps_ch04_0",
+            "pos": [
+              1368,
+              715
+            ],
+            "encounter_id": "v3_ch04_wild_pack",
+            "label": "周期野怪：天仓五 e游荡野群"
+          },
+          {
+            "slot_index": 1,
+            "id": "ps_ch04_1",
+            "pos": [
+              1940,
+              820
+            ],
+            "encounter_id": "v3_ch04_vanguard",
+            "label": "周期野怪：天仓五 e前线尖兵"
+          },
+          {
+            "slot_index": 2,
+            "id": "ps_ch04_2",
+            "pos": [
+              1180,
+              1020
+            ],
+            "encounter_id": "v3_ch04_anomaly",
+            "label": "周期野怪：天仓五 e异常群落"
+          }
+        ]
+      }
+    },
+    {
+      "id": "teegarden_wild",
+      "planet_id": "teegarden_b",
+      "chapter_num": 5,
+      "name": "蒂加登星 b 外围 · 玄武熔裂盆地",
+      "subtitle": "外围深层勘探区",
+      "hub_area_id": "teegarden_hot",
+      "hub_portal_pos": [
+        960,
+        625
+      ],
+      "hub_return_spawn": "start",
+      "hub_portal_label": "外围勘探：玄武熔裂盆地",
+      "map_size": [
+        2560,
+        1440
+      ],
+      "bg_path": "res://assets/prologue/map/teegarden_hot/background.png",
+      "battle_bg": "bg_teegarden_hot_2d",
+      "start_weather": "hot_edge",
+      "particle_mode": "sparks",
+      "biome_palette": {
+        "ground": "#281510",
+        "terrace": "#3D2118",
+        "accent": "#D96B43",
+        "glow": "#FF9464"
+      },
+      "material_id": "mat_teegarden_basalt_core",
+      "patrol_encounter_id": "t5_patrols",
+      "elite_encounter_id": "t5_recycler",
+      "patrol_label": "游荡巡逻：热边巡游机群",
+      "elite_label": "异变悬赏：过载裂隙回收机",
+      "commission_crew_id": "linyan",
+      "specialty_veins": [
+        {
+          "id": "wv_teegarden_01",
+          "label": "玄武地热晶缝 · 北脊",
+          "pos": [
+            1150,
+            390
+          ],
+          "base_yield": 2
+        },
+        {
+          "id": "wv_teegarden_02",
+          "label": "冷热交替岩核 · 东槽",
+          "pos": [
+            1700,
+            450
+          ],
+          "base_yield": 2
+        }
+      ],
+      "sealed_vein": {
+        "id": "vein_teegarden_magma_pocket",
+        "label": "封锁矿脉：地热深缝冷萃点",
+        "pos": [
+          1460,
+          240
+        ],
+        "lore_log": "热能双温冷萃稳住炽热玄武岩壳，完整取出一整簇双温地热核与热站旧温控表。"
+      },
+      "patrol_pos": [
+        1990,
+        710
+      ],
+      "elite_pos": [
+        2240,
+        1000
+      ],
+      "merchant_pos": [
+        520,
+        560
+      ],
+      "arcade_pos": [
+        540,
+        930
+      ],
+      "commission_pos": [
+        760,
+        740
+      ],
+      "periodic_spawns": {
+        "chapter_num": 5,
+        "slot_count": 3,
+        "respawn_seconds": 90.0,
+        "respawn_battles": 1,
+        "apex_trigger_clears": 3,
+        "apex_encounter_id": "v3_ch05_apex_bounty",
+        "apex_label": "异变霸主：蒂加登星 b高危异变体",
+        "blueprint_shard_pool": [
+          "thermal_cryo_lance",
+          "deflagration",
+          "hot_edge",
+          "thermal_shock_breaker",
+          "thermal_cryo_nova"
+        ],
+        "spawn_slots": [
+          {
+            "slot_index": 0,
+            "id": "ps_ch05_0",
+            "pos": [
+              1368,
+              715
+            ],
+            "encounter_id": "v3_ch05_wild_pack",
+            "label": "周期野怪：蒂加登星 b游荡野群"
+          },
+          {
+            "slot_index": 1,
+            "id": "ps_ch05_1",
+            "pos": [
+              1940,
+              820
+            ],
+            "encounter_id": "v3_ch05_vanguard",
+            "label": "周期野怪：蒂加登星 b前线尖兵"
+          },
+          {
+            "slot_index": 2,
+            "id": "ps_ch05_2",
+            "pos": [
+              1180,
+              1020
+            ],
+            "encounter_id": "v3_ch05_anomaly",
+            "label": "周期野怪：蒂加登星 b异常群落"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trappist_wild",
+      "planet_id": "trappist_1e",
+      "chapter_num": 6,
+      "name": "TRAPPIST-1e 外围 · 磁暴共振黑岩谷",
+      "subtitle": "外围深层勘探区",
+      "hub_area_id": "trappist_plain",
+      "hub_portal_pos": [
+        345,
+        795
+      ],
+      "hub_return_spawn": "start",
+      "hub_portal_label": "外围勘探：磁暴共振黑岩谷",
+      "map_size": [
+        2560,
+        1440
+      ],
+      "bg_path": "res://assets/prologue/map/trappist_plain/background.png",
+      "battle_bg": "bg_trappist_plain_2d",
+      "start_weather": "magnet_storm",
+      "particle_mode": "sparks",
+      "biome_palette": {
+        "ground": "#111A2B",
+        "terrace": "#1B2A44",
+        "accent": "#6495C8",
+        "glow": "#8EC2FF"
+      },
+      "material_id": "mat_trappist_magnet_coil",
+      "patrol_encounter_id": "e6_mag_guards",
+      "elite_encounter_id": "e6_reclaimer",
+      "patrol_label": "游荡巡逻：磁暴守卫编队",
+      "elite_label": "异变悬赏：超导磁暴回收机",
+      "commission_crew_id": "seven",
+      "specialty_veins": [
+        {
+          "id": "wv_trappist_01",
+          "label": "退火超导丝矿床 · 西塔",
+          "pos": [
+            1150,
+            390
+          ],
+          "base_yield": 2
+        },
+        {
+          "id": "wv_trappist_02",
+          "label": "磁层感应线圈带 · 东谷",
+          "pos": [
+            1700,
+            450
+          ],
+          "base_yield": 2
+        }
+      ],
+      "sealed_vein": {
+        "id": "vein_trappist_arc_vault",
+        "label": "封锁矿脉：稀薄大气电弧窖",
+        "pos": [
+          1460,
+          240
+        ],
+        "lore_log": "局部气压护气层压制住真空电弧，窖内完好保存着自然退火的高纯共振超导丝束。"
+      },
+      "patrol_pos": [
+        1990,
+        710
+      ],
+      "elite_pos": [
+        2240,
+        1000
+      ],
+      "merchant_pos": [
+        520,
+        560
+      ],
+      "arcade_pos": [
+        540,
+        930
+      ],
+      "commission_pos": [
+        760,
+        740
+      ],
+      "periodic_spawns": {
+        "chapter_num": 6,
+        "slot_count": 3,
+        "respawn_seconds": 90.0,
+        "respawn_battles": 1,
+        "apex_trigger_clears": 3,
+        "apex_encounter_id": "v3_ch06_apex_bounty",
+        "apex_label": "异变霸主：TRAPPIST-1e高危异变体",
+        "blueprint_shard_pool": [
+          "em_arc_conductor",
+          "em_emp_paralyzer",
+          "em_tesla_coil_grid",
+          "em_overclock_discharge",
+          "em_storm_lance"
+        ],
+        "spawn_slots": [
+          {
+            "slot_index": 0,
+            "id": "ps_ch06_0",
+            "pos": [
+              1128,
+              715
+            ],
+            "encounter_id": "v3_ch06_wild_pack",
+            "label": "周期野怪：TRAPPIST-1e游荡野群"
+          },
+          {
+            "slot_index": 1,
+            "id": "ps_ch06_1",
+            "pos": [
+              1940,
+              820
+            ],
+            "encounter_id": "v3_ch06_vanguard",
+            "label": "周期野怪：TRAPPIST-1e前线尖兵"
+          },
+          {
+            "slot_index": 2,
+            "id": "ps_ch06_2",
+            "pos": [
+              1152,
+              1027
+            ],
+            "encounter_id": "v3_ch06_anomaly",
+            "label": "周期野怪：TRAPPIST-1e异常群落"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lhs_wild",
+      "planet_id": "lhs_1140_b",
+      "chapter_num": 7,
+      "name": "LHS 1140 b 外围 · 高重深层玄武矿坑",
+      "subtitle": "外围深层勘探区",
+      "hub_area_id": "lhs_canyon",
+      "hub_portal_pos": [
+        485,
+        920
+      ],
+      "hub_return_spawn": "start",
+      "hub_portal_label": "外围勘探：高重深层矿坑",
+      "map_size": [
+        2560,
+        1440
+      ],
+      "bg_path": "res://assets/prologue/map/lhs_canyon/background.png",
+      "battle_bg": "bg_lhs_canyon_2d",
+      "start_weather": "high_gravity",
+      "particle_mode": "slow_dust",
+      "biome_palette": {
+        "ground": "#191626",
+        "terrace": "#27223B",
+        "accent": "#7C6EA8",
+        "glow": "#AF9CE6"
+      },
+      "material_id": "mat_lhs_heavy_iridium",
+      "patrol_encounter_id": "l7_ore_haulers",
+      "elite_encounter_id": "l7_mine_guard",
+      "patrol_label": "游荡巡逻：高重矿机双机",
+      "elite_label": "异变悬赏：深坑重甲矿卫",
+      "commission_crew_id": "seven",
+      "specialty_veins": [
+        {
+          "id": "wv_lhs_01",
+          "label": "高重致密铱脉 · 西坑",
+          "pos": [
+            1150,
+            390
+          ],
+          "base_yield": 2
+        },
+        {
+          "id": "wv_lhs_02",
+          "label": "高压玄武铱核层 · 东壁",
+          "pos": [
+            1700,
+            450
+          ],
+          "base_yield": 2
+        }
+      ],
+      "sealed_vein": {
+        "id": "vein_lhs_deep_shaft",
+        "label": "封锁矿脉：配重层底部铱脉",
+        "pos": [
+          1460,
+          240
+        ],
+        "lore_log": "重力卸载稳住 1.87g 深矿竖井的断缆平台，底脉采出致密铱核与一册手写载荷日志。"
+      },
+      "patrol_pos": [
+        1990,
+        710
+      ],
+      "elite_pos": [
+        2240,
+        1000
+      ],
+      "merchant_pos": [
+        520,
+        560
+      ],
+      "arcade_pos": [
+        540,
+        930
+      ],
+      "commission_pos": [
+        760,
+        740
+      ],
+      "periodic_spawns": {
+        "chapter_num": 7,
+        "slot_count": 3,
+        "respawn_seconds": 90.0,
+        "respawn_battles": 1,
+        "apex_trigger_clears": 3,
+        "apex_encounter_id": "v3_ch07_apex_bounty",
+        "apex_label": "异变霸主：LHS 1140 b高危异变体",
+        "blueprint_shard_pool": [
+          "gravity_anchor",
+          "ballast_drop",
+          "deep_well",
+          "singularity_crush",
+          "heavy_press"
+        ],
+        "spawn_slots": [
+          {
+            "slot_index": 0,
+            "id": "ps_ch07_0",
+            "pos": [
+              1560,
+              931
+            ],
+            "encounter_id": "v3_ch07_wild_pack",
+            "label": "周期野怪：LHS 1140 b游荡野群"
+          },
+          {
+            "slot_index": 1,
+            "id": "ps_ch07_1",
+            "pos": [
+              1940,
+              820
+            ],
+            "encounter_id": "v3_ch07_vanguard",
+            "label": "周期野怪：LHS 1140 b前线尖兵"
+          },
+          {
+            "slot_index": 2,
+            "id": "ps_ch07_2",
+            "pos": [
+              1224,
+              1099
+            ],
+            "encounter_id": "v3_ch07_anomaly",
+            "label": "周期野怪：LHS 1140 b异常群落"
+          }
+        ]
+      }
+    },
+    {
+      "id": "toi700_wild",
+      "planet_id": "toi_700_d",
+      "chapter_num": 8,
+      "name": "TOI-700 d 外围 · 粉紫暮光晶峡",
+      "subtitle": "粉紫晶星深层勘探区",
+      "is_pink_planet_showcase": true,
+      "hub_area_id": "toi700_night",
+      "hub_portal_pos": [
+        765,
+        745
+      ],
+      "hub_return_spawn": "from_wild",
+      "hub_portal_label": "外围勘探：粉紫暮光晶峡",
+      "spawn_pos": [
+        1895,
+        1025
+      ],
+      "camp_pos": [
+        1560,
+        880
+      ],
+      "return_pos": [
+        2115,
+        1100
+      ],
+      "map_size": [
+        2560,
+        1440
+      ],
+      "bg_path": "res://assets/art/v2_commercial/pink_planet/pink_planet_explore_wild.png",
+      "bg_fallback_path": "res://assets/prologue/map/toi700_night/background.png",
+      "battle_bg_override": "res://assets/art/v2_commercial/pink_planet/pink_planet_battle_deck.png",
+      "battle_bg": "bg_toi700_tower_2d",
+      "start_weather": "wind_band",
+      "particle_mode": "pink_crystal_spores",
+      "biome_palette": {
+        "ground": "#1E1129",
+        "terrace": "#321C44",
+        "accent": "#D86AD6",
+        "glow": "#FF98EA"
+      },
+      "material_id": "mat_toi700_aurora_frost",
+      "patrol_encounter_id": "n8_night_guards",
+      "elite_encounter_id": "n8_reclaimer",
+      "patrol_label": "游荡巡逻：晶峡夜航守卫",
+      "elite_label": "异变悬赏：紫晶风带回收机",
+      "commission_crew_id": "ines",
+      "specialty_veins": [
+        {
+          "id": "wv_toi700_01",
+          "label": "粉紫极光凝冰盐簇 · 西晶崖",
+          "pos": [
+            1120,
+            515
+          ],
+          "base_yield": 2
+        },
+        {
+          "id": "wv_toi700_02",
+          "label": "荧光紫晶风带盐脉 · 东晶谷",
+          "pos": [
+            1720,
+            485
+          ],
+          "base_yield": 2
+        },
+        {
+          "id": "wv_toi700_03",
+          "label": "暮光共振凝冰柱 · 南镜廊",
+          "pos": [
+            1010,
+            895
+          ],
+          "base_yield": 2
+        }
+      ],
+      "sealed_vein": {
+        "id": "vein_toi700_ice_cavern",
+        "label": "封锁矿脉：冰脊风带暗窟",
+        "pos": [
+          595,
+          600
+        ],
+        "lore_log": "动能重击震裂高压挤压冰壁，粉紫极光倾入暗窟，露出晶莹的超导凝冰盐与被删第十三槽位的旧校准碑。"
+      },
+      "patrol_pos": [
+        1765,
+        785
+      ],
+      "elite_pos": [
+        1780,
+        595
+      ],
+      "merchant_pos": [
+        1490,
+        910
+      ],
+      "arcade_pos": [
+        1175,
+        735
+      ],
+      "commission_pos": [
+        885,
+        685
+      ],
+      "periodic_spawns": {
+        "chapter_num": 8,
+        "slot_count": 3,
+        "respawn_seconds": 90.0,
+        "respawn_battles": 1,
+        "apex_trigger_clears": 3,
+        "apex_encounter_id": "v3_ch08_apex_bounty",
+        "apex_label": "异变霸主：TOI-700 d高危异变体",
+        "blueprint_shard_pool": [
+          "aurora_dash",
+          "wind_shear",
+          "kinetic_hyper_ram",
+          "frostburn",
+          "thermal_cryo_nova"
+        ],
+        "spawn_slots": [
+          {
+            "slot_index": 0,
+            "id": "ps_ch08_0",
+            "pos": [
+              1180,
+              640
+            ],
+            "encounter_id": "v3_ch08_wild_pack",
+            "label": "周期野怪：TOI-700 d游荡野群"
+          },
+          {
+            "slot_index": 1,
+            "id": "ps_ch08_1",
+            "pos": [
+              1620,
+              720
+            ],
+            "encounter_id": "v3_ch08_vanguard",
+            "label": "周期野怪：TOI-700 d前线尖兵"
+          },
+          {
+            "slot_index": 2,
+            "id": "ps_ch08_2",
+            "pos": [
+              1960,
+              960
+            ],
+            "encounter_id": "v3_ch08_anomaly",
+            "label": "周期野怪：TOI-700 d异常群落"
+          }
+        ]
+      }
+    },
+    {
+      "id": "k218b_wild",
+      "planet_id": "k2_18b",
+      "chapter_num": 9,
+      "name": "K2-18b 外围 · 深蓝洋渊外浮环",
+      "subtitle": "外围深层勘探区",
+      "hub_area_id": "k218b_sea",
+      "hub_portal_pos": [
+        785,
+        845
+      ],
+      "hub_return_spawn": "start",
+      "hub_portal_label": "外围勘探：深蓝洋渊外浮环",
+      "map_size": [
+        2560,
+        1440
+      ],
+      "bg_path": "res://assets/prologue/map/k218b_sea/background.png",
+      "battle_bg": "bg_k218b_lab_2d",
+      "start_weather": "deep_sea",
+      "particle_mode": "mist",
+      "biome_palette": {
+        "ground": "#0C1E2E",
+        "terrace": "#14304A",
+        "accent": "#2F7FA6",
+        "glow": "#5EC8F0"
+      },
+      "material_id": "mat_k218_spore_nucleus",
+      "patrol_encounter_id": "d9_divers",
+      "elite_encounter_id": "d9_biomass",
+      "patrol_label": "游荡巡逻：洋渊潜航编队",
+      "elite_label": "异变悬赏：深海巨型孢群",
+      "commission_crew_id": "miaolan",
+      "specialty_veins": [
+        {
+          "id": "wv_k218b_01",
+          "label": "活跃甲烷孢核浮床 · 西环",
+          "pos": [
+            1150,
+            390
+          ],
+          "base_yield": 2
+        },
+        {
+          "id": "wv_k218b_02",
+          "label": "富氢浪涌菌囊网 · 东栈",
+          "pos": [
+            1700,
+            450
+          ],
+          "base_yield": 2
+        }
+      ],
+      "sealed_vein": {
+        "id": "vein_k218_thermal_vent",
+        "label": "封锁矿脉：深海热泉菌囊簇",
+        "pos": [
+          1460,
+          240
+        ],
+        "lore_log": "生化共生脉冲诱导高压热泉菌囊自然开裂，收得高活性孢核与早期分裂记录的防水封袋。"
+      },
+      "patrol_pos": [
+        1990,
+        710
+      ],
+      "elite_pos": [
+        2240,
+        1000
+      ],
+      "merchant_pos": [
+        520,
+        560
+      ],
+      "arcade_pos": [
+        540,
+        930
+      ],
+      "commission_pos": [
+        760,
+        740
+      ],
+      "periodic_spawns": {
+        "chapter_num": 9,
+        "slot_count": 3,
+        "respawn_seconds": 90.0,
+        "respawn_battles": 1,
+        "apex_trigger_clears": 3,
+        "apex_encounter_id": "v3_ch09_apex_bounty",
+        "apex_label": "异变霸主：K2-18b高危异变体",
+        "blueprint_shard_pool": [
+          "blight",
+          "spore_cloud",
+          "bio_enzyme_dissolve",
+          "bio_parasite_swarm",
+          "bio_hive_colony"
+        ],
+        "spawn_slots": [
+          {
+            "slot_index": 0,
+            "id": "ps_ch09_0",
+            "pos": [
+              1392,
+              811
+            ],
+            "encounter_id": "v3_ch09_wild_pack",
+            "label": "周期野怪：K2-18b游荡野群"
+          },
+          {
+            "slot_index": 1,
+            "id": "ps_ch09_1",
+            "pos": [
+              1992,
+              691
+            ],
+            "encounter_id": "v3_ch09_vanguard",
+            "label": "周期野怪：K2-18b前线尖兵"
+          },
+          {
+            "slot_index": 2,
+            "id": "ps_ch09_2",
+            "pos": [
+              1180,
+              1020
+            ],
+            "encounter_id": "v3_ch09_anomaly",
+            "label": "周期野怪：K2-18b异常群落"
+          }
+        ]
+      }
+    },
+    {
+      "id": "k186_wild",
+      "planet_id": "kepler_186f",
+      "chapter_num": 10,
+      "name": "Kepler-186f 外围 · 寒岸赤光泉谷",
+      "subtitle": "外围深层勘探区",
+      "hub_area_id": "k186_coast",
+      "hub_portal_pos": [
+        540,
+        695
+      ],
+      "hub_return_spawn": "start",
+      "hub_portal_label": "外围勘探：寒岸赤光泉谷",
+      "map_size": [
+        2560,
+        1440
+      ],
+      "bg_path": "res://assets/prologue/map/k186_coast/background.png",
+      "battle_bg": "bg_k186_station_2d",
+      "start_weather": "cold_shore",
+      "particle_mode": "mist",
+      "biome_palette": {
+        "ground": "#141A29",
+        "terrace": "#222C42",
+        "accent": "#4F6D96",
+        "glow": "#E8704A"
+      },
+      "material_id": "mat_k186_frostfire_ore",
+      "patrol_encounter_id": "k10_coast_guards",
+      "elite_encounter_id": "k10_reclaimer",
+      "patrol_label": "游荡巡逻：寒岸守卫双机",
+      "elite_label": "异变悬赏：冻岸重型回收机",
+      "commission_crew_id": "miaolan",
+      "specialty_veins": [
+        {
+          "id": "wv_k186_01",
+          "label": "霜火矿珀露头 · 红光崖",
+          "pos": [
+            1150,
+            390
+          ],
+          "base_yield": 2
+        },
+        {
+          "id": "wv_k186_02",
+          "label": "地热冰沿矿珀带 · 东泉",
+          "pos": [
+            1700,
+            450
+          ],
+          "base_yield": 2
+        }
+      ],
+      "sealed_vein": {
+        "id": "vein_k186_cryo_geyser",
+        "label": "封锁矿脉：冰崖赤光泉眼",
+        "pos": [
+          1460,
+          240
+        ],
+        "lore_log": "暖核热平衡稳住泉口双相岩壳，剥离出完整的霜火矿珀与热力站值守工的旧工具袋。"
+      },
+      "patrol_pos": [
+        1990,
+        710
+      ],
+      "elite_pos": [
+        2240,
+        1000
+      ],
+      "merchant_pos": [
+        520,
+        560
+      ],
+      "arcade_pos": [
+        540,
+        930
+      ],
+      "commission_pos": [
+        760,
+        740
+      ],
+      "periodic_spawns": {
+        "chapter_num": 10,
+        "slot_count": 3,
+        "respawn_seconds": 90.0,
+        "respawn_battles": 1,
+        "apex_trigger_clears": 3,
+        "apex_encounter_id": "v3_ch10_apex_bounty",
+        "apex_label": "异变霸主：Kepler-186f高危异变体",
+        "blueprint_shard_pool": [
+          "frostburn",
+          "solar_mirror",
+          "stellar_burn",
+          "thermal_cryo_nova",
+          "heavy_press"
+        ],
+        "spawn_slots": [
+          {
+            "slot_index": 0,
+            "id": "ps_ch10_0",
+            "pos": [
+              1392,
+              691
+            ],
+            "encounter_id": "v3_ch10_wild_pack",
+            "label": "周期野怪：Kepler-186f游荡野群"
+          },
+          {
+            "slot_index": 1,
+            "id": "ps_ch10_1",
+            "pos": [
+              1992,
+              667
+            ],
+            "encounter_id": "v3_ch10_vanguard",
+            "label": "周期野怪：Kepler-186f前线尖兵"
+          },
+          {
+            "slot_index": 2,
+            "id": "ps_ch10_2",
+            "pos": [
+              1104,
+              859
+            ],
+            "encounter_id": "v3_ch10_anomaly",
+            "label": "周期野怪：Kepler-186f异常群落"
+          }
+        ]
+      }
+    },
+    {
+      "id": "k442_wild",
+      "planet_id": "kepler_442b",
+      "chapter_num": 11,
+      "name": "Kepler-442b 外围 · 暮光棱镜高原",
+      "subtitle": "外围深层勘探区",
+      "hub_area_id": "k442_plateau",
+      "hub_portal_pos": [
+        345,
+        735
+      ],
+      "hub_return_spawn": "start",
+      "hub_portal_label": "外围勘探：暮光棱镜高原",
+      "map_size": [
+        2560,
+        1440
+      ],
+      "bg_path": "res://assets/prologue/map/k442_plateau/background.png",
+      "battle_bg": "bg_k442_observatory_2d",
+      "start_weather": "long_dusk",
+      "particle_mode": "dust",
+      "biome_palette": {
+        "ground": "#261A12",
+        "terrace": "#3B281B",
+        "accent": "#C9854A",
+        "glow": "#F2B872"
+      },
+      "material_id": "mat_k442_violet_prism",
+      "patrol_encounter_id": "k11_long_guards",
+      "elite_encounter_id": "k11_reclaimer",
+      "patrol_label": "游荡巡逻：长庚高原守卫",
+      "elite_label": "异变悬赏：初航批号回收机",
+      "commission_crew_id": "418",
+      "specialty_veins": [
+        {
+          "id": "wv_k442_01",
+          "label": "长庚暮光棱镜簇 · 西坡",
+          "pos": [
+            1150,
+            390
+          ],
+          "base_yield": 2
+        },
+        {
+          "id": "wv_k442_02",
+          "label": "固体潮折射晶脉 · 东台",
+          "pos": [
+            1700,
+            450
+          ],
+          "base_yield": 3
+        }
+      ],
+      "sealed_vein": {
+        "id": "vein_k442_amethyst_grotto",
+        "label": "封锁矿脉：长庚引力晶窟",
+        "pos": [
+          1460,
+          240
+        ],
+        "lore_log": "生化共鸣唤醒固体潮青铜棱镜晶窟，高原地底回荡着与远处那口井同频的固体潮微震。"
+      },
+      "patrol_pos": [
+        1990,
+        710
+      ],
+      "elite_pos": [
+        2240,
+        1000
+      ],
+      "merchant_pos": [
+        520,
+        560
+      ],
+      "arcade_pos": [
+        540,
+        930
+      ],
+      "commission_pos": [
+        760,
+        740
+      ],
+      "periodic_spawns": {
+        "chapter_num": 11,
+        "slot_count": 3,
+        "respawn_seconds": 90.0,
+        "respawn_battles": 1,
+        "apex_trigger_clears": 3,
+        "apex_encounter_id": "v3_ch11_apex_bounty",
+        "apex_label": "异变霸主：Kepler-442b高危异变体",
+        "blueprint_shard_pool": [
+          "phase_anchor",
+          "long_gate",
+          "skyfall",
+          "em_pulse_matrix",
+          "singularity_crush"
+        ],
+        "spawn_slots": [
+          {
+            "slot_index": 0,
+            "id": "ps_ch11_0",
+            "pos": [
+              1360,
+              560
+            ],
+            "encounter_id": "v3_ch11_wild_pack",
+            "label": "周期野怪：Kepler-442b游荡野群"
+          },
+          {
+            "slot_index": 1,
+            "id": "ps_ch11_1",
+            "pos": [
+              1940,
+              820
+            ],
+            "encounter_id": "v3_ch11_vanguard",
+            "label": "周期野怪：Kepler-442b前线尖兵"
+          },
+          {
+            "slot_index": 2,
+            "id": "ps_ch11_2",
+            "pos": [
+              1224,
+              1075
+            ],
+            "encounter_id": "v3_ch11_anomaly",
+            "label": "周期野怪：Kepler-442b异常群落"
+          }
+        ]
+      }
+    },
+    {
+      "id": "k452_wild",
+      "planet_id": "kepler_452b",
+      "chapter_num": 12,
+      "name": "Kepler-452b 外围 · 古表日晷废环",
+      "subtitle": "外围深层勘探区",
+      "hub_area_id": "k452_plain",
+      "hub_portal_pos": [
+        445,
+        785
+      ],
+      "hub_return_spawn": "start",
+      "hub_portal_label": "外围勘探：古表日晷废环",
+      "map_size": [
+        2560,
+        1440
+      ],
+      "bg_path": "res://assets/prologue/map/k452_plain/background.png",
+      "battle_bg": "bg_k452_well_2d",
+      "start_weather": "ancient_sun",
+      "particle_mode": "warm_dust",
+      "biome_palette": {
+        "ground": "#261E13",
+        "terrace": "#3A2E1D",
+        "accent": "#C8A45C",
+        "glow": "#F2D28B"
+      },
+      "material_id": "mat_k452_chrono_alloy",
+      "patrol_encounter_id": "k12_guards",
+      "elite_encounter_id": "k12_reclaimer",
+      "patrol_label": "游荡巡逻：初航遗迹守卫",
+      "elite_label": "异变悬赏：深空特遣回收机",
+      "commission_crew_id": "v312",
+      "specialty_veins": [
+        {
+          "id": "wv_k452_01",
+          "label": "古表时计合金环 · 西环",
+          "pos": [
+            1150,
+            390
+          ],
+          "base_yield": 2
+        },
+        {
+          "id": "wv_k452_02",
+          "label": "高重相位沉积带 · 东丘",
+          "pos": [
+            1700,
+            450
+          ],
+          "base_yield": 3
+        }
+      ],
+      "sealed_vein": {
+        "id": "vein_k452_phase_vault",
+        "label": "封锁矿脉：古表封存时计库",
+        "pos": [
+          1460,
+          240
+        ],
+        "lore_log": "超容电容与重力谐波齐鸣，打开封存四百年的时计合金库，内藏井主外围监测桩的残缺校验码。"
+      },
+      "patrol_pos": [
+        1990,
+        710
+      ],
+      "elite_pos": [
+        2240,
+        1000
+      ],
+      "merchant_pos": [
+        520,
+        560
+      ],
+      "arcade_pos": [
+        540,
+        930
+      ],
+      "commission_pos": [
+        760,
+        740
+      ],
+      "periodic_spawns": {
+        "chapter_num": 12,
+        "slot_count": 3,
+        "respawn_seconds": 90.0,
+        "respawn_battles": 1,
+        "apex_trigger_clears": 3,
+        "apex_encounter_id": "v3_ch12_apex_bounty",
+        "apex_label": "异变霸主：Kepler-452b高危异变体",
+        "blueprint_shard_pool": [
+          "rad_critical_harvest",
+          "rad_chernobyl_field",
+          "singularity_crush",
+          "entropy_capacitor",
+          "inverse_entropy"
+        ],
+        "spawn_slots": [
+          {
+            "slot_index": 0,
+            "id": "ps_ch12_0",
+            "pos": [
+              1368,
+              619
+            ],
+            "encounter_id": "v3_ch12_wild_pack",
+            "label": "周期野怪：Kepler-452b游荡野群"
+          },
+          {
+            "slot_index": 1,
+            "id": "ps_ch12_1",
+            "pos": [
+              1940,
+              820
+            ],
+            "encounter_id": "v3_ch12_vanguard",
+            "label": "周期野怪：Kepler-452b前线尖兵"
+          },
+          {
+            "slot_index": 2,
+            "id": "ps_ch12_2",
+            "pos": [
+              1180,
+              1020
+            ],
+            "encounter_id": "v3_ch12_anomaly",
+            "label": "周期野怪：Kepler-452b异常群落"
+          }
+        ]
+      }
+    },
+    {
+      "id": "guichao_wild",
+      "planet_id": "guichao",
+      "chapter_num": 14,
+      "name": "归巢外围 · 银白古林静区湾",
+      "subtitle": "终章自由勘探区",
+      "hub_area_id": "home_coast",
+      "hub_portal_pos": [
+        355,
+        745
+      ],
+      "hub_return_spawn": "start",
+      "hub_portal_label": "外围勘探：银白古林静区湾",
+      "map_size": [
+        2560,
+        1440
+      ],
+      "bg_path": "res://assets/prologue/map/home_coast/background.png",
+      "battle_bg": "bg_home_tower_2d",
+      "start_weather": "homecoming",
+      "particle_mode": "warm_dust",
+      "biome_palette": {
+        "ground": "#122624",
+        "terrace": "#1D3B37",
+        "accent": "#5EC7A8",
+        "glow": "#96F2D7"
+      },
+      "material_id": "mat_guichao_silver_amber",
+      "patrol_encounter_id": "h14_boss_keeper",
+      "elite_encounter_id": "h14_boss_keeper",
+      "patrol_label": "静区演武：守巢者共鸣试炼",
+      "elite_label": "异变悬赏：守巢者全频共鸣",
+      "commission_crew_id": "418",
+      "specialty_veins": [
+        {
+          "id": "wv_guichao_01",
+          "label": "白林逆熵静珀 · 银树根",
+          "pos": [
+            1150,
+            390
+          ],
+          "base_yield": 3
+        },
+        {
+          "id": "wv_guichao_02",
+          "label": "晴空潮汐琥珀滩 · 东湾",
+          "pos": [
+            1700,
+            450
+          ],
+          "base_yield": 3
+        }
+      ],
+      "sealed_vein": {
+        "id": "vein_guichao_heart_tree",
+        "label": "封锁矿脉：白林静区古树心",
+        "pos": [
+          1460,
+          240
+        ],
+        "lore_log": "无需撬动与收割，静心倾听白色森林与海风的天然逆熵频率，古树心主动析出温润银白静珀。"
+      },
+      "patrol_pos": [
+        1990,
+        710
+      ],
+      "elite_pos": [
+        2240,
+        1000
+      ],
+      "merchant_pos": [
+        520,
+        560
+      ],
+      "arcade_pos": [
+        540,
+        930
+      ],
+      "commission_pos": [
+        760,
+        740
+      ],
+      "periodic_spawns": {
+        "chapter_num": 14,
+        "slot_count": 3,
+        "respawn_seconds": 90.0,
+        "respawn_battles": 1,
+        "apex_trigger_clears": 3,
+        "apex_encounter_id": "v3_ch14_apex_bounty",
+        "apex_label": "异变霸主：归巢高危异变体",
+        "blueprint_shard_pool": [
+          "inverse_entropy",
+          "apex_shift_form",
+          "meltdown_form",
+          "collapse_form",
+          "ult_uni_migratory_ark"
+        ],
+        "spawn_slots": [
+          {
+            "slot_index": 0,
+            "id": "ps_ch14_0",
+            "pos": [
+              1344,
+              595
+            ],
+            "encounter_id": "v3_ch14_wild_pack",
+            "label": "周期野怪：归巢游荡野群"
+          },
+          {
+            "slot_index": 1,
+            "id": "ps_ch14_1",
+            "pos": [
+              1940,
+              820
+            ],
+            "encounter_id": "v3_ch14_vanguard",
+            "label": "周期野怪：归巢前线尖兵"
+          },
+          {
+            "slot_index": 2,
+            "id": "ps_ch14_2",
+            "pos": [
+              1056,
+              763
+            ],
+            "encounter_id": "v3_ch14_anomaly",
+            "label": "周期野怪：归巢异常群落"
+          }
+        ]
+      }
+    }
+  ]
+}

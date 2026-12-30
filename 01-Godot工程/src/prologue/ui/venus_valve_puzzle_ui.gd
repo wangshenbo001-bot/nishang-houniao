@@ -2,19 +2,17 @@ class_name VenusValvePuzzleUI
 extends Control
 
 ## 第二章金星《熔压》· 三阀配平站（黄铜/铸铁工业面板）
-## 初始：A=关(0), B=半开(1), C=开(2) → [16, 26, 84]
-## 旧站日志提示：「先关 C，再开 A，最后回 C（半开），按『排气确认』」
-##   关 C: (0, 1, 0) → [36, 42, 56]
-##   开 A: (2, 1, 0) → [60, 58, 36]
-##   回 C: (2, 1, 1) → [50, 50, 50]（唯一落入 50 ± 2 的平衡解）
+## 4 档耦合阀门（0=闭, 1=低流, 2=半开, 3=全开），初始：A=0, B=3, C=0 -> [22, 69, 67]
+## 唯一落入 50 ± 2 的平衡解：A=3(全开), B=1(低流), C=2(半开) -> [50, 50, 50]
 
 signal puzzle_solved(result: Dictionary)
 signal closed
 signal valve_clicked_sfx
 signal steam_hiss_sfx
 
-const START_VALVES: Dictionary = { "A": 0, "B": 1, "C": 2 }
-const STATE_LABELS: Array[String] = ["关", "半开", "开"]
+const START_VALVES: Dictionary = { "A": 0, "B": 3, "C": 0 }
+const TARGET_VALVES: Dictionary = { "A": 3, "B": 1, "C": 2 }
+const STATE_LABELS: Array[String] = ["闭", "低流", "半开", "全开"]
 const VALVE_ORDER: Array[String] = ["A", "B", "C"]
 const VALVE_TITLES: Dictionary = {
 	"A": "阀 A · 主进压阀",
@@ -24,7 +22,7 @@ const VALVE_TITLES: Dictionary = {
 const GAUGE_LABELS: Array[String] = ["左管 · α", "中管 · β", "右管 · γ"]
 
 var _state: PrologueStateManager = null
-var _valves: Dictionary = { "A": 0, "B": 1, "C": 2 }
+var _valves: Dictionary = { "A": 0, "B": 3, "C": 0 }
 var _error_count: int = 0
 var _steam_flash: float = 0.0
 
@@ -104,9 +102,9 @@ func _build_ui() -> void:
 	vb.add_child(clue_box)
 
 	var clue_lbl: Label = Label.new()
-	clue_lbl.text = "旧站日志：「三阀失衡时：先关 C，再开 A，最后回 C（半开），按『排气确认』。」"
+	clue_lbl.text = "管网耦合说明：调大阀 A 推升 α/β 并分流 γ；调大阀 B 推升 β/γ 并泄放 α；调大阀 C 抬升 γ 并降压 α/β。观察表盘联动并配平三管。"
 	clue_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	clue_lbl.add_theme_font_size_override("font_size", 14)
+	clue_lbl.add_theme_font_size_override("font_size", 13)
 	clue_lbl.add_theme_color_override("font_color", Color("#F3D58D"))
 	clue_box.add_child(clue_lbl)
 
@@ -189,10 +187,10 @@ func _build_ui() -> void:
 		rhb.add_child(vtitle)
 
 		var btn_arr: Array[Button] = []
-		for sv: int in range(3):
+		for sv: int in range(STATE_LABELS.size()):
 			var b: Button = Button.new()
 			b.text = STATE_LABELS[sv]
-			b.custom_minimum_size = Vector2(110.0, 36.0)
+			b.custom_minimum_size = Vector2(92.0, 36.0)
 			var vid_cap: String = vid
 			var sv_cap: int = sv
 			b.pressed.connect(func() -> void: set_valve(vid_cap, sv_cap))
@@ -214,7 +212,7 @@ func _build_ui() -> void:
 
 	# Footer
 	_status_lbl = Label.new()
-	_status_lbl.text = "当前压力失衡。按日志提示调整三只阀门后再点击「排气确认」。"
+	_status_lbl.text = "当前三管压力失衡。观察耦合表盘变化，配平至 50 ± 2 bar 后点击「排气确认」。"
 	_status_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status_lbl.add_theme_font_size_override("font_size", 14)
 	_status_lbl.add_theme_color_override("font_color", Color("#E9C77B"))
@@ -252,12 +250,12 @@ func open_puzzle(p_state: PrologueStateManager) -> void:
 	_error_count = 0
 	_steam_flash = 0.0
 	if _state != null and _state.is_flag_true("ch2_valves_balanced"):
-		_valves = { "A": 2, "B": 1, "C": 1 }
+		_valves = TARGET_VALVES.duplicate(true)
 		_status_lbl.text = "三阀已配平，压力控制室保持解锁。"
 		_status_lbl.add_theme_color_override("font_color", PrologueTheme.COL_GREEN)
 	else:
 		_valves = START_VALVES.duplicate(true)
-		_status_lbl.text = "当前压力失衡。按日志提示调整三只阀门后再点击「排气确认」。"
+		_status_lbl.text = "当前三管压力失衡。观察耦合表盘变化，配平至 50 ± 2 bar 后点击「排气确认」。"
 		_status_lbl.add_theme_color_override("font_color", Color("#E9C77B"))
 	_refresh_visuals()
 	visible = true
@@ -266,10 +264,10 @@ func open_puzzle(p_state: PrologueStateManager) -> void:
 func set_valve(valve_id: String, state_val: int) -> void:
 	if not VALVE_ORDER.has(valve_id):
 		return
-	_valves[valve_id] = clampi(state_val, 0, 2)
+	_valves[valve_id] = clampi(state_val, 0, STATE_LABELS.size() - 1)
 	valve_clicked_sfx.emit()
 	if _status_lbl != null and not is_balanced():
-		_status_lbl.text = "当前压力失衡。按日志提示调整三只阀门后再点击「排气确认」。"
+		_status_lbl.text = "阀门档位已联动更新。确认三只表盘同步落入 50 ± 2 bar 后再点击「排气确认」。"
 		_status_lbl.add_theme_color_override("font_color", Color("#E9C77B"))
 	_refresh_visuals()
 
@@ -281,8 +279,8 @@ func get_valve_state(valve_id: String) -> int:
 func get_gauges() -> Array[int]:
 	return PrologueStateManager.compute_venus_valve_gauges(
 		int(_valves.get("A", 0)),
-		int(_valves.get("B", 1)),
-		int(_valves.get("C", 2))
+		int(_valves.get("B", 3)),
+		int(_valves.get("C", 0))
 	)
 
 
@@ -296,7 +294,7 @@ func is_balanced() -> bool:
 func reset_valves() -> void:
 	_valves = START_VALVES.duplicate(true)
 	if _status_lbl != null:
-		_status_lbl.text = "阀门已复位至初始位置（A=关 / B=半开 / C=开）。"
+		_status_lbl.text = "阀门已复位至初始工况。"
 		_status_lbl.add_theme_color_override("font_color", Color("#D8C398"))
 	_refresh_visuals()
 
@@ -304,6 +302,7 @@ func reset_valves() -> void:
 func confirm_vent() -> Dictionary:
 	if _state == null:
 		return { "ok": false, "solved": false, "reason": "no_state" }
+	var cur_gauges: Array[int] = get_gauges()
 	var res: Dictionary = _state.solve_venus_valves(_valves)
 	if bool(res.get("ok", false)):
 		_status_lbl.text = "排气完成！三只表盘锁定在 50 ± 2，压力控制室已解锁。"
@@ -315,11 +314,14 @@ func confirm_vent() -> Dictionary:
 		_error_count += 1
 		_steam_flash = 0.42
 		steam_hiss_sfx.emit()
-		_valves = START_VALVES.duplicate(true)
-		if _error_count >= 2:
-			_status_lbl.text = "喷汽泄压！已安全复位。提示：目标为 A=开 / B=半开 / C=半开（[50, 50, 50]）。"
-		else:
-			_status_lbl.text = "阀门喷汽！压力失衡，已安全复位至初始位置。按「关 C → 开 A → 回 C（半开）」调整。"
+		var diag_parts: Array[String] = []
+		var gnames: Array[String] = ["左管 α", "中管 β", "右管 γ"]
+		for gi: int in range(3):
+			if cur_gauges[gi] < 48:
+				diag_parts.append("%s 欠压(%d)" % [gnames[gi], cur_gauges[gi]])
+			elif cur_gauges[gi] > 52:
+				diag_parts.append("%s 过压(%d)" % [gnames[gi], cur_gauges[gi]])
+		_status_lbl.text = "安全阀喷汽告警：%s。请结合管网耦合方向重新配平（可随时点重置）。" % "、".join(diag_parts)
 		_status_lbl.add_theme_color_override("font_color", PrologueTheme.COL_RED)
 		_refresh_visuals()
 	return res

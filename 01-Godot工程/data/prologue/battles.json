@@ -880,10 +880,1015 @@
       "teaching_hints": [
         {
           "id": "t5_boss_t1",
-          "text": "灼缘热站 T-1 弱热能、抗电磁；50% 血转入二阶段每 2 回合强制排热清除点燃与相邻火格，抓排热空窗配聚光镜或散热片稳过载"
+          "text": "灼缘热站 T-1 弱热能、抗电磁；二阶段每 2 回合排热清火，抓排热空窗配散热片稳过载爆发"
         }
       ],
       "reward_skill_points": 12
+    },
+    {
+      "id": "E6-01",
+      "name": "磁暴守卫",
+      "area": "trappist_plain",
+      "hotspot_id": "E6-04H",
+      "optional": false,
+      "encounter_id": "e6_mag_guards",
+      "core_id": "furnace",
+      "seed": 40061,
+      "objective_label": "目标：击退黑岩原野的两台磁暴守卫",
+      "battle_opts": {
+        "weather_pool_override": "trappist_pool",
+        "start_weather": "magnet_storm",
+        "backdrop_override": "res://assets/art/backgrounds/bg_trappist_relay_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch6_p1_guards_won",
+      "reward_key": "E6_01",
+      "reward_cards": [
+        "charge_primer"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 0,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "e6_charged_field",
+          "text": "磁暴下电磁 ×200%；踩脉冲格扣 1 EP 并掉血过载，敌人站其上自动叠电荷且吃 +20% 电磁伤"
+        },
+        {
+          "id": "e6_mag_guard",
+          "text": "磁暴守卫弱电磁、抗动能；切电磁引爆电荷清场，击败可获 0 费牌「起电」"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "E6-O1",
+      "name": "磁暴回收机（可选）",
+      "area": "trappist_plain",
+      "hotspot_id": "E6-05H",
+      "optional": true,
+      "encounter_id": "e6_reclaimer",
+      "core_id": "furnace",
+      "seed": 40062,
+      "objective_label": "目标：击毁黑岩原野的磁暴回收机",
+      "battle_opts": {
+        "weather_pool_override": "trappist_pool",
+        "start_weather": "thin_air",
+        "backdrop_override": "res://assets/art/backgrounds/bg_trappist_relay_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch6_p1_reclaimer_won",
+      "reward_key": "E6_O1",
+      "reward_cards": [
+        "ion_storm"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 50,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "e6_reclaimer",
+          "text": "磁暴回收机外覆法拉第铜网，抗电磁、弱辐射；按 6 切辐射穿盾污染，击毁可获「离子风暴」"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "E6-BOSS",
+      "name": "磁暴中继 E-1",
+      "area": "trappist_relay",
+      "hotspot_id": "E6R-06",
+      "optional": false,
+      "encounter_id": "e6_boss_e1",
+      "core_id": "furnace",
+      "seed": 40069,
+      "objective_label": "目标：停下磁暴中继 E-1 核心塔",
+      "battle_opts": {
+        "weather_pool_override": "trappist_boss_pool",
+        "start_weather": "magnet_storm",
+        "backdrop_override": "res://assets/art/backgrounds/bg_trappist_relay_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch6_s2_boss_won",
+      "reward_key": "E6_BOSS",
+      "reward_cards": [
+        "surge_coil"
+      ],
+      "reward_modules": [
+        "resonance_capacitor"
+      ],
+      "reward_clues": [],
+      "reward_shards": 80,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "e6_boss_e1",
+          "text": "磁暴中继 E-1 弱电磁、抗热能；一阶段蓄电可用离子风暴反打，二阶段削 EP 提前用余熵电容存熵"
+        }
+      ],
+      "reward_skill_points": 12
+    },
+    {
+      "id": "L7-01",
+      "name": "高重矿机",
+      "area": "lhs_canyon",
+      "hotspot_id": "L7-04H",
+      "optional": false,
+      "encounter_id": "l7_ore_haulers",
+      "core_id": "furnace",
+      "seed": 40071,
+      "objective_label": "目标：击退峡谷外壁的两台高重矿机",
+      "battle_opts": {
+        "weather_pool_override": "lhs1140_pool",
+        "start_weather": "high_gravity",
+        "backdrop_override": "res://assets/art/backgrounds/bg_lhs_mine_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch7_p1_haulers_won",
+      "reward_key": "L7_01",
+      "reward_cards": [
+        "ballast_drop"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 0,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "l7_high_gravity",
+          "text": "高重压境下重力 ×200%；敌人被推拉 -1 格，你自己位移保底 1 格但每次 +5% 过载"
+        },
+        {
+          "id": "l7_ore_hauler",
+          "text": "高重矿机弱重力、抗动能；切重力把它们按进重力井再砸，击败可获「配重坠落」"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "L7-O1",
+      "name": "旧矿站守卫（可选）",
+      "area": "lhs_canyon",
+      "hotspot_id": "L7-05H",
+      "optional": true,
+      "encounter_id": "l7_mine_guard",
+      "core_id": "furnace",
+      "seed": 40072,
+      "objective_label": "目标：击毁峡谷北侧的旧矿站守卫",
+      "battle_opts": {
+        "weather_pool_override": "lhs1140_pool",
+        "start_weather": "high_gravity",
+        "backdrop_override": "res://assets/art/backgrounds/bg_lhs_mine_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch7_p1_guard_won",
+      "reward_key": "L7_O1",
+      "reward_cards": [],
+      "reward_modules": [
+        "high_g_reflex"
+      ],
+      "reward_clues": [],
+      "reward_shards": 50,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "l7_mine_guard",
+          "text": "旧矿站守卫披挂配重盾甲，抗动能、弱电磁；切电磁破盾，击毁可获模块「高重反射」"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "L7-BOSS",
+      "name": "沉锚 L-1",
+      "area": "lhs_mine",
+      "hotspot_id": "L7R-06",
+      "optional": false,
+      "encounter_id": "l7_boss_l1",
+      "core_id": "furnace",
+      "seed": 40079,
+      "objective_label": "目标：拔起核心层的沉锚 L-1",
+      "battle_opts": {
+        "weather_pool_override": "lhs1140_boss_pool",
+        "start_weather": "high_gravity",
+        "backdrop_override": "res://assets/art/backgrounds/bg_lhs_mine_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch7_s2_boss_won",
+      "reward_key": "L7_BOSS",
+      "reward_cards": [
+        "heavy_press"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 80,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "l7_boss_l1",
+          "text": "沉锚 L-1 弱重力、抗动能；一阶段锁地免疫推拉，用深重力井砸盾；二阶段抬升后可拖入重力井"
+        }
+      ],
+      "reward_skill_points": 12
+    },
+    {
+      "id": "N8-01",
+      "name": "夜航守卫",
+      "area": "toi700_night",
+      "hotspot_id": "N8-04H",
+      "optional": false,
+      "encounter_id": "n8_night_guards",
+      "core_id": "furnace",
+      "seed": 40081,
+      "objective_label": "目标：击退风塔防线的两台夜航守卫",
+      "battle_opts": {
+        "weather_pool_override": "toi700_pool",
+        "start_weather": "wind_band",
+        "backdrop_override": "res://assets/art/backgrounds/bg_toi700_tower_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch8_p1_guards_won",
+      "reward_key": "N8_01",
+      "reward_cards": [
+        "aurora_dash"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 0,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "n8_wind_band",
+          "text": "极夜风带下动能 ×180%、碰撞溅射 30%；回合末顺风推 1 名未锚定敌人 1 格，无护盾时自身也会顺风漂移"
+        },
+        {
+          "id": "n8_night_guard",
+          "text": "夜航守卫弱动能、抗重力；借动能推撞破防，击败可获「极光冲刺」"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "N8-O1",
+      "name": "风带回收机（可选）",
+      "area": "toi700_night",
+      "hotspot_id": "N8-05H",
+      "optional": true,
+      "encounter_id": "n8_reclaimer",
+      "core_id": "furnace",
+      "seed": 40082,
+      "objective_label": "目标：击毁冰脊背风处的风带回收机",
+      "battle_opts": {
+        "weather_pool_override": "toi700_pool",
+        "start_weather": "eternal_frost",
+        "backdrop_override": "res://assets/art/backgrounds/bg_toi700_tower_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch8_p1_reclaimer_won",
+      "reward_key": "N8_O1",
+      "reward_cards": [
+        "gale_combo"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 50,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "n8_reclaimer",
+          "text": "风带回收机抗重力、弱热能；长夜冰原下切态 0 熵且多抽 1 张，击毁可获「风带连击」"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "N8-BOSS",
+      "name": "夜航守卫 N-1",
+      "area": "toi700_tower",
+      "hotspot_id": "N8R-06",
+      "optional": false,
+      "encounter_id": "n8_boss_n1",
+      "core_id": "furnace",
+      "seed": 40089,
+      "objective_label": "目标：停下风塔甲板的夜航守卫 N-1",
+      "battle_opts": {
+        "weather_pool_override": "toi700_boss_pool",
+        "start_weather": "wind_band",
+        "backdrop_override": "res://assets/art/backgrounds/bg_toi700_tower_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch8_s2_boss_won",
+      "reward_key": "N8_BOSS",
+      "reward_cards": [
+        "wind_shear"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 80,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "n8_boss_n1",
+          "text": "夜航守卫 N-1 弱动能、抗重力；二阶段极光加速连续二动，用「极光冲刺」0费切态叠满风带连击反打"
+        }
+      ],
+      "reward_skill_points": 12
+    },
+    {
+      "id": "D9-01",
+      "name": "深海潜航机×2",
+      "area": "k218b_sea",
+      "hotspot_id": "D9-03H",
+      "optional": false,
+      "encounter_id": "d9_divers",
+      "core_id": "furnace",
+      "seed": 40091,
+      "objective_label": "目标：击退外环浮台的两台深海潜航机",
+      "battle_opts": {
+        "weather_pool_override": "k218b_pool",
+        "start_weather": "deep_sea",
+        "no_ground": true,
+        "backdrop_override": "res://assets/art/backgrounds/bg_k218b_lab_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch9_p1_divers_won",
+      "reward_key": "D9_01",
+      "reward_cards": [
+        "spore_cloud",
+        "regrow"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 45,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "d9_divers",
+          "text": "深海潜航机为机械单位，弱电磁、抗动能；全海洋浮台下非生化位移 -1 格，击退可获「孢子云」与「再生」"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "D9-O1",
+      "name": "深海有机物群（可选）",
+      "area": "k218b_sea",
+      "hotspot_id": "D9-04H",
+      "optional": true,
+      "encounter_id": "d9_biomass",
+      "core_id": "furnace",
+      "seed": 40092,
+      "objective_label": "目标：清理浮环水线下的深海有机物群",
+      "battle_opts": {
+        "weather_pool_override": "k218b_pool",
+        "start_weather": "deep_sea",
+        "no_ground": true,
+        "backdrop_override": "res://assets/art/backgrounds/bg_k218b_lab_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch9_p1_biomass_won",
+      "reward_key": "D9_O1",
+      "reward_cards": [
+        "parasite"
+      ],
+      "reward_modules": [
+        "bio_loop"
+      ],
+      "reward_clues": [],
+      "reward_shards": 50,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "d9_biomass",
+          "text": "深海有机物群为非机械活体，弱生化与热能、抗气压；清理可获「生物循环」模块（生化吸血 +15%）与「寄生」"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "D9-BOSS",
+      "name": "深海主机 D-1",
+      "area": "k218b_lab",
+      "hotspot_id": "D9L-06",
+      "optional": false,
+      "encounter_id": "d9_boss_d1",
+      "core_id": "furnace",
+      "seed": 40099,
+      "objective_label": "目标：停下培养舱深处的深海主机 D-1",
+      "battle_opts": {
+        "weather_pool_override": "k218b_boss_pool",
+        "start_weather": "deep_sea",
+        "no_ground": true,
+        "backdrop_override": "res://assets/art/backgrounds/bg_k218b_lab_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch9_s2_boss_won",
+      "reward_key": "D9_BOSS",
+      "reward_cards": [
+        "bio_armor"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 85,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "d9_boss_d1",
+          "text": "深海主机 D-1 弱生化/电磁、抗热能；一阶段自愈铺菌毯，二阶段抽吸 50% 护盾——用腐蚀与噬咬增殖反打"
+        }
+      ],
+      "reward_skill_points": 12
+    },
+    {
+      "id": "K10-01",
+      "name": "寒岸守卫×2",
+      "area": "k186_coast",
+      "hotspot_id": "K10-03H",
+      "optional": false,
+      "encounter_id": "k10_coast_guards",
+      "core_id": "furnace",
+      "seed": 40101,
+      "objective_label": "目标：击退保温栈桥前的两台寒岸守卫",
+      "battle_opts": {
+        "weather_pool_override": "kepler186_pool",
+        "start_weather": "cold_shore",
+        "backdrop_override": "res://assets/art/backgrounds/bg_k186_station_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch10_p1_guards_won",
+      "reward_key": "K10_01",
+      "reward_cards": [
+        "warm_core"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 45,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "k10_coast_guards",
+          "text": "寒岸极寒令热能减半、熵上限 -1；守卫弱热能/重力、抗动能，击败可获「暖核」抵消寒潮并自愈"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "K10-O1",
+      "name": "冰原回收机",
+      "area": "k186_coast",
+      "hotspot_id": "K10-04H",
+      "optional": true,
+      "encounter_id": "k10_reclaimer",
+      "core_id": "furnace",
+      "seed": 40102,
+      "objective_label": "目标：击毁北侧冰崖后的冰原回收机",
+      "battle_opts": {
+        "weather_pool_override": "kepler186_pool",
+        "start_weather": "cold_shore",
+        "backdrop_override": "res://assets/art/backgrounds/bg_k186_station_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch10_p1_reclaimer_won",
+      "reward_key": "K10_O1",
+      "reward_cards": [
+        "steam_burst"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 55,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "k10_reclaimer",
+          "text": "冰原回收机重甲厚盾，弱重力、抗动能；击毁可获「蒸汽爆」（借目标脚下/相邻火格 +50% 并溅射周围 350 蒸汽伤）"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "K10-BOSS",
+      "name": "寒岸守炉者",
+      "area": "k186_station",
+      "hotspot_id": "K10S-06",
+      "optional": false,
+      "encounter_id": "k10_boss_furnace",
+      "core_id": "furnace",
+      "seed": 40109,
+      "objective_label": "目标：通过旧热力站寒岸守炉者的熔火检定",
+      "battle_opts": {
+        "weather_pool_override": "kepler186_boss_pool",
+        "start_weather": "cold_shore",
+        "backdrop_override": "res://assets/art/backgrounds/bg_k186_station_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch10_s2_boss_won",
+      "reward_key": "K10_BOSS",
+      "reward_cards": [
+        "frostburn"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 90,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "k10_boss_furnace",
+          "text": "寒岸守炉者弱热能/重力、抗动能；用「暖核」抵消寒潮、「蒸汽爆」反吃火格，二阶段切热浪引爆残火"
+        }
+      ],
+      "reward_skill_points": 12
+    },
+    {
+      "id": "K11-01",
+      "name": "长庚守卫×2",
+      "area": "k442_plateau",
+      "hotspot_id": "K11-03H",
+      "optional": false,
+      "encounter_id": "k11_long_guards",
+      "core_id": "furnace",
+      "seed": 40111,
+      "objective_label": "目标：击退观测台外垣的长庚守卫×2",
+      "battle_opts": {
+        "weather_pool_override": "kepler442_pool",
+        "start_weather": "long_dusk",
+        "backdrop_override": "res://assets/art/backgrounds/bg_k442_observatory_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch11_p1_guards_won",
+      "reward_key": "K11_01",
+      "reward_cards": [
+        "tidal_lash"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 55,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "k11_long_guards",
+          "text": "长庚潮汐令重力/热能 ×150%，回合末推拉未锚定敌方 1 格；获胜奖励「潮汐索」位移增段"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "K11-O1",
+      "name": "观测台回收机",
+      "area": "k442_plateau",
+      "hotspot_id": "K11-04H",
+      "optional": true,
+      "encounter_id": "k11_reclaimer",
+      "core_id": "furnace",
+      "seed": 40112,
+      "objective_label": "目标：击毁岩棚后方原始批号的观测台回收机",
+      "battle_opts": {
+        "weather_pool_override": "kepler442_pool",
+        "start_weather": "long_dusk",
+        "backdrop_override": "res://assets/art/backgrounds/bg_k442_observatory_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch11_p1_reclaimer_won",
+      "reward_key": "K11_O1",
+      "reward_cards": [
+        "gravity_crush"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 60,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "k11_reclaimer",
+          "text": "观测台回收机弱电磁、抗动能；击毁可获「重力压榨」（1100 伤、穿透 50% 护盾，目标带盾或在重力井内伤害 +30%）"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "K11-BOSS",
+      "name": "长庚台 K-11",
+      "area": "k442_observatory",
+      "hotspot_id": "K11O-06",
+      "optional": false,
+      "encounter_id": "k11_boss_k11",
+      "core_id": "furnace",
+      "seed": 40119,
+      "objective_label": "目标：通过环形引力观测台长庚台 K-11 的引力检定",
+      "battle_opts": {
+        "weather_pool_override": "kepler442_boss_pool",
+        "start_weather": "long_dusk",
+        "backdrop_override": "res://assets/art/backgrounds/bg_k442_observatory_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch11_s2_boss_won",
+      "reward_key": "K11_BOSS",
+      "reward_cards": [
+        "long_gate"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 95,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "k11_boss_k11",
+          "text": "长庚台 K-11 弱重力/热能、抗动能；一阶段用「重力压榨」穿盾，二阶段借双重力井与「潮汐索」位移连击收官"
+        }
+      ],
+      "reward_skill_points": 12
+    },
+    {
+      "id": "K12-01",
+      "name": "初航守卫×2",
+      "area": "k452_plain",
+      "hotspot_id": "K12-04H",
+      "optional": false,
+      "encounter_id": "k12_guards",
+      "core_id": "furnace",
+      "seed": 40121,
+      "objective_label": "目标：击破古道石闸前的两台初航守卫",
+      "battle_opts": {
+        "weather_pool_override": "kepler452_pool",
+        "start_weather": "ancient_sun",
+        "backdrop_override": "res://assets/art/backgrounds/bg_k452_well_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch12_p1_guards_won",
+      "reward_key": "K12_01",
+      "reward_cards": [
+        "quiet_star"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 55,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "k12_ancient_sun",
+          "text": "古日下重力/热能 ×150%，每 3 回合末全场灼烧 300 无视盾；初航守卫弱重力/电磁、抗热能，击破获「静星」"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "K12-O1",
+      "name": "深空回收机",
+      "area": "k452_plain",
+      "hotspot_id": "K12-05H",
+      "optional": true,
+      "encounter_id": "k12_reclaimer",
+      "core_id": "furnace",
+      "seed": 40122,
+      "objective_label": "目标：拦截岩棚后的夜城深空回收机",
+      "battle_opts": {
+        "weather_pool_override": "kepler452_pool",
+        "start_weather": "ancient_sun",
+        "backdrop_override": "res://assets/art/backgrounds/bg_k452_well_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch12_p1_reclaimer_won",
+      "reward_key": "K12_O1",
+      "reward_cards": [],
+      "reward_modules": [
+        "phase_anchor_kit"
+      ],
+      "reward_clues": [],
+      "reward_shards": 65,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "k12_reclaimer",
+          "text": "深空回收机弱辐射、抗热能且会抽盾；击毁可获模块「相位锚套件」（每战首次承受 AOE 伤害 -20%）"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "K12-BOSS",
+      "name": "初航之锚 P-12",
+      "area": "k452_well",
+      "hotspot_id": "K12W-05",
+      "optional": false,
+      "encounter_id": "k12_boss_p12",
+      "core_id": "furnace",
+      "seed": 40129,
+      "objective_label": "目标：击败相位井外环的初航之锚 P-12",
+      "battle_opts": {
+        "weather_pool_override": "kepler452_boss_pool",
+        "start_weather": "ancient_sun",
+        "backdrop_override": "res://assets/art/backgrounds/bg_k452_well_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch12_s2_boss_won",
+      "reward_key": "K12_BOSS",
+      "reward_cards": [
+        "phase_anchor",
+        "ancient_sun"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 100,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "k12_boss_p12",
+          "text": "P-12 弱重力/辐射、抗热能；一阶段锚定叠厚盾，半血解锚转吸盾拉拽与井啸 AOE，以重力穿盾与稳态破局"
+        }
+      ],
+      "reward_skill_points": 12
+    },
+    {
+      "id": "E13-01",
+      "name": "夜城禁卫机兵×2",
+      "area": "earth_return",
+      "hotspot_id": "E13R-04",
+      "optional": false,
+      "encounter_id": "e13_guards",
+      "core_id": "furnace",
+      "seed": 40131,
+      "objective_label": "目标：击破封锁中央塔电梯的夜城禁卫机兵",
+      "battle_opts": {
+        "weather_pool_override": "earth_final_pool",
+        "start_weather": "receiver_veil",
+        "backdrop_override": "res://assets/art/backgrounds/bg_earth_tower_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch13_p1_guards_won",
+      "reward_key": "E13_01",
+      "reward_cards": [
+        "inverse_entropy"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 70,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "e13_guards",
+          "text": "禁卫机兵弱电磁、抗动能；天幕接收每 2 回合吸 25% 盾并削 1 EP，获胜必得「逆熵脉冲」"
+        }
+      ],
+      "reward_skill_points": 6
+    },
+    {
+      "id": "E13-O1",
+      "name": "中央塔回收机",
+      "area": "earth_return",
+      "hotspot_id": "E13R-05",
+      "optional": true,
+      "encounter_id": "e13_reclaimer",
+      "core_id": "furnace",
+      "seed": 40132,
+      "objective_label": "目标：拦截暗街侧巷的中央塔回收机",
+      "battle_opts": {
+        "weather_pool_override": "earth_final_pool",
+        "start_weather": "receiver_veil",
+        "backdrop_override": "res://assets/art/backgrounds/bg_earth_tower_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch13_p1_reclaimer_won",
+      "reward_key": "E13_O1",
+      "reward_cards": [],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 90,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "e13_reclaimer",
+          "text": "中央塔回收机弱辐射、抗动能且会夺盾灌载，以辐射穿盾速破可夺取高塔补给"
+        }
+      ],
+      "reward_skill_points": 8
+    },
+    {
+      "id": "E13-BOSS-FANN",
+      "name": "凡恩·王",
+      "area": "earth_tower",
+      "hotspot_id": "E13T-03",
+      "optional": false,
+      "encounter_id": "e13_boss_fann",
+      "core_id": "furnace",
+      "seed": 40138,
+      "objective_label": "目标：击败中央塔王座厅的隐藏之王凡恩",
+      "battle_opts": {
+        "weather_pool_override": "earth_fann_pool",
+        "start_weather": "receiver_veil",
+        "backdrop_override": "res://assets/art/backgrounds/bg_earth_tower_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch13_s2_fann_won",
+      "reward_key": "E13_BOSS_FANN",
+      "reward_cards": [],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 110,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "e13_boss_fann",
+          "text": "凡恩·王无抗性且弱电磁；半血蓄力换体获 3000 盾，打出「逆熵脉冲」可瞬断眩晕，或任意七系破盾亦可打断"
+        }
+      ],
+      "reward_skill_points": 12
+    },
+    {
+      "id": "E13-BOSS-SHEPHERD",
+      "name": "天幕·牧者",
+      "area": "earth_receiver",
+      "hotspot_id": "E13V-04",
+      "optional": false,
+      "encounter_id": "e13_boss_shepherd",
+      "core_id": "furnace",
+      "seed": 40139,
+      "objective_label": "目标：击碎天幕之上的井主投影天幕·牧者",
+      "battle_opts": {
+        "weather_pool_override": "earth_shepherd_pool",
+        "start_weather": "receiver_veil",
+        "backdrop_override": "res://assets/art/backgrounds/bg_earth_receiver_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch13_s3_shepherd_won",
+      "reward_key": "E13_BOSS_SHEPHERD",
+      "reward_cards": [
+        "sunrise"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 130,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "e13_boss_shepherd",
+          "text": "天幕·牧者每 2 回合轮换七系弱点，命中当回合弱点可令收割减半；半血自动切破幕日光（全系 ×125%、0 熵切态）"
+        }
+      ],
+      "reward_skill_points": 14
+    },
+    {
+      "id": "H14-BOSS-KEEPER",
+      "name": "守巢者",
+      "area": "home_tower",
+      "hotspot_id": "H14T-01",
+      "optional": false,
+      "encounter_id": "h14_boss_keeper",
+      "core_id": "furnace",
+      "seed": 40149,
+      "objective_label": "目标：通过守巢者的七系观测试炼，开启迁徙巨门",
+      "battle_opts": {
+        "weather_pool_override": "homecoming_boss_pool",
+        "start_weather": "homecoming",
+        "backdrop_override": "res://assets/art/backgrounds/bg_home_tower_2d.png",
+        "objective": {
+          "type": "defeat_all",
+          "turns": 0
+        },
+        "enemy_hp_mult_pct": 100,
+        "enemy_dmg_mult_pct": 100
+      },
+      "win_flag": "ch14_s2_keeper_won",
+      "reward_key": "H14_BOSS_KEEPER",
+      "reward_cards": [
+        "nest"
+      ],
+      "reward_modules": [],
+      "reward_clues": [],
+      "reward_shards": 150,
+      "reward_supplies": {},
+      "teaching_hints": [
+        {
+          "id": "h14_boss_keeper",
+          "text": "归巢静区下全系 ×125%、切态 0 熵、相变红利翻倍且每回合多抽 1 张；守巢者每 2 回合轮换七系弱点"
+        }
+      ],
+      "reward_skill_points": 16
     }
   ]
 }

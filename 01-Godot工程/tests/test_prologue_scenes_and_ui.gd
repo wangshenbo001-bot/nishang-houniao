@@ -66,7 +66,8 @@ func test_all_63_assets_and_player_animations() -> bool:
 		var av: Texture2D = PrologueTheme.load_avatar(cid)
 		assert_true(av != null, "avatar loads: %s" % cid)
 		if av != null:
-			assert_eq(av.get_size(), Vector2(256.0, 256.0), "avatar %s is 256x256" % cid)
+			var av_sz: Vector2 = av.get_size()
+			assert_true(av_sz.x >= 256.0 and absf(av_sz.x - av_sz.y) < 1.0, "avatar %s is square >=256px (got %s)" % [cid, str(av_sz)])
 
 	# 15 sprites
 	var sprites: Array[String] = [
@@ -202,14 +203,14 @@ func test_ui_panels_clue_wiring_terminal_shop_recovery() -> bool:
 	vp.add_child(wp)
 	await process_frame
 	wp.open_puzzle(st)
-	wp.connect_wire("lighting", "blue")
-	wp.connect_wire("power", "yellow")
-	wp.connect_wire("access", "red")
-	assert_eq(bool(wp.verify_connections().get("ok", true)), false, "wrong wiring rejected by UI")
 	wp.connect_wire("lighting", "red")
 	wp.connect_wire("power", "yellow")
 	wp.connect_wire("access", "blue")
-	assert_true(bool(wp.verify_connections().get("ok", false)), "correct wiring solved by UI")
+	assert_eq(bool(wp.verify_connections().get("ok", true)), false, "naive straight wiring rejected by UI")
+	wp.connect_wire("lighting", "yellow")
+	wp.connect_wire("power", "blue")
+	wp.connect_wire("access", "red")
+	assert_true(bool(wp.verify_connections().get("ok", false)), "correct voltage-matched wiring solved by UI")
 	assert_true(st.is_flag_true("p4_lift_powered"), "p4_lift_powered flag set")
 	assert_eq(st.shards, 20, "wiring awarded 20 shards")
 

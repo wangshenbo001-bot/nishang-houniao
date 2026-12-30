@@ -114,6 +114,126 @@
       "title": "灼缘热站 T-1",
       "line": "炉膛红光映穿了冷却塔。一阶段蓄热升温，二阶段每两回合强制排热——在空窗期爆燃收割它。",
       "boss": true
+    },
+    "N8-01": {
+      "eyebrow": "CHAPTER 8 // TOI-700 D // NIGHT SEA",
+      "title": "夜航守卫",
+      "line": "极夜风带把两台流线风翼守卫送进了防线。顺风推撞能撕开它们的冰翼护甲。",
+      "boss": false
+    },
+    "N8-O1": {
+      "eyebrow": "OPTIONAL // WIND-BAND RECLAIMER",
+      "title": "风带回收机",
+      "line": "冰脊背风处蹲着一台加装抗风尾舵与双钩锁的夜城回收机。拆下它的风带连击模组。",
+      "boss": false
+    },
+    "N8-BOSS": {
+      "eyebrow": "CHAPTER 8 // TOI-700 D // NIGHT GUARD N-1",
+      "title": "夜航守卫 N-1",
+      "line": "帆状双翼在冷绿极光下完全展开。二阶段极光加速将连续二动——用极光冲刺与风带连击以快制快。",
+      "boss": true
+    },
+    "D9-01": {
+      "eyebrow": "CHAPTER 9 // K2-18B // FLOATING RING",
+      "title": "深海潜航机",
+      "line": "两台耐压潜航机滑上外环湿滑甲板。全海洋浮台令非生化位移少一格——切电磁撕开它们的耐压壳。",
+      "boss": false
+    },
+    "D9-O1": {
+      "eyebrow": "OPTIONAL // HYCEAN BIOMASS",
+      "title": "深海有机物群",
+      "line": "泄漏培养液在富氢海流中聚成的厌氧生物簇，正缠绕着旧生物循环模组。非机械活体，弱生化与热能。",
+      "boss": false
+    },
+    "D9-BOSS": {
+      "eyebrow": "CHAPTER 9 // K2-18B // DEEP CORE D-1",
+      "title": "深海主机 D-1",
+      "line": "品红菌脉已与耐压主机彻底融生。一阶段持续呼吸自愈，二阶段抽吸护盾释放孢子震荡——以腐蚀与增殖压制它。",
+      "boss": true
+    },
+    "K10-01": {
+      "eyebrow": "CHAPTER 10 // KEPLER-186F // FROST CAUSEWAY",
+      "title": "寒岸守卫",
+      "line": "两台覆冰巡防机兵堵在保温巨闸前。寒岸极寒令热能输出减半——先切重力破防，夺取暖核把炉火拉回满格。",
+      "boss": false
+    },
+    "K10-O1": {
+      "eyebrow": "OPTIONAL // GLACIER RECLAIMER",
+      "title": "冰原回收机",
+      "line": "潜伏在冰崖背风面的寒带回收机，背负高压蒸汽阀组件。切重力撕裂厚甲，把蒸汽组件拆下来武装热能轴。",
+      "boss": false
+    },
+    "K10-BOSS": {
+      "eyebrow": "CHAPTER 10 // KEPLER-186F // FURNACE KEEPER",
+      "title": "寒岸守炉者",
+      "line": "铸铁锅炉躯壳里跳动着百年未熄的橙红炉心。借暖核顶住寒潮，抢在二阶段开炉爆汽前用蒸汽爆反吃它的火格。",
+      "boss": true
+    },
+    "K11-01": {
+      "eyebrow": "CHAPTER 11 // KEPLER-442B // LONG DUSK RIDGE",
+      "title": "长庚守卫",
+      "line": "两台覆着暗铜锈迹的观测台守卫把守外垣。长庚潮汐周期推拉未锚定敌方并放大重力与热能——借位移压制它们。",
+      "boss": false
+    },
+    "K11-O1": {
+      "eyebrow": "OPTIONAL // EARLY-BATCH RECLAIMER",
+      "title": "观测台回收机",
+      "line": "初航年代原始批次的折镜警戒机潜伏在西侧岩棚后。切电磁撕裂厚盾，拆下它背负的重力压榨组件。",
+      "boss": false
+    },
+    "K11-BOSS": {
+      "eyebrow": "CHAPTER 11 // KEPLER-442B // OBSERVATORY K-11",
+      "title": "长庚台 K-11",
+      "line": "双层同心引力透镜环在紫暮穹顶下缓缓展开。一阶段穿盾破除轨道观测，二阶段在双重力井与长庚潮汐里反向压碎它。",
+      "boss": true
+    },
+    "K12-01": {
+      "eyebrow": "CHAPTER 12 // KEPLER-452B // ANCIENT PLAIN",
+      "title": "初航守卫",
+      "line": "两台古铜重盾守卫封住了通往相位井的石闸。古日每三回合灼烧全场——以重力与电磁撕开它们的防线。",
+      "boss": false
+    },
+    "K12-O1": {
+      "eyebrow": "OPTIONAL // DEEP-SPACE RECLAIMER",
+      "title": "深空回收机",
+      "line": "潜伏在岩棚后的夜城深空回收机携带着相位锚套件。切辐射穿盾摧毁它的抽盾仓。",
+      "boss": false
+    },
+    "K12-BOSS": {
+      "eyebrow": "CHAPTER 12 // KEPLER-452B // PHASE WELL ANCHOR P-12",
+      "title": "初航之锚 P-12",
+      "line": "被相位井冷光改写的初代巨锚轰然抬升。一阶段锚定厚盾，半血解锚引发井口吸盾与全场井啸——以重力与辐射破局。",
+      "boss": true
+    },
+    "E13-01": {
+      "eyebrow": "CHAPTER 13 // EARTH // LOWER CORRIDOR",
+      "title": "夜城禁卫机兵",
+      "line": "两台夜城禁卫机兵封死了通往中央塔的高压电梯。天幕接收每两回合汲取护盾与熵能——切电磁撕开它们的盾阵。",
+      "boss": false
+    },
+    "E13-O1": {
+      "eyebrow": "OPTIONAL // CENTRAL TOWER RECLAIMER",
+      "title": "中央塔回收机",
+      "line": "潜伏在暗街侧巷的中央塔精锐回收机正锁定着回航信号。切辐射穿盾摧毁它的夺盾炮。",
+      "boss": false
+    },
+    "E13-BOSS-FANN": {
+      "eyebrow": "CHAPTER 13 // EARTH // THRONE HALL",
+      "title": "凡恩·王",
+      "line": "铁架王座前，四百年的换体虚影在凡恩身后亮起。半血蓄力换体时打出逆熵脉冲即可瞬断眩晕，或以七系破盾同样打断。",
+      "boss": true
+    },
+    "E13-BOSS-SHEPHERD": {
+      "eyebrow": "CHAPTER 13 // EARTH // RECEIVER LAYER",
+      "title": "天幕·牧者",
+      "line": "井主的巨型几何星环在云海之上展开。每两回合轮换七系弱点，命中弱点可削半收割——撕裂天幕，迎向四百年来第一场日出。",
+      "boss": true
+    },
+    "H14-BOSS-KEEPER": {
+      "eyebrow": "FINAL CHAPTER // GUICHAO // NEST KEEPER",
+      "title": "守巢者",
+      "line": "白石青铜古塔亮起温暖灯芯。静区下七系全增幅、切态零熵且相变红利翻倍——展示人类的七系火种，赢得迁徙巨门的认可。",
+      "boss": true
     }
   }
 }

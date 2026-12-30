@@ -27,12 +27,89 @@
     "height" : 681,
     "width" : 909
   },
+  "boss_d1" : {
+    "aspect" : 1.3738,
+    "file" : "boss_d1.png",
+    "foot_row_norm" : 0.9865,
+    "height" : 741,
+    "width" : 1018
+  },
+  "boss_e1" : {
+    "aspect" : 0.861,
+    "file" : "boss_e1.png",
+    "foot_row_norm" : 0.9901,
+    "height" : 1007,
+    "width" : 867
+  },
+  "boss_fann" : {
+    "aspect" : 1.1493,
+    "file" : "boss_fann.png",
+    "foot_row_norm" : 0.9876,
+    "height" : 804,
+    "width" : 924
+  },
+  "boss_furnace" : {
+    "aspect" : 1.2415,
+    "file" : "boss_furnace.png",
+    "foot_row_norm" : 0.9879,
+    "height" : 828,
+    "width" : 1028
+  },
+  "boss_k11" : {
+    "aspect" : 1.2953,
+    "file" : "boss_k11.png",
+    "foot_row_norm" : 0.9872,
+    "height" : 779,
+    "width" : 1009
+  },
+  "boss_keeper" : {
+    "aspect" : 0.7616,
+    "file" : "boss_keeper.png",
+    "foot_row_norm" : 0.9881,
+    "height" : 839,
+    "width" : 639
+  },
+  "boss_l1" : {
+    "aspect" : 1.4345,
+    "file" : "boss_l1.png",
+    "foot_row_norm" : 0.987,
+    "height" : 771,
+    "width" : 1106
+  },
+  "boss_mars_seeder" : {
+    "aspect" : 1.3343,
+    "file" : "boss_mars_seeder.png",
+    "foot_row_norm" : 0.999,
+    "height" : 1050,
+    "width" : 1400
+  },
+  "boss_n1" : {
+    "aspect" : 1.4694,
+    "file" : "boss_n1.png",
+    "foot_row_norm" : 0.9878,
+    "height" : 735,
+    "width" : 1080
+  },
+  "boss_p12" : {
+    "aspect" : 1.2476,
+    "file" : "boss_p12.png",
+    "foot_row_norm" : 0.9881,
+    "height" : 840,
+    "width" : 1048
+  },
   "boss_phase_hunter" : {
     "aspect" : 0.97699999999999998,
     "file" : "boss_phase_hunter.png",
     "foot_row_norm" : 0.99099999999999999,
     "height" : 1112,
     "width" : 1086
+  },
+  "boss_shepherd" : {
+    "aspect" : 1.3766,
+    "file" : "boss_shepherd.png",
+    "foot_row_norm" : 0.9883,
+    "height" : 770,
+    "width" : 1060
   },
   "boss_smelter" : {
     "aspect" : 1.169,
@@ -55,12 +132,110 @@
     "height" : 848,
     "width" : 899
   },
+  "earth_guard" : {
+    "aspect" : 0.937,
+    "file" : "earth_guard.png",
+    "foot_row_norm" : 0.9895,
+    "height" : 953,
+    "width" : 893
+  },
+  "earth_reclaimer" : {
+    "aspect" : 0.9755,
+    "file" : "earth_reclaimer.png",
+    "foot_row_norm" : 0.9898,
+    "height" : 980,
+    "width" : 956
+  },
   "hound_unit" : {
     "aspect" : 1.8220000000000001,
     "file" : "hound_unit.png",
     "foot_row_norm" : 0.98519999999999996,
     "height" : 675,
     "width" : 1230
+  },
+  "k186_coast_guard" : {
+    "aspect" : 1.0141,
+    "file" : "k186_coast_guard.png",
+    "foot_row_norm" : 0.9882,
+    "height" : 851,
+    "width" : 863
+  },
+  "k186_reclaimer" : {
+    "aspect" : 0.9232,
+    "file" : "k186_reclaimer.png",
+    "foot_row_norm" : 0.9898,
+    "height" : 977,
+    "width" : 902
+  },
+  "k218b_biomass" : {
+    "aspect" : 1.0044,
+    "file" : "k218b_biomass.png",
+    "foot_row_norm" : 0.9889,
+    "height" : 900,
+    "width" : 904
+  },
+  "k218b_diver" : {
+    "aspect" : 0.9443,
+    "file" : "k218b_diver.png",
+    "foot_row_norm" : 0.9889,
+    "height" : 897,
+    "width" : 847
+  },
+  "k442_long_guard" : {
+    "aspect" : 0.9506,
+    "file" : "k442_long_guard.png",
+    "foot_row_norm" : 0.9897,
+    "height" : 971,
+    "width" : 923
+  },
+  "k442_reclaimer" : {
+    "aspect" : 0.9805,
+    "file" : "k442_reclaimer.png",
+    "foot_row_norm" : 0.9892,
+    "height" : 925,
+    "width" : 907
+  },
+  "k452_guard" : {
+    "aspect" : 0.9938,
+    "file" : "k452_guard.png",
+    "foot_row_norm" : 0.9897,
+    "height" : 973,
+    "width" : 967
+  },
+  "k452_reclaimer" : {
+    "aspect" : 0.9451,
+    "file" : "k452_reclaimer.png",
+    "foot_row_norm" : 0.9898,
+    "height" : 983,
+    "width" : 929
+  },
+  "lhs_mine_guard" : {
+    "aspect" : 0.9936,
+    "file" : "lhs_mine_guard.png",
+    "foot_row_norm" : 0.9894,
+    "height" : 939,
+    "width" : 933
+  },
+  "lhs_ore_hauler" : {
+    "aspect" : 1.8952,
+    "file" : "lhs_ore_hauler.png",
+    "foot_row_norm" : 0.9798,
+    "height" : 496,
+    "width" : 940
+  },
+  "mars_maintenance" : {
+    "aspect" : 1.2792,
+    "file" : "mars_maintenance.png",
+    "foot_row_norm" : 0.9882,
+    "height" : 849,
+    "width" : 1086
+  },
+  "mars_sweeper" : {
+    "aspect" : 1.3288,
+    "file" : "mars_sweeper.png",
+    "foot_row_norm" : 0.985,
+    "height" : 666,
+    "width" : 885
   },
   "mortar_unit" : {
     "aspect" : 0.97399999999999998,
@@ -173,6 +348,34 @@
     "foot_row_norm" : 0.9898,
     "height" : 978,
     "width" : 865
+  },
+  "toi700_night_guard" : {
+    "aspect" : 0.9848,
+    "file" : "toi700_night_guard.png",
+    "foot_row_norm" : 0.9891,
+    "height" : 919,
+    "width" : 905
+  },
+  "toi700_reclaimer" : {
+    "aspect" : 0.8909,
+    "file" : "toi700_reclaimer.png",
+    "foot_row_norm" : 0.9899,
+    "height" : 990,
+    "width" : 882
+  },
+  "trappist_mag_guard" : {
+    "aspect" : 0.9125,
+    "file" : "trappist_mag_guard.png",
+    "foot_row_norm" : 0.9892,
+    "height" : 926,
+    "width" : 845
+  },
+  "trappist_reclaimer" : {
+    "aspect" : 0.8837,
+    "file" : "trappist_reclaimer.png",
+    "foot_row_norm" : 0.9902,
+    "height" : 1023,
+    "width" : 904
   },
   "unit_player_417" : {
     "aspect" : 0.60199999999999998,

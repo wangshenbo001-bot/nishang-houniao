@@ -511,7 +511,7 @@
         {
           "speaker": "7",
           "portrait_id": "seven",
-          "text": "三个端口：照明、动力、门禁。别接反——红的是灯，不是门。",
+          "text": "三个端口：照明、动力、门禁。三条母线的额定电压各不相同，先核对配电箱铭牌参数再接线，接错会直接跳闸。",
           "trigger_puzzle": "p4_wiring"
         }
       ]
@@ -558,7 +558,7 @@
         {
           "speaker": "旧终端",
           "portrait_id": "",
-          "text": "[载具绑定] 请输入宿主编号。\n提示：312 号工程 · 第七号。",
+          "text": "[权限核验] 请输入 3 位绑定宿主序列号。\n档案索引：#312-ARCHIVE // 泊位：K-7。",
           "trigger_puzzle": "p5_terminal"
         }
       ]
@@ -995,28 +995,28 @@
       "category": "main",
       "choices": [
         {
-          "id": "gravity",
-          "label": "重力：把沙丘压塌"
-        },
-        {
           "id": "kinetic",
-          "label": "动能：把沙吹开"
+          "label": "动能：横向气冲吹散表层浮沙"
         },
         {
           "id": "thermal",
-          "label": "热能：把沙融开"
+          "label": "热能：高温炙烤沙壳令其脆裂"
+        },
+        {
+          "id": "gravity",
+          "label": "重力：垂直增压压垮底层暗穴"
         }
       ],
       "nodes": [
         {
           "speaker": "417",
           "portrait_id": "417",
-          "text": "起落架陷进沙里了。沙丘硬得像水泥。"
+          "text": "起落架卡死在板结铁锈沙壳里，底下是悬空的风蚀暗穴。"
         },
         {
           "speaker": "系统",
           "portrait_id": "",
-          "text": "选择一种元素处理起落架。"
+          "text": "结合现场地质结构，选择一种元素让起落架脱困。"
         }
       ]
     },
@@ -1048,28 +1048,28 @@
       "category": "main",
       "choices": [
         {
+          "id": "thermal",
+          "label": "热能：高温烧蚀结块沙粒"
+        },
+        {
           "id": "kinetic",
-          "label": "动能：把沙吹开"
+          "label": "动能：反向脉冲气浪清出格栅"
         },
         {
           "id": "gravity",
-          "label": "重力：把沙压紧"
-        },
-        {
-          "id": "thermal",
-          "label": "热能：把沙融开"
+          "label": "重力：加压震实沙层再整体撬出"
         }
       ],
       "nodes": [
         {
           "speaker": "417",
           "portrait_id": "417",
-          "text": "进气口被沙堵死了。格栅里的沙压得像砖。"
+          "text": "散热格栅被细密赤沙填满，滤网后面紧贴着精密压气叶片。"
         },
         {
           "speaker": "系统",
           "portrait_id": "",
-          "text": "选择一种元素处理进气口。"
+          "text": "在不损伤压气叶片的前提下，选择一种元素清理进气口。"
         }
       ]
     },
@@ -1096,28 +1096,28 @@
       "category": "main",
       "choices": [
         {
-          "id": "thermal",
-          "label": "热能：融冰取水"
+          "id": "kinetic",
+          "label": "动能：震裂冰面收集碎冰块"
         },
         {
           "id": "gravity",
-          "label": "重力：压开冰层"
+          "label": "重力：重压碾碎岩缝表冰"
         },
         {
-          "id": "kinetic",
-          "label": "动能：砸开冰层"
+          "id": "thermal",
+          "label": "热能：局部控温融冰并即时抽液"
         }
       ],
       "nodes": [
         {
           "speaker": "417",
           "portrait_id": "417",
-          "text": "岩架下面有一层冰。"
+          "text": "岩架背阴面封着一层混有高氯酸盐的干硬水冰，采样管只能抽取液态水。"
         },
         {
           "speaker": "系统",
           "portrait_id": "",
-          "text": "选择一种元素处理冰层。"
+          "text": "考虑火星低压环境，选择一种元素获取可抽采液态水。"
         }
       ]
     },
@@ -1213,7 +1213,7 @@
         {
           "speaker": "系统",
           "portrait_id": "",
-          "text": "第一章 · 赤沙 / S1 乌托邦平原 完成。下一段：水手谷 · 阿瑞斯-1（待续）。"
+          "text": "第一章 · 赤沙 / S1 乌托邦平原 完成。下一段：水手谷 · 阿瑞斯-1。"
         },
         {
           "speaker": "417",
@@ -1512,7 +1512,7 @@
         {
           "speaker": "系统",
           "portrait_id": "",
-          "text": "第一章 · 赤沙 / S2 水手谷 · 阿瑞斯-1 完成。下一段：北极冰盖（待续）。"
+          "text": "第一章 · 赤沙 / S2 水手谷 · 阿瑞斯-1 完成。下一段：北极冰盖。"
         },
         {
           "speaker": "417",
@@ -1566,26 +1566,26 @@
         {
           "speaker": "系统",
           "portrait_id": "",
-          "text": "冰缝上横着一道旧冰桥。走上去之前，得先把它压实。"
+          "text": "冰缝上方悬着一道蜂窝状疏松冰桥，内部遍布气孔，贸然踏上随时可能局部塌陷。"
         },
         {
           "speaker": "系统",
           "portrait_id": "",
-          "text": "选择一种元素处理冰桥。"
+          "text": "选择一种元素加固冰桥结构以便安全通行。"
         }
       ],
       "choices": [
         {
+          "id": "thermal",
+          "label": "热能：烘融表层再待其重冻成壳"
+        },
+        {
           "id": "gravity",
-          "label": "重力：把冰桥压塌压实"
+          "label": "重力：施加均布载荷闭合内部气孔"
         },
         {
           "id": "kinetic",
-          "label": "动能：把冰桥砸开"
-        },
-        {
-          "id": "thermal",
-          "label": "热能：把冰桥融掉"
+          "label": "动能：高频震击震落松散冰碴"
         }
       ]
     },
@@ -2006,7 +2006,8 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "新历 399 年春。金星五十公里硫酸云层中段，浮空锚站 A-1 悬于云海之间；下方地表九十二个大气压、四百六十多度，绝无可落脚之地。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_start_0.wav"
         },
         {
           "speaker": "418",
@@ -2024,7 +2025,8 @@
           "speaker": "老陈",
           "portrait_id": "chen",
           "text": "外甲板的压力撑得住。人别乱走，管子别乱碰。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_start_3.wav"
         },
         {
           "speaker": "418",
@@ -2043,25 +2045,29 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "K-7 的对接环咬上锚站气闸。三道锁舌，只扣上了两道。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_airlock_0.wav"
         },
         {
           "speaker": "老陈",
           "portrait_id": "chen",
           "text": "第三道锈死了。……我来，你们别碰。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_airlock_1.wav"
         },
         {
           "speaker": "417",
           "portrait_id": "417",
           "text": "你的手在抖。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_airlock_2.wav"
         },
         {
           "speaker": "老陈",
           "portrait_id": "chen",
           "text": "不是手。是这块铁皮在抖。它跟我岁数差不多。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_airlock_3.wav"
         }
       ]
     },
@@ -2074,19 +2080,22 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "外甲板的主压力表，指针贴着红线来回摆。表盘下面贴着一张褪色的标签：「排气前，先看三阀。」",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_gauge_0.wav"
         },
         {
           "speaker": "418",
           "portrait_id": "418",
           "text": "三阀……压力阀廊在锚站里面。门现在是锁死的。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_gauge_1.wav"
         },
         {
           "speaker": "417",
           "portrait_id": "417",
           "text": "那就先把外面这几台机器弄明白。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_gauge_2.wav"
         }
       ]
     },
@@ -2099,19 +2108,22 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "一台旧通信机，外壳被硫酸云蚀成了蜂窝。7 把耳机贴了上去。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_comms_0.wav"
         },
         {
           "speaker": "7",
           "portrait_id": "seven",
           "text": "这个频段我认得。夜城回收队的，他们也在这片云里，就在锚站外沿。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_comms_1.wav"
         },
         {
           "speaker": "417",
           "portrait_id": "417",
           "text": "他们来干什么？",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_comms_2.wav"
         },
         {
           "speaker": "418",
@@ -2130,25 +2142,29 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "云海观测窗。黄褐色的云一层压着一层，看不见底，也看不见太阳。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_observe_0.wav"
         },
         {
           "speaker": "417",
           "portrait_id": "417",
           "text": "旧数据说，很久以前有人想住在云上。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_observe_1.wav"
         },
         {
           "speaker": "418",
           "portrait_id": "418",
           "text": "想过。数据停在那时候，后面就没有了。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_observe_2.wav"
         },
         {
           "speaker": "418",
           "portrait_id": "418",
           "text": "数据里的锚站有灯，有人。我们看见的，只有它自己还在喘气。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_observe_3.wav"
         }
       ]
     },
@@ -2161,25 +2177,29 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "一个废弃补给舱，舱门被焊死了一半。里面还剩几罐没开封的密封口粮。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_supply_0.wav"
         },
         {
           "speaker": "伊内斯",
           "portrait_id": "ines",
           "text": "别光看，搬。能吃的都搬回船上。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_supply_1.wav"
         },
         {
           "speaker": "伊内斯",
           "portrait_id": "ines",
           "text": "日期不重要，打开闻一下就知道。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_supply_2.wav"
         },
         {
           "speaker": "系统",
           "portrait_id": "",
           "text": "补给舱后面传来金属摩擦声——有东西在里面转。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_supply_3.wav"
         }
       ]
     },
@@ -2192,7 +2212,8 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "加油口连着锚站的燃料罐，管子上缠满了一圈圈补焊的铁箍。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_fuel_0.wav"
         },
         {
           "speaker": "老陈",
@@ -2204,19 +2225,22 @@
           "speaker": "老陈",
           "portrait_id": "chen",
           "text": "一层焊一层。焊的人换了好几茬，管子还是这一根。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_fuel_2.wav"
         },
         {
           "speaker": "417",
           "portrait_id": "417",
           "text": "能加吗？",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_fuel_3.wav"
         },
         {
           "speaker": "老陈",
           "portrait_id": "chen",
           "text": "能。加满够到下一站，别指望更远。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_fuel_4.wav"
         }
       ]
     },
@@ -2229,13 +2253,15 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "甲板尽头，两台压力阀机从检修槽里升起来，阀口喷出白汽。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_valves_pre_0.wav"
         },
         {
           "speaker": "418",
           "portrait_id": "418",
           "text": "它们在维持锚站的压力。我们一靠近，就被当成了泄漏点。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_valves_pre_1.wav"
         },
         {
           "speaker": "417",
@@ -2255,19 +2281,22 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "阀机的喷口一个接一个熄掉。右侧的耐压隔舱门「咔」地松开了一道缝。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_after_battle_0.wav"
         },
         {
           "speaker": "老陈",
           "portrait_id": "chen",
           "text": "门开了。里头就是阀廊。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_after_battle_1.wav"
         },
         {
           "speaker": "418",
           "portrait_id": "418",
           "text": "走吧。别碰那些还在冒汽的管子。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_after_battle_2.wav"
         }
       ]
     },
@@ -2280,14 +2309,16 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "补给舱后面蹲着一台熔炉机，炉膛里还在烧，烧的是什么谁也说不清。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_furnace_pre_0.wav"
         },
         {
           "speaker": "托马",
           "portrait_id": "toma",
           "text": "它在守那几箱旧零件。要拿，就得先把它熄了。",
           "bank_fallback": false,
-          "trigger_battle": "V1-O1"
+          "trigger_battle": "V1-O1",
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_furnace_pre_1.wav"
         }
       ]
     },
@@ -2306,14 +2337,16 @@
           "speaker": "托马",
           "portrait_id": "toma",
           "text": "……夜城的编号。七位数，打头是个 9。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_recycler_pre_1.wav"
         },
         {
           "speaker": "托马",
           "portrait_id": "toma",
           "text": "他们不想让我们再往前走。",
           "bank_fallback": false,
-          "trigger_battle": "V1-O2"
+          "trigger_battle": "V1-O2",
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_recycler_pre_2.wav"
         }
       ]
     },
@@ -2326,7 +2359,8 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "回收机兵倒在甲板上，背板的编号还亮着。托马蹲下去，用袖子擦掉了上面的酸灰。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_toma_confession_0.wav"
         },
         {
           "speaker": "托马",
@@ -2338,7 +2372,8 @@
           "speaker": "417",
           "portrait_id": "417",
           "text": "你以前是……",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_toma_confession_2.wav"
         },
         {
           "speaker": "托马",
@@ -2350,13 +2385,15 @@
           "speaker": "托马",
           "portrait_id": "toma",
           "text": "后来我把编号牌扔进了排水沟。没编号的人，就不用再站岗。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_toma_confession_4.wav"
         },
         {
           "speaker": "418",
           "portrait_id": "418",
           "text": "……现在也不用。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_toma_confession_5.wav"
         }
       ]
     },
@@ -2369,19 +2406,22 @@
           "speaker": "苗岚",
           "portrait_id": "miao",
           "text": "把手伸出来。……接口温度正常。外头酸雾配着高压剪流，下方地表九十二个大气压，你这只手倒比我还镇定。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_miao_0.wav"
         },
         {
           "speaker": "417",
           "portrait_id": "417",
           "text": "你以前也这样查过我。很小的时候。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_miao_1.wav"
         },
         {
           "speaker": "苗岚",
           "portrait_id": "miao",
           "text": "你还记得。那时候我在中层医院，查神经相容。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_miao_2.wav"
         },
         {
           "speaker": "苗岚",
@@ -2406,13 +2446,15 @@
           "speaker": "伊内斯",
           "portrait_id": "ines",
           "text": "外头四百多度，舱里倒冷得像下层的冬天。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_ines_0.wav"
         },
         {
           "speaker": "伊内斯",
           "portrait_id": "ines",
           "text": "那年冬天停暖，他把被子全压在孩子们身上。早上起来，他没起来。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_ines_1.wav"
         },
         {
           "speaker": "伊内斯",
@@ -2424,7 +2466,8 @@
           "speaker": "417",
           "portrait_id": "417",
           "text": "记得。你说锅是热的，人就还在。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_ines_3.wav"
         },
         {
           "speaker": "伊内斯",
@@ -2443,13 +2486,15 @@
           "speaker": "托马",
           "portrait_id": "toma",
           "text": "我守门。别问为什么，守惯了。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_toma_deck_0.wav"
         },
         {
           "speaker": "托马",
           "portrait_id": "toma",
           "text": "外沿那边有动静。不是风。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_toma_deck_1.wav"
         }
       ]
     },
@@ -2462,7 +2507,8 @@
           "speaker": "7",
           "portrait_id": "seven",
           "text": "别叫我「七号」。七就是七。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_seven_0.wav"
         },
         {
           "speaker": "7",
@@ -2480,7 +2526,8 @@
           "speaker": "418",
           "portrait_id": "418",
           "text": "那以后，就只叫你七。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v1_seven_3.wav"
         }
       ]
     },
@@ -2493,19 +2540,22 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "锚站 A-1 内部。压力阀廊又窄又长，三根主管道从脚下一直通到尽头的配平站。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_start_0.wav"
         },
         {
           "speaker": "418",
           "portrait_id": "418",
           "text": "控制室的门是因为三阀失衡才自锁的。把三只表都调回五十，它自己会开。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_start_1.wav"
         },
         {
           "speaker": "老陈",
           "portrait_id": "chen",
           "text": "拧阀门别图快。快了会喷汽。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_start_2.wav"
         }
       ]
     },
@@ -2518,19 +2568,21 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "阀廊墙上挂着一块旧维修牌，钢印上面又被人用刀刻了一行字。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_corridor_0.wav"
         },
         {
           "speaker": "系统",
           "portrait_id": "",
-          "text": "「三阀失衡时：先关 C，再开 A，最后回 C，按『排气』确认。」",
+          "text": "「管网耦合备忘：主进压阀 A 推升 α/β 并分流 γ；旁通阀 B 推升 β/γ 并泄放 α；泄流阀 C 抬升 γ 并降压 α/β。三管须同步稳在 50 bar。」",
           "bank_fallback": false
         },
         {
           "speaker": "417",
           "portrait_id": "417",
           "text": "刻得很深。刻字的人，一定修过很多次。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_corridor_2.wav"
         }
       ]
     },
@@ -2542,9 +2594,10 @@
         {
           "speaker": "418",
           "portrait_id": "418",
-          "text": "三只阀，三只表。每拧一下，表都往不同的方向跑。别猜，照牌子上的顺序来。",
+          "text": "三只四档耦合阀对应三根表管。每拧一档，三只表都会反向拉扯——先看清各阀对三管的升降方向，再配平到 50 bar 绿区。",
           "bank_fallback": false,
-          "trigger_puzzle": "venus_valves"
+          "trigger_puzzle": "venus_valves",
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_valves_intro_0.wav"
         }
       ]
     },
@@ -2563,13 +2616,15 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "压力控制室：解锁。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_valves_done_1.wav"
         },
         {
           "speaker": "7",
           "portrait_id": "seven",
           "text": "开了。……这声音，像锚站在叹气。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_valves_done_2.wav"
         }
       ]
     },
@@ -2582,13 +2637,15 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "压力控制室。一台旧终端亮着待机灯，存储里只有一段音频，标记是「312」。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_control_0.wav"
         },
         {
           "speaker": "418",
           "portrait_id": "418",
           "text": "312……又是他。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_control_1.wav"
         },
         {
           "speaker": "312（旧录音）",
@@ -2606,13 +2663,15 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "录音到这里断了。终端里只剩一组坐标——第二段导航数据，指向木星轨道。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_control_4.wav"
         },
         {
           "speaker": "417",
           "portrait_id": "417",
           "text": "……换十二个名字。什么意思？",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_control_5.wav"
         },
         {
           "speaker": "418",
@@ -2634,19 +2693,22 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "控制室侧墙。最底下是一层很旧的刻痕，刀口早就钝了，刻的是看不懂的记号和日期。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_logs_0.wav"
         },
         {
           "speaker": "系统",
           "portrait_id": "",
           "text": "刻痕上面钉着一排新得多的工牌。每一张都有编号和名字，有几张被人用红笔划掉了。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_logs_1.wav"
         },
         {
           "speaker": "418",
           "portrait_id": "418",
           "text": "有人来过两次。一次很早，一次……没那么早。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_logs_2.wav"
         },
         {
           "speaker": "系统",
@@ -2658,13 +2720,15 @@
           "speaker": "417",
           "portrait_id": "417",
           "text": "比邻星 b……第三站。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_logs_4.wav"
         },
         {
           "speaker": "418",
           "portrait_id": "418",
           "text": "待查。也就是说，没人回去查过。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_logs_5.wav"
         }
       ]
     },
@@ -2677,13 +2741,15 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "7 蹲在工牌架下面，一张一张地往自己的记忆卡里抄名字，连被划掉的也抄。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_seven_names_0.wav"
         },
         {
           "speaker": "417",
           "portrait_id": "417",
           "text": "划掉的也抄？",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_seven_names_1.wav"
         },
         {
           "speaker": "7",
@@ -2695,7 +2761,8 @@
           "speaker": "7",
           "portrait_id": "seven",
           "text": "棚里那些大孩子被叫走的时候，没人记他们的名字。这回我记。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_seven_names_3.wav"
         }
       ]
     },
@@ -2708,13 +2775,15 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "老陈站在一根主承力柱前，用拇指一遍一遍地蹭焊缝。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_chen_tag_0.wav"
         },
         {
           "speaker": "老陈",
           "portrait_id": "chen",
           "text": "防松焊。三道并排，最后一道往回勾。第三车间的手法，整个夜城只有我们这么焊。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_chen_tag_1.wav"
         },
         {
           "speaker": "老陈",
@@ -2732,13 +2801,15 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "柱脚的缝里卡着一块铜牌，被酸蚀得坑坑洼洼。老陈把它抠出来，塞进了蓝帽子的内衬里。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_chen_tag_4.wav"
         },
         {
           "speaker": "老陈",
           "portrait_id": "chen",
           "text": "……走吧。别跟她们说。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_chen_tag_5.wav"
         }
       ]
     },
@@ -2751,13 +2822,15 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "锚站的观测廊。窗外的云慢慢翻滚，像一锅永远烧不开的水。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_name_book_0.wav"
         },
         {
           "speaker": "418",
           "portrait_id": "418",
           "text": "我在 K-7 上记了一本东西，管它叫《名字簿》。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_name_book_1.wav"
         },
         {
           "speaker": "418",
@@ -2769,19 +2842,22 @@
           "speaker": "417",
           "portrait_id": "417",
           "text": "312 也写进去了？",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_name_book_3.wav"
         },
         {
           "speaker": "418",
           "portrait_id": "418",
           "text": "写了。还有他说的那十二个——虽然我还不知道是谁。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_name_book_4.wav"
         },
         {
           "speaker": "417",
           "portrait_id": "417",
           "text": "……开春了，我们算十八了吧。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_name_book_5.wav"
         },
         {
           "speaker": "418",
@@ -2800,7 +2876,8 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "控制室中央，压力调节模块嵌在地板里，外壳上还留着上一个人的手印。{hero}的右臂自己伸了过去。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_regulator_0.wav"
         },
         {
           "speaker": "系统",
@@ -2818,7 +2895,8 @@
           "speaker": "苗岚",
           "portrait_id": "miao",
           "text": "墙上那份旧锚的排异曲线是往上翘的，你的是平的。……我记下了，先不说。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_regulator_3.wav"
         },
         {
           "speaker": "418",
@@ -2836,7 +2914,8 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "获得气压牌：气压弹、风壁、压缩腔、高压罐。战斗中按 5 键切换到气压。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_regulator_6.wav"
         }
       ]
     },
@@ -2849,7 +2928,8 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "锚站最深处，旧锚 A-1 的核心悬在一圈压力环中间，亮了起来。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_boss_pre_0.wav"
         },
         {
           "speaker": "旧锚 A-1",
@@ -2861,13 +2941,15 @@
           "speaker": "旧锚 A-1",
           "portrait_id": "",
           "text": "本站唯一任务：保持锚定。任何改变压力的单位，都视为泄漏。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_boss_pre_2.wav"
         },
         {
           "speaker": "老陈",
           "portrait_id": "chen",
           "text": "它不是坏。它只是只会干这一件事。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_boss_pre_3.wav"
         },
         {
           "speaker": "418",
@@ -2893,7 +2975,8 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "压力环一圈一圈地熄灭。A-1 的核心沉下去，露出底下的数据仓。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_after_boss_0.wav"
         },
         {
           "speaker": "旧锚 A-1",
@@ -2905,13 +2988,15 @@
           "speaker": "7",
           "portrait_id": "seven",
           "text": "星图接上了！还有一条航线：从木星轨道导航站，到太阳系外缘节点。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_after_boss_2.wav"
         },
         {
           "speaker": "418",
           "portrait_id": "418",
           "text": "两层日志、312 的录音、航线——它全交出来了。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v2_after_boss_3.wav"
         },
         {
           "speaker": "417",
@@ -2930,7 +3015,8 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "锚站主控台。A-1 做完最后一次自检，屏幕上跳出一行结算。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v4_decide_0.wav"
         },
         {
           "speaker": "系统",
@@ -2942,13 +3028,15 @@
           "speaker": "老陈",
           "portrait_id": "chen",
           "text": "五十公里云层里没地面也没水，下头地表更是九十二个大气压的炼狱。这里只能当中继站。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v4_decide_2.wav"
         },
         {
           "speaker": "伊内斯",
           "portrait_id": "ines",
           "text": "我还留着一包合成姜粉，本想到了能住的地方，炖第一锅汤用的。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v4_decide_3.wav"
         },
         {
           "speaker": "伊内斯",
@@ -2960,7 +3048,8 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "留下，还是启程？",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v4_decide_5.wav"
         }
       ],
       "choices": [
@@ -2983,13 +3072,15 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "云上定居点日志。第 12 天，再生氧滤网被酸雾蚀穿。第 19 天，K-7 外壳出现第一道裂纹。第 31 天，最后一罐口粮开封。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v4_stay_0.wav"
         },
         {
           "speaker": "系统",
           "portrait_id": "",
           "text": "【逆熵核心】生存条件不足。建议：启程。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v4_stay_1.wav"
         },
         {
           "speaker": "418",
@@ -3001,7 +3092,8 @@
           "speaker": "417",
           "portrait_id": "417",
           "text": "……再想想。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v4_stay_3.wav"
         }
       ]
     },
@@ -3014,13 +3106,15 @@
           "speaker": "417",
           "portrait_id": "417",
           "text": "走。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v4_leave_0.wav"
         },
         {
           "speaker": "417",
           "portrait_id": "417",
           "text": "在火星的时候，我以为把船上七个人带到能住的地方，就够了。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v4_leave_1.wav"
         },
         {
           "speaker": "417",
@@ -3032,7 +3126,8 @@
           "speaker": "418",
           "portrait_id": "418",
           "text": "那就别只顾着船上的七个。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v4_leave_3.wav"
         },
         {
           "speaker": "417",
@@ -3044,19 +3139,22 @@
           "speaker": "7",
           "portrait_id": "seven",
           "text": "航线定了：先去木星轨道导航站，补完太阳系那段星图，再去太阳系外缘节点。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v4_leave_5.wav"
         },
         {
           "speaker": "老陈",
           "portrait_id": "chen",
           "text": "燃料加满了，够跳一次。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v4_leave_6.wav"
         },
         {
           "speaker": "系统",
           "portrait_id": "",
           "text": "K-7 离开锚站，钻出云海。下一站：比邻星 b。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_v4_leave_7.wav"
         }
       ]
     },
@@ -3113,7 +3211,8 @@
           "speaker": "417",
           "portrait_id": "417",
           "text": "先去查前面的辐射监测桩和旧基地外闸，找一条避开耀斑直射的进站路。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_p3_lander_1.wav"
         }
       ]
     },
@@ -3126,7 +3225,8 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "辐射监测桩屏幕闪烁：永昼侧高能质子通量达致死量级；永夜侧无直射耀斑，但地表低于零下四十度。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_p3_monitor_0.wav"
         },
         {
           "speaker": "418",
@@ -3170,7 +3270,8 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "废弃勘测营地的遮阳篷被耀斑烤得脆裂，地上散落着旧探索队制式防辐射头盔与空燃料箱。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_p3_camp_0.wav"
         },
         {
           "speaker": "托马",
@@ -3294,7 +3395,8 @@
           "speaker": "老陈",
           "portrait_id": "chen",
           "text": "得先把中间那套晨昏反射镜调准，把永昼热流导进冷却塔，地下舱门才肯开。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_p3_base_start_1.wav"
         }
       ]
     },
@@ -3306,8 +3408,9 @@
         {
           "speaker": "系统",
           "portrait_id": "",
-          "text": "旧测绘日志残页：「晨昏镜稳态序列 D-L-D —— 左镜直射九十度引光、中镜折射四十五度入冷却塔、右镜直射九十度封住地下医疗舱。」",
-          "bank_fallback": false
+          "text": "旧测绘日志残页：「主采光镜须全通引光方能驱动冷却塔；中镜须半角分光入塔而非直打右侧；右镜须小角偏转将残余光导离地下医疗舱，切忌全遮致热流回返。」",
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_p3_mirror_clue_0.wav"
         }
       ]
     },
@@ -3319,7 +3422,7 @@
         {
           "speaker": "418",
           "portrait_id": "418",
-          "text": "三面反光镜的控制柄还能动。按旧测绘日志的序列调准角度，把核心温度压回绿区。",
+          "text": "三面反光镜的手动摇臂还能动。结合测绘日志的光学分光原则调校角度，把核心温度压回绿区并护住地下医疗舱。",
           "bank_fallback": false,
           "trigger_puzzle": "proxima_mirrors"
         }
@@ -3347,7 +3450,8 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "地下十八米玄武岩掩体深处，十二厘米厚的硼铅隔离门缓缓滑开。寒雾散尽，一台沾满霜花的液氮玻璃化低温停滞舱正闪着刺眼红灯：电容余量 1.7%。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_p3_linyan_rescue_0.wav"
         },
         {
           "speaker": "苗岚",
@@ -3402,7 +3506,8 @@
           "speaker": "林砚",
           "portrait_id": "linyan",
           "text": "当年耀斑砸下来的时候，母舰按日程直接跃迁了，只剩这台还没漏液的医疗舱能封住我。我把 B-1 辐射屏蔽层的接法标在终端里了。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_p3_linyan_after_0.wav"
         }
       ]
     },
@@ -3415,7 +3520,8 @@
           "speaker": "系统",
           "portrait_id": "",
           "text": "医疗导航终端深层缓存亮起一段被隐藏的加密语音——与金星控制室同源的 312 编号印记。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_p3_312_seg2_0.wav"
         },
         {
           "speaker": "312（旧录音）",
@@ -3433,7 +3539,8 @@
           "speaker": "418",
           "portrait_id": "418",
           "text": "我把这段记录收进了档案。前方的屏蔽舱亮起来了，可以接入耐辐射模块。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_p3_312_seg2_3.wav"
         }
       ]
     },
@@ -3517,7 +3624,8 @@
           "speaker": "苗岚",
           "portrait_id": "miao",
           "text": "林砚的电解质已经补回安全线，但萎缩的肌肉至少得在 K-7 上做几个月复健。别让他太早出舱。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_p3_miao_0.wav"
         }
       ]
     },
@@ -3555,7 +3663,8 @@
           "speaker": "417",
           "portrait_id": "417",
           "text": "把相位电池装进反应炉，全员登舰。要留在这片晨昏带，还是继续往前走？",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_p3_s4_decide_2.wav"
         }
       ],
       "choices": [
@@ -3578,7 +3687,8 @@
           "speaker": "旁白",
           "portrait_id": "",
           "text": "【短结局 · 铅门之后】你们关上十八米玄武岩下的隔离门，靠着旧反应堆勉强又撑过三个耀斑季。可电池终会衰变，没有太阳、没有泥土，也没有明天。你重新按下主控台的启程键。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_p3_s4_stay_0.wav"
         }
       ]
     },
@@ -3666,7 +3776,7 @@
         {
           "speaker": "林砚",
           "portrait_id": "linyan",
-          "text": "按这片碎屑盘的角动量回算，偏转器 1 调 2 档三十度、偏转器 2 调 1 档十五度、偏转器 3 调 3 档四十五度——序列 2-1-3，一发质量探针就能贯通三处堵塞点。",
+          "text": "按这片碎屑盘的角动量回算：外环堵塞核偏高，前级需要中高仰角切入；中继岩团沉在下象限，中级必须压低折流角；末端走廊出口极高，末级得拉到大仰角才能贯通。",
           "bank_fallback": false
         },
         {
@@ -3685,7 +3795,7 @@
         {
           "speaker": "418",
           "portrait_id": "418",
-          "text": "三台偏转器已经切进手动校准。照林砚算出的序列 2-1-3 调好角度，把下降走廊劈开。",
+          "text": "三台偏转器已经切进手动校准。结合林砚的轨道倾角分析与试射遥测反馈，逐级校准角度把下降走廊劈开。",
           "trigger_puzzle": "tauceti_ballistic",
           "bank_fallback": false
         }
@@ -3836,7 +3946,8 @@
           "speaker": "418",
           "portrait_id": "418",
           "text": "没有稠密大气替地表挡石头，连最结实的避难穹顶也撑不过几年撞击周期。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_c4_dome_1.wav"
         }
       ]
     },
@@ -3938,7 +4049,8 @@
           "speaker": "418",
           "portrait_id": "418",
           "text": "以前在火星和金星，我总以为那些杂音只是旧站故障。现在频谱一拆开就明白了——探索队在找活路，回收队只负责验收清场。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_c4_418_0.wav"
         }
       ]
     },
@@ -3951,7 +4063,8 @@
           "speaker": "伊内斯",
           "portrait_id": "ines",
           "text": "旧营地后方的补给箱还剩些能用的弹射零件和光铸料，全搬回 K-7，一点别留给这堆碎石头。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_c4_supply_0.wav"
         }
       ]
     },
@@ -3971,7 +4084,8 @@
           "portrait_id": "418",
           "text": "它是这片碎屑带的重型清道母船！弱动能、抗热能——进入二阶段会吸收场上的碎屑化作护盾，趁现在用位移和碰撞把它撞散架！",
           "trigger_battle": "C4-BOSS",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_c4_boss_pre_1.wav"
         }
       ]
     },
@@ -3990,7 +4104,8 @@
           "speaker": "417",
           "portrait_id": "417",
           "text": "质量投射模块和第四段星图都在里面。去结算台核对这颗星的最终评估。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_c4_after_boss_1.wav"
         }
       ]
     },
@@ -4009,13 +4124,15 @@
           "speaker": "林砚",
           "portrait_id": "linyan",
           "text": "我把弹射站的质量数据并进了星图。下一站指向十二点五光年外的蒂加登星 b——一颗紧贴红矮星的潮汐锁定行星。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_c4_s4_decide_1.wav"
         },
         {
           "speaker": "417",
           "portrait_id": "417",
           "text": "下一站只会更远。要在这片碎环底下停步，还是带着数据继续往前走？",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_c4_s4_decide_2.wav"
         }
       ],
       "choices": [
@@ -4038,7 +4155,8 @@
           "speaker": "旁白",
           "portrait_id": "",
           "text": "【短结局 · 碎环之下】你们把 K-7 藏进撞击坑深处的旧穹顶，日复一日修补被流星击穿的钢板。直到一场高密碎屑潮封死轨道，再也飞不出去。你重新按下结算台的启程键。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_c4_s4_stay_0.wav"
         }
       ]
     },
@@ -4256,14 +4374,14 @@
         {
           "speaker": "林砚",
           "portrait_id": "linyan",
-          "text": "操作手册和管壁压差表对上了：热边满载时，三联冷却阀的稳态序列是 4-2-1——高热进流四档、冷却回流二档、旁通泄压一档。",
+          "text": "操作手册写着三联阀的热力学耦合律：高热进流阀推升炉温 α 与旁路 γ 但拉低塔温 β；冷却回流阀压低炉温 α 却推升 β/γ；旁通泄压阀抬升 α/β 而骤降 γ。",
           "voice": "res://assets/prologue/voice/lines/d_t5_manual_0.mp3",
           "bank_fallback": false
         },
         {
           "speaker": "418",
           "portrait_id": "418",
-          "text": "4-2-1 记下了。去中间的热交换回路控制台调好合闸，控制室就能降压开门。",
+          "text": "耦合方向记下了。去中间的热交换回路控制台观察三柱联动，把三管都配平进 50° 绿区就能降压开门。",
           "voice": "res://assets/prologue/voice/lines/d_t5_manual_1.mp3",
           "bank_fallback": false
         }
@@ -4275,7 +4393,7 @@
         {
           "speaker": "418",
           "portrait_id": "418",
-          "text": "三根温度梯度柱相互联动，现在冷却塔已经飙红。按 4-2-1 把三管都稳进绿色安全区。",
+          "text": "三根温度梯度柱相互耦合，现在回路彻底失衡。结合手册里的热力学规律调好三联阀，把三管都稳进绿色安全区。",
           "voice": "res://assets/prologue/voice/lines/d_t5_puzzle_intro_0.mp3",
           "trigger_puzzle": "teegarden_heat",
           "bank_fallback": false
@@ -4441,7 +4559,8 @@
           "speaker": "旁白",
           "portrait_id": "narr",
           "text": "【短结局记录 · 阴影边缘】K-7 曾试着在热力站阴影带里借冷却回路喘息，但干涸的玄武岩给不出第二口淡水。伊内斯合上空水桶，老陈重新拧紧了舱门——活人不能靠一台迟早停机的热站过日子。",
-          "bank_fallback": false
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_t5_s4_stay_0.wav"
         }
       ]
     },
@@ -4453,6 +4572,3892 @@
           "portrait_id": "417",
           "text": "走吧。把这里剩下的灯收进航图，去看看 TRAPPIST-1e 的冷蓝脉冲。",
           "voice": "res://assets/prologue/voice/lines/d_t5_s4_leave_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_start",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "新历四百年冬，第六站 TRAPPIST-1e。这里的空气薄得像纸，声音传不远，电却传得极快。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_start_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "天上那两三道暗弧是同系共振行星，不是卫星。近轨红矮星耀斑把大气剥得只剩薄壳，地磁感应流很猛。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_start_1.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "先落绝缘坪查船体接地，再顺着天线塔的脉冲往里摸。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_start_2.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_landing",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "重力零点八二倍地球，走起来倒轻快；可气压不到零点一五巴，稀薄介质里气压炮都会打折。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_landing_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "空气稀薄只削弱依赖介质的气压和气动助推，重力场照常运转，反倒是电磁在低阻电离层里极其凶猛。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_landing_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_geology",
+      "nodes": [
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "这根地磁桩记着旧天线阵列校准依据：星风侧压恒定，地下屏蔽线圈 Z 必须置正交偏置档才能压住地磁飘移。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_geology_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "记住了，正交偏置档。前面黑岩尽头有道求救红灯在闪，去看看残骸。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_geology_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_wreck",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "是一艘旧 K 系列探索船的船首残骸。失压舱门还卡着半块舷号牌，我把编号补进名字簿里了。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_wreck_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "不是摔坏的，是磁暴把主航电一次击穿后硬砸进黑岩的。舱尾油箱空着，打从出港就没给他们配返程燃料。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_wreck_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_chen",
+      "nodes": [
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "这破地方空气薄得连焊枪助燃氧都吸不动，电弧倒是窜得欢。我把 K-7 支腿全垫了双层绝缘套管。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_chen_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "护住船壳和反应堆就行，老陈。我们不在这儿过冬。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_chen_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_ines",
+      "nodes": [
+        {
+          "speaker": "伊内斯",
+          "portrait_id": "ines",
+          "text": "气压低得连半锅水都没烧烫就直冒汽，汤锅底还得垫防静电胶垫。连顿热饭都要看老天脸色，算什么家。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_ines_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "伊内斯阿姨，你一句话比大气谱仪测十遍还明白。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_ines_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_toma",
+      "nodes": [
+        {
+          "speaker": "托马",
+          "portrait_id": "toma",
+          "text": "南侧岩脊下面溜达着一台夜城磁暴回收机，外头裹着法拉第铜网专抗电磁。你要想拆它的离子风暴模组，我替你架枪。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_toma_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "盯紧南侧岩脊，别让它绕到 K-7 船尾。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_toma_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_guards_pre",
+      "nodes": [
+        {
+          "speaker": "磁暴中继 E-1",
+          "portrait_id": "narr",
+          "text": "黑岩原野检测到未登记导电目标。启动磁暴守卫双机编队，执行地表脉冲清场。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_guards_pre_0.mp3",
+          "trigger_battle": "E6-01",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_after_guards",
+      "nodes": [
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "守卫的起电模组完好，拆下来装进牌组。右侧地下防磁闸门解锁了，进中继控制室。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_after_guards_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_reclaimer_pre",
+      "nodes": [
+        {
+          "speaker": "磁暴回收机（通讯）",
+          "portrait_id": "narr",
+          "text": "第六站校验频段锁定。法拉第屏蔽在线，执行未授权活体资产回收。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_reclaimer_pre_0.mp3",
+          "trigger_battle": "E6-O1",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_toma_reclaimer",
+      "nodes": [
+        {
+          "speaker": "托马",
+          "portrait_id": "toma",
+          "text": "铜网剥干净了，里面的离子风暴发射器归你。夜城派出的清场机越往外走越精，摆明了不打算留活口。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_toma_reclaimer_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_relay_start",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "控制室里三组巨型超导线圈全在跳弧，地板焦黑一片。先读维护日志，别硬合闸烧了保险丝。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_relay_start_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_coil_log",
+      "nodes": [
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "日志写得很死：极向 X 与环向 Y 须形成互补相位才能合出满相干主瓣，而且环向 Y 必须高于极向 X 才能把接地感应流拉回稳态。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_coil_log_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "再加上外头地磁桩测出的屏蔽线圈 Z 正交偏置档，三个约束凑齐只有唯一稳态解。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_coil_log_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_puzzle_intro",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "合闸前盯紧主瓣相干、接地感应流和磁暴抑制三项实时读数，全进绿区就能接通控制室。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_puzzle_intro_0.mp3",
+          "trigger_puzzle": "trappist_antenna",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_puzzle_done",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "三组线圈同相锁稳了！余熵电容缓存柜和中继主控记录仪同时通电。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_puzzle_done_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_capacitor_room",
+      "nodes": [
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "这组余熵电容能把这回合没花完的熵存进下回合放大释放。前面要是碰上放电削熵，刚好靠它打反手。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_capacitor_room_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_312_seg5",
+      "nodes": [
+        {
+          "speaker": "312（旧录音）",
+          "portrait_id": "narr",
+          "text": "「不要相信名单。名单不是写给你的，是写给收走你的人看的。」",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_312_seg5_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "写给收走我们的人看的……难怪每一站的天线都还在按时发信，那根本不是求救，是报数。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_312_seg5_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_miao",
+      "nodes": [
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "刚才磁暴峰值扫过控制台，仪器全跳了噪点，唯独你右臂核心没掉帧，反倒像在主动吞吐感应电荷。我先记本子上。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_miao_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_seven",
+      "nodes": [
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "我从磁暴噪底里扒出一截夜城回收队的加密校验包。字段里只有「接收确认」和人头计数，压根没留返程代码。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_seven_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_linyan",
+      "nodes": [
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "零点八二倍重力确实诱人，但零点一五巴残余大气加常态超级耀斑，开放地表宜居度依旧是零。建几间屏蔽舱活不了几十万人。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_linyan_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_418",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "没有空气，电就留得住。可我们要找的不是一座留得住电的铁塔，{hero}。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_418_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_boss_pre",
+      "nodes": [
+        {
+          "speaker": "磁暴中继 E-1",
+          "portrait_id": "narr",
+          "text": "磁暴中继 E-1 核心线圈蓄电完成。检测到非法解码记录仪，执行全域高压放电清除。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_boss_pre_0.mp3",
+          "trigger_battle": "E6-BOSS",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_after_boss",
+      "nodes": [
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "好家伙，E-1 核心底座这块「共振电容」完好无损。接上 K-7 反应堆，你的熵上限直接从五点提到六点！",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_after_boss_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "第六段星图也导出来了，下一个跃迁坐标指向四十九光年外的致密超级地球——LHS 1140 b。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_after_boss_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_s4_decide",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "TRAPPIST-1e 综合宜居度 18%：温和重力可架设临时法拉第屏蔽舱，但稀薄大气与常态磁暴无法长期定居。下一站 LHS 1140 b 已解锁，{hero}，留下还是启程？",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_s4_decide_0.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "stay",
+          "label": "留在磁层屏蔽舱（记录短结局，可继续主线）"
+        },
+        {
+          "id": "leave",
+          "label": "启程 · 前往 LHS 1140 b（完成第六章）"
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_s4_stay",
+      "nodes": [
+        {
+          "speaker": "旁白",
+          "portrait_id": "narr",
+          "text": "【短结局记录 · 静默电弧】K-7 曾试着在磁层天线掩体下搭起气密屏蔽舱，但一次近轨超级耀斑便击穿了外围稳压器。老陈合上绝缘闸，伊内斯收起压敏汤锅——能留住电的地方，留不住一家老小。",
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_tp6_s4_stay_0.wav"
+        }
+      ]
+    },
+    {
+      "id": "d_tp6_s4_leave",
+      "nodes": [
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "名单是写给收人的人看的，可路在我们自己脚下。装稳共振电容，启程去 LHS 1140 b。",
+          "voice": "res://assets/prologue/voice/lines/d_tp6_s4_leave_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_start",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "新历四百零一年春，第七站 LHS 1140 b。一点八七倍重力，K-7 的起落架压进玄武岩里半尺深。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_start_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "这地方把人的骨头往下拽。扳手脱手砸在甲板上，跟锤子似的。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_start_1.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "远处那座电梯塔细得像根牙签。先查着陆坪，再顺着峡谷摸到矿站外壁。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_start_2.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_landing",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "地表重力一点八七倍，逃逸速度每秒二十点一公里。从这儿起飞要烧的燃料，是地球的好几倍。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_landing_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "大气有三到五巴，又稠又重。细火山尘受的阻力大，所以落得这么慢——重力在拽，空气在托。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_landing_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_truss",
+      "nodes": [
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "这根旧钢桁架是被自重硬生生压弯的。难怪矿站上下全靠配重缆，穿梭机在这儿根本飞不起来。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_truss_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_geology",
+      "nodes": [
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "岩芯密度每立方厘米五点九克，致密玄武岩。矿站配重缆的力臂我记下了：主缆三倍、副缆两倍、底锚一倍。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_geology_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "力臂比例记住了。到了控制台，再对读数。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_geology_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_ines",
+      "nodes": [
+        {
+          "speaker": "伊内斯",
+          "portrait_id": "ines",
+          "text": "一点八七倍重力，人站着都在耗力气。这锅高蛋白肉汤熬了一宿，谁也不许剩。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_ines_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_toma",
+      "nodes": [
+        {
+          "speaker": "托马",
+          "portrait_id": "toma",
+          "text": "老陈和林砚的器材箱我来背。峡谷北侧那台旧矿站守卫还在巡逻，拆了它，能拿到高重下的反射稳定模组。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_toma_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "别逞强，托马。这么大的重力，摔一跤就是骨折。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_toma_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_haulers_pre",
+      "nodes": [
+        {
+          "speaker": "沉锚 L-1",
+          "portrait_id": "narr",
+          "text": "外壁检测到未登记载荷。调度高重矿机双机编队，执行配重清场。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_haulers_pre_0.mp3",
+          "trigger_battle": "L7-01",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_after_haulers",
+      "nodes": [
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "矿机的配重核还完好，拆下来装进牌组。配重井闸口的锁松了，进矿站。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_after_haulers_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_guard_pre",
+      "nodes": [
+        {
+          "speaker": "旧矿站守卫（通讯）",
+          "portrait_id": "narr",
+          "text": "矿道封锁协议生效。检测到未授权载荷，执行配重压制。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_guard_pre_0.mp3",
+          "trigger_battle": "L7-O1",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_toma_guard",
+      "nodes": [
+        {
+          "speaker": "托马",
+          "portrait_id": "toma",
+          "text": "守卫拆干净了，这块高重反射模组归你。重力越大，它越能替你扛下第一下。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_toma_guard_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_mine_start",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "矿站配重层到了。三组铸铁配重挂在同一根主缆上，锈得发黑。先读矿工手册，别乱放闸。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_mine_start_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_manual",
+      "nodes": [
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "手册写得很硬：主缆配重必须是三组里最重的，副缆阻尼要比底锚轻，底锚和主缆只差一块。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_manual_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "再对上外面测的力臂比例，静载、偏矩、刹车三项读数，能把唯一的配法逼出来。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_manual_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_puzzle_intro",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "放闸前盯紧主缆静载、偏矩和刹车阻尼三项读数，全进绿区，电梯才能降到核心层。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_puzzle_intro_0.mp3",
+          "trigger_puzzle": "lhs_counterweight",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_puzzle_done",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "三组配重静平衡了！电梯在往下走，核心层的旧档案柜亮了。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_puzzle_done_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_proto_log",
+      "nodes": [
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "加密区破开了。六份原型排异烧毁档，外加一枚 L-1 晶振站址握手密钥，签名全都早于你出生。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_proto_log_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "六条波形，全在第二个月烧穿载体。{hero}，先别走，我要看你右臂的读数。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_proto_log_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_bus",
+      "nodes": [
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "这把密钥不是给矿站用的。你右臂核心里有一块上锁的只读扇区，接上 L-1 总线试试。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_bus_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_312_seg6",
+      "nodes": [
+        {
+          "speaker": "逆熵核心",
+          "portrait_id": "narr",
+          "text": "L-1 总线晶振握手完成。右臂只读扇区校验通过，本地解封。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_312_seg6_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "312（旧录音）",
+          "portrait_id": "narr",
+          "text": "「我试过六次。每一次，核心都在第二个月烧穿载体。第七次，我没有再找孩子——我把核心放进我儿子身上。」",
+          "voice": "res://assets/prologue/voice/lines/d_l7_312_seg6_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_after_comic",
+      "nodes": [
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "……他没问过我。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_after_comic_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "……你爸真够狠。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_after_comic_1.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "伊内斯",
+          "portrait_id": "ines",
+          "text": "多出来的这勺肉，都给你。别说话，先吃。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_after_comic_2.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_miao_truth",
+      "nodes": [
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "你不是幸运。只有从婴儿起和神经一起发育，核心才压得住百分之九十九点七的排异。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_miao_truth_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "金星、比邻星、蒂加登，你零波动的读数我都记下了，一直没说。这一次，我不瞒了。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_miao_truth_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_seven",
+      "nodes": [
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "那段录音不在矿站服务器里，是你右臂自己解的锁。他把这条航线上的站点，编成了你的钥匙。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_seven_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_linyan",
+      "nodes": [
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "固态岩壳加稠密大气，宜居度只有百分之六。一点八七倍重力会压垮心脏和骨头，老人孩子撑不过几年。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_linyan_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_418",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "他不是替你活，{hero}。以后为什么活，由你自己定。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_418_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_boss_pre",
+      "nodes": [
+        {
+          "speaker": "沉锚 L-1",
+          "portrait_id": "narr",
+          "text": "核心层检测到非法总线握手。沉锚 L-1 锁地完成，执行全层震地清除。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_boss_pre_0.mp3",
+          "trigger_battle": "L7-BOSS",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_after_boss",
+      "nodes": [
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "L-1 底盘里这块重压模组还能用。高重下拽住谁，就能把谁钉死。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_after_boss_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "第七段星图也导出来了，下一站指向约一百光年外的潮汐锁定行星——TOI-700 d。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_after_boss_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_l7_s4_decide",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "LHS 1140 b 综合宜居度 6%：有岩壳与稠密大气，但一点八七倍重力无法长期定居。下一站 TOI-700 d 已解锁，{hero}，留下还是启程？",
+          "voice": "res://assets/prologue/voice/lines/d_l7_s4_decide_0.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "stay",
+          "label": "留在矿站核心层（记录短结局，可继续主线）"
+        },
+        {
+          "id": "leave",
+          "label": "启程 · 前往 TOI-700 d（完成第七章）"
+        }
+      ]
+    },
+    {
+      "id": "d_l7_s4_stay",
+      "nodes": [
+        {
+          "speaker": "旁白",
+          "portrait_id": "narr",
+          "text": "【短结局记录 · 沉重的春天】K-7 在矿站核心层撑过了一个自转周。老陈的膝盖肿了，伊内斯端汤的手开始发抖——一点八七倍的重力，不会因为人想留下就轻一点。",
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_l7_s4_stay_0.wav"
+        }
+      ]
+    },
+    {
+      "id": "d_l7_s4_leave",
+      "nodes": [
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "他替我选了活下来。接下来往哪走，我自己选。启程，去 TOI-700 d。",
+          "voice": "res://assets/prologue/voice/lines/d_l7_s4_leave_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_start",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "新历四百零一年冬，第八站 TOI-700 d。这里没有白天，还好有风——K-7 顺着旧风塔信标贴着冰脊落稳了。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_start_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "M2V 红矮星比前几站安静得多，重力接近地球；可潮汐锁定让永昼面寒风常年倒灌永夜冰海，切变极强。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_start_1.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "先稳住停泊锚索，查清风标和旧信标，再摸进风带发电站。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_start_2.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_landing",
+      "nodes": [
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "这冰面看着像平地，底下全是挤压冰脊。我把防风轴承全紧了一遍，风带吹起来能把人横着推出一格。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_landing_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "战场上遇上极夜风带，顺风会把没锚定的目标推着走，没护盾时自己也会顺风漂移。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_landing_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_windvane",
+      "nodes": [
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "极夜气象风标记下了三段涡轮的耦合规律：迎风导流翼主导风压，涡轮增压翼最推转速，而尾流稳压翼会泄掉入流风压却急剧放大冰载抖振。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_windvane_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "风压、转速和抖振三头扯着走，进控制室后再照实测表盘把三段叶片配平。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_windvane_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_ice_cliff",
+      "nodes": [
+        {
+          "speaker": "伊内斯",
+          "portrait_id": "ines",
+          "text": "别看这儿有水冰又有风，综合宜居度能给到百分之二十——可抬眼全是盐冰，连一寸晒得着太阳的土都没有。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_ice_cliff_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "伊内斯",
+          "portrait_id": "ines",
+          "text": "种不出一垄青菜，拿什么养活夜城几十万人？再高分，也只是座发得出电的冰窖。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_ice_cliff_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_slot13_log",
+      "nodes": [
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "等等，我从风塔信标里扒出了底层星表头。名义上只列了十二站，可校验槽位明明编到了第十三格——第十三号位被人手动填零抹掉了。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_slot13_log_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "签校验名的是三一二……完整的冷存导航台就在风塔控制室里，我们必须进去重启它。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_slot13_log_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_toma",
+      "nodes": [
+        {
+          "speaker": "托马",
+          "portrait_id": "toma",
+          "text": "冰脊背风处蹲着一台夜城风带回收机，带抗风尾舵和钩锁。它身上那套风带连击模组，配你的极光位移正好顺手。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_toma_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "明白。先清掉挡在防风闸门前的夜航守卫，再去拆那台回收机。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_toma_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_guards_pre",
+      "nodes": [
+        {
+          "speaker": "夜航守卫 N-1",
+          "portrait_id": "narr",
+          "text": "风塔防线检测到未登记热源。夜航守卫双机起飞，执行极夜风带驱离。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_guards_pre_0.mp3",
+          "trigger_battle": "N8-01",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_after_guards",
+      "nodes": [
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "拆下它们的极光冲刺模组了——位移顺手抽牌，还能免掉下一次切态耗熵。防风闸门开了，进控制室。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_after_guards_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_reclaimer_pre",
+      "nodes": [
+        {
+          "speaker": "风带回收机（通讯）",
+          "portrait_id": "narr",
+          "text": "第八站回收频段在线。双钩锁校准完成，执行未授权活体资产拦截。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_reclaimer_pre_0.mp3",
+          "trigger_battle": "N8-O1",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_toma_reclaimer",
+      "nodes": [
+        {
+          "speaker": "托马",
+          "portrait_id": "toma",
+          "text": "回收机拆干净了，风带连击模组归你。本回合位移得越勤，连击段数叠得越狠。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_toma_reclaimer_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_tower_start",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "控制室里主母线断电了，冷存导航柜黑着屏。先读涡轮维护志，把三组结霜叶片调进稳态。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_tower_start_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_blade_log",
+      "nodes": [
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "维护志写得明白：增压翼攻角须高于迎风翼和尾流翼才能压住抖振，同时迎风翼和尾流翼不能一起抬太高，否则冰载抖振立刻超限锁死。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_blade_log_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "再加上外头风标测出的压速耦合，风压、转速、抖振三表同绿只有唯一攻角组合。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_blade_log_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_puzzle_intro",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "三组涡轮叶片彼此牵连。合闸前盯紧入流风压、涡轮转速和冰载抖振三项读数，全进绿区就能恢复风电。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_puzzle_intro_0.mp3",
+          "trigger_puzzle": "toi700_wind_blades",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_puzzle_done",
+      "nodes": [
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "涡轮转起来了！听这声轴承咬稳的响动，控制室冷存导航柜重新通电了。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_puzzle_done_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "导航柜底层表跳出来了，三一二留在第八站的第七段录音就在里面。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_puzzle_done_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_nav_cabinet",
+      "nodes": [
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "看屏幕——十二颗候选星的航线记录排得整整齐齐，下面还压着一条被硬刮掉的第十三号槽位，校验签章确确实实是三一二。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_nav_cabinet_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "槽位里没有坐标，只剩最后一段旧录音。放出来听吧。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_nav_cabinet_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_312_seg7",
+      "nodes": [
+        {
+          "speaker": "312（旧录音）",
+          "portrait_id": "312",
+          "text": "档案里原来有十三颗。第十三颗被删掉了，不是因为它不好。是因为它太好。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_312_seg7_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "太好，为什么不能去？",
+          "voice": "res://assets/prologue/voice/lines/d_n8_312_seg7_1.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "因为有人不想让所有人都去。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_312_seg7_2.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_linyan",
+      "nodes": [
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "我把前八站的数据全排了一遍：低气压、高重力、强辐射、永夜盐冰，每一颗都精准踩中一条定居死穴。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_linyan_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "从地质统计学看，十二颗全带致命短板绝不是巧合——这份名单，本来就是把真正能住的那颗删掉以后剩下的残表。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_linyan_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_miao",
+      "nodes": [
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "长夜航程让全员昼夜节律都在漂移，我已经配好光照节律片和下一站深海减压剂。稳住睡眠，别硬扛。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_miao_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_418",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "我在名字簿最后翻开了一张空白页，只写下四个字：第十三站。不管它被谁藏起来，总有一天我们会找到。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_418_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_boss_pre",
+      "nodes": [
+        {
+          "speaker": "夜航守卫 N-1",
+          "portrait_id": "narr",
+          "text": "冷存导航扇区遭到非法读取。夜航守卫 N-1 帆翼展开，极光加速协议待命。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_boss_pre_0.mp3",
+          "trigger_battle": "N8-BOSS",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_after_boss",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "N-1 停机了，黑匣子里留着一句旧导航注释——「星座不是我们的」。风切模组和第八段星图都已回收。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_after_boss_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_n8_s4_decide",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "TOI-700 d 综合宜居度 20%，前八站最高；可永夜盐冰没有阳光与耕土，养不活夜城。第八段星图指向下一站 K2-18b，{hero}，留下还是启程？",
+          "voice": "res://assets/prologue/voice/lines/d_n8_s4_decide_0.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "stay",
+          "label": "留在风塔冰脊（记录短结局，可继续主线）"
+        },
+        {
+          "id": "leave",
+          "label": "启程 · 前往 K2-18b（完成第八章）"
+        }
+      ]
+    },
+    {
+      "id": "d_n8_s4_stay",
+      "nodes": [
+        {
+          "speaker": "旁白",
+          "portrait_id": "narr",
+          "text": "【短结局记录 · 极光冰窖】K-7 靠着永不停歇的风带发电机在冰脊上度过了整个寒季。灯一直亮着，暖气也没断，可仓库里最后一袋干菜见底那天，没人再提留下两个字。",
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_n8_s4_stay_0.wav"
+        }
+      ]
+    },
+    {
+      "id": "d_n8_s4_leave",
+      "nodes": [
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "前八站都给不了家，那我们就去把被删掉的第十三颗找出来。启程，去 K2-18b。",
+          "voice": "res://assets/prologue/voice/lines/d_n8_s4_leave_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_start",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "这里没有「下船」这回事。整颗星都是海，我们只能漂着。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_start_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "重力只有 1.27 g，不算极端，但头顶压着几倍大气压的富氢还原大气，混着甲烷和二氧化碳，零大陆、零浅滩，破舱就是死局。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_start_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_landing",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "浮环甲板还在吃浪，机械推进器在海水和高压里打滑，不过我右臂的核心不受机械浮力拖累。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_landing_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "先去大气采样桅核对光谱，再顺着外环甲板查清旧前哨的封存记录，找到下潜舱的闸口。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_landing_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_atmo",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "光谱仪在富氢大气里抓到了甲烷、二氧化碳和一丝极微弱的二甲基硫醚线索——洋流表层存在原始厌氧代谢，但这只停留在低等菌群假设，绝没有高等生态。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_atmo_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "水下三座培养槽靠氧化还原与渗透压耦合稳态运转：甲烷主槽双倍拉高生物量，硫化物槽双倍主导氧化还原，碳酸盐缓冲槽则反向压低渗透压——全按物理读数倒推就能配平。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_atmo_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_ines",
+      "category": "crew",
+      "nodes": [
+        {
+          "speaker": "伊内斯",
+          "portrait_id": "ines",
+          "text": "水多得漫过天边，可从南极到北极连一捧能扎根的土都没有，外面全是氢和呛人的臭气。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_ines_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "伊内斯",
+          "portrait_id": "ines",
+          "text": "把几十万人一辈子吊在随时会被气旋撕碎的铁环上，算哪门子家？这地方充其量是个补水站。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_ines_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_toma",
+      "category": "crew",
+      "nodes": [
+        {
+          "speaker": "托马",
+          "portrait_id": "toma",
+          "text": "外环系泊墩上的封存漆印不是夜城回收队打的——是当年旧队自己封的，他们甚至改写了潜航机的警戒逻辑，怕后来者乱碰水下主机。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_toma_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "托马",
+          "portrait_id": "toma",
+          "text": "北侧浮环水线下还聚着一团失控的深海有机物群，缠着一块旧生物循环模组。想拆的话随时跟我去清掉。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_toma_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_chen",
+      "category": "crew",
+      "nodes": [
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "高盐海水把外圈铆钉咬得全是坑，可培养舱底架的防松补丁焊缝——跟我们第三车间当年教的一模一样，是自己人留的手艺。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_chen_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "舱底还埋着一座老式生物反应堆，等把下面那台主机停下来，我连夜把它改接进 K-7 主总线，熵能上限又能再抬一格。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_chen_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_divers_pre",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "深海潜航机（通讯）",
+          "portrait_id": "narr",
+          "text": "外环警戒协议触发。检测到未授权耐压接入，启动高压水刃驱离。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_divers_pre_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "两台机械潜航机，电磁克制它们。浮台甲板湿滑，非生化位移会少一格，先站稳再拆。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_divers_pre_1.mp3",
+          "trigger_battle": "D9-01",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_after_divers",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "潜航机停转了。孢子云和再生模组已经收回，水密升降闸口的锁也松开了，可以下潜进培养舱。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_after_divers_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_biomass_pre",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "小心，那是培养槽泄漏后在洋流里聚成的厌氧有机物群，非机械活体，弱生化与热能。清掉它就能取出里面的生物循环模组。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_biomass_pre_0.mp3",
+          "trigger_battle": "D9-O1",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_after_biomass",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "有机物群散开了。生物循环模组完好——以后所有带吸血效果的生化牌都能额外多回血，寄生样本我也一并封存了。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_after_biomass_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_lab_start",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "水下耐压培养舱。隔着弧形观景窗全是漆黑深蓝的海流，三座巨型培养槽正对着主机舱门。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_lab_start_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "别急着拧阀门，先看我的酶系记录台。三座槽子的配比卡在临界点，调稳之后，我就能把第七系生化接口稳稳接入你的右臂核心。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_lab_start_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_miao_log",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "实测三槽酶系：甲烷古菌槽拉高总生物量且推高渗透压，碳酸盐缓冲槽偏高会立刻把渗透压拉垮导致浑浊，硫化物光养槽则主导氧化还原比。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_miao_log_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "如果前两项读数亮绿、培养液却发浑报警，说明缓冲槽给得太猛——把缓冲槽压下去，拉高甲烷主槽，三项读数就能同时落进绿区。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_miao_log_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_puzzle_intro",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "三座培养槽都在这里。对照林砚和我的物化约束调平生物量、氧化还原与渗透压，配平后主机门开启，生化核心同步解封。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_puzzle_intro_0.mp3",
+          "trigger_puzzle": "k218b_biovats",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_puzzle_done",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "三槽菌群稳态锁定，基因兼容波形完全平稳！你的右臂核心正式接通第七元素——生化。按 7 键就能切换，增殖、吸血和腐蚀全解封了。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_puzzle_done_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "七个槽位终于全部亮了。噬咬、腐蚀、菌毯、爆裂孢子都已写入卡组，继续往主机室深处走。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_puzzle_done_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_seven",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "我把旧前哨分裂那晚的加密内线全撬开了。当年两派在这条走廊里吵得差点动扳手——一派要按凡恩的名单筛人回地球，另一派死活不肯扔下底层的人。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_seven_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "留下来守海的人把主机锁死、把通讯掐断，连名字都自己从回航单上划掉了。312 的第八段录音就压在主机室侧台里。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_seven_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_312_seg8",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "312（旧录音）",
+          "portrait_id": "312",
+          "text": "凡恩按名单做事。他觉得名单是公平的。可名单是他写的。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_312_seg8_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "录音后面还嵌着一段完整的全息影像残片——是旧探索队在深蓝前哨分裂那一晚的记录。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_312_seg8_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_after_comic",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "他们不是坏人。可你父亲想救所有人，这在夜城眼里就是最危险的事。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_after_comic_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "他想救所有人，凡恩只想留名单上的人。等我们把被删掉的第十三颗翻出来，这笔账总得算清。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_after_comic_1.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "我把留下守海那几个旧队员的编号，也都补写进名字簿了。前面的深海主机 D-1 醒了，做好迎战准备。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_after_comic_2.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_miao_bio",
+      "category": "crew",
+      "nodes": [
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "记住生化元素的脾气：对付深海有机物群和 D-1 这种有机融合体威力极强，但打纯机械单位会减伤四分之一——看清目标再切 7 号槽。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_miao_bio_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_linyan",
+      "category": "crew",
+      "nodes": [
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "深蓝海底是几千公里深的高压冰相层，根本不存在可供耕种的岩地。12% 的宜居度只够做生化补给环，绝不可能承载整座夜城。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_linyan_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_boss_pre",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "深海主机 D-1",
+          "portrait_id": "narr",
+          "text": "深海主机 D-1 生物融合协议启动。一阶段深海呼吸维持自愈，二阶段执行护盾抽吸与孢子清场。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_boss_pre_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "它已经和菌毯长成一体，弱生化、抗热能。先挂腐蚀打断它的自愈节奏，二阶段小心护盾被吸。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_boss_pre_1.mp3",
+          "trigger_battle": "D9-BOSS",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_after_boss",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "深海主机 D-1",
+          "portrait_id": "narr",
+          "text": "融合核心停转。第九段星图与生物护甲模组已解除封存……祝你们找到能靠岸的陆地。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_after_boss_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "干得漂亮！底舱的生物反应堆我已经接稳进 K-7 总线了，启程时直接并网，最大熵能正式升到 7！",
+          "voice": "res://assets/prologue/voice/lines/d_k9_after_boss_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k9_s4_decide",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "K2-18b 综合宜居度 12%。有液态水、有温和的 1.27 g 重力和生化线索，却没有一寸陆地，头顶全是高压富氢毒气。第九段星图指向下一站 Kepler-186f，{hero}，留下还是启程？",
+          "voice": "res://assets/prologue/voice/lines/d_k9_s4_decide_0.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "stay",
+          "label": "留在深蓝漂浮环（记录短结局，可继续主线）"
+        },
+        {
+          "id": "leave",
+          "label": "启程 · 前往 Kepler-186f（完成第九章，并网生物反应堆 EP 6→7）"
+        }
+      ]
+    },
+    {
+      "id": "d_k9_s4_stay",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "旁白",
+          "portrait_id": "narr",
+          "text": "【短结局记录 · 漂浮环守望】K-7 在深蓝海面的风暴间隙停靠了整整一季。培养槽里长出的菌丝蛋白能填饱八个人的肚子，可每次超强气旋压顶、锚链发出撕裂哀鸣时，所有人都明白这枚铁环托不起一座城。",
+          "bank_fallback": false,
+          "voice": "res://assets/audio/voices_v3/dialogues/d_k9_s4_stay_0.wav"
+        }
+      ]
+    },
+    {
+      "id": "d_k9_s4_leave",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "七元素齐了，生物反应堆也并网了。我们不漂在海面上等死——启程，去 Kepler-186f。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_s4_leave_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "航线已锁定第十站 Kepler-186f，生物反应堆并网完成，最大熵能提升至 7。全员就位，起航。",
+          "voice": "res://assets/prologue/voice/lines/d_k9_s4_leave_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k10_start",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "冷蓝冰崖尽头那盏橙灯还亮着。这里有火——有人把火留下来了。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_start_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "Kepler-186f，约五百八十光年外 M1V 红矮星宜居带外缘。地表只收到地球约三成红光日照，全靠高浓度二氧化碳温室和地热裂谷才勉强保住这片黑海。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_start_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k10_landing",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "起落架冻得发响。右臂核心在低温下散热太快，热能输出被压了一半。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_landing_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "我已给全员配发抗失温与高二氧化碳缓冲滤芯。寒潮里热能会掉一半，别硬扛低温，找到地热暖源再压回去。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_landing_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k10_survey",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "我测了地热钻井和栈桥温差。进水、冷补、排压三阀共同定死回路总压，但进水和回流推高热泉通量，冷补过猛会把核芯温差直接拉崩。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_survey_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "还有露点防冻——排压开太大、回流又跟不上，管道会瞬间凝冰堵死。进水与回流必须压住冷补，排压只留泄峰余量。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_survey_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k10_cliff",
+      "category": "optional",
+      "nodes": [
+        {
+          "speaker": "伊内斯",
+          "portrait_id": "ines",
+          "text": "我刚在黑海边试了照度，红光暗得连豆芽都发不绿。二氧化碳又浓得不能直吸，热泉再暖，也暖不热一座几十万人的城。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_cliff_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "可旧工人还是把炉火留下来了。哪怕只够暖几间铁皮屋，他们也没把门锁死。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_cliff_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k10_toma",
+      "category": "optional",
+      "nodes": [
+        {
+          "speaker": "托马",
+          "portrait_id": "toma",
+          "text": "北侧冰崖后蹲着一台带雪地履带的夜城回收机，背着加压蒸汽阀组件。咱们先架好防风掩体，放倒它就能把蒸汽组件拆给 417。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_toma_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "明白。先清掉栈桥口的寒岸守卫，再去拔掉那台回收机。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_toma_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k10_chen_pipe",
+      "category": "optional",
+      "nodes": [
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "这截保温管缠的是夜城老车间才用的石棉麻绳，缠法一模一样——当年下过矿的老伙计来过这儿。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_chen_pipe_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k10_guards_pre",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "寒岸守卫（通讯）",
+          "portrait_id": "narr",
+          "text": "检测到热源侵入保温栈桥。执行寒岸封冻拦截协议。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_guards_pre_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "两台守卫堵住了保温巨闸。它们弱热能和重力，顶着寒潮先破防，拿到暖核组件就能把热能伤害拉回满格。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_guards_pre_1.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "triggers_battle": "K10-01"
+    },
+    {
+      "id": "d_k10_after_guards",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "好家伙，它们背甲里拆出的暖核能扛住寒潮减半，还能每回合给咱回一口热气。走，推开保温闸进热力站。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_after_guards_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k10_reclaimer_pre",
+      "category": "optional",
+      "nodes": [
+        {
+          "speaker": "冰原回收机（通讯）",
+          "portrait_id": "narr",
+          "text": "目标携带未登记生物反应堆，优先回收。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_reclaimer_pre_0.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "triggers_battle": "K10-O1"
+    },
+    {
+      "id": "d_k10_after_reclaimer",
+      "category": "optional",
+      "nodes": [
+        {
+          "speaker": "托马",
+          "portrait_id": "toma",
+          "text": "雪地履带卡死了。我把它的高压蒸汽阀改接进了你的手牌模块——遇到火格直接引爆蒸汽，连旁边的冷铁疙瘩一块掀翻。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_after_reclaimer_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "正好拿去对付热力站里面那个大家伙。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_after_reclaimer_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k10_station_start",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "伊内斯",
+          "portrait_id": "ines",
+          "text": "里面居然还有余温！等四阀回路重燃，我先烧一壶滚水给大家暖手，至少今晚不用啃冰碴子。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_station_start_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k10_worker_log",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "旧工人防冻志写着：进水阀对热泉通量有双倍放大，回流阀负责托住核芯温差与露点防冻；要是冷补压不住或排压开错，不是闷压就是超流喷汽。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_worker_log_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k10_puzzle_intro",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "四组铸铁手轮都冻紧了。把回路压力、核芯温差、热泉通量和露点防冻四只表全调进绿区，主炉就能重新点着。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_puzzle_intro_0.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "triggers_puzzle": "k186_thermal_loop"
+    },
+    {
+      "id": "d_k10_puzzle_done",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "伊内斯",
+          "portrait_id": "ines",
+          "text": "炉火着了！听见管子里的热水声了吗——这一壶开水总算烧起来了。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_puzzle_done_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "炉壁上还有行焊枪刻的字：炉火不断，就还有人……火种留下来了，人没留下来。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_puzzle_done_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k10_hash_log",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "冷备份铁柜解冻了！我在底层索引里挖到了第十三颗的文件头哈希——文件实体被整块覆成了零，可索引时间戳还在！",
+          "voice": "res://assets/prologue/voice/lines/d_k10_hash_log_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "不是数据损毁，也不是观测丢失。是有人拥有最高写权限，在出航前亲手把第十三颗从表里抹掉了。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_hash_log_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k10_312_seg9",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "312（旧录音）",
+          "portrait_id": "v312",
+          "text": "第十三颗不是被毁掉的。它是被‘删掉’的。文件还在，只是没人再被允许想起它。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_312_seg9_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "文件还在，就一定藏在前面某颗星上。继续往前翻，总能翻出来。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_312_seg9_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k10_boss_pre",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "寒岸守炉者",
+          "portrait_id": "narr",
+          "text": "主炉重燃。守炉指令唤醒——外来者须通过熔火检定，方可接管炉心与第十段星图。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_boss_pre_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "一阶段它会给自己铺火保温，正好用蒸汽爆借它的火格反爆；二阶段开炉放热浪时，用霜燃挂虚弱压住伤害！",
+          "voice": "res://assets/prologue/voice/lines/d_k10_boss_pre_1.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "triggers_battle": "K10-BOSS"
+    },
+    {
+      "id": "d_k10_after_boss",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "寒岸守炉者",
+          "portrait_id": "narr",
+          "text": "炉温稳态确认。守炉权限移交后来者……炉火不断，就还有人。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_after_boss_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "这铁疙瘩守了一辈子空炉子，就为了等有人推门进来。走吧，去结算台看下一站坐标。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_after_boss_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k10_s4_decide",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "Kepler-186f 宜居度评估 22%——前十站最高，有液态黑海和稳定地热，可红光太暗、二氧化碳太重，依然养不活一整座夜城。下一站 Kepler-442b 已锁定，要留在这里守炉，还是启程？",
+          "voice": "res://assets/prologue/voice/lines/d_k10_s4_decide_0.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "stay",
+          "label": "留在旧热力站守炉（查看短结局）"
+        },
+        {
+          "id": "leave",
+          "label": "带着火种启程 · 前往 Kepler-442b"
+        }
+      ]
+    },
+    {
+      "id": "d_k10_s4_stay",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "伊内斯",
+          "portrait_id": "ines",
+          "text": "守着这间暖屋能熬过冬天，可门外那几十万人还等在冰冷的夜城里。缓口气，咱们还是得往前走。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_s4_stay_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k10_s4_leave",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "他们把门留着，就是给后面的人。我在名字簿上记好了寒岸这一页。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_s4_leave_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "七点熵稳住了，炉火也没熄。启程——去 Kepler-442b。",
+          "voice": "res://assets/prologue/voice/lines/d_k10_s4_leave_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k11_start",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "新历四百零三年春，第十一站 Kepler-442b。这颗星老得很慢，我们到这里的时候，它还在。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_start_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "宿主是长寿的 K1V 橙矮星，辐射比前十站温和得多；但一点二八倍重力叠加近轨潮汐耗散，整座高原每天都在发生周期性固体潮牵引。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_start_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k11_landing",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "右臂核心能直接感应到长庚潮汐——奇数回合往外推、偶数回合往里拉，只有站进重力井或锚定才稳得住。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_landing_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "七点熵在一点二八倍重力下输出很稳，我已经调整好大家的骨密度与抗干冷补剂，可以往高原深处走。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_landing_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k11_survey",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "固体潮测绘桩记着观测台三环透镜的耦合规律：中折射环对焦距的权重翻倍，内配重环双倍决定潮汐切变，外准直环则双倍拉高谐波锁相。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_survey_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "还要留意一点——中折射环抬得太高会直接压垮潮汐切变，进大厅调焦前先看清三项读数的彼此牵制。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_survey_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k11_chen_anchor",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "看看这些被固体潮扯裂的百年钢锚，焊疤补了三层——初航队当年在这座高原修整了很久，可天天拉扯的地基终究盖不起一座夜城。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_chen_anchor_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k11_ines",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "伊内斯",
+          "portrait_id": "ines",
+          "text": "别看高原开阔、阳光也不暴躁，温度常年零下四十度，空气又干又薄，脚底还天天跟着潮汐发抖。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_ines_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "伊内斯",
+          "portrait_id": "ines",
+          "text": "就算打出全航线最高的 26 分，咱们心里也明白——真正要找的答案不在第十一颗，而在前面。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_ines_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k11_toma",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "托马",
+          "portrait_id": "toma",
+          "text": "西侧岩棚后蹲着一台观测台回收机，外壳批号比前几站都要老——那是初航队当年带出来的原始警戒型号，越往后越接近源头。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_toma_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "先清掉观测台外门的长庚守卫，再去把那台回收机身上的重力压榨模组拆回来。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_toma_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k11_guards_pre",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "长庚守卫（通讯）",
+          "portrait_id": "narr",
+          "text": "长庚高原外垣警戒上线。双机潮汐配重启动，拦截未授权登台目标。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_guards_pre_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "长庚潮汐令重力和热能都放大到一点五倍！善用重力位移压制两台守卫，清出通往穹顶主闸的路。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_guards_pre_1.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "triggers_battle": "K11-01"
+    },
+    {
+      "id": "d_k11_after_guards",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "拿到潮汐索模组了——本回合每让敌方发生位移，潮汐索就多打一段连击。穹顶主闸开了，进引力观测台。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_after_guards_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k11_reclaimer_pre",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "观测台回收机（通讯）",
+          "portrait_id": "narr",
+          "text": "初航年代早期警戒序列响应。透镜聚焦校准完成，执行侵入者清除。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_reclaimer_pre_0.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "triggers_battle": "K11-O1"
+    },
+    {
+      "id": "d_k11_after_reclaimer",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "托马",
+          "portrait_id": "toma",
+          "text": "原始批号的折镜炮拆干净了，这块重力压榨模组能直接穿透一半护盾，专治厚盾和井里的目标。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_after_reclaimer_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "正好留给观测台里面的主构。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_after_reclaimer_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k11_obs_start",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "穹顶大厅中央就是三座同心引力透镜环，后面石台上亮着初航队的旧体检与投影档案。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_obs_start_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k11_lens_log",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "观测台校准志写明：中环过高会同时拖垮切变与焦距平衡，若只满足焦距和谐波而切变不足，光斑便会剧烈偏焦震荡。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_lens_log_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "必须把中环压低、再把内外两环配平，才能让 K1V 暮光稳稳汇聚进主轴档案柜。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_lens_log_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k11_puzzle_intro",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "三座同心透镜环彼此耦合。盯紧焦距汇聚、潮汐切变与谐波锁相三项读数，全部进入绿区就能解锁主轴档案。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_puzzle_intro_0.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "triggers_puzzle": "k442_grav_lens"
+    },
+    {
+      "id": "d_k11_puzzle_done",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "三道青铜环咬合锁死了！橙紫暮光顺着主轴照进石台，初航队留下的最后一份全员档案弹出来了。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_puzzle_done_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "旁边还有 7 在查的星表校验槽，以及三一二留在第十一站的第十段旧录音。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_puzzle_done_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k11_crew_photo",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "这是初航队最后一次全员体检与合影日志——十二个人站在长庚高原上，体征记录齐全，抵达第十一站时还一个不少。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_crew_photo_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "也就是说，真正把他们拆散的事，发生在离开这里、飞往第十二颗之后。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_crew_photo_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k11_seven",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "透镜光束帮我读出了星表冷存扇区！第十二颗 Kepler-452b 的条目旁边，确实留着一道被硬抹掉的第十三号校验尾标。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_seven_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "尾标后面的坐标扇区全被写成了空白——但它和第十二颗挂在同一条索引链上，线索一定就在 Kepler-452b。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_seven_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k11_312_seg10",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "312（旧录音）",
+          "portrait_id": "v312",
+          "text": "第十二颗不是终点。他们在那颗星上停下来了，然后回来了。不是他们找到了家，是家和你们之间，多了一口井。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_312_seg10_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "井？",
+          "voice": "res://assets/prologue/voice/lines/d_k11_312_seg10_1.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "去了就知道。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_312_seg10_2.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k11_boss_pre",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "长庚台 K-11",
+          "portrait_id": "narr",
+          "text": "主轴档案已读取。长庚台 K-11 自律护卫启动——外来者须通过轨道观测与引力坍缩检定。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_boss_pre_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "一阶段它会锁定挂易伤并架起厚盾，用重力压榨穿盾破防；二阶段铺开双重力井后，趁长庚潮汐打连击收官！",
+          "voice": "res://assets/prologue/voice/lines/d_k11_boss_pre_1.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "triggers_battle": "K11-BOSS"
+    },
+    {
+      "id": "d_k11_after_boss",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "长庚台 K-11",
+          "portrait_id": "narr",
+          "text": "引力检定通过。长门空间折跃模组与第十一段星图权限已移交——前方航标指向 Kepler-452b。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_after_boss_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k11_s4_decide",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "Kepler-442b 宜居度评估 26%——前十一站最高，恒星温和长寿，却依然寒冷干燥、固体潮裂解地基，而且三一二口中那道悬在前面的谜题还没有答案。第十二颗 Kepler-452b 已亮起，要留在这里，还是启程？",
+          "voice": "res://assets/prologue/voice/lines/d_k11_s4_decide_0.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "stay",
+          "label": "留在长庚高原观测台（查看短结局）"
+        },
+        {
+          "id": "leave",
+          "label": "启程 · 前往第十二颗 Kepler-452b"
+        }
+      ]
+    },
+    {
+      "id": "d_k11_s4_stay",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "这座长庚高原看着让人安心，可地底天天发抖、高原冻得发脆，再拖下去谁也不知道第十二颗后面藏着什么。喘口气，咱们还是得起飞。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_s4_stay_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k11_s4_leave",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "前面就是他们停下的地方。启程——去第十二颗，Kepler-452b。",
+          "voice": "res://assets/prologue/voice/lines/d_k11_s4_leave_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k12_start",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "新历四百零三年冬，第十二颗 Kepler-452b。古日透过厚重水汽云层洒在古表平原上，远方那口倒扣的巨型日晷……就是三一二说的相位井。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_start_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "先检查着陆坪与初航营地。这里太安静了。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_start_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k12_chairs",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "十二把旧铁椅围成一圈，却没有一座坟、也没有任何交火痕迹。这里看起来最好。好得不像真的。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_chairs_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "十二个人全坐过这里，最后却只有一个人活着回去了。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_chairs_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k12_lander",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "登陆舱的生命维持阀被从外侧手动封死，仓内合照里十一个人的脸全被高温化学剂刮花，只留着最边上一枚领队徽记。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_lander_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "我把这十一个被抹去的初航队工号记进《名字簿》——他们不是迷失在深空，是被人留在了这里。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_lander_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k12_survey",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "古老 G2V 类太阳星比太阳多燃了十五亿年，一点一倍日照把地表推向湿温室边缘，再叠加一点八八倍高重岩石地壳，勉强能站人，却绝不长久。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_survey_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "我顺手测了井口四通道的谐波耦合：引力锚对锚定矩起双倍杠杆，磁相位会反向压低谱线差与逆熵残差，而生化基线过高同样会拖垮残差，必须与热寂滤波协同拉平。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_survey_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k12_chen_chairs",
+      "category": "side",
+      "nodes": [
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "我摸了这十二把椅脚的防松焊——和咱们第三车间是同一个师父带出来的老手艺。当年初航队里，准有几个像我一样的老船工。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_chen_chairs_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "椅子摆得整整齐齐，人却连块铁牌都没留下。这笔账，老头子记下了。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_chen_chairs_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k12_toma",
+      "category": "side",
+      "nodes": [
+        {
+          "speaker": "托马",
+          "portrait_id": "toma",
+          "text": "东侧岩棚后蹲着一台夜城深空回收队的高级回收机，背着当年初航遗留的相位锚套件，专门拦截靠近井口的船。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_toma_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "托马",
+          "portrait_id": "toma",
+          "text": "它是热抗高盾机兵，怕辐射穿甲。顺手拆了它，相位锚套件能替咱们扛住井口第一波大范围震荡。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_toma_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k12_ines",
+      "category": "side",
+      "nodes": [
+        {
+          "speaker": "伊内斯",
+          "portrait_id": "ines",
+          "text": "你们听那风声，温乎乎的、水汽也重，换作半年前我差点以为真能在这里架锅种青菜了。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_ines_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "伊内斯",
+          "portrait_id": "ines",
+          "text": "可这土里连一根杂草根都没有，井口底下吸得人发冷。让人心里发毛的暖和，算不上家。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_ines_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k12_guards_pre",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "初航守卫（通讯）",
+          "portrait_id": "narr",
+          "text": "初航外围警戒启动。未经领队授权的载体严禁踏入古道石闸——执行重力封锁。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_guards_pre_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "初航守卫弱重力与电磁、抗热能；古日每三回合末会触发全场无视盾灼烧，击破它们可夺取「静星」稳态组件。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_guards_pre_1.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "triggers_battle": "K12-01"
+    },
+    {
+      "id": "d_k12_after_guards",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "「静星」模块已写入核心，古道石闸锁扣弹开了——往前走就是相位井外环。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_after_guards_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k12_reclaimer_pre",
+      "category": "side",
+      "nodes": [
+        {
+          "speaker": "深空回收机（通讯）",
+          "portrait_id": "narr",
+          "text": "检测到未登记深空目标。启动相位抽盾束，执行回收清场协议。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_reclaimer_pre_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "托马",
+          "portrait_id": "toma",
+          "text": "别跟它拼热能，切辐射穿盾直接拆它的抽盾仓，把相位锚套件抢下来！",
+          "voice": "res://assets/prologue/voice/lines/d_k12_reclaimer_pre_1.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "triggers_battle": "K12-O1"
+    },
+    {
+      "id": "d_k12_after_reclaimer",
+      "category": "side",
+      "nodes": [
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "好家伙，相位锚套件完好无损！装在护盾回路上，敌方首记大范围猛攻能硬生生卸掉两成力道。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_after_reclaimer_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "托马",
+          "portrait_id": "toma",
+          "text": "留着对付井口深处那头大块头。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_after_reclaimer_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k12_well_start",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "倒扣的青铜日晷就在脚下，冷白几何波纹从井口深处一圈圈向外呼吸——这就是连向夜城头顶的相位井。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_well_start_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "我右臂的核心在发烫。先查四通道谐波志，把井心档案解封出来。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_well_start_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k12_well_log",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "井环刻着四项耦合约束：井口相位和由引力、热寂与生化三项叠加，七系谱线差则是热寂加生化减去磁相位。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_well_log_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "小心存在三项同时亮绿的假稳态——一旦磁相位与生化基线偏高，逆熵残差就会崩塌触发反冲，必须用引力锚与低磁相位把残差稳住。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_well_log_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k12_puzzle_intro",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "四组相位调谐通道已接通核心。按林砚的耦合约束把四项仪表全部压进绿区，就能读出初航队封存在井心的原始记录。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_puzzle_intro_0.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "triggers_puzzle": "k452_phase_well"
+    },
+    {
+      "id": "d_k12_after_comic",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "档案全都对上了……初航十一人是被凡恩卖给井主的。他用换体与相位迁移续命，把地球罩进寂光穹顶，每一份迁徙名单都是交给外方的货款。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_after_comic_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "所以夜城那些说去新家园的人，从来就没有新家园。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_after_comic_1.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "井心账本末尾还留着一条被刮缺的残缺第13颗坐标。第 13 颗不在名单里不是因为它不好；是因为井吃不到它。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_after_comic_2.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "真彻底……井主把吃不下的星球从星表里删干净了。剩下那半份完整坐标，肯定还在地球的接收层里！",
+          "voice": "res://assets/prologue/voice/lines/d_k12_after_comic_3.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k12_seven_ledger",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "我把四百年的货款账本全烤进记忆卡了——每一任出航队、每一批被划掉的编号，全都连着夜城天幕之上的接收层。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_seven_ledger_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "从生理记录看，凡恩每次衰老都会启动一次相位迁移完成永生换体。这解释了为什么四百年来名单从未断过，也解释了你父亲为什么要造第七号载体。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_seven_ledger_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k12_312_seg11",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "312（旧录音）",
+          "portrait_id": "narr",
+          "text": "我偷到的不是技术，是账本。每一页都是他们换命的名字。我把账本分成两半，一半给我儿子，一半留给后来的人。别替我报仇。先活着，然后把门打开。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_312_seg11_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "你父亲不是第一个发现这口井的人。他是第一个逃回来的人。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_312_seg11_1.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "这回轮到我们回去，把头顶那层东西拆了。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_312_seg11_2.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k12_boss_pre",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "初航之锚 P-12",
+          "portrait_id": "narr",
+          "text": "相位井封锁协议生效。外来逆熵载体已触及井心账本——初航之锚 P-12 执行清除程序。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_boss_pre_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "它弱重力与辐射、抗热能！一阶段锚定叠厚盾并铺重力井，半血进入井口潮涌会吸盾拉拽并灌过载，留好护盾与穿盾爆发！",
+          "voice": "res://assets/prologue/voice/lines/d_k12_boss_pre_1.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "triggers_battle": "K12-BOSS"
+    },
+    {
+      "id": "d_k12_after_boss",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "初航之锚 P-12",
+          "portrait_id": "narr",
+          "text": "主锚核心失联……相位锚与古日火控模组脱落。第十二段星图归档完毕，回航航道已解除封锁。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_after_boss_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "连带着这枚相位沉井也一起拆走。去结算台，定回地球的航线。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_after_boss_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k12_s4_decide",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "Kepler-452b 宜居度评估 33%——十二颗候选星里的最高分，可整片平原都泡在相位井的阴影里。留在这里，不过是走进井主的食盘。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_s4_decide_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "第 13 颗完整坐标还在地球，夜城的人也都在地球。要留在这片古表平原，还是装上相位沉井、掉头回航地球？",
+          "voice": "res://assets/prologue/voice/lines/d_k12_s4_decide_1.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "stay",
+          "label": "留在古表平原（查看短结局「古表的梦」）"
+        },
+        {
+          "id": "leave",
+          "label": "装上相位沉井 · 回航地球拆掉天幕"
+        }
+      ]
+    },
+    {
+      "id": "d_k12_s4_stay",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "旁白",
+          "portrait_id": "narr",
+          "text": "【短结局 · 古表的梦】K-7 熄火停在十二把空铁椅旁。看似最像地球的古表平原在三个月内被相位井无声抽干，灯光一盏接一盏熄灭在空椅之间。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_s4_stay_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "不——不能停在井主的餐盘上。把航线拉回来，我们要回地球。",
+          "voice": "res://assets/prologue/voice/lines/d_k12_s4_stay_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_k12_s4_leave",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "相位沉井已并网，熵上限升至八格。全员系好安全带——我们不再找下一颗了，我们回地球！",
+          "voice": "res://assets/prologue/voice/lines/d_k12_s4_leave_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_start",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "K-7 穿幕迫降完成。我们回来了——不是回来认错，是回来拆掉夜城头顶四百年的假夜空。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_start_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "整条下层回廊的旧扫描波全安静下来了。中央塔里的人知道我们回来了，他们在等我们上去。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_start_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_old_door",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "第九层这扇旧门被拆得只剩空框，门牌刮干净了，连他当年焊过的合页都被撬走了。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_old_door_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "他们以为把门框拆掉，就能让整座城忘掉三一二。可他的账本和名字，现在全在我们手里。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_old_door_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_broadcast",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "暗市广播塔接管完毕。我把四百年换体账本和十二座中继塔图谱推给全城了，这一次，谁也别想再用名单捂嘴。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_broadcast_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_list_term",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "托马",
+          "portrait_id": "toma",
+          "text": "这道封锁链是我当年亲手挂上的。今天我亲手把它砸开——中央塔电梯口只剩两台禁卫机兵，过去把门撕开！",
+          "voice": "res://assets/prologue/voice/lines/d_e13_list_term_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_chen",
+      "category": "crew",
+      "nodes": [
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "第三车间这排老蒸汽管还是我三十年前打的防松焊。等咱们把天幕掀开，我要带着街坊们一起把真太阳看个够。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_chen_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_ines",
+      "category": "crew",
+      "nodes": [
+        {
+          "speaker": "伊内斯",
+          "portrait_id": "ines",
+          "text": "旧食堂后厨的大锅还架着呢，里头煮的还是灰汤。等这仗打完，我要带所有人去真正晒得到太阳、种得出青菜的地方。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_ines_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_linyan_dome",
+      "category": "crew",
+      "nodes": [
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "光谱仪读数坐实了：太阳从未熄灭，只是十二座轨道光学电磁节点合拢了寂光穹顶，把大气光合通量硬压到零点一以下。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_linyan_dome_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "连续四百零四年断绝光合作用，地表土壤微生物和表层海洋生态早已崩溃。就算今天破开天幕，地球生态也需要数个世纪才能恢复。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_linyan_dome_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_guards_pre",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "夜城禁卫（通讯）",
+          "portrait_id": "",
+          "text": "中央塔一级戒严。未登记返航目标禁止上行，立即执行高塔封锁清除。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_guards_pre_0.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "triggers_battle": "E13-01"
+    },
+    {
+      "id": "d_e13_after_guards",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "右臂核心刚同步出一段新指令——逆熵脉冲。能直接泄载穿盾，还能打断高阶相位蓄力。电梯通了，上中央塔。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_after_guards_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_reclaimer_pre",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "中央塔回收机（通讯）",
+          "portrait_id": "",
+          "text": "检索到高危逆熵样本与失窃核心。启动中央塔精锐回收程序，剥离护盾。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_reclaimer_pre_0.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "triggers_battle": "E13-O1"
+    },
+    {
+      "id": "d_e13_after_reclaimer",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "托马",
+          "portrait_id": "toma",
+          "text": "中央塔最精锐的回收机也不过如此。补给全收好了，去王座厅见那位躲了四百年的执政官吧。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_after_reclaimer_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_tower_start",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "中央塔王座厅。那张铁架王座后面没有卫兵，只有一个人坐在冷光里等我们。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_tower_start_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_miao_throne",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "侧廊隐藏着一整套相位换体维生舱，神经排异阈值被人为抹平了。他不是什么神明，只是一个靠不断更换躯壳拖延死亡的老人。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_miao_throne_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_fann_confront",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "凡恩",
+          "portrait_id": "fann",
+          "text": "你们走完了十二颗星，还是回到这里了。坐吧——或者站着也行，你们一路上大概早就懒得听我客套了。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_confront_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "我们在古表平原看到了十二把空铁椅，也读完了井心的账本。新历元年至今的隐藏之王，全是你一个人。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_confront_1.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "凡恩",
+          "portrait_id": "fann",
+          "text": "不错。初航队领队是我，建城的人是我，每任王都是凡恩。你手里的账本没有写错一个字。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_confront_2.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "你亲口承认了。四百年前在古表，你把其余十一名队员交进井光，换来寂光穹顶和凡恩永生的换体协议。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_confront_3.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "凡恩",
+          "portrait_id": "fann",
+          "text": "我不是恶魔，孩子。我只是怕死——当年我也怕整座地球在太空里一起熄灭。井主开出了价码，我选了最稳妥的一笔买卖。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_confront_4.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "稳妥？把一批批探索队和迁徙名单按期送去给井主当货款，让几十万人活在假灯底下替你续命，这也叫稳妥？",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_confront_5.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "凡恩",
+          "portrait_id": "fann",
+          "text": "如果不签那份凡恩与井主交易的契约，夜城连第一百年都撑不过去。灯至少亮了四百年，人们至少有配额、有热汤、有明天。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_confront_6.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "那我父亲呢？第九层那场所谓的管线爆炸，到底是怎么回事？",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_confront_7.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "凡恩",
+          "portrait_id": "fann",
+          "text": "三一二是唯一逃回来的人。他偷走了账本，想当众揭开天幕，让所有人都知道井的存在。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_confront_8.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "凡恩",
+          "portrait_id": "fann",
+          "text": "我只能选一个办法让夜城继续亮下去。管线事故是我批的——他死前还在笑，说总有一天有人会替他把门打开。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_confront_9.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "别叫他三一二。我查完旧档案了——他的真名叫顾长明。他不是你账本里可以划掉的编号。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_confront_10.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "顾长明……我记住这个名字了。凡恩，把被抹掉的第 13 颗坐标交出来。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_confront_11.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "凡恩",
+          "portrait_id": "fann",
+          "text": "第 13 颗不是我藏起来的。是井主吃不到它，才在原始星表里亲手把它抹成了零。完整坐标锁在天幕顶端的接收层冷库里。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_confront_12.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "那我们就上去拿，再把寂光穹顶拆掉，让整座夜城一起离开这口牧场。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_confront_13.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "凡恩",
+          "portrait_id": "fann",
+          "text": "说得真轻巧。四百年来，我也动过一两次逃跑的念头——可我问你一个问题，{hero}：你带得走所有人吗？",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_confront_14.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "带得走。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_confront_15.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "凡恩",
+          "portrait_id": "fann",
+          "text": "几十万条命，没有名额筛选，没有顺序表，凭你手里那只老旧的逆熵核心？",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_confront_16.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "我们一路走过十二颗星，带回了第八名船员，也留住了所有人的名字。门一旦打开，就不再按名单挑人。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_confront_17.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "凡恩",
+          "portrait_id": "fann",
+          "text": "那就让我亲自看看吧。我守了一辈子夜城，如果你连我这具旧躯壳和四百年的换体权柄都打不穿，就别谈替所有人开门。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_confront_18.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "你的换体时代到今天为止。放马过来吧，凡恩。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_confront_19.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_fann_battle_pre",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "凡恩",
+          "portrait_id": "fann",
+          "text": "王座权柄已接通。让我看看顾长明留下的第七号载体，究竟能不能撑住四百年的分量。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_fann_battle_pre_0.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "triggers_battle": "E13-BOSS-FANN"
+    },
+    {
+      "id": "d_e13_after_fann",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "凡恩",
+          "portrait_id": "fann",
+          "text": "换体回路断了……四百年来，我第一次觉得这具身体真的老了。听着——井在天上。你要带所有人走，得先把它弄瞎。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_after_fann_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "升降井通往天幕外壳。我们上去拆掉接收层，把天还给夜城。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_after_fann_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_receiver_start",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "这里就是寂光穹顶外甲板。漆黑天幕把阳光挡在云海之外，前面三座高塔正源源不断把夜城的波动传向深空。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_receiver_start_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_receiver_log",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "三座节点彼此锁死：总档位维持穹顶谐振，双倍太阳光通加名单收割再扣遮光决定光通反演，而名单收割双倍压低收割链路差。必须同时调平三项才能反相释放。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_receiver_log_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_puzzle_intro",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "我接上释放台总线了。只要把天幕遮光、名单收割和太阳光通三座节点同时拉进绿区，就能切断牧者的吸取链路！",
+          "voice": "res://assets/prologue/voice/lines/d_e13_puzzle_intro_0.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "triggers_puzzle": "earth_receiver_nodes"
+    },
+    {
+      "id": "d_e13_puzzle_done",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "三节点全部反相锁稳！天幕汲取下线，云海上面——有什么东西的投影降下来了！",
+          "voice": "res://assets/prologue/voice/lines/d_e13_puzzle_done_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "井主",
+          "portrait_id": "well_master",
+          "text": "四百年的稳定产出出现异常波动。未授权载体正在拆除接收节点——启动天幕牧者投影，执行网络校准。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_puzzle_done_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_312_final",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "312（旧录音）",
+          "portrait_id": "",
+          "text": "我不后悔逃回来。我只后悔没能早一点把门打开。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_312_final_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "312（旧录音）",
+          "portrait_id": "",
+          "text": "现在，轮到你了。别替我复仇，替他们把门打开。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_312_final_1.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "老陈、托马、伊内斯、苗岚、7、林砚、{guide}、还有我——{hero}。爸爸，顾长明，所有人的名字都在这里。我们现在就去开门。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_312_final_2.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_shepherd_pre",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "井主",
+          "portrait_id": "well_master",
+          "text": "个体执念毫无意义。这枚投影会循环重构七种物理抗性，将你们的逆熵核心回收归零。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_shepherd_pre_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "你不是神，只是一道隔着一千四百光年的影子。七种元素都在我们手里——今天就把你的眼睛打瞎！",
+          "voice": "res://assets/prologue/voice/lines/d_e13_shepherd_pre_1.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "triggers_battle": "E13-BOSS-SHEPHERD"
+    },
+    {
+      "id": "d_e13_after_shepherd",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "井主",
+          "portrait_id": "well_master",
+          "text": "接收层链路崩解……静区坐标溢流。记录变更：该星系样本已脱离牧场协议。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_after_shepherd_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_seven_coord",
+      "category": "crew",
+      "nodes": [
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "抢出来了！接收层冷库崩溃前最后半秒，我把第 13 颗逆熵静区的完整坐标全抄进星图了——井主根本吃不到那里！",
+          "voice": "res://assets/prologue/voice/lines/d_e13_seven_coord_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_s4_decide",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "天幕彻底破开了，四百零四年来第一束真太阳照进了夜城。可地表土壤和海洋生态链已被四百年黑夜摧毁，光靠这颗星球，今年冬天根本种不出粮食。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_s4_decide_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "破开天幕夺回的是尊严与自由，而能让全城人活下去的地方，是刚刚写入星图的第 13 颗逆熵静区完整坐标。临走前，你打算怎么处置失去换体系统的凡恩？",
+          "voice": "res://assets/prologue/voice/lines/d_e13_s4_decide_1.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "witness_sun",
+          "label": "带他出王座厅，让他活着看到真正的太阳"
+        },
+        {
+          "id": "let_fall",
+          "label": "让他留在崩塌的旧王座下，结束四百年的账"
+        }
+      ]
+    },
+    {
+      "id": "d_e13_s4_witness",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "凡恩",
+          "portrait_id": "fann",
+          "text": "原来太阳是暖的……四百年了，我都快忘了它照在皮肤上是什么感觉。去吧，把门全打开。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_s4_witness_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_s4_fall",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "铁架王座和他的四百年一起停在阴影里了。不再恨他，也不原谅他——我们该去接大家离开这里了。",
+          "voice": "res://assets/prologue/voice/lines/d_e13_s4_fall_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_e13_s4_depart",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "第 13 颗逆熵静区完整坐标已锁定在星图冠顶。全员登舰——终章航程，现在启航！",
+          "voice": "res://assets/prologue/voice/lines/d_e13_s4_depart_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_start",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "穿出最后一跳了……没有天幕，没有井。这里的天然逆熵静区彻底屏蔽了井主网络——这颗星的真名，应该叫「归巢」。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_start_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "风是真的，太阳也是真的。先沿着海岸和白色森林把环境与旧遗迹摸清，再去那座古塔前把迁徙门打开。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_start_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_forest",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "伊内斯",
+          "portrait_id": "ines",
+          "text": "我抓了一把白树下的黑土，是温的，没有酸味也没有灰味。我从 K-7 带了一路的青菜种子，终于能种下去了。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_forest_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "走了十二颗星，你每一站都在问能不能种出青菜、烧热一锅水。这一回，答案是能。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_forest_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_stele",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "碑面上没有字母也没有编号，只有三道嵌套的同心环刻痕——跟守巢者塔顶的信标是同一套相位语言。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_stele_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "旁白",
+          "portrait_id": "",
+          "text": "石碑底座还刻着一行渐浅的物理约束：三环总档位定通道载量；名册完整度由双倍全体通道加静区门锁扣除名册环决定；而门锁双倍压低相位锁值。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_stele_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_linyan",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "氧氮比例与气压全在海平面舒适带，辐射本底接近地球海平面，淡水河谷就在林子后面。走了十颗星，这一次没有「但是」。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_linyan_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "我把勘测记录全部汇进星图总档了。去守巢者塔吧——把夜城的人全接过来，这里够所有人安家。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_linyan_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_chen_toma",
+      "category": "crew",
+      "nodes": [
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "海岸地基结实，背风面还能直接架净水塔和木码头。这回用第三车间防松焊立柱，三道并排往回勾，能给子孙用一百年。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_chen_toma_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "托马",
+          "portrait_id": "toma",
+          "text": "我把旧治安队的封锁章摘下来扔进海里了。往后这片海岸不需要封锁线，只需要多搭几排挡风的屋檐。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_chen_toma_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_miao",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "你看读数——进了归巢的逆熵静区后，你右臂第七号核心的排异波动第一次彻底归零。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_miao_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "它安静下来了。古石桥就在前面，我们去见守巢者。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_miao_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_tower_start",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "那就是守巢者塔和迁徙门广场。青铜星环正在缓缓自转，它早就感应到我们来了。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_tower_start_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "守巢者",
+          "portrait_id": "keeper",
+          "text": "外来的候鸟，请止步于白石环外。你们身负逆熵火种，却也带着一整颗星球的旧影。在门开启之前，先回答我的试炼。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_tower_start_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_keeper_pre",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "守巢者",
+          "portrait_id": "keeper",
+          "text": "我将依次展开七系观测。我不欲摧毁来客，只想亲眼确认——你们是否真的懂得把不同的火种带进同一片天空。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_keeper_pre_0.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "triggers_battle": "H14-BOSS-KEEPER"
+    },
+    {
+      "id": "d_h14_keeper_choice",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "守巢者",
+          "portrait_id": "keeper",
+          "text": "七系观测已毕。我看到了你右臂上的逆熵核心，也看到了你们一路背负的伤痕。现在回答最后一个问题：如果这扇门只能为一种答案打开，你要带谁走？",
+          "voice": "res://assets/prologue/voice/lines/d_h14_keeper_choice_0.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "crew_only",
+          "label": "只带 K-7 船员与核心技术人员先活下来"
+        },
+        {
+          "id": "by_list",
+          "label": "按夜城旧名单筛选最适合迁徙的人"
+        },
+        {
+          "id": "all_people",
+          "label": "带所有人走——无论有没有编号，把门向整座夜城打开"
+        }
+      ]
+    },
+    {
+      "id": "d_h14_keeper_reject",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "守巢者",
+          "portrait_id": "keeper",
+          "text": "上一代也是按名单挑选的。凡是把人切成名单与余数的文明，最终都会把井带进静区。门不会为名单打开——再想一次。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_keeper_reject_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_keeper_accept",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "守巢者",
+          "portrait_id": "keeper",
+          "text": "上一代也曾这样说过。你们最好是真的——试炼到此为止，我收下你们的承诺，愿做这座新海岸的园丁。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_keeper_accept_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "多谢。三环迁徙信标已经解除封锁——我们去把门从「名单模式」彻底切到「全体通道」。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_keeper_accept_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_puzzle_intro",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "这就是守巢者塔的三环迁徙信标：全体通道、无删名册与静区相位锁。配平三项耦合读数，就能把迁徙门向整个夜城彻底敞开。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_puzzle_intro_0.mp3",
+          "bank_fallback": false
+        }
+      ],
+      "triggers_puzzle": "home_migration_beacon"
+    },
+    {
+      "id": "d_h14_puzzle_done",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "守巢者",
+          "portrait_id": "keeper",
+          "text": "三环合鸣，相位门锁已全数放开。现在只要以你右臂的逆熵核心锚定十二小时，整座夜城的人都能安稳穿门。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_puzzle_done_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "十二小时足够了。在启动巨门之前，再去听完父亲留在核心里的最后一段影像吧。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_puzzle_done_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_312_echo",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "312（旧录音）",
+          "portrait_id": "",
+          "text": "如果你听见这段最后的备份，说明你已经走过所有谎言，站在真正有阳光的地方了。别再替我背着旧账，把门撑开，然后好好活下去。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_312_echo_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "门撑住了。爸爸，我把他们全带来了。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_312_echo_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_gate_launch",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "夜城那边接通了！最先动身的孩子和老人已经踏上光桥——{hero}，锚定完最后一步就立刻跨过来，我在门这边等你！",
+          "voice": "res://assets/prologue/voice/lines/d_h14_gate_launch_0.mp3",
+          "bank_fallback": false
+        },
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "别担心，我不会留在这里。等最后一个人走过门槛，我就晚一步跟上。启动迁徙巨门！",
+          "voice": "res://assets/prologue/voice/lines/d_h14_gate_launch_1.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_fann_witness",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "旁白",
+          "portrait_id": "",
+          "text": "失去换体系统的老人凡恩远远站在迁徙门外侧的日光里，望着昔日的夜城人群一步步走过门槛，始终一言不发。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_fann_witness_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_fann_fall",
+      "category": "main",
+      "nodes": [
+        {
+          "speaker": "旁白",
+          "portrait_id": "",
+          "text": "迁徙门边的无字纪念石旁，有人悄悄放了一把空椅子和一件旧深灰大衣，替那段长达四百年的黑夜画上句号。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_fann_fall_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_epilogue_417",
+      "category": "crew",
+      "nodes": [
+        {
+          "speaker": "417",
+          "portrait_id": "417",
+          "text": "门撑住了。爸爸，我把他们全带来了——以后再也没有编号，只有活在阳光下的名字。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_epilogue_417_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_epilogue_418",
+      "category": "crew",
+      "nodes": [
+        {
+          "speaker": "418",
+          "portrait_id": "418",
+          "text": "顾长明、老陈的女儿、还有没来得及领号的人——名字都带过来了，本子最后一页留给新生的孩子。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_epilogue_418_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_epilogue_chen",
+      "category": "crew",
+      "nodes": [
+        {
+          "speaker": "老陈",
+          "portrait_id": "chen",
+          "text": "这回不用再拿废铁凑合了。三道并排，最后一道往回勾，这排码头和净水塔能用一百年。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_epilogue_chen_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_epilogue_toma",
+      "category": "crew",
+      "nodes": [
+        {
+          "speaker": "托马",
+          "portrait_id": "toma",
+          "text": "以后这儿不需要封锁线了。谁想推门出去看海，就尽管推。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_epilogue_toma_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_epilogue_ines",
+      "category": "crew",
+      "nodes": [
+        {
+          "speaker": "伊内斯",
+          "portrait_id": "ines",
+          "text": "泥是温的，水是甜的，葱芽冒头了——这回，总算能热热乎乎开饭了。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_epilogue_ines_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_epilogue_miao",
+      "category": "crew",
+      "nodes": [
+        {
+          "speaker": "苗岚",
+          "portrait_id": "miao",
+          "text": "排异曲线归零了。从今天起，你不用再当谁的载体，只要当个普通人。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_epilogue_miao_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_epilogue_seven",
+      "category": "crew",
+      "nodes": [
+        {
+          "speaker": "7",
+          "portrait_id": "seven",
+          "text": "这回谁也删不掉了。所有名字都刻在太阳照得到的石头上——叫我 7 就行，这是我自己挑的名字。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_epilogue_seven_0.mp3",
+          "bank_fallback": false
+        }
+      ]
+    },
+    {
+      "id": "d_h14_epilogue_linyan",
+      "category": "crew",
+      "nodes": [
+        {
+          "speaker": "林砚",
+          "portrait_id": "linyan",
+          "text": "大气氧氮比合格，辐射本底接近地球海平面，宜居度——这一次，是百分之百。",
+          "voice": "res://assets/prologue/voice/lines/d_h14_epilogue_linyan_0.mp3",
           "bank_fallback": false
         }
       ]

@@ -217,21 +217,21 @@ func _run_all() -> void:
 	assert_true(main_node.p_state.is_flag_true("m3_intro_shown"), "S3 intro dialogue shown")
 
 	# ---------------- 5. 冰桥 / 电梯 / 冰下湖 ----------------
-	# 先点错（动能）→ 不生效
+	# 先点错（索引 0 热能）→ 不生效
 	main_node._handle_hotspot("M3-01", { "type": "mars_repair", "repair_kind": "bridge", "requires_element": "gravity", "label": "冰桥", "dialogue_id": "d_m3_bridge" })
 	await process_frame
-	var clicked_wrong: bool = await _click_choice(main_node, 1)
+	var clicked_wrong: bool = await _click_choice(main_node, 0)
 	assert_true(clicked_wrong, "bridge offered choices")
-	assert_eq(main_node.p_state.is_flag_true("m3_bridge_fixed"), false, "wrong element does not fix the bridge")
+	assert_eq(main_node.p_state.is_flag_true("m3_bridge_fixed"), false, "wrong element (index 0) does not fix the bridge")
 	# 电梯：冰桥未修时被拦下
 	main_node._handle_hotspot("M3-02", { "type": "mars_elevator", "dialogue_id": "d_m3_elevator" })
 	await process_frame
 	assert_eq(main_node.p_state.is_flag_true("m3_elevator_fixed"), false, "elevator locked until the bridge is fixed")
 
-	# 重力压塌冰桥
+	# 重力压实冰桥（索引 1）
 	main_node._handle_hotspot("M3-01", { "type": "mars_repair", "repair_kind": "bridge", "requires_element": "gravity", "label": "冰桥", "dialogue_id": "d_m3_bridge" })
 	await process_frame
-	var clicked_right: bool = await _click_choice(main_node, 0)
+	var clicked_right: bool = await _click_choice(main_node, 1)
 	assert_true(clicked_right, "gravity choice was offered")
 	assert_true(main_node.p_state.is_flag_true("m3_bridge_fixed"), "gravity collapses the bridge")
 	await _drain_dialogue(main_node)

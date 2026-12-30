@@ -99,10 +99,10 @@ func _test_ch03_data_and_canon(gd: GameData, pd: PrologueData) -> void:
 	var star_p3: String = "res://assets/prologue/star/proxima_b.png"
 	assert_true(FileAccess.file_exists(star_p3) and FileAccess.file_exists(star_p3 + ".import") and ResourceLoader.exists(star_p3), "real star proxima_b.png + .import exists")
 
-	var port_ly: String = "res://assets/prologue/portraits/linyan.png"
-	assert_true(FileAccess.file_exists(port_ly) and FileAccess.file_exists(port_ly + ".import") and ResourceLoader.exists(port_ly), "real portrait linyan.png + .import exists")
+	var port_ly: String = "res://assets/art/v301_cast_b/portraits/linyan_standing_default.png"
+	assert_true(FileAccess.file_exists(port_ly) and FileAccess.file_exists(port_ly + ".import") and ResourceLoader.exists(port_ly), "real unified portrait linyan_standing_default.png + .import exists")
 	var ly_tex: Texture2D = PrologueTheme.load_portrait("linyan")
-	assert_true(ly_tex != null and ly_tex.resource_path == port_ly, "PrologueTheme.load_portrait('linyan') resolves real linyan.png")
+	assert_true(ly_tex != null and ly_tex.resource_path == port_ly, "PrologueTheme.load_portrait('linyan') resolves unified linyan_standing_default.png")
 	var dbox_chk: PrologueDialogueBox = PrologueDialogueBox.new()
 	assert_eq(dbox_chk._infer_portrait_id("林砚"), "linyan", "PrologueDialogueBox infers portrait_id 'linyan' for 林砚")
 	dbox_chk.free()
@@ -169,13 +169,13 @@ func _test_mirror_puzzle_and_save(gd: GameData, pd: PrologueData) -> void:
 	st.new_game(399301)
 
 	# Wrong combination fails cleanly without locking
-	var fail_res: Dictionary = st.solve_proxima_mirrors({ "L": 0, "M": 0, "R": 1 })
+	var fail_res: Dictionary = st.solve_proxima_mirrors({ "L": 0, "M": 3, "R": 0 })
 	assert_eq(bool(fail_res.get("ok", true)), false, "initial mirrors misaligned")
 	assert_eq(st.is_flag_true("ch3_mirrors_aligned"), false, "flag stays false on wrong angles")
 
-	# Exact solution L=2, M=1, R=2
-	var ok_res: Dictionary = st.solve_proxima_mirrors({ "L": 2, "M": 1, "R": 2 })
-	assert_eq(bool(ok_res.get("ok", false)), true, "L=2,M=1,R=2 solves mirror puzzle")
+	# Exact solution L=3, M=2, R=1
+	var ok_res: Dictionary = st.solve_proxima_mirrors({ "L": 3, "M": 2, "R": 1 })
+	assert_eq(bool(ok_res.get("ok", false)), true, "L=3,M=2,R=1 solves mirror puzzle")
 	assert_eq(int(ok_res.get("temp", 99)), 32, "aligned core temp is 32%")
 	assert_true(st.is_flag_true("ch3_mirrors_aligned"), "ch3_mirrors_aligned flag set")
 
@@ -356,7 +356,7 @@ func _test_bgm_sfx_and_voice_manifest() -> void:
 				breeze_count += 1
 			if str(item.get("speaker", "")) == "林砚":
 				linyan_count += 1
-				assert_eq(str(item.get("breeze_voice_id", "")), "voc_bhb3j9r3hjfx", "linyan uses dedicated BreezeBlue personal voice_id")
+				assert_eq(str(item.get("breeze_voice_id", "")), "voc_mbxnyzdjwqv9", "linyan uses dedicated BreezeBlue personal voice_id")
 			var mp3_path: String = str(item.get("path", ""))
 			assert_true(FileAccess.file_exists(mp3_path), "CH03 voice mp3 exists: %s" % mp3_path)
 	assert_eq(ch03_count, 48, "exactly 48 CH03 voice entries in voice_manifest.json")

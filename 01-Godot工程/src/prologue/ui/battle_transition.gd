@@ -135,8 +135,10 @@ func _build() -> void:
 	_hint_lbl.add_theme_color_override("font_color", Color(0.62, 0.66, 0.72, 1.0))
 	_content.add_child(_hint_lbl)
 
+	GameSettings.ensure_audio_buses()
 	_voice = AudioStreamPlayer.new()
 	_voice.name = "TransitionVoice"
+	_voice.bus = GameSettings.BUS_VOICE
 	_voice.volume_db = -5.0
 	add_child(_voice)
 	# Soft opening whoosh / closing bell; generated procedurally to avoid extra asset deps.

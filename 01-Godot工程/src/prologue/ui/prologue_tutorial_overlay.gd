@@ -155,8 +155,10 @@ func _build() -> void:
 	_text_lbl.add_theme_color_override("font_color", PrologueTheme.COL_TEXT_WARM)
 	vb.add_child(_text_lbl)
 
+	GameSettings.ensure_audio_buses()
 	_voice_player = AudioStreamPlayer.new()
 	_voice_player.name = "TutorialVoice418"
+	_voice_player.bus = GameSettings.BUS_VOICE
 	_voice_player.volume_db = -2.0
 	add_child(_voice_player)
 

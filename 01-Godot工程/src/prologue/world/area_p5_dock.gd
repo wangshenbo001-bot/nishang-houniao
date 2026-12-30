@@ -120,6 +120,7 @@ func _build_area_entities() -> void:
 		100.0,
 		exit_p6
 	)
+	mount_hub_wild_portal("earth", true)
 
 
 func refresh_visual_state(p_state: PrologueStateManager) -> void:

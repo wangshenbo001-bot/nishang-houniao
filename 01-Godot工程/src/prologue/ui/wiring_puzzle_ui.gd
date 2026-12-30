@@ -11,14 +11,14 @@ const WIRE_COLORS: Dictionary = {
 	"blue": Color("#38BDF8"),
 }
 const WIRE_LABELS: Dictionary = {
-	"red": "红线",
-	"yellow": "黄线",
-	"blue": "蓝线",
+	"red": "红线 · 12V 弱电母线",
+	"yellow": "黄线 · 24V 稳压支路",
+	"blue": "蓝线 · 380V 三相重负载",
 }
 const PORT_LABELS: Dictionary = {
-	"lighting": "照明回路",
-	"power": "动力回路",
-	"access": "门禁回路",
+	"lighting": "照明回路（24V 稳压）",
+	"power": "动力回路（380V 电机）",
+	"access": "门禁回路（12V 电磁锁）",
 }
 
 var _state: PrologueStateManager = null
@@ -79,7 +79,7 @@ func _build_ui() -> void:
 	hdr.add_child(close_btn)
 
 	var hint: Label = Label.new()
-	hint.text = "先点击左侧接线端（红 / 黄 / 蓝），再点击右侧目标端（照明 / 动力 / 门禁）完成连接。"
+	hint.text = "核对左侧母线电压等级与右侧回路额定负载，依次点击母线与目标端口完成匹配接线。"
 	hint.add_theme_font_size_override("font_size", 14)
 	hint.add_theme_color_override("font_color", PrologueTheme.COL_MUTED)
 	vb.add_child(hint)
@@ -91,32 +91,32 @@ func _build_ui() -> void:
 	vb.add_child(board)
 
 	var left_vb: VBoxContainer = VBoxContainer.new()
-	left_vb.position = Vector2(12.0, 14.0)
-	left_vb.size = Vector2(160.0, 196.0)
+	left_vb.position = Vector2(8.0, 14.0)
+	left_vb.size = Vector2(210.0, 196.0)
 	left_vb.add_theme_constant_override("separation", 20)
 	board.add_child(left_vb)
 
 	for wid: String in ["red", "yellow", "blue"]:
 		var wb: Button = Button.new()
 		wb.text = str(WIRE_LABELS[wid])
-		wb.custom_minimum_size = Vector2(150.0, 48.0)
+		wb.custom_minimum_size = Vector2(204.0, 48.0)
 		var wc: Color = WIRE_COLORS[wid] as Color
-		var sb: StyleBoxFlat = PrologueTheme.make_button(Color(wc.r * 0.24, wc.g * 0.24, wc.b * 0.24, 0.96), wc, 6, 12, 8)
+		var sb: StyleBoxFlat = PrologueTheme.make_button(Color(wc.r * 0.24, wc.g * 0.24, wc.b * 0.24, 0.96), wc, 6, 10, 8)
 		wb.add_theme_stylebox_override("normal", sb)
 		wb.pressed.connect(func() -> void: select_wire(wid))
 		left_vb.add_child(wb)
 		_wire_btns[wid] = wb
 
 	var right_vb: VBoxContainer = VBoxContainer.new()
-	right_vb.position = Vector2(476.0, 14.0)
-	right_vb.size = Vector2(172.0, 196.0)
+	right_vb.position = Vector2(422.0, 14.0)
+	right_vb.size = Vector2(232.0, 196.0)
 	right_vb.add_theme_constant_override("separation", 20)
 	board.add_child(right_vb)
 
 	for pid: String in ["lighting", "power", "access"]:
 		var pb: Button = Button.new()
 		pb.text = str(PORT_LABELS[pid])
-		pb.custom_minimum_size = Vector2(168.0, 48.0)
+		pb.custom_minimum_size = Vector2(226.0, 48.0)
 		pb.pressed.connect(func() -> void: connect_selected_to_port(pid))
 		right_vb.add_child(pb)
 		_port_btns[pid] = pb
@@ -128,7 +128,7 @@ func _build_ui() -> void:
 	board.add_child(_cable_canvas)
 
 	_status_lbl = Label.new()
-	_status_lbl.text = "7 号提示：红的是灯，别接反。"
+	_status_lbl.text = "配电箱铭牌：三组母线电压等级各不相同，错接将触发过载保护跳闸。"
 	_status_lbl.add_theme_font_size_override("font_size", 14)
 	_status_lbl.add_theme_color_override("font_color", PrologueTheme.COL_CYAN)
 	vb.add_child(_status_lbl)
@@ -156,12 +156,12 @@ func open_puzzle(p_state: PrologueStateManager) -> void:
 	_error_count = 0
 	_selected_wire = "red"
 	if _state != null and _state.is_flag_true("p4_lift_powered"):
-		_connections = { "lighting": "red", "power": "yellow", "access": "blue" }
+		_connections = { "lighting": "yellow", "power": "blue", "access": "red" }
 		_status_lbl.text = "服务电梯已恢复供电。"
 		_status_lbl.add_theme_color_override("font_color", PrologueTheme.COL_GREEN)
 	else:
 		_connections = {}
-		_status_lbl.text = "7 号提示：红的是灯，别接反。"
+		_status_lbl.text = "配电箱铭牌：三组母线电压等级各不相同，错接将触发过载保护跳闸。"
 		_status_lbl.add_theme_color_override("font_color", PrologueTheme.COL_CYAN)
 	_refresh_visuals()
 	visible = true
@@ -209,11 +209,12 @@ func verify_connections() -> Dictionary:
 		puzzle_solved.emit(res)
 	else:
 		_error_count += 1
+		var incomplete: bool = (_connections.size() < 3)
 		_connections.clear()
-		if _error_count >= 3:
-			_status_lbl.text = "回路短路复位！明确标注：红线→照明，黄线→动力，蓝线→门禁。"
+		if incomplete:
+			_status_lbl.text = "合闸中断：尚有未接通的回路，请先将三条母线全部接入目标端口。"
 		else:
-			_status_lbl.text = "火花闪过，回路复位！提示：红线接照明回路，黄线接动力。"
+			_status_lbl.text = "断路器过载跳闸！母线额定电压与右侧负载不匹配，请核对铭牌电压后重连。"
 		_status_lbl.add_theme_color_override("font_color", PrologueTheme.COL_RED)
 		_refresh_visuals()
 	return res
@@ -236,7 +237,8 @@ func _refresh_visuals() -> void:
 		var bound_w: String = str(_connections.get(pid, ""))
 		var b_lbl: String = str(PORT_LABELS[pid])
 		if bound_w != "":
-			_port_btns[pid].text = "%s [%s]" % [b_lbl, str(WIRE_LABELS[bound_w])]
+			var short_w: String = "红" if bound_w == "red" else ("黄" if bound_w == "yellow" else "蓝")
+			_port_btns[pid].text = "%s [%s线]" % [b_lbl, short_w]
 			var wc2: Color = WIRE_COLORS[bound_w] as Color
 			_port_btns[pid].add_theme_stylebox_override("normal", PrologueTheme.make_button(Color("#123C3F"), wc2, 6, 10, 8))
 		else:

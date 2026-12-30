@@ -82,8 +82,8 @@ func test_load_all_seven_files_and_cross_refs() -> bool:
 	assert_eq((pd.config.get("start_deck", []) as Array).size(), 11, "start deck has 11 cards")
 	assert_eq(pd.shop_order.size(), 4, "4 fixed shop items")
 
-	assert_eq(pd.area_order.size(), 17, "17 areas: 6 prologue P1-P6 + Mars (3) + Venus (2) + Proxima b (2) + Tau Ceti e (2) + Teegarden b (2)")
-	for aid: String in ["p1_pipe", "p2_homes", "p3_bridge", "p4_market", "p5_dock", "p6_launch", "m1_utopia", "m2_valles", "m3_polar", "venus_cloud", "venus_anchor", "proxima_term", "proxima_base", "tauceti_ring", "tauceti_surface", "teegarden_hot", "teegarden_station"]:
+	assert_eq(pd.area_order.size(), 36, "36 areas: 6 prologue P1-P6 + Mars (3) + Venus (2) + Proxima b (2) + Tau Ceti e (2) + Teegarden b (2) + TRAPPIST-1e (2) + LHS 1140 b (2) + TOI-700 d (2) + K2-18b (2) + Kepler-186f (2) + Kepler-442b (2) + Kepler-452b (2) + Earth Return (3) + Homecoming (2)")
+	for aid: String in ["p1_pipe", "p2_homes", "p3_bridge", "p4_market", "p5_dock", "p6_launch", "m1_utopia", "m2_valles", "m3_polar", "venus_cloud", "venus_anchor", "proxima_term", "proxima_base", "tauceti_ring", "tauceti_surface", "teegarden_hot", "teegarden_station", "trappist_plain", "trappist_relay", "lhs_canyon", "lhs_mine", "toi700_night", "toi700_tower", "k218b_sea", "k218b_lab", "k186_coast", "k186_station", "k442_plateau", "k442_observatory", "k452_plain", "k452_well", "earth_return", "earth_tower", "earth_receiver", "home_coast", "home_tower"]:
 		assert_true(pd.areas.has(aid), "area exists: %s" % aid)
 
 	assert_eq(pd.event_anchor_order.size(), 4, "4 event anchors B1/C1/D1/E1")
@@ -104,8 +104,8 @@ func test_load_all_seven_files_and_cross_refs() -> bool:
 	assert_eq(bool(s01.get("tutorial", false)), true, "S01 is tutorial synth")
 	assert_eq(s01.get("requires", []), ["C01", "C03", "C04"], "S01 requires C01+C03+C04")
 
-	assert_eq(pd.battle_order.size(), 22, "22 battles: B01-B04 + O01-O02 + Mars (3) + Venus (4) + Proxima b (3) + Tau Ceti e (3) + Teegarden b (3)")
-	for bid: String in ["B01", "B02", "B03", "B04", "O01", "O02", "M1-01", "M2-01", "M3-01", "V1-01", "V1-O1", "V1-O2", "V2-BOSS", "P3-01", "P3-O1", "P3-BOSS", "C4-01", "C4-O1", "C4-BOSS", "T5-01", "T5-O1", "T5-BOSS"]:
+	assert_eq(pd.battle_order.size(), 48, "48 battles: B01-B04 + O01-O02 + Mars (3) + Venus (4) + Proxima b (3) + Tau Ceti e (3) + Teegarden b (3) + TRAPPIST-1e (3) + LHS 1140 b (3) + TOI-700 d (3) + K2-18b (3) + Kepler-186f (3) + Kepler-442b (3) + Kepler-452b (3) + Earth Return (4) + Homecoming (1)")
+	for bid: String in ["B01", "B02", "B03", "B04", "O01", "O02", "M1-01", "M2-01", "M3-01", "V1-01", "V1-O1", "V1-O2", "V2-BOSS", "P3-01", "P3-O1", "P3-BOSS", "C4-01", "C4-O1", "C4-BOSS", "T5-01", "T5-O1", "T5-BOSS", "E6-01", "E6-O1", "E6-BOSS", "L7-01", "L7-O1", "L7-BOSS", "N8-01", "N8-O1", "N8-BOSS", "D9-01", "D9-O1", "D9-BOSS", "K10-01", "K10-O1", "K10-BOSS", "K11-01", "K11-O1", "K11-BOSS", "K12-01", "K12-O1", "K12-BOSS", "E13-01", "E13-O1", "E13-BOSS-FANN", "E13-BOSS-SHEPHERD", "H14-BOSS-KEEPER"]:
 		var bdef: Dictionary = pd.get_battle(bid)
 		assert_true(not bdef.is_empty(), "battle exists: %s" % bid)
 		assert_true(gd.has_encounter(str(bdef.get("encounter_id", ""))), "battle %s encounter exists in GameData" % bid)
@@ -147,15 +147,62 @@ func test_mainline_dialogue_spoiler_boundary() -> bool:
 	if pd == null:
 		return true
 
-	var restricted_mainline: Array[String] = ["牧者", "外方", "保留地"]
+	var restricted_mainline_pre_ch12: Array[String] = ["牧者", "外方", "保留地"]
+	var restricted_pre_ch08: Array[String] = ["第13颗", "第十三颗", "十三颗", "归巢", "守巢者", "井主", "永生换体", "第13颗坐标", "第十三颗坐标"]
+	var restricted_ch08_to_ch10_locked: Array[String] = ["归巢", "井主", "永生换体", "换体", "第13颗坐标", "第十三颗坐标", "相位井", "那口井", "守巢者", "隐藏之王", "凡恩永生"]
+	var restricted_ch11_still_locked: Array[String] = ["归巢", "井主", "永生换体", "换体", "相位迁移", "第13颗坐标", "第十三颗坐标", "相位井", "守巢者", "隐藏之王", "凡恩永生"]
+	var restricted_ch12_still_locked: Array[String] = ["隐藏之王", "凡恩永生", "每任王都是凡恩", "凡恩与井主交易", "凡恩亲口承认", "归巢", "守巢者"]
+	var restricted_ch13_still_locked: Array[String] = ["归巢", "守巢者"]
+	var ch08_thirteenth_hits: int = 0
+	var ch11_well_hits: int = 0
+	var ch12_truth_hits: int = 0
+	var ch13_fann_hits: int = 0
+	var ch14_guichao_hits: int = 0
 	for did: String in pd.dialogue_order:
 		var dlg: Dictionary = pd.get_dialogue(did)
-		if str(dlg.get("category", "")) != "main":
-			continue
+		var is_main: bool = (str(dlg.get("category", "")) == "main")
+		var is_ch08_to_ch10: bool = did.begins_with("d_n8_") or did.begins_with("d_k9_") or did.begins_with("d_k10_")
+		var is_ch11: bool = did.begins_with("d_k11_")
+		var is_ch12: bool = did.begins_with("d_k12_")
+		var is_ch13: bool = did.begins_with("d_e13_")
+		var is_ch14: bool = did.begins_with("d_h14_")
+		var is_pre_ch08: bool = (not is_ch08_to_ch10) and (not is_ch11) and (not is_ch12) and (not is_ch13) and (not is_ch14)
 		for n_raw: Variant in (dlg.get("nodes", []) as Array):
 			var txt: String = str((n_raw as Dictionary).get("text", ""))
-			for word: String in restricted_mainline:
-				assert_true(not txt.contains(word), "mainline dialogue %s does not leak '%s'" % [did, word])
+			if is_main and not is_ch12 and not is_ch13 and not is_ch14:
+				for word: String in restricted_mainline_pre_ch12:
+					assert_true(not txt.contains(word), "pre-CH12 mainline dialogue %s does not leak '%s'" % [did, word])
+			if is_pre_ch08:
+				for sp: String in restricted_pre_ch08:
+					assert_true(not txt.contains(sp), "pre-CH08 dialogue %s does not leak '%s'" % [did, sp])
+			elif is_ch08_to_ch10:
+				if txt.contains("十三颗"):
+					ch08_thirteenth_hits += 1
+				for lk: String in restricted_ch08_to_ch10_locked:
+					assert_true(not txt.contains(lk), "CH08-CH10 dialogue %s keeps '%s' locked" % [did, lk])
+			elif is_ch11:
+				if txt.contains("一口井") or txt == "井？":
+					ch11_well_hits += 1
+				for lk11: String in restricted_ch11_still_locked:
+					assert_true(not txt.contains(lk11), "CH11 dialogue %s keeps '%s' locked" % [did, lk11])
+			elif is_ch12:
+				if txt.contains("井主") or txt.contains("永生换体") or txt.contains("第13颗坐标"):
+					ch12_truth_hits += 1
+				for lk12: String in restricted_ch12_still_locked:
+					assert_true(not txt.contains(lk12), "CH12 dialogue %s keeps '%s' locked (CH13/CH14 5-tier gate)" % [did, lk12])
+			elif is_ch13:
+				if txt.contains("隐藏之王") or txt.contains("每任王都是凡恩") or txt.contains("凡恩与井主交易"):
+					ch13_fann_hits += 1
+				for lk13: String in restricted_ch13_still_locked:
+					assert_true(not txt.contains(lk13), "CH13 dialogue %s keeps '%s' locked (CH14 5-tier gate)" % [did, lk13])
+			elif is_ch14:
+				if txt.contains("归巢") or txt.contains("守巢者"):
+					ch14_guichao_hits += 1
+	assert_true(ch08_thirteenth_hits >= 1, "CH08+ executes legal reveal of 十三颗 (%d hits)" % ch08_thirteenth_hits)
+	assert_true(ch11_well_hits >= 1, "CH11 executes first legal reveal of lore '井' (%d hits)" % ch11_well_hits)
+	assert_true(ch12_truth_hits >= 1, "CH12 executes first legal reveal of 井主/永生换体/第13颗坐标 (%d hits)" % ch12_truth_hits)
+	assert_true(ch13_fann_hits >= 1, "CH13 executes first legal reveal of 隐藏之王/凡恩永生 (%d hits)" % ch13_fann_hits)
+	assert_true(ch14_guichao_hits >= 1, "CH14 executes first legal reveal of 归巢/守巢者 (%d hits)" % ch14_guichao_hits)
 	return true
 
 

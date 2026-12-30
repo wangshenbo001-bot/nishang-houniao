@@ -384,6 +384,596 @@
         "res://assets/art/cards/solar_mirror.jpg",
         "res://assets/art/cards/hot_edge.jpg"
       ]
+    },
+    {
+      "chapter_id": "ch06",
+      "chapter_num": 6,
+      "planet_id": "trappist_1e",
+      "title_zh": "第六章 · TRAPPIST-1e《磁暴》",
+      "calendar_date": "新历 400 年冬",
+      "element_unlock_flag": "",
+      "element_unlocked": "",
+      "ep_max": 5,
+      "ep_reward_module": "resonance_capacitor",
+      "areas": [
+        "trappist_plain",
+        "trappist_relay"
+      ],
+      "puzzle_id": "trappist_antenna",
+      "extra_puzzles": [],
+      "boss_battle_id": "E6-BOSS",
+      "boss_encounter_id": "e6_boss_e1",
+      "boss_enemy_id": "boss_e1",
+      "comic_id": "trappist_arrival",
+      "ending_comic_id": "",
+      "bgm_id": "trappist_ambient",
+      "s4_decision_dialogue": "d_tp6_s4_decide",
+      "s4_spawn": {
+        "area_id": "trappist_relay",
+        "spawn_id": "s4_decision",
+        "pos": [
+          1335.0,
+          650.0
+        ]
+      },
+      "next_planet_unlock": {
+        "planet_id": "lhs_1140_b",
+        "flag": "ch6_trappist_complete"
+      },
+      "qa_presets": [
+        "trappist_comic",
+        "trappist_plain",
+        "trappist_relay",
+        "trappist_puzzle",
+        "trappist_battle_guard",
+        "trappist_boss_e1",
+        "trappist_s4"
+      ],
+      "voice_prefix": "d_tp6_",
+      "required_art_paths": [
+        "res://assets/prologue/star/trappist_1e.png",
+        "res://assets/prologue/star/lhs_1140_b.png",
+        "res://assets/prologue/map/trappist_plain/background.png",
+        "res://assets/prologue/map/trappist_relay/background.png",
+        "res://assets/art/backgrounds/bg_trappist_relay_2d.png",
+        "res://assets/art/units/trappist_mag_guard.png",
+        "res://assets/art/units/trappist_reclaimer.png",
+        "res://assets/art/units/boss_e1.png",
+        "res://assets/prologue/comic/trappist_arrival/panel_01.png",
+        "res://assets/prologue/comic/trappist_arrival/panel_02.png",
+        "res://assets/prologue/comic/trappist_arrival/panel_03.png",
+        "res://assets/prologue/comic/trappist_arrival/panel_04.png",
+        "res://assets/prologue/comic/trappist_arrival/panel_05.png",
+        "res://assets/prologue/comic/trappist_arrival/panel_06.png",
+        "res://assets/art/cards/charge_primer.jpg",
+        "res://assets/art/cards/ion_storm.jpg",
+        "res://assets/art/cards/surge_coil.jpg"
+      ]
+    },
+    {
+      "chapter_id": "ch07",
+      "chapter_num": 7,
+      "planet_id": "lhs_1140_b",
+      "title_zh": "第七章 · LHS 1140 b《高重》",
+      "calendar_date": "新历 401 年春",
+      "element_unlock_flag": "",
+      "element_unlocked": "",
+      "ep_max": 6,
+      "ep_reward_module": "",
+      "areas": [
+        "lhs_canyon",
+        "lhs_mine"
+      ],
+      "puzzle_id": "lhs_counterweight",
+      "extra_puzzles": [],
+      "boss_battle_id": "L7-BOSS",
+      "boss_encounter_id": "l7_boss_l1",
+      "boss_enemy_id": "boss_l1",
+      "comic_id": "lhs1140_six_failures",
+      "ending_comic_id": "",
+      "bgm_id": "lhs1140_ambient",
+      "s4_decision_dialogue": "d_l7_s4_decide",
+      "s4_spawn": {
+        "area_id": "lhs_mine",
+        "spawn_id": "s4_decision",
+        "pos": [
+          1335.0,
+          645.0
+        ]
+      },
+      "next_planet_unlock": {
+        "planet_id": "toi_700_d",
+        "flag": "ch7_lhs1140_complete"
+      },
+      "qa_presets": [
+        "lhs1140_comic",
+        "lhs1140_canyon",
+        "lhs1140_mine",
+        "lhs1140_puzzle",
+        "lhs1140_battle_hauler",
+        "lhs1140_boss_l1",
+        "lhs1140_s4"
+      ],
+      "voice_prefix": "d_l7_",
+      "required_art_paths": [
+        "res://assets/prologue/star/lhs_1140_b.png",
+        "res://assets/prologue/star/toi_700_d.png",
+        "res://assets/prologue/map/lhs_canyon/background.png",
+        "res://assets/prologue/map/lhs_mine/background.png",
+        "res://assets/art/backgrounds/bg_lhs_mine_2d.png",
+        "res://assets/art/units/lhs_ore_hauler.png",
+        "res://assets/art/units/lhs_mine_guard.png",
+        "res://assets/art/units/boss_l1.png",
+        "res://assets/prologue/comic/lhs1140_six_failures/panel_01.png",
+        "res://assets/prologue/comic/lhs1140_six_failures/panel_02.png",
+        "res://assets/prologue/comic/lhs1140_six_failures/panel_03.png",
+        "res://assets/prologue/comic/lhs1140_six_failures/panel_04.png",
+        "res://assets/prologue/comic/lhs1140_six_failures/panel_05.png",
+        "res://assets/prologue/comic/lhs1140_six_failures/panel_06.png",
+        "res://assets/art/cards/ballast_drop.jpg",
+        "res://assets/art/cards/deep_well.jpg",
+        "res://assets/art/cards/heavy_press.jpg"
+      ]
+    },
+    {
+      "chapter_id": "ch08",
+      "chapter_num": 8,
+      "planet_id": "toi_700_d",
+      "title_zh": "第八章 · TOI-700 d《长夜》",
+      "calendar_date": "新历 401 年冬",
+      "element_unlock_flag": "",
+      "element_unlocked": "",
+      "ep_max": 6,
+      "ep_reward_module": "",
+      "areas": [
+        "toi700_night",
+        "toi700_tower"
+      ],
+      "puzzle_id": "toi700_wind_blades",
+      "extra_puzzles": [],
+      "boss_battle_id": "N8-BOSS",
+      "boss_encounter_id": "n8_boss_n1",
+      "boss_enemy_id": "boss_n1",
+      "comic_id": "toi700_arrival",
+      "ending_comic_id": "",
+      "bgm_id": "toi700_ambient",
+      "s4_decision_dialogue": "d_n8_s4_decide",
+      "s4_spawn": {
+        "area_id": "toi700_tower",
+        "spawn_id": "s4_decision",
+        "pos": [
+          1335.0,
+          645.0
+        ]
+      },
+      "next_planet_unlock": {
+        "planet_id": "k2_18b",
+        "flag": "ch8_toi700_complete"
+      },
+      "qa_presets": [
+        "toi700_comic",
+        "toi700_night",
+        "toi700_tower",
+        "toi700_puzzle",
+        "toi700_battle_guard",
+        "toi700_boss_n1",
+        "toi700_s4"
+      ],
+      "voice_prefix": "d_n8_",
+      "required_art_paths": [
+        "res://assets/prologue/star/toi_700_d.png",
+        "res://assets/prologue/star/k2_18b.png",
+        "res://assets/prologue/map/toi700_night/background.png",
+        "res://assets/prologue/map/toi700_tower/background.png",
+        "res://assets/art/backgrounds/bg_toi700_tower_2d.png",
+        "res://assets/art/units/toi700_night_guard.png",
+        "res://assets/art/units/toi700_reclaimer.png",
+        "res://assets/art/units/boss_n1.png",
+        "res://assets/prologue/comic/toi700_arrival/panel_01.png",
+        "res://assets/prologue/comic/toi700_arrival/panel_02.png",
+        "res://assets/prologue/comic/toi700_arrival/panel_03.png",
+        "res://assets/prologue/comic/toi700_arrival/panel_04.png",
+        "res://assets/prologue/comic/toi700_arrival/panel_05.png",
+        "res://assets/prologue/comic/toi700_arrival/panel_06.png",
+        "res://assets/art/cards/aurora_dash.jpg",
+        "res://assets/art/cards/gale_combo.jpg",
+        "res://assets/art/cards/wind_shear.jpg"
+      ]
+    },
+    {
+      "chapter_id": "ch09",
+      "chapter_num": 9,
+      "planet_id": "k2_18b",
+      "title_zh": "第九章 · K2-18b《深蓝》",
+      "calendar_date": "新历 402 年春",
+      "element_unlock_flag": "ch9_biochemical_unlocked",
+      "element_unlocked": "biochemical",
+      "ep_max": 6,
+      "ep_reward_module": "bio_reactor",
+      "areas": [
+        "k218b_sea",
+        "k218b_lab"
+      ],
+      "puzzle_id": "k218b_biovats",
+      "extra_puzzles": [],
+      "boss_battle_id": "D9-BOSS",
+      "boss_encounter_id": "d9_boss_d1",
+      "boss_enemy_id": "boss_d1",
+      "comic_id": "k218b_split",
+      "ending_comic_id": "",
+      "bgm_id": "k218b_ambient",
+      "s4_decision_dialogue": "d_k9_s4_decide",
+      "s4_spawn": {
+        "area_id": "k218b_lab",
+        "spawn_id": "s4_decision",
+        "pos": [
+          1335.0,
+          645.0
+        ]
+      },
+      "next_planet_unlock": {
+        "planet_id": "kepler_186f",
+        "flag": "ch9_k218b_complete"
+      },
+      "qa_presets": [
+        "k218b_comic",
+        "k218b_sea",
+        "k218b_lab",
+        "k218b_puzzle",
+        "k218b_battle_diver",
+        "k218b_boss_d1",
+        "k218b_s4"
+      ],
+      "voice_prefix": "d_k9_",
+      "required_art_paths": [
+        "res://assets/icons/elem_biochemical.png",
+        "res://assets/prologue/star/k2_18b.png",
+        "res://assets/prologue/star/kepler_186f.png",
+        "res://assets/prologue/map/k218b_sea/background.png",
+        "res://assets/prologue/map/k218b_lab/background.png",
+        "res://assets/art/backgrounds/bg_k218b_lab_2d.png",
+        "res://assets/art/units/k218b_diver.png",
+        "res://assets/art/units/k218b_biomass.png",
+        "res://assets/art/units/boss_d1.png",
+        "res://assets/prologue/comic/k218b_split/panel_01.png",
+        "res://assets/prologue/comic/k218b_split/panel_02.png",
+        "res://assets/prologue/comic/k218b_split/panel_03.png",
+        "res://assets/prologue/comic/k218b_split/panel_04.png",
+        "res://assets/prologue/comic/k218b_split/panel_05.png",
+        "res://assets/prologue/comic/k218b_split/panel_06.png",
+        "res://assets/art/cards/bite.jpg",
+        "res://assets/art/cards/corrode.jpg",
+        "res://assets/art/cards/spore_cloud.jpg",
+        "res://assets/art/cards/regrow.jpg",
+        "res://assets/art/cards/parasite.jpg",
+        "res://assets/art/cards/blight.jpg",
+        "res://assets/art/cards/bio_armor.jpg",
+        "res://assets/art/cards/spore_burst.jpg"
+      ]
+    },
+    {
+      "chapter_id": "ch10",
+      "chapter_num": 10,
+      "title_zh": "寒岸",
+      "planet_id": "kepler_186f",
+      "calendar_label": "新历 402 年冬",
+      "unlocks_element": "",
+      "areas": [
+        "k186_coast",
+        "k186_station"
+      ],
+      "puzzle_id": "k186_thermal_loop",
+      "extra_puzzles": [],
+      "boss_battle_id": "K10-BOSS",
+      "boss_encounter_id": "k10_boss_furnace",
+      "boss_enemy_id": "boss_furnace",
+      "comic_id": "kepler186_arrival",
+      "ending_comic_id": "",
+      "bgm_id": "kepler186_ambient",
+      "s4_decision_dialogue": "d_k10_s4_decide",
+      "s4_spawn": {
+        "area_id": "k186_station",
+        "spawn_id": "s4_decision",
+        "pos": [
+          1335.0,
+          645.0
+        ]
+      },
+      "next_planet_unlock": {
+        "planet_id": "kepler_442b",
+        "flag": "ch10_kepler186_complete"
+      },
+      "qa_presets": [
+        "kepler186_comic",
+        "kepler186_coast",
+        "kepler186_station",
+        "kepler186_puzzle",
+        "kepler186_battle_guard",
+        "kepler186_boss_furnace",
+        "kepler186_s4"
+      ],
+      "voice_prefix": "d_k10_",
+      "required_art_paths": [
+        "res://assets/prologue/star/kepler_186f.png",
+        "res://assets/prologue/star/kepler_442b.png",
+        "res://assets/prologue/map/k186_coast/background.png",
+        "res://assets/prologue/map/k186_station/background.png",
+        "res://assets/art/backgrounds/bg_k186_station_2d.png",
+        "res://assets/art/units/k186_coast_guard.png",
+        "res://assets/art/units/k186_reclaimer.png",
+        "res://assets/art/units/boss_furnace.png",
+        "res://assets/prologue/comic/kepler186_arrival/panel_01.png",
+        "res://assets/prologue/comic/kepler186_arrival/panel_02.png",
+        "res://assets/prologue/comic/kepler186_arrival/panel_03.png",
+        "res://assets/prologue/comic/kepler186_arrival/panel_04.png",
+        "res://assets/prologue/comic/kepler186_arrival/panel_05.png",
+        "res://assets/prologue/comic/kepler186_arrival/panel_06.png",
+        "res://assets/art/cards/warm_core.jpg",
+        "res://assets/art/cards/steam_burst.jpg",
+        "res://assets/art/cards/frostburn.jpg"
+      ]
+    },
+    {
+      "chapter_id": "ch11",
+      "chapter_num": 11,
+      "title_zh": "长庚",
+      "planet_id": "kepler_442b",
+      "calendar_label": "新历 403 年春",
+      "unlocks_element": "",
+      "areas": [
+        "k442_plateau",
+        "k442_observatory"
+      ],
+      "puzzle_id": "k442_grav_lens",
+      "extra_puzzles": [],
+      "boss_battle_id": "K11-BOSS",
+      "boss_encounter_id": "k11_boss_k11",
+      "boss_enemy_id": "boss_k11",
+      "comic_id": "kepler442_arrival",
+      "ending_comic_id": "",
+      "bgm_id": "kepler442_ambient",
+      "s4_decision_dialogue": "d_k11_s4_decide",
+      "s4_spawn": {
+        "area_id": "k442_observatory",
+        "spawn_id": "s4_decision",
+        "pos": [
+          1335.0,
+          645.0
+        ]
+      },
+      "next_planet_unlock": {
+        "planet_id": "kepler_452b",
+        "flag": "ch11_kepler442_complete"
+      },
+      "qa_presets": [
+        "kepler442_comic",
+        "kepler442_plateau",
+        "kepler442_observatory",
+        "kepler442_puzzle",
+        "kepler442_battle_guard",
+        "kepler442_boss_k11",
+        "kepler442_s4"
+      ],
+      "voice_prefix": "d_k11_",
+      "required_art_paths": [
+        "res://assets/prologue/star/kepler_442b.png",
+        "res://assets/prologue/star/kepler_452b.png",
+        "res://assets/prologue/map/k442_plateau/background.png",
+        "res://assets/prologue/map/k442_observatory/background.png",
+        "res://assets/art/backgrounds/bg_k442_observatory_2d.png",
+        "res://assets/art/units/k442_long_guard.png",
+        "res://assets/art/units/k442_reclaimer.png",
+        "res://assets/art/units/boss_k11.png",
+        "res://assets/prologue/comic/kepler442_arrival/panel_01.png",
+        "res://assets/prologue/comic/kepler442_arrival/panel_02.png",
+        "res://assets/prologue/comic/kepler442_arrival/panel_03.png",
+        "res://assets/prologue/comic/kepler442_arrival/panel_04.png",
+        "res://assets/prologue/comic/kepler442_arrival/panel_05.png",
+        "res://assets/prologue/comic/kepler442_arrival/panel_06.png",
+        "res://assets/art/cards/tidal_lash.jpg",
+        "res://assets/art/cards/long_gate.jpg",
+        "res://assets/art/cards/gravity_crush.jpg"
+      ]
+    },
+    {
+      "chapter_id": "ch12",
+      "chapter_num": 12,
+      "title_zh": "古表",
+      "planet_id": "kepler_452b",
+      "calendar_label": "新历 403 年冬",
+      "unlocks_element": "",
+      "ep_max": 7,
+      "ep_reward_module": "phase_sink",
+      "optional_reward_module": "phase_anchor_kit",
+      "areas": [
+        "k452_plain",
+        "k452_well"
+      ],
+      "puzzle_id": "k452_phase_well",
+      "extra_puzzles": [],
+      "boss_battle_id": "K12-BOSS",
+      "boss_encounter_id": "k12_boss_p12",
+      "boss_enemy_id": "boss_p12",
+      "comic_id": "k452_truth",
+      "ending_comic_id": "",
+      "bgm_id": "kepler452_ambient",
+      "s4_decision_dialogue": "d_k12_s4_decide",
+      "s4_spawn": {
+        "area_id": "k452_well",
+        "spawn_id": "s4_decision",
+        "pos": [
+          1335.0,
+          645.0
+        ]
+      },
+      "next_planet_unlock": {
+        "planet_id": "earth",
+        "flag": "ch12_kepler452_complete",
+        "return_route": true
+      },
+      "qa_presets": [
+        "kepler452_comic",
+        "kepler452_plain",
+        "kepler452_well",
+        "kepler452_puzzle",
+        "kepler452_battle_guard",
+        "kepler452_boss_p12",
+        "kepler452_s4"
+      ],
+      "voice_prefix": "d_k12_",
+      "required_art_paths": [
+        "res://assets/prologue/star/kepler_452b.png",
+        "res://assets/prologue/star/earth.png",
+        "res://assets/prologue/map/k452_plain/background.png",
+        "res://assets/prologue/map/k452_well/background.png",
+        "res://assets/art/backgrounds/bg_k452_well_2d.png",
+        "res://assets/art/units/k452_guard.png",
+        "res://assets/art/units/k452_reclaimer.png",
+        "res://assets/art/units/boss_p12.png",
+        "res://assets/prologue/comic/k452_truth/panel_01.png",
+        "res://assets/prologue/comic/k452_truth/panel_02.png",
+        "res://assets/prologue/comic/k452_truth/panel_03.png",
+        "res://assets/prologue/comic/k452_truth/panel_04.png",
+        "res://assets/prologue/comic/k452_truth/panel_05.png",
+        "res://assets/prologue/comic/k452_truth/panel_06.png",
+        "res://assets/art/cards/phase_anchor.jpg",
+        "res://assets/art/cards/ancient_sun.jpg",
+        "res://assets/art/cards/quiet_star.jpg"
+      ]
+    },
+    {
+      "chapter_id": "ch13",
+      "chapter_num": 13,
+      "title_zh": "逆潮",
+      "planet_id": "earth",
+      "calendar_label": "新历 404 年春",
+      "unlocks_element": "",
+      "ep_max": 8,
+      "areas": [
+        "earth_return",
+        "earth_tower",
+        "earth_receiver"
+      ],
+      "puzzle_id": "earth_receiver_nodes",
+      "extra_puzzles": [],
+      "boss_battle_id": "E13-BOSS-SHEPHERD",
+      "boss_encounter_id": "e13_boss_shepherd",
+      "boss_enemy_id": "boss_shepherd",
+      "extra_boss_battle_id": "E13-BOSS-FANN",
+      "extra_boss_encounter_id": "e13_boss_fann",
+      "extra_boss_enemy_id": "boss_fann",
+      "comic_id": "earth_tide",
+      "ending_comic_id": "",
+      "bgm_id": "earth_final_ambient",
+      "s4_decision_dialogue": "d_e13_s4_decide",
+      "s4_spawn": {
+        "area_id": "earth_receiver",
+        "spawn_id": "s4_decision",
+        "pos": [
+          1335.0,
+          645.0
+        ]
+      },
+      "next_planet_unlock": {
+        "planet_id": "guichao",
+        "flag": "ch13_earth_complete"
+      },
+      "qa_presets": [
+        "earth_comic",
+        "earth_return",
+        "earth_tower",
+        "earth_receiver",
+        "earth_puzzle",
+        "earth_battle_guard",
+        "earth_boss_fann",
+        "earth_boss_shepherd",
+        "earth_s4"
+      ],
+      "voice_prefix": "d_e13_",
+      "required_art_paths": [
+        "res://assets/prologue/star/earth.png",
+        "res://assets/prologue/portraits/fann.png",
+        "res://assets/prologue/portraits/well_master.png",
+        "res://assets/prologue/map/earth_return/background.png",
+        "res://assets/prologue/map/earth_tower/background.png",
+        "res://assets/prologue/map/earth_receiver/background.png",
+        "res://assets/art/backgrounds/bg_earth_tower_2d.png",
+        "res://assets/art/backgrounds/bg_earth_receiver_2d.png",
+        "res://assets/art/units/earth_guard.png",
+        "res://assets/art/units/earth_reclaimer.png",
+        "res://assets/art/units/boss_fann.png",
+        "res://assets/art/units/boss_shepherd.png",
+        "res://assets/art/cards/inverse_entropy.jpg",
+        "res://assets/art/cards/sunrise.jpg",
+        "res://assets/prologue/comic/earth_tide/panel_01.png",
+        "res://assets/prologue/comic/earth_tide/panel_02.png",
+        "res://assets/prologue/comic/earth_tide/panel_03.png",
+        "res://assets/prologue/comic/earth_tide/panel_04.png",
+        "res://assets/prologue/comic/earth_tide/panel_05.png",
+        "res://assets/prologue/comic/earth_tide/panel_06.png"
+      ]
+    },
+    {
+      "chapter_id": "ch14",
+      "chapter_num": 14,
+      "title_zh": "候鸟",
+      "planet_id": "guichao",
+      "calendar_label": "新历 404 年夏",
+      "unlocks_element": "",
+      "ep_max": 8,
+      "areas": [
+        "home_coast",
+        "home_tower"
+      ],
+      "puzzle_id": "home_migration_beacon",
+      "extra_puzzles": [],
+      "boss_battle_id": "H14-BOSS-KEEPER",
+      "boss_encounter_id": "h14_boss_keeper",
+      "boss_enemy_id": "boss_keeper",
+      "comic_id": "homecoming_migrant",
+      "ending_comic_id": "homecoming_migrant",
+      "bgm_id": "homecoming_theme",
+      "s4_decision_dialogue": "d_h14_gate_launch",
+      "s4_spawn": {
+        "area_id": "home_tower",
+        "spawn_id": "s4_decision",
+        "pos": [
+          1335.0,
+          645.0
+        ]
+      },
+      "next_planet_unlock": {
+        "planet_id": "guichao",
+        "flag": "ch14_guichao_named",
+        "is_finale": true
+      },
+      "qa_presets": [
+        "homecoming_comic",
+        "homecoming_coast",
+        "homecoming_tower",
+        "homecoming_puzzle",
+        "homecoming_boss_keeper",
+        "homecoming_ending",
+        "homecoming_starmap_all14"
+      ],
+      "voice_prefix": "d_h14_",
+      "required_art_paths": [
+        "res://assets/prologue/star/guichao.png",
+        "res://assets/prologue/portraits/keeper.png",
+        "res://assets/prologue/map/home_coast/background.png",
+        "res://assets/prologue/map/home_tower/background.png",
+        "res://assets/art/backgrounds/bg_home_tower_2d.png",
+        "res://assets/art/units/boss_keeper.png",
+        "res://assets/prologue/comic/homecoming_migrant/panel_01.png",
+        "res://assets/prologue/comic/homecoming_migrant/panel_02.png",
+        "res://assets/prologue/comic/homecoming_migrant/panel_03.png",
+        "res://assets/prologue/comic/homecoming_migrant/panel_04.png",
+        "res://assets/prologue/comic/homecoming_migrant/panel_05.png",
+        "res://assets/prologue/comic/homecoming_migrant/panel_06.png",
+        "res://assets/art/cards/all_hands.jpg",
+        "res://assets/art/cards/homecoming.jpg",
+        "res://assets/art/cards/nest.jpg"
+      ]
     }
   ]
 }

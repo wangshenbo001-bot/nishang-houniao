@@ -1,0 +1,3038 @@
+{
+  "version": "3.0",
+  "scope": "CH01-CH14 14-Hour Mature Hard-Sci-Fi Campaign Expansion (CH00 Prologue untouched as tutorial)",
+  "prologue_tutorial_untouched": true,
+  "estimated_deep_campaign_minutes": 800,
+  "estimated_total_pure_gameplay_hours": 14.92,
+  "total_chapters": 14,
+  "total_deep_stages": 28,
+  "total_sub_bosses": 14,
+  "total_dilemma_events": 28,
+  "total_v3_encounters": 98,
+  "chapters": [
+    {
+      "chapter_num": 1,
+      "chapter_id": "ch01_mars",
+      "planet_id": "mars",
+      "wild_area_id": "mars_wild",
+      "title": "火星 · 赤沙裂谷纵深带",
+      "estimated_minutes": 52,
+      "weather_pool": "ch01_deep_mars",
+      "start_weather": "duststorm",
+      "material_id": "mat_mars_hematite_core",
+      "stage_a": {
+        "id": "ch01_stage_a_rail_breach",
+        "title": "前线危机突破带 · 水手谷轨锁风口",
+        "subtitle": "赤沙强静电暴下强行开启封锁闸门",
+        "hazard_desc": "铁矿尘暴持续干扰动能弹道，需交替切电磁与热能压制封锁编队。",
+        "encounter_ids": [
+          "v3_ch01_vanguard",
+          "v3_ch01_crossfire",
+          "v3_ch01_siege",
+          "v3_ch01_anomaly"
+        ],
+        "branching_optional_encounter_id": "v3_ch01_anomaly",
+        "briefing": [
+          {
+            "speaker": "老陈",
+            "text": "水手谷这条旧运输轨卡死在风口上了。不先拔掉前哨三道封锁桩，K-7 的起落架连减速带都进不去。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch01_stage_a_briefing_0.wav"
+          },
+          {
+            "speaker": "417",
+            "text": "右臂义体接上静电磁轨了。沙暴盖住视距前，我先冲开第一道闸锁。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch01_stage_a_briefing_1.wav"
+          }
+        ],
+        "debrief": [
+          {
+            "speaker": "418",
+            "text": "轨锁主闸压力归零，风口里的自动警戒台全熄了。前面峡谷腹地只剩最后一道守卫禁区。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch01_stage_a_debrief_0.wav"
+          },
+          {
+            "speaker": "托马",
+            "text": "这些旧型号的弹道逻辑跟夜城清道组同源，进了深层区都把护盾留够。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch01_stage_a_debrief_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 135,
+          "entropy_dust": 51,
+          "material_id": "mat_mars_hematite_core",
+          "material_qty": 2,
+          "blueprint_shards": 2
+        }
+      },
+      "stage_b": {
+        "id": "ch01_stage_b_warden_sanctum",
+        "title": "深层守卫禁区 · 裂脊重闸守卫",
+        "subtitle": "击溃拦截乌托邦与播种机 A-7 通道的重装副首领",
+        "sub_boss_enemy_id": "v3_subboss_mars_warden",
+        "sub_boss_name": "裂脊闸门守卫",
+        "encounter_id": "v3_ch01_subboss",
+        "pre_battle": [
+          {
+            "speaker": "系统",
+            "text": "双联重型履带碾碎赤沙防风墙，一台挂着旧勘察编号的裂脊闸门守卫升起双臂电磁盾。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch01_stage_b_pre_battle_0.wav"
+          },
+          {
+            "speaker": "老陈",
+            "text": "这家伙吃软不吃硬，动能弹砸上去只会弹飞。用电磁把它的沙暴闸门撕开！",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch01_stage_b_pre_battle_1.wav"
+          }
+        ],
+        "post_battle": [
+          {
+            "speaker": "417",
+            "text": "重闸守卫停机。核心舱里拆出一块完整的赤铁磁核和高频线圈蓝图。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch01_stage_b_post_battle_0.wav"
+          },
+          {
+            "speaker": "418",
+            "text": "通道彻底畅通了。我把这里的风速剖面折进《名字簿》，接着去面对播种机 A-7。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch01_stage_b_post_battle_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 200,
+          "entropy_dust": 78,
+          "material_id": "mat_mars_hematite_core",
+          "material_qty": 3,
+          "guaranteed_card_id": "surge_coil",
+          "singularity_cores": 0
+        }
+      },
+      "wild_encounter_ids": {
+        "wild_pack": "v3_ch01_wild_pack",
+        "apex_bounty": "v3_ch01_apex_bounty",
+        "blueprint_shard_pool": [
+          "magnet_sand_shield",
+          "arc_lance",
+          "emp_cannon",
+          "surge_coil",
+          "kinetic_gather_hook"
+        ]
+      },
+      "dilemma_events": [
+        {
+          "id": "evt_ch01_rail_lock_gamble",
+          "title": "赤沙铁暴中的卡死轨锁",
+          "speaker": "老陈",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "强静电铁暴将峡谷能见度压至不足六米，一台半埋在赤沙里的旧补给拖车正顺着斜坡滑向裂谷断崖。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch01_rail_lock_gamble_0.wav"
+            },
+            {
+              "speaker": "老陈",
+              "text": "车厢焊着第三车间的标，里头八成是未开封的磁核与卡带蓝图。可风压马上超限，硬拉会扯伤义体回路。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch01_rail_lock_gamble_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "overclock_arm_pull",
+              "label": "右臂逆熵核心超频硬拽（损耗 550 HP，获得 120 信用点 + 3 赤铁磁核 + 蓝图碎片）",
+              "hp_delta": -550,
+              "overload_delta": 1500,
+              "credits_delta": 120,
+              "dust_delta": 35,
+              "material_id": "mat_mars_hematite_core",
+              "material_qty": 3,
+              "blueprint_shards": 2,
+              "buff_flag": "ch01_overclock_salvage",
+              "outcome": "右臂义体关节冒出焦烟，你在拖车坠崖前零点三秒咬死钢索，抢出了整箱密封磁核与战术线圈残图。"
+            },
+            {
+              "id": "cut_outer_crate",
+              "label": "切断外挂副箱保命撤离（无伤，获得 55 信用点 + 1 赤铁磁核）",
+              "hp_delta": 0,
+              "overload_delta": 0,
+              "credits_delta": 55,
+              "dust_delta": 20,
+              "material_id": "mat_mars_hematite_core",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "",
+              "outcome": "拖车坠入黑红深谷，但你稳稳保住了副箱里的备用电池与磁核样本，全员零减员撤回掩体。"
+            },
+            {
+              "id": "rig_wind_anchor",
+              "label": "消耗 40 信用点架设临时风锚稳固拖车（恢复 300 HP，获得 2 赤铁磁核 + 护盾强化）",
+              "hp_delta": 300,
+              "overload_delta": -1000,
+              "credits_delta": -40,
+              "dust_delta": 40,
+              "material_id": "mat_mars_hematite_core",
+              "material_qty": 2,
+              "blueprint_shards": 1,
+              "buff_flag": "ch01_wind_anchor_shield",
+              "outcome": "老陈顺着风锚点焊固定车架，船员们不仅安全取出磁核，还顺手替你检修了一遍过热的散热阀。"
+            }
+          ]
+        },
+        {
+          "id": "evt_ch01_encrypted_distress",
+          "title": "沙下残骸的失效信标",
+          "speaker": "7",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "裂脊背风处露出一截断折的金属桅杆，每隔十一秒发出一串失真的旧式加密短波。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch01_encrypted_distress_0.wav"
+            },
+            {
+              "speaker": "7",
+              "text": "不是求救信号，是旧勘测台自毁前的黑匣转储。强行接驳能扒出战术算法，但反向脉冲可能烧穿护盾电容。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch01_encrypted_distress_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "decrypt_blackbox",
+              "label": "让 7 满功率强解黑匣（过载 +2000，获得 45 逆熵尘 + 2 蓝图碎片）",
+              "hp_delta": -250,
+              "overload_delta": 2000,
+              "credits_delta": 75,
+              "dust_delta": 45,
+              "material_id": "mat_mars_hematite_core",
+              "material_qty": 1,
+              "blueprint_shards": 2,
+              "buff_flag": "ch01_blackbox_decoded",
+              "outcome": "7 在防火墙反噬前零点一秒切下主存镜像，导出两段完整的火星电磁压制战术模型。"
+            },
+            {
+              "id": "salvage_capacitor",
+              "label": "直接拆解残骸散热电容（恢复 450 HP，获得 60 信用点）",
+              "hp_delta": 450,
+              "overload_delta": -1500,
+              "credits_delta": 60,
+              "dust_delta": 20,
+              "material_id": "mat_mars_hematite_core",
+              "material_qty": 1,
+              "blueprint_shards": 0,
+              "buff_flag": "",
+              "outcome": "你们避开了危险的数据总线，只拆走完好的固态电容与冷却液，足够支撑下一轮高烈度拉锯战。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_num": 2,
+      "chapter_id": "ch02_venus",
+      "planet_id": "venus",
+      "wild_area_id": "venus_wild",
+      "title": "金星 · 硫酸云外环高压带",
+      "estimated_minutes": 55,
+      "weather_pool": "ch02_deep_venus",
+      "start_weather": "high_pressure",
+      "material_id": "mat_venus_sulfur_crystal",
+      "stage_a": {
+        "id": "ch02_stage_a_condenser_catwalk",
+        "title": "前线危机突破带 · 硫酸云冷凝栈桥",
+        "subtitle": "五十公里高空空无活人的百年腐蚀回廊",
+        "hazard_desc": "高压云流使气压与热能大幅放大，同时持续抬高过载风险，注意借气压卡破盾控位。",
+        "encounter_ids": [
+          "v3_ch02_vanguard",
+          "v3_ch02_crossfire",
+          "v3_ch02_siege",
+          "v3_ch02_anomaly"
+        ],
+        "branching_optional_encounter_id": "v3_ch02_anomaly",
+        "briefing": [
+          {
+            "speaker": "老陈",
+            "text": "金星这五十公里高空压根没有活人，可这些无人阀廊还在按百年前的指令死守管道。栈桥底下就是九十二个大气压。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch02_stage_a_briefing_0.wav"
+          },
+          {
+            "speaker": "418",
+            "text": "外环冷凝栈桥有四段自动截断闸，我们必须逐段清穿，才能绕进旧锚 A-1 的主压舱。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch02_stage_a_briefing_1.wav"
+          }
+        ],
+        "debrief": [
+          {
+            "speaker": "托马",
+            "text": "冷凝机全哑火了。栈桥钢索被酸雾啃掉了一半厚度，别停留，直接往总阀禁区推进。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch02_stage_a_debrief_0.wav"
+          },
+          {
+            "speaker": "伊内斯",
+            "text": "都把呼吸阀滤芯换新的，这地方连铁皮都喘不过气。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch02_stage_a_debrief_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 150,
+          "entropy_dust": 57,
+          "material_id": "mat_venus_sulfur_crystal",
+          "material_qty": 2,
+          "blueprint_shards": 2
+        }
+      },
+      "stage_b": {
+        "id": "ch02_stage_b_pressure_sanctum",
+        "title": "深层守卫禁区 · 超临界总阀守卫",
+        "subtitle": "贯穿旧锚主压回路的巨型泄压仲裁机",
+        "sub_boss_enemy_id": "v3_subboss_venus_arbiter",
+        "sub_boss_name": "超临界总阀守卫",
+        "encounter_id": "v3_ch02_subboss",
+        "pre_battle": [
+          {
+            "speaker": "系统",
+            "text": "主压廊道尽头喷出刺耳白汽，超临界总阀守卫锁死全部泄压通道，将整条舱段拖入高压警戒。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch02_stage_b_pre_battle_0.wav"
+          },
+          {
+            "speaker": "417",
+            "text": "它把我们当成破损焊缝来清理了。用气压反震击碎它的耐压壳！",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch02_stage_b_pre_battle_1.wav"
+          }
+        ],
+        "post_battle": [
+          {
+            "speaker": "老陈",
+            "text": "好家伙，总阀终于松扣了。管壁上凝出的超临界硫晶纯度极高，够 K-7 撑过下一程跃迁。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch02_stage_b_post_battle_0.wav"
+          },
+          {
+            "speaker": "苗岚",
+            "text": "你的右臂义体在高压下出现微弱谐振，回去后让我做一次神经兼容复检。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch02_stage_b_post_battle_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 220,
+          "entropy_dust": 86,
+          "material_id": "mat_venus_sulfur_crystal",
+          "material_qty": 3,
+          "guaranteed_card_id": "asphyxia_field",
+          "singularity_cores": 0
+        }
+      },
+      "wild_encounter_ids": {
+        "wild_pack": "v3_ch02_wild_pack",
+        "apex_bounty": "v3_ch02_apex_bounty",
+        "blueprint_shard_pool": [
+          "pressure_valve",
+          "compressed_chamber",
+          "sonic_cannon",
+          "asphyxia_field",
+          "pressure_implosion_seal"
+        ]
+      },
+      "dilemma_events": [
+        {
+          "id": "evt_ch02_acid_condenser_leak",
+          "title": "耐酸隔离舱的百年泄压阀",
+          "speaker": "托马",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "一道发黄的观察窗后堆满高纯超临界硫晶，但隔离门泄压表已越过红线，随时可能喷出灼热酸雾。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch02_acid_condenser_leak_0.wav"
+            },
+            {
+              "speaker": "托马",
+              "text": "里头没人，全是当年自动化浮站攒下的存货。想拿走得手动顶住旁通阀十秒，烫伤和过载我不敢打包票。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch02_acid_condenser_leak_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "hold_bypass_valve",
+              "label": "托马与你合力顶住旁通阀（损耗 600 HP，获得 130 信用点 + 3 超临界硫晶 + 2 蓝图碎片）",
+              "hp_delta": -600,
+              "overload_delta": 1500,
+              "credits_delta": 130,
+              "dust_delta": 40,
+              "material_id": "mat_venus_sulfur_crystal",
+              "material_qty": 3,
+              "blueprint_shards": 2,
+              "buff_flag": "ch02_sulfur_jackpot",
+              "outcome": "滚烫的酸汽灼穿了外层防热布，但你们赶在总阀弹回前拖出了整箱无瑕硫晶与气压战术模组。"
+            },
+            {
+              "id": "bleed_slowly",
+              "label": "分阶段泄压仅取表层结晶（无伤，获得 60 信用点 + 1 超临界硫晶）",
+              "hp_delta": 0,
+              "overload_delta": -500,
+              "credits_delta": 60,
+              "dust_delta": 25,
+              "material_id": "mat_venus_sulfur_crystal",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "",
+              "outcome": "你宁可放弃深舱库存也不赌命。气压平缓降下，团队毫发无伤地带走了外沿的结晶簇。"
+            },
+            {
+              "id": "patch_suit_seals",
+              "label": "用舱内余料紧急翻新防护服密封圈（恢复 500 HP，过载 -1500）",
+              "hp_delta": 500,
+              "overload_delta": -1500,
+              "credits_delta": 20,
+              "dust_delta": 20,
+              "material_id": "mat_venus_sulfur_crystal",
+              "material_qty": 0,
+              "blueprint_shards": 0,
+              "buff_flag": "ch02_acid_seal_buff",
+              "outcome": "耐酸氟胶垫圈补齐了护甲渗漏，整支队伍在接下来的高热高压战斗里容错率大幅提升。"
+            }
+          ]
+        },
+        {
+          "id": "evt_ch02_reclaimer_wreck",
+          "title": "夜城回收机的悬空残骸",
+          "speaker": "418",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "云海栈桥外侧吊着一台被酸雨啃出孔洞的夜城回收机残骸，黑匣子仍在微弱闪灯。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch02_reclaimer_wreck_0.wav"
+            },
+            {
+              "speaker": "418",
+              "text": "它身上挂着夜城新历三九九年的出港铅封，说明他们比我们早了不到半个月到这儿。要拆下它的火控芯吗？",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch02_reclaimer_wreck_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "strip_fire_control",
+              "label": "冒险悬出护栏拆下火控芯（损耗 400 HP，获得 110 信用点 + 2 蓝图碎片）",
+              "hp_delta": -400,
+              "overload_delta": 1000,
+              "credits_delta": 110,
+              "dust_delta": 35,
+              "material_id": "mat_venus_sulfur_crystal",
+              "material_qty": 1,
+              "blueprint_shards": 2,
+              "buff_flag": "ch02_reclaimer_telemetry",
+              "outcome": "狂风差点把绳索扯断，但你成功卸下火控芯，逆向解析出夜城回收机队的标准破盾弱点。"
+            },
+            {
+              "id": "drop_to_clouds",
+              "label": "割断索链让残骸坠入云海，保留安全余量（获得 40 逆熵尘 + 恢复 250 HP）",
+              "hp_delta": 250,
+              "overload_delta": -1000,
+              "credits_delta": 35,
+              "dust_delta": 40,
+              "material_id": "mat_venus_sulfur_crystal",
+              "material_qty": 0,
+              "blueprint_shards": 1,
+              "buff_flag": "",
+              "outcome": "沉重机壳消失在黄褐色云渊中，你们借着安全索撤回甲板，把精力留给真正的总阀硬仗。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_num": 3,
+      "chapter_id": "ch03_proxima",
+      "planet_id": "proxima_b",
+      "wild_area_id": "proxima_wild",
+      "title": "比邻星 b · 耀斑晨昏断崖带",
+      "estimated_minutes": 56,
+      "weather_pool": "ch03_deep_proxima",
+      "start_weather": "eternal_day",
+      "material_id": "mat_proxima_flarestone",
+      "stage_a": {
+        "id": "ch03_stage_a_terminator_ridge",
+        "title": "前线危机突破带 · 晨昏断崖辐射廊",
+        "subtitle": "红矮星耀斑周期下打通地下掩体护航通道",
+        "hazard_desc": "永昼与永夜交替切换，辐射裂变链可高效贯穿高盾镜阵编队。",
+        "encounter_ids": [
+          "v3_ch03_vanguard",
+          "v3_ch03_crossfire",
+          "v3_ch03_siege",
+          "v3_ch03_anomaly"
+        ],
+        "branching_optional_encounter_id": "v3_ch03_anomaly",
+        "briefing": [
+          {
+            "speaker": "林砚",
+            "text": "露天岩面宜居度是零，唯有晨昏线地下十八米铅屏蔽层能撑住耀斑。外沿巡逻艇还锁着撤离电梯。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch03_stage_a_briefing_0.wav"
+          },
+          {
+            "speaker": "417",
+            "text": "你退到掩体后方报耀斑倒计时，前面的巡逻线和暗界猎袭机交给我来清。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch03_stage_a_briefing_1.wav"
+          }
+        ],
+        "debrief": [
+          {
+            "speaker": "林砚",
+            "text": "干得漂亮，三座外部中继台都沉默了。把这几块晨昏耀斑晶石带上，它们能替你们吸收一部分高能射线。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch03_stage_a_debrief_0.wav"
+          },
+          {
+            "speaker": "418",
+            "text": "救出你以后，我们终于凑齐了八个人的联测星图。前面就是主镜阵守卫区。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch03_stage_a_debrief_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 165,
+          "entropy_dust": 63,
+          "material_id": "mat_proxima_flarestone",
+          "material_qty": 2,
+          "blueprint_shards": 2
+        }
+      },
+      "stage_b": {
+        "id": "ch03_stage_b_mirror_sanctum",
+        "title": "深层守卫禁区 · 晨昏镜阵守卫",
+        "subtitle": "阻断地下隔离舱与 B-1 核心之间的双面聚光副首领",
+        "sub_boss_enemy_id": "v3_subboss_proxima_warden",
+        "sub_boss_name": "晨昏镜阵守卫",
+        "encounter_id": "v3_ch03_subboss",
+        "pre_battle": [
+          {
+            "speaker": "系统",
+            "text": "六面碳化硅聚光镜同时转向峡谷，晨昏镜阵守卫将红矮星耀斑汇聚成刺目赤光。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch03_stage_b_pre_battle_0.wav"
+          },
+          {
+            "speaker": "林砚",
+            "text": "小心它的晨昏翻转！一旦切入耀斑窗口，必须靠辐射穿透或位移躲开整行光束！",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch03_stage_b_pre_battle_1.wav"
+          }
+        ],
+        "post_battle": [
+          {
+            "speaker": "417",
+            "text": "镜阵基座彻底熔毁，地下掩体的辐射报警终于降回安全绿线。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch03_stage_b_post_battle_0.wav"
+          },
+          {
+            "speaker": "苗岚",
+            "text": "林砚的低温复温指标还在临界线附近，先把这批耀斑晶石入库，回舱做稳定注射。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch03_stage_b_post_battle_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 240,
+          "entropy_dust": 94,
+          "material_id": "mat_proxima_flarestone",
+          "material_qty": 3,
+          "guaranteed_card_id": "penetrating_beam",
+          "singularity_cores": 0
+        }
+      },
+      "wild_encounter_ids": {
+        "wild_pack": "v3_ch03_wild_pack",
+        "apex_bounty": "v3_ch03_apex_bounty",
+        "blueprint_shard_pool": [
+          "irradiate",
+          "decay_field",
+          "rad_fission_spread",
+          "penetrating_beam",
+          "rad_neutron_lance"
+        ]
+      },
+      "dilemma_events": [
+        {
+          "id": "evt_ch03_cryo_triage",
+          "title": "地下十八米的停滞舱余电分配",
+          "speaker": "林砚",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "旧基地地下掩体的钚-238 同位素电池仅剩百分之一点七余电，主控屏同时亮起医学日志库与备用制氧罐两条支路。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch03_cryo_triage_0.wav"
+            },
+            {
+              "speaker": "林砚",
+              "text": "我躺了七年，电池撑不过今晚了。保数据能拿到完整的辐射裂变算法，保维生线能把整队伤势和氧气槽一次补满。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch03_cryo_triage_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "dump_rad_telemetry",
+              "label": "优先导出辐射裂变算法与矿石定位（损耗 350 HP，获得 130 信用点 + 3 耀斑晶石 + 2 蓝图碎片）",
+              "hp_delta": -350,
+              "overload_delta": 1200,
+              "credits_delta": 130,
+              "dust_delta": 45,
+              "material_id": "mat_proxima_flarestone",
+              "material_qty": 3,
+              "blueprint_shards": 2,
+              "buff_flag": "ch03_rad_telemetry",
+              "outcome": "终端在彻底黑屏前两秒吐出加密晶卡，林砚把整套比邻星辐射裂变参数交到了你手里。"
+            },
+            {
+              "id": "stabilize_medbay",
+              "label": "切换维生支路全力整备队伍（恢复 900 HP，过载 -2000，获得 1 耀斑晶石）",
+              "hp_delta": 900,
+              "overload_delta": -2000,
+              "credits_delta": 40,
+              "dust_delta": 25,
+              "material_id": "mat_proxima_flarestone",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "ch03_medbay_stabilized",
+              "outcome": "苗岚接通了最后的制氧与抗辐射血清回路，你右臂神经接口的灼痛明显平复下来。"
+            }
+          ]
+        },
+        {
+          "id": "evt_ch03_flare_window_cache",
+          "title": "耀斑爆发前九十秒的露天岩槽",
+          "speaker": "418",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "日面边界的赤色电晕骤然膨胀，九十秒后新一轮超级耀斑将横扫露天岩槽，而高纯光敏晶脉就裸露在岩桥正中。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch03_flare_window_cache_0.wav"
+            },
+            {
+              "speaker": "418",
+              "text": "我们才十七岁，没必要为了几块石头把命搭在露天崖上——可如果能抢在射线落地前撬出一半，后面几站的盾压会轻很多。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch03_flare_window_cache_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "sprint_harvest_crystal",
+              "label": "冲进岩槽硬撬核心晶簇（损耗 650 HP，获得 4 耀斑晶石 + 55 逆熵尘 + 2 蓝图碎片）",
+              "hp_delta": -650,
+              "overload_delta": 1800,
+              "credits_delta": 90,
+              "dust_delta": 55,
+              "material_id": "mat_proxima_flarestone",
+              "material_qty": 4,
+              "blueprint_shards": 2,
+              "buff_flag": "ch03_flare_sprint",
+              "outcome": "盖革计数器嘶鸣成一条直线，你在耀斑粒子抵达前滚入铅门，怀里死死护住四块炽热耀斑晶石。"
+            },
+            {
+              "id": "seal_lead_door",
+              "label": "立刻闭合铅屏蔽门静候耀斑过境（无伤，恢复 350 HP，获得 1 蓝图碎片）",
+              "hp_delta": 350,
+              "overload_delta": -1000,
+              "credits_delta": 45,
+              "dust_delta": 30,
+              "material_id": "mat_proxima_flarestone",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "",
+              "outcome": "铅门外白光吞没了整条断崖，门内众人靠在冷硬的岩壁上喝完温水，安稳熬过了致命风暴。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_num": 4,
+      "chapter_id": "ch04_tauceti",
+      "planet_id": "tau_ceti_e",
+      "wild_area_id": "tauceti_wild",
+      "title": "天仓五 e · 碎屑环陨坑封锁带",
+      "estimated_minutes": 55,
+      "weather_pool": "ch04_deep_tauceti",
+      "start_weather": "debris_storm",
+      "material_id": "mat_tauceti_meteor_alloy",
+      "stage_a": {
+        "id": "ch04_stage_a_crater_corridor",
+        "title": "前线危机突破带 · 碎环陨坑降落廊",
+        "subtitle": "微陨石雨中强行清扫轨道弹射阵地",
+        "hazard_desc": "碎屑带遍布战场，利用动能聚怪与碰撞溅射可借敌方掩体造成连锁重创。",
+        "encounter_ids": [
+          "v3_ch04_vanguard",
+          "v3_ch04_crossfire",
+          "v3_ch04_siege",
+          "v3_ch04_anomaly"
+        ],
+        "branching_optional_encounter_id": "v3_ch04_anomaly",
+        "briefing": [
+          {
+            "speaker": "托马",
+            "text": "旧着陆架分了上下两层，年代断层差了不止一代人。陨坑边缘架着自动弹射炮，不端掉它们 K-7 根本没法起飞。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch04_stage_a_briefing_0.wav"
+          },
+          {
+            "speaker": "417",
+            "text": "碎石阵反而适合动能碰撞。等它们凑近碎屑带，一口气撞穿防线。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch04_stage_a_briefing_1.wav"
+          }
+        ],
+        "debrief": [
+          {
+            "speaker": "老陈",
+            "text": "降落廊的防空炮全哑了，船壳总算不用一直挨微陨石硬砸。前面就是重锤守卫看守的旧营地内环。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch04_stage_a_debrief_0.wav"
+          },
+          {
+            "speaker": "林砚",
+            "text": "我在弹坑剖面采到了两层不同年代的氧化层样本，这里的勘探史比夜城档案复杂得多。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch04_stage_a_debrief_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 180,
+          "entropy_dust": 69,
+          "material_id": "mat_tauceti_meteor_alloy",
+          "material_qty": 2,
+          "blueprint_shards": 2
+        }
+      },
+      "stage_b": {
+        "id": "ch04_stage_b_catapult_sanctum",
+        "title": "深层守卫禁区 · 弹射环重锤守卫",
+        "subtitle": "清道夫 C-1 外围最凶悍的动能重装拦截单元",
+        "sub_boss_enemy_id": "v3_subboss_tauceti_warden",
+        "sub_boss_name": "弹射环重锤守卫",
+        "encounter_id": "v3_ch04_subboss",
+        "pre_battle": [
+          {
+            "speaker": "系统",
+            "text": "两台报废着陆腿在震动中倒塌，弹射环重锤守卫拖着赤红磁轨锤封死陨坑出口。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch04_stage_b_pre_battle_0.wav"
+          },
+          {
+            "speaker": "托马",
+            "text": "别跟它拼正面对冲，借它的冲势把周围碎石堆全砸回它自己脸上！",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch04_stage_b_pre_battle_1.wav"
+          }
+        ],
+        "post_battle": [
+          {
+            "speaker": "417",
+            "text": "磁轨锤断成两截了。陨铁合金和弹射弹幕蓝图都完好无损。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch04_stage_b_post_battle_0.wav"
+          },
+          {
+            "speaker": "418",
+            "text": "前路清空。记下这片陨坑的撞击周期，我们去会会清道夫 C-1。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch04_stage_b_post_battle_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 260,
+          "entropy_dust": 102,
+          "material_id": "mat_tauceti_meteor_alloy",
+          "material_qty": 3,
+          "guaranteed_card_id": "kinetic_pinball_barrage",
+          "singularity_cores": 0
+        }
+      },
+      "wild_encounter_ids": {
+        "wild_pack": "v3_ch04_wild_pack",
+        "apex_bounty": "v3_ch04_apex_bounty",
+        "blueprint_shard_pool": [
+          "debris_sling",
+          "mass_driver",
+          "kinetic_pinball_barrage",
+          "kinetic_rail_colossus",
+          "gravity_anchor"
+        ]
+      },
+      "dilemma_events": [
+        {
+          "id": "evt_ch04_shrapnel_hull_choice",
+          "title": "碎屑暴下的旧圆顶抢修",
+          "speaker": "托马",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "一波高密度轨道碎石雨骤然袭来，击穿了旧营地圆顶西侧的合金桁架，下方露出一具密封的工业锻造箱。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch04_shrapnel_hull_choice_0.wav"
+            },
+            {
+              "speaker": "托马",
+              "text": "圆顶随时会二次塌方。要趁乱把锻造箱里的陨铁合金全扛出来，还是立刻架设防碎顶棚保住队伍？",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch04_shrapnel_hull_choice_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "haul_forge_crate",
+              "label": "冒着碎石雨强扛锻造箱（损耗 650 HP，获得 150 信用点 + 3 陨铁合金 + 2 蓝图碎片）",
+              "hp_delta": -650,
+              "overload_delta": 1400,
+              "credits_delta": 150,
+              "dust_delta": 45,
+              "material_id": "mat_tauceti_meteor_alloy",
+              "material_qty": 3,
+              "blueprint_shards": 2,
+              "buff_flag": "ch04_forge_salvage",
+              "outcome": "飞溅的岩片在肩甲上划出深痕，但你们在穹顶彻底坍塌前抢出了三块高密度陨铁核心。"
+            },
+            {
+              "id": "brace_shelter",
+              "label": "全员退入防碎掩体并加固护甲（恢复 550 HP，获得 1 陨铁合金 + 1 蓝图碎片）",
+              "hp_delta": 550,
+              "overload_delta": -1200,
+              "credits_delta": 50,
+              "dust_delta": 30,
+              "material_id": "mat_tauceti_meteor_alloy",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "ch04_hull_braced",
+              "outcome": "碎石砸在加固钢板上发出震耳闷响，全员安全撑过撞击波，并在碎石堆里捡到了外溢的合金残片。"
+            }
+          ]
+        },
+        {
+          "id": "evt_ch04_two_layer_landing_gear",
+          "title": "两层旧着陆架之间的遗留铭牌",
+          "speaker": "林砚",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "在上下两层年代悬殊的旧着陆架夹缝中，卡着一只带防爆锁的勘探样本筒与一块半熔化的铜铭牌。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch04_two_layer_landing_gear_0.wav"
+            },
+            {
+              "speaker": "林砚",
+              "text": "下层着陆架的同位素衰变年龄远早于公开档案。撬开样本筒会触发旧式震荡警报，但里头装着完整的动能配重公式。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch04_two_layer_landing_gear_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "crack_sample_cylinder",
+              "label": "强行破拆防爆锁取出战术芯（过载 +1800，获得 120 信用点 + 50 逆熵尘 + 2 蓝图碎片）",
+              "hp_delta": -300,
+              "overload_delta": 1800,
+              "credits_delta": 120,
+              "dust_delta": 50,
+              "material_id": "mat_tauceti_meteor_alloy",
+              "material_qty": 2,
+              "blueprint_shards": 2,
+              "buff_flag": "ch04_chrono_sample",
+              "outcome": "震荡锁爆开的瞬间你用右臂压住冲击，取出了完好保存的动能校准模组与年代铭牌。"
+            },
+            {
+              "id": "record_and_withdraw",
+              "label": "仅拓印铭牌数据并迅速撤离（无伤，获得 60 信用点 + 35 逆熵尘）",
+              "hp_delta": 150,
+              "overload_delta": -800,
+              "credits_delta": 60,
+              "dust_delta": 35,
+              "material_id": "mat_tauceti_meteor_alloy",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "",
+              "outcome": "林砚迅速完成光谱扫描与拓印，未惊动周边巡逻机便带着关键地质记录撤回高地。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_num": 5,
+      "chapter_id": "ch05_teegarden",
+      "planet_id": "teegarden_b",
+      "wild_area_id": "teegarden_wild",
+      "title": "蒂加登星 b · 灼缘地热裂隙带",
+      "estimated_minutes": 56,
+      "weather_pool": "ch05_deep_teegarden",
+      "start_weather": "hot_edge",
+      "material_id": "mat_teegarden_basalt_core",
+      "stage_a": {
+        "id": "ch05_stage_a_basalt_fissures",
+        "title": "前线危机突破带 · 玄武岩地热裂隙",
+        "subtitle": "热边荒原遮阳镜阵下的高温攻坚战",
+        "hazard_desc": "地热裂隙持续灼烧与累积过载，运用冷热双温热震体系可瞬间瓦解高热装甲。",
+        "encounter_ids": [
+          "v3_ch05_vanguard",
+          "v3_ch05_crossfire",
+          "v3_ch05_siege",
+          "v3_ch05_anomaly"
+        ],
+        "branching_optional_encounter_id": "v3_ch05_anomaly",
+        "briefing": [
+          {
+            "speaker": "苗岚",
+            "text": "林砚的康复期刚过，外甲板热浪已经逼近四百开尔文。玄武岩裂隙里的巡逻编队全带着地热蓄压炉。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch05_stage_a_briefing_0.wav"
+          },
+          {
+            "speaker": "417",
+            "text": "高温正好拿来打冷热冲击。先把它烧到临界，再一发冰裂炸穿核心。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch05_stage_a_briefing_1.wav"
+          }
+        ],
+        "debrief": [
+          {
+            "speaker": "伊内斯",
+            "text": "遮阳镜阵的阴凉带总算抢下来了。趁着冷却循环还没停，抓紧灌满水袋，前面冷却塔热得发紫。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch05_stage_a_debrief_0.wav"
+          },
+          {
+            "speaker": "418",
+            "text": "前面就是旧热力站的外围总闸，一台重型冷却塔守卫堵死了管廊入口。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch05_stage_a_debrief_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 195,
+          "entropy_dust": 75,
+          "material_id": "mat_teegarden_basalt_core",
+          "material_qty": 2,
+          "blueprint_shards": 2
+        }
+      },
+      "stage_b": {
+        "id": "ch05_stage_b_cooling_sanctum",
+        "title": "深层守卫禁区 · 灼缘冷却塔守卫",
+        "subtitle": "把守旧热力站 T-1 热交换总闸的高热副首领",
+        "sub_boss_enemy_id": "v3_subboss_teegarden_warden",
+        "sub_boss_name": "灼缘冷却塔守卫",
+        "encounter_id": "v3_ch05_subboss",
+        "pre_battle": [
+          {
+            "speaker": "系统",
+            "text": "三座干裂玄武岩烟囱喷出暗红火星，灼缘冷却塔守卫的熔岩护壳在高温中发出金属呻吟。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch05_stage_b_pre_battle_0.wav"
+          },
+          {
+            "speaker": "老陈",
+            "text": "别让它的热层叠上去！控制好过载槽，抓它换气散热的空档打热震破甲！",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch05_stage_b_pre_battle_1.wav"
+          }
+        ],
+        "post_battle": [
+          {
+            "speaker": "417",
+            "text": "冷却塔守卫熄炉了。底座下的玄武地热核还保持着稳定出力。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch05_stage_b_post_battle_0.wav"
+          },
+          {
+            "speaker": "林砚",
+            "text": "三联热交换回路压力下降了四成，现在可以安全接近主炉 T-1。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch05_stage_b_post_battle_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 280,
+          "entropy_dust": 110,
+          "material_id": "mat_teegarden_basalt_core",
+          "material_qty": 3,
+          "guaranteed_card_id": "thermal_shock_breaker",
+          "singularity_cores": 0
+        }
+      },
+      "wild_encounter_ids": {
+        "wild_pack": "v3_ch05_wild_pack",
+        "apex_bounty": "v3_ch05_apex_bounty",
+        "blueprint_shard_pool": [
+          "thermal_cryo_lance",
+          "deflagration",
+          "hot_edge",
+          "thermal_shock_breaker",
+          "thermal_cryo_nova"
+        ]
+      },
+      "dilemma_events": [
+        {
+          "id": "evt_ch05_coolant_ration",
+          "title": "裂隙热浪中的冷却液配给",
+          "speaker": "苗岚",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "一道地热裂缝突然喷发，烤化了先锋小队的半数外循环冷却管。备液仅够在「强冲富矿阀」与「全员降温休整」中二选一。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch05_coolant_ration_0.wav"
+            },
+            {
+              "speaker": "苗岚",
+              "text": "你的右臂义体温度已经飙到警告值了。别拿神经突触去换几块地热核，听我一句——或者你自己做决定。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch05_coolant_ration_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "push_for_basalt_vein",
+              "label": "硬扛高温抢采玄武地热核（损耗 700 HP，过载 +1500，获得 3 地热核 + 160 信用点 + 2 蓝图碎片）",
+              "hp_delta": -700,
+              "overload_delta": 1500,
+              "credits_delta": 160,
+              "dust_delta": 50,
+              "material_id": "mat_teegarden_basalt_core",
+              "material_qty": 3,
+              "blueprint_shards": 2,
+              "buff_flag": "ch05_thermal_push",
+              "outcome": "热浪把护目镜烤得发白，你在冷却液彻底蒸干前撬出三枚赤红地热核，苗岚冷着脸替你涂上镇痛凝胶。"
+            },
+            {
+              "id": "full_crew_cooldown",
+              "label": "听从苗岚建议全力降温休整（恢复 850 HP，过载 -2500，获得 1 地热核）",
+              "hp_delta": 850,
+              "overload_delta": -2500,
+              "credits_delta": 40,
+              "dust_delta": 30,
+              "material_id": "mat_teegarden_basalt_core",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "ch05_coolant_stable",
+              "outcome": "低温液循环迅速带走了义体余热，全队呼吸平稳下来，以巅峰状态迎战下一段裂隙防线。"
+            }
+          ]
+        },
+        {
+          "id": "evt_ch05_mirror_array_tune",
+          "title": "倾倒的遮阳镜阵校准",
+          "speaker": "老陈",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "三面二十米高的钛合金遮阳镜卡在半折角度，镜面反射的暗红恒星光正把下方旧仓库烤得扭曲变形。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch05_mirror_array_tune_0.wav"
+            },
+            {
+              "speaker": "老陈",
+              "text": "给我二十分钟，我能把减速箱撬回遮光位，露出一大片凉快走廊和旧备件库；也可以直接拆它的传动电机换现钱。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch05_mirror_array_tune_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "restore_shade_corridor",
+              "label": "掩护老陈修复遮阳镜阵（恢复 400 HP，获得 2 地热核 + 1 蓝图碎片 + 降温增益）",
+              "hp_delta": 400,
+              "overload_delta": -1500,
+              "credits_delta": 85,
+              "dust_delta": 40,
+              "material_id": "mat_teegarden_basalt_core",
+              "material_qty": 2,
+              "blueprint_shards": 1,
+              "buff_flag": "ch05_shade_corridor",
+              "outcome": "遮阳镜缓缓合拢，投下一道三十米宽的清凉阴影，仓库里的耐热工具与地热核尽收囊中。"
+            },
+            {
+              "id": "strip_servo_motors",
+              "label": "拆解高纯伺服电机变现（获得 170 信用点 + 45 逆熵尘 + 1 蓝图碎片）",
+              "hp_delta": -200,
+              "overload_delta": 800,
+              "credits_delta": 170,
+              "dust_delta": 45,
+              "material_id": "mat_teegarden_basalt_core",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "",
+              "outcome": "你们快速拆走耐高温伺服组，换回了大笔星际硬通货与逆熵尘储备。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_num": 6,
+      "chapter_id": "ch06_trappist",
+      "planet_id": "trappist_1e",
+      "wild_area_id": "trappist_wild",
+      "title": "TRAPPIST-1e · 黑岩磁暴中继带",
+      "estimated_minutes": 56,
+      "weather_pool": "ch06_deep_trappist",
+      "start_weather": "magnet_storm",
+      "material_id": "mat_trappist_magnet_coil",
+      "stage_a": {
+        "id": "ch06_stage_a_antenna_field",
+        "title": "前线危机突破带 · 黑岩天线雷区",
+        "subtitle": "零点八二倍重力与高频蓝紫电弧中的突击战",
+        "hazard_desc": "稀薄大气使切元素零消耗，磁暴下电磁连锁与感电麻痹可打断敌方充能节奏。",
+        "encounter_ids": [
+          "v3_ch06_vanguard",
+          "v3_ch06_crossfire",
+          "v3_ch06_siege",
+          "v3_ch06_anomaly"
+        ],
+        "branching_optional_encounter_id": "v3_ch06_anomaly",
+        "briefing": [
+          {
+            "speaker": "7",
+            "text": "六颗相邻行星像珠子一样挂在红黑天幕上，它们的共振磁暴把黑岩原野变成了巨型电弧场。旧 K 系列残骸就在天线群后面。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch06_stage_a_briefing_0.wav"
+          },
+          {
+            "speaker": "417",
+            "text": "引雷机跟扰断机配对封路了。趁稀薄大气切元素不耗熵，打乱它们的电磁频率。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch06_stage_a_briefing_1.wav"
+          }
+        ],
+        "debrief": [
+          {
+            "speaker": "7",
+            "text": "外围天线塔全接地了！刚才顺带截获了一段旧 K 系列船体的黑匣索引，线圈总守卫就在前面那座中继室门前。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch06_stage_a_debrief_0.wav"
+          },
+          {
+            "speaker": "418",
+            "text": "这颗行星的地表气压只有不到零点一五巴，连风声都轻得发虚，打完守卫马上回气闸补压。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch06_stage_a_debrief_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 210,
+          "entropy_dust": 81,
+          "material_id": "mat_trappist_magnet_coil",
+          "material_qty": 2,
+          "blueprint_shards": 2
+        }
+      },
+      "stage_b": {
+        "id": "ch06_stage_b_coil_sanctum",
+        "title": "深层守卫禁区 · 磁层线圈总守卫",
+        "subtitle": "掌控三组巨型超导线圈的高能电磁副首领",
+        "sub_boss_enemy_id": "v3_subboss_trappist_warden",
+        "sub_boss_name": "磁层线圈总守卫",
+        "encounter_id": "v3_ch06_subboss",
+        "pre_battle": [
+          {
+            "speaker": "系统",
+            "text": "蓝紫色电弧沿着黑岩柱群狂舞，磁层线圈总守卫降下三道超导环，空气中弥漫着臭氧与焦铁味。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch06_stage_b_pre_battle_0.wav"
+          },
+          {
+            "speaker": "7",
+            "text": "它会抽你的熵能！别留牌等下回合，感电叠满直接用电磁超载把它麻痹在原地！",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch06_stage_b_pre_battle_1.wav"
+          }
+        ],
+        "post_battle": [
+          {
+            "speaker": "417",
+            "text": "超导环全数过流熔断。拿到共振超导丝和超频放电蓝图了。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch06_stage_b_post_battle_0.wav"
+          },
+          {
+            "speaker": "老陈",
+            "text": "这批超导丝绕进 K-7 的磁偏转线圈，再遇上强磁暴船壳也不会哆嗦了。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch06_stage_b_post_battle_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 300,
+          "entropy_dust": 118,
+          "material_id": "mat_trappist_magnet_coil",
+          "material_qty": 3,
+          "guaranteed_card_id": "em_overclock_discharge",
+          "singularity_cores": 1
+        }
+      },
+      "wild_encounter_ids": {
+        "wild_pack": "v3_ch06_wild_pack",
+        "apex_bounty": "v3_ch06_apex_bounty",
+        "blueprint_shard_pool": [
+          "em_arc_conductor",
+          "em_emp_paralyzer",
+          "em_tesla_coil_grid",
+          "em_overclock_discharge",
+          "em_storm_lance"
+        ]
+      },
+      "dilemma_events": [
+        {
+          "id": "evt_ch06_kseries_wreck_vault",
+          "title": "斜插黑岩的旧 K 系列探索船残骸",
+          "speaker": "7",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "半截漆面剥落的旧 K 系列船体斜插在黑岩原野中，驾驶舱应急灯每隔三秒幽蓝闪烁，外部电弧在舱壁上游走。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch06_kseries_wreck_vault_0.wav"
+            },
+            {
+              "speaker": "7",
+              "text": "这是比我们早出发的同型船。强行切开带电舱门能挖出超导线圈和星图碎片，但残余磁荷会把人电麻。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch06_kseries_wreck_vault_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "breach_charged_hatch",
+              "label": "右臂接地硬切带电舱门（损耗 650 HP，获得 170 信用点 + 3 超导丝 + 2 蓝图碎片）",
+              "hp_delta": -650,
+              "overload_delta": 1600,
+              "credits_delta": 170,
+              "dust_delta": 55,
+              "material_id": "mat_trappist_magnet_coil",
+              "material_qty": 3,
+              "blueprint_shards": 2,
+              "buff_flag": "ch06_kseries_core",
+              "outcome": "蓝白电弧顺着义体泄入岩层，你咬牙拉开舱门，从空无一人的航图柜里取出了高纯超导丝与战术算法。"
+            },
+            {
+              "id": "ground_and_scan",
+              "label": "先铺设接地缆再远程抽取残骸外仓（恢复 300 HP，获得 70 信用点 + 1 超导丝）",
+              "hp_delta": 300,
+              "overload_delta": -1000,
+              "credits_delta": 70,
+              "dust_delta": 35,
+              "material_id": "mat_trappist_magnet_coil",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "ch06_grounded_armor",
+              "outcome": "虽然深舱随着磁暴自毁，但接地缆安全导入了外仓物资，还替战甲充入了一层稳态绝缘膜。"
+            }
+          ]
+        },
+        {
+          "id": "evt_ch06_arc_storm_triage",
+          "title": "共振磁暴下的频谱抉择",
+          "speaker": "418",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "邻近行星掠过天顶，强磁潮瞬间拉高了全区电势。418 的解码终端同时捕捉到一段微弱旧录音残片与一处带电矿脉。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch06_arc_storm_triage_0.wav"
+            },
+            {
+              "speaker": "418",
+              "text": "磁潮窗口只有两分钟，功率只够锁定一个方向：追这段老船员留下的战术频谱，还是直接收割带电矿脉？",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch06_arc_storm_triage_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "capture_tactical_spectrum",
+              "label": "锁定旧战术频谱（获得 65 逆熵尘 + 2 蓝图碎片 + 恢复 250 HP）",
+              "hp_delta": 250,
+              "overload_delta": -1200,
+              "credits_delta": 60,
+              "dust_delta": 65,
+              "material_id": "mat_trappist_magnet_coil",
+              "material_qty": 1,
+              "blueprint_shards": 2,
+              "buff_flag": "ch06_spectrum_lock",
+              "outcome": "失真电流中浮现出完整的电磁共振破阵记录，你们对磁暴战场的掌控又深了一层。"
+            },
+            {
+              "id": "harvest_arc_vein",
+              "label": "冒电弧强采带电超导矿脉（损耗 400 HP，获得 3 超导丝 + 140 信用点）",
+              "hp_delta": -400,
+              "overload_delta": 1000,
+              "credits_delta": 140,
+              "dust_delta": 30,
+              "material_id": "mat_trappist_magnet_coil",
+              "material_qty": 3,
+              "blueprint_shards": 1,
+              "buff_flag": "",
+              "outcome": "电弧在钳口炸出刺目火花，你们满载三束高纯超导丝退回岩脊背风处。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_num": 7,
+      "chapter_id": "ch07_lhs1140",
+      "planet_id": "lhs_1140_b",
+      "wild_area_id": "lhs_wild",
+      "title": "LHS 1140 b · 高重深矿压载带",
+      "estimated_minutes": 58,
+      "weather_pool": "ch07_deep_lhs1140",
+      "start_weather": "high_gravity",
+      "material_id": "mat_lhs_heavy_iridium",
+      "stage_a": {
+        "id": "ch07_stage_a_heavy_pit",
+        "title": "前线危机突破带 · 深层高重矿坑道",
+        "subtitle": "一点八七倍重力下强渡六次失败遗址的外围竖井",
+        "hazard_desc": "极高重力让普通动能难以撼动重装甲，善用重力井坍缩与质量碾压反制锚定敌军。",
+        "encounter_ids": [
+          "v3_ch07_vanguard",
+          "v3_ch07_crossfire",
+          "v3_ch07_siege",
+          "v3_ch07_anomaly"
+        ],
+        "branching_optional_encounter_id": "v3_ch07_anomaly",
+        "briefing": [
+          {
+            "speaker": "老陈",
+            "text": "一点八七倍重力加上二十点一公里每秒的逃逸速度，落下去的铁疙瘩想再飞起来难如登天。矿道里全是当年报废后失控的压矿机。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch07_stage_a_briefing_0.wav"
+          },
+          {
+            "speaker": "417",
+            "text": "每一步都像背着两副铅甲。别跟它们拖体力，用重力奇点把它们拖在一起集中碾碎。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch07_stage_a_briefing_1.wav"
+          }
+        ],
+        "debrief": [
+          {
+            "speaker": "托马",
+            "text": "外围矿坑清通了，我的膝盖液压阀都在吱嘎作响。配重竖井下面传出闷雷一样的震动，总守卫已经醒了。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch07_stage_a_debrief_0.wav"
+          },
+          {
+            "speaker": "418",
+            "text": "六座失败遗址的标桩全在这条深谷里。撑过这一关，我们就能直达沉锚 L-1。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch07_stage_a_debrief_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 225,
+          "entropy_dust": 87,
+          "material_id": "mat_lhs_heavy_iridium",
+          "material_qty": 2,
+          "blueprint_shards": 2
+        }
+      },
+      "stage_b": {
+        "id": "ch07_stage_b_shaft_sanctum",
+        "title": "深层守卫禁区 · 竖井承重总守卫",
+        "subtitle": "镇守深层铱矿竖井与沉锚总线的超重装甲副首领",
+        "sub_boss_enemy_id": "v3_subboss_lhs_warden",
+        "sub_boss_name": "竖井承重总守卫",
+        "encounter_id": "v3_ch07_subboss",
+        "pre_battle": [
+          {
+            "speaker": "系统",
+            "text": "配重竖井的钢缆轰然绷直，竖井承重总守卫重重砸落坑底，震起三米高的黑色玄武尘雾。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch07_stage_b_pre_battle_0.wav"
+          },
+          {
+            "speaker": "老陈",
+            "text": "它锁地时推不动，别白费动能位移卡！布重力井叠压碎，把它那层铱合金壳压裂！",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch07_stage_b_pre_battle_1.wav"
+          }
+        ],
+        "post_battle": [
+          {
+            "speaker": "417",
+            "text": "承重总守卫瘫痪。深层铱核跟奇点碾压蓝图到手了。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch07_stage_b_post_battle_0.wav"
+          },
+          {
+            "speaker": "苗岚",
+            "text": "全员立刻注射抗高重血流稳定剂，谁也不准在这颗星上硬撑着站太久。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch07_stage_b_post_battle_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 320,
+          "entropy_dust": 126,
+          "material_id": "mat_lhs_heavy_iridium",
+          "material_qty": 3,
+          "guaranteed_card_id": "singularity_crush",
+          "singularity_cores": 1
+        }
+      },
+      "wild_encounter_ids": {
+        "wild_pack": "v3_ch07_wild_pack",
+        "apex_bounty": "v3_ch07_apex_bounty",
+        "blueprint_shard_pool": [
+          "gravity_anchor",
+          "ballast_drop",
+          "deep_well",
+          "singularity_crush",
+          "heavy_press"
+        ]
+      },
+      "dilemma_events": [
+        {
+          "id": "evt_ch07_hydraulic_crush",
+          "title": "一点八七倍重力下的配重梁坍塌",
+          "speaker": "老陈",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "矿井巷道一根锈蚀的承重钢梁在高重下弯折呻吟，梁下压着一只标有「六号遗址备件」的铱合金密封箱。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch07_hydraulic_crush_0.wav"
+            },
+            {
+              "speaker": "老陈",
+              "text": "在这鬼重力下，钢梁断下来一秒就能把整排货架砸成薄饼。用千斤顶顶住能抢出高重铱核，但你得替我撑住主阀。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch07_hydraulic_crush_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "brace_beam_for_iridium",
+              "label": "右臂义体配合千斤顶硬顶钢梁（损耗 750 HP，获得 180 信用点 + 3 高重铱核 + 2 蓝图碎片）",
+              "hp_delta": -750,
+              "overload_delta": 1800,
+              "credits_delta": 180,
+              "dust_delta": 60,
+              "material_id": "mat_lhs_heavy_iridium",
+              "material_qty": 3,
+              "blueprint_shards": 2,
+              "buff_flag": "ch07_iridium_haul",
+              "outcome": "液压警报尖叫着冲破红线，钢梁砸落前一瞬你拽出整箱深层铱核，右臂关节震裂了两片外护板。"
+            },
+            {
+              "id": "detour_upper_gallery",
+              "label": "放弃压舱箱绕行上层检修道（恢复 450 HP，获得 1 高重铱核 + 1 蓝图碎片）",
+              "hp_delta": 450,
+              "overload_delta": -1500,
+              "credits_delta": 65,
+              "dust_delta": 35,
+              "material_id": "mat_lhs_heavy_iridium",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "ch07_safe_gallery",
+              "outcome": "背后传来天崩地裂的金属巨响，你们毫发无损地从上层检修道绕出，顺手回收了一枚裸露的铱核。"
+            }
+          ]
+        },
+        {
+          "id": "evt_ch07_six_failures_ledger",
+          "title": "六号遗址的未寄出家书箱",
+          "speaker": "伊内斯",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "矿工宿舍废墟里有一只完好的铅衬铁盒，里面整整齐齐码着四十多封写给夜城家人的未寄出信笺和一卷旧战术磁带。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch07_six_failures_ledger_0.wav"
+            },
+            {
+              "speaker": "伊内斯",
+              "text": "前面六次落脚都没成，这些人连名字都没留在公开名单上。我们要不要花时间把名册抄进《名字簿》，还是只拿磁带赶路？",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch07_six_failures_ledger_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "transcribe_names_book",
+              "label": "陪 418 与伊内斯逐一抄录名字（恢复 650 HP，过载 -2000，获得 60 逆熵尘 + 2 蓝图碎片）",
+              "hp_delta": 650,
+              "overload_delta": -2000,
+              "credits_delta": 70,
+              "dust_delta": 60,
+              "material_id": "mat_lhs_heavy_iridium",
+              "material_qty": 1,
+              "blueprint_shards": 2,
+              "buff_flag": "ch07_names_remembered",
+              "outcome": "418 在矿灯下工整写下每一个被抹去的名字，沉默的夜里全队的心神意外地沉静坚定下来。"
+            },
+            {
+              "id": "grab_tape_and_move",
+              "label": "迅速带走战术磁带与配给金属（获得 165 信用点 + 2 高重铱核）",
+              "hp_delta": 0,
+              "overload_delta": 0,
+              "credits_delta": 165,
+              "dust_delta": 30,
+              "material_id": "mat_lhs_heavy_iridium",
+              "material_qty": 2,
+              "blueprint_shards": 1,
+              "buff_flag": "",
+              "outcome": "你们带走了战术磁带与铅盒配重块，趁重力井潮汐尚未增强前抢出了半小时行军窗口。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_num": 8,
+      "chapter_id": "ch08_toi700",
+      "planet_id": "toi_700_d",
+      "wild_area_id": "toi700_wild",
+      "title": "TOI-700 d · 粉紫暮光晶峡带",
+      "estimated_minutes": 58,
+      "weather_pool": "ch08_deep_toi700",
+      "start_weather": "wind_band",
+      "material_id": "mat_toi700_aurora_frost",
+      "stage_a": {
+        "id": "ch08_stage_a_amethyst_canyon",
+        "title": "前线危机突破带 · 粉紫暮光晶峡",
+        "subtitle": "永夜边缘高速环流风带中的高机动穿插战",
+        "hazard_desc": "风带大幅放大动能位移与碰撞收益，极夜寒霜下注意避免被冻结在死角。",
+        "encounter_ids": [
+          "v3_ch08_vanguard",
+          "v3_ch08_crossfire",
+          "v3_ch08_siege",
+          "v3_ch08_anomaly"
+        ],
+        "branching_optional_encounter_id": "v3_ch08_anomaly",
+        "briefing": [
+          {
+            "speaker": "418",
+            "text": "粉紫极光照在冰晶峡壁上像另一片星空——但档案里被抹掉的第十三颗线索正指向风带深处。前面风刃机封住了狭口。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch08_stage_a_briefing_0.wav"
+          },
+          {
+            "speaker": "417",
+            "text": "顺风能把动能推力拉到极致。贴近它们，把整条峡谷变成碰撞场。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch08_stage_a_briefing_1.wav"
+          }
+        ],
+        "debrief": [
+          {
+            "speaker": "7",
+            "text": "风峡里的折射炮全拆干净了！我在残存星表缓存里又核对了一遍，被删掉的那一格确实不是笔误。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch08_stage_a_debrief_0.wav"
+          },
+          {
+            "speaker": "418",
+            "text": "峡谷尽头就是紫晶风带总守卫。打穿它，我们就能拿到第八段星图前的最后通行证。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch08_stage_a_debrief_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 240,
+          "entropy_dust": 93,
+          "material_id": "mat_toi700_aurora_frost",
+          "material_qty": 2,
+          "blueprint_shards": 2
+        }
+      },
+      "stage_b": {
+        "id": "ch08_stage_b_aurora_sanctum",
+        "title": "深层守卫禁区 · 紫晶风带总守卫",
+        "subtitle": "横亘在暮光晶峡与夜航站 N-1 之间的极光风暴副首领",
+        "sub_boss_enemy_id": "v3_subboss_toi700_warden",
+        "sub_boss_name": "紫晶风带总守卫",
+        "encounter_id": "v3_ch08_subboss",
+        "pre_battle": [
+          {
+            "speaker": "系统",
+            "text": "粉紫色晶柱在高速风切变中发出共鸣低啸，紫晶风带总守卫展开双翼折风刃封锁全峡。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch08_stage_b_pre_battle_0.wav"
+          },
+          {
+            "speaker": "418",
+            "text": "它会在风带和极霜之间切换天气！趁风带开启时用动能连续撞击打断它的棱盾！",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch08_stage_b_pre_battle_1.wav"
+          }
+        ],
+        "post_battle": [
+          {
+            "speaker": "417",
+            "text": "折风刃碎成一地紫晶渣。极光凝冰盐和风剪蓝图收入库了。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch08_stage_b_post_battle_0.wav"
+          },
+          {
+            "speaker": "林砚",
+            "text": "永夜面根本无法开展光合作用，这颗星只能算临时落脚点。记完观测数据，我们继续前进。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch08_stage_b_post_battle_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 340,
+          "entropy_dust": 134,
+          "material_id": "mat_toi700_aurora_frost",
+          "material_qty": 3,
+          "guaranteed_card_id": "wind_shear",
+          "singularity_cores": 1
+        }
+      },
+      "wild_encounter_ids": {
+        "wild_pack": "v3_ch08_wild_pack",
+        "apex_bounty": "v3_ch08_apex_bounty",
+        "blueprint_shard_pool": [
+          "aurora_dash",
+          "wind_shear",
+          "kinetic_hyper_ram",
+          "frostburn",
+          "thermal_cryo_nova"
+        ]
+      },
+      "dilemma_events": [
+        {
+          "id": "evt_ch08_crystal_radiation_storm",
+          "title": "粉紫晶峡的极光折射暴",
+          "speaker": "418",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "高空极光幕骤然下沉，数千根粉紫冰晶柱同时发生高频谐振，在峡谷底形成剧烈的低温与辐射折射暴。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch08_crystal_radiation_storm_0.wav"
+            },
+            {
+              "speaker": "418",
+              "text": "折射焦点正好照在一座冰封的星表校验桩上！冲进去能刻录残缺的第十三颗频段特征，但冰风会冻僵整条战线。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch08_crystal_radiation_storm_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "enter_refraction_focus",
+              "label": "顶着极霜冲入焦点刻录星表残频（损耗 750 HP，获得 3 凝冰盐 + 190 信用点 + 2 蓝图碎片）",
+              "hp_delta": -750,
+              "overload_delta": 1400,
+              "credits_delta": 190,
+              "dust_delta": 65,
+              "material_id": "mat_toi700_aurora_frost",
+              "material_qty": 3,
+              "blueprint_shards": 2,
+              "buff_flag": "ch08_13th_spectrum_echo",
+              "outcome": "睫毛瞬间结满白霜，你在校验桩崩裂前录下了指向被删第十三颗星表的微弱偏振角。"
+            },
+            {
+              "id": "shelter_under_crystal_arch",
+              "label": "退入背风晶拱架设暖炉整备（恢复 700 HP，过载 -2000，获得 1 凝冰盐）",
+              "hp_delta": 700,
+              "overload_delta": -2000,
+              "credits_delta": 60,
+              "dust_delta": 40,
+              "material_id": "mat_toi700_aurora_frost",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "ch08_warm_shelter",
+              "outcome": "粉紫色极光在晶拱外翻涌如海，队伍在暖炉边修补了风蚀甲片，稳稳保存了全部战力。"
+            }
+          ]
+        },
+        {
+          "id": "evt_ch08_frozen_survey_sled",
+          "title": "冻在风带崖壁的旧勘测雪橇",
+          "speaker": "林砚",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "半截冻成冰雕的履带雪橇悬在风剪崖壁上，货斗里露出几管密封完好的凝冰盐样本与军用级逆熵电池。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch08_frozen_survey_sled_0.wav"
+            },
+            {
+              "speaker": "林砚",
+              "text": "冰壳非常脆，一次热熔就能剥开，但也可能把整台雪橇连同脚下冰檐一起震塌。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch08_frozen_survey_sled_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "thermal_cut_sled",
+              "label": "热能精细切割取走全部电池与矿盐（消耗 50 信用点，获得 3 凝冰盐 + 70 逆熵尘 + 2 蓝图碎片）",
+              "hp_delta": -200,
+              "overload_delta": 900,
+              "credits_delta": -50,
+              "dust_delta": 70,
+              "material_id": "mat_toi700_aurora_frost",
+              "material_qty": 3,
+              "blueprint_shards": 2,
+              "buff_flag": "ch08_sled_salvage",
+              "outcome": "精准控温切开了冻融焊点，你们在冰檐断裂前安全拖回了整套逆熵电池与凝冰盐。"
+            },
+            {
+              "id": "hook_outer_pack",
+              "label": "用牵引钩只勾走外侧补给包（恢复 350 HP，获得 110 信用点 + 1 蓝图碎片）",
+              "hp_delta": 350,
+              "overload_delta": -800,
+              "credits_delta": 110,
+              "dust_delta": 35,
+              "material_id": "mat_toi700_aurora_frost",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "",
+              "outcome": "稳妥的一钩拉回了完整医疗包与信用芯片，冰檐没有产生一丝裂纹。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_num": 9,
+      "chapter_id": "ch09_k218b",
+      "planet_id": "k2_18b",
+      "wild_area_id": "k218b_wild",
+      "title": "K2-18b · 氢海深渊浮栈带",
+      "estimated_minutes": 58,
+      "weather_pool": "ch09_deep_k218b",
+      "start_weather": "deep_sea",
+      "material_id": "mat_k218_spore_nucleus",
+      "stage_a": {
+        "id": "ch09_stage_a_hycean_catwalk",
+        "title": "前线危机突破带 · 富氢洋渊外浮栈",
+        "subtitle": "零陆地氢海之上的高压声呐与噬菌群突破战",
+        "hazard_desc": "深海环境放大生化腐蚀与电磁导电，迅速打断母巢孢囊再生避免陷入消耗泥潭。",
+        "encounter_ids": [
+          "v3_ch09_vanguard",
+          "v3_ch09_crossfire",
+          "v3_ch09_siege",
+          "v3_ch09_anomaly"
+        ],
+        "branching_optional_encounter_id": "v3_ch09_anomaly",
+        "briefing": [
+          {
+            "speaker": "苗岚",
+            "text": "整颗星没有一寸陆地，只有富氢甲烷大气压着的无底海洋。外栈桥已经被活跃有机物群和旧潜航机占满。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch09_stage_a_briefing_0.wav"
+          },
+          {
+            "speaker": "417",
+            "text": "船员里刚闹过分歧，这场仗绝不能拖垮士气。用生化融蚀配电磁导电，一路劈到深海主机外环。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch09_stage_a_briefing_1.wav"
+          }
+        ],
+        "debrief": [
+          {
+            "speaker": "苗岚",
+            "text": "噬菌群全数失活了。我在样本里检出了微弱的二甲基硫特征，但最多只是海洋微生物的线索，远谈不上宜居。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch09_stage_a_debrief_0.wav"
+          },
+          {
+            "speaker": "老陈",
+            "text": "浮栈主缆晃得厉害，水底下有个庞然大物正往深层禁区浮上来。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch09_stage_a_debrief_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 255,
+          "entropy_dust": 99,
+          "material_id": "mat_k218_spore_nucleus",
+          "material_qty": 2,
+          "blueprint_shards": 2
+        }
+      },
+      "stage_b": {
+        "id": "ch09_stage_b_abyss_sanctum",
+        "title": "深层守卫禁区 · 洋渊母巢总守卫",
+        "subtitle": "寄生于深海主机外围防线的巨型共生装甲副首领",
+        "sub_boss_enemy_id": "v3_subboss_k218_warden",
+        "sub_boss_name": "洋渊母巢总守卫",
+        "encounter_id": "v3_ch09_subboss",
+        "pre_battle": [
+          {
+            "speaker": "系统",
+            "text": "深蓝浪涛翻涌裂开，缠满发光菌囊的洋渊母巢总守卫攀上钢制浮台，液压管与生物触须交错搏动。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch09_stage_b_pre_battle_0.wav"
+          },
+          {
+            "speaker": "苗岚",
+            "text": "它会吞噬菌毯回血！用生化溶解毒穿它的再生循环，别给它喘息的回合！",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch09_stage_b_pre_battle_1.wav"
+          }
+        ],
+        "post_battle": [
+          {
+            "speaker": "417",
+            "text": "母巢核心彻底崩解。高活性洋渊孢核和酶解蓝图全收好了。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch09_stage_b_post_battle_0.wav"
+          },
+          {
+            "speaker": "伊内斯",
+            "text": "没地种菜的地方再漂亮也不是家。把伤员扶进舱，准备直面深海主机 D-1。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch09_stage_b_post_battle_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 360,
+          "entropy_dust": 142,
+          "material_id": "mat_k218_spore_nucleus",
+          "material_qty": 3,
+          "guaranteed_card_id": "bio_enzyme_dissolve",
+          "singularity_cores": 1
+        }
+      },
+      "wild_encounter_ids": {
+        "wild_pack": "v3_ch09_wild_pack",
+        "apex_bounty": "v3_ch09_apex_bounty",
+        "blueprint_shard_pool": [
+          "blight",
+          "spore_cloud",
+          "bio_enzyme_dissolve",
+          "bio_parasite_swarm",
+          "bio_hive_colony"
+        ]
+      },
+      "dilemma_events": [
+        {
+          "id": "evt_ch09_hycean_ballast_leak",
+          "title": "氢海浮台的压载舱渗漏",
+          "speaker": "苗岚",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "外环浮台三号压载舱被高压海水冲开裂缝，富含甲烷的海雾倒灌进生物样本室，逼近燃爆下限。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch09_hycean_ballast_leak_0.wav"
+            },
+            {
+              "speaker": "苗岚",
+              "text": "再晚半分钟整间样本室就会沉进深海。冲进去抢出活跃孢核与菌株数据库，还是立刻抛弃舱段保住浮台平衡？",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch09_hycean_ballast_leak_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "rescue_spore_vault",
+              "label": "闭气冲入渗漏舱抢出孢核库（损耗 800 HP，获得 3 孢核 + 200 信用点 + 2 蓝图碎片）",
+              "hp_delta": -800,
+              "overload_delta": 1500,
+              "credits_delta": 200,
+              "dust_delta": 70,
+              "material_id": "mat_k218_spore_nucleus",
+              "material_qty": 3,
+              "blueprint_shards": 2,
+              "buff_flag": "ch09_spore_vault",
+              "outcome": "冰冷的甲烷海水没过腰际，你在舱门锁死前拖出完整菌株库，肺里火辣辣地疼，却拿到了极稀有的生化配方。"
+            },
+            {
+              "id": "jettison_ballast_bay",
+              "label": "果断切断三号舱保住主栈道（恢复 650 HP，过载 -1800，获得 1 孢核）",
+              "hp_delta": 650,
+              "overload_delta": -1800,
+              "credits_delta": 60,
+              "dust_delta": 40,
+              "material_id": "mat_k218_spore_nucleus",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "ch09_stable_platform",
+              "outcome": "爆破螺栓干脆利落地切离渗漏舱，主栈道瞬间回稳，全队在安全气压下完成了战前医疗包扎。"
+            }
+          ]
+        },
+        {
+          "id": "evt_ch09_crew_split_watch",
+          "title": "深夜甲板的去留争执",
+          "speaker": "伊内斯",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "九站漫长航行之后，补给见底、希望渺茫，甲板值夜的船员间爆发了自启航以来最沉重的一次争执。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch09_crew_split_watch_0.wav"
+            },
+            {
+              "speaker": "伊内斯",
+              "text": "连老陈都盯着海面半宿没说话。你是核心载体，今夜给大伙儿表个态——拿私藏备粮煮一锅热汤稳住人心，还是把全船余料全砸进武装强化？",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch09_crew_split_watch_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "cook_hot_broth_morale",
+              "label": "开封备粮与全船共度长夜（恢复 1000 HP，过载 -2500，获得 55 逆熵尘 + 1 蓝图碎片）",
+              "hp_delta": 1000,
+              "overload_delta": -2500,
+              "credits_delta": 30,
+              "dust_delta": 55,
+              "material_id": "mat_k218_spore_nucleus",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "ch09_united_crew",
+              "outcome": "热腾腾的合成肉汤压下了所有争吵。大家重新想起离港那夜的约定——活人一个都不能少。"
+            },
+            {
+              "id": "prioritize_combat_refit",
+              "label": "将余料全部投入高危武装改造（获得 210 信用点 + 2 孢核 + 2 蓝图碎片）",
+              "hp_delta": -250,
+              "overload_delta": 1000,
+              "credits_delta": 210,
+              "dust_delta": 60,
+              "material_id": "mat_k218_spore_nucleus",
+              "material_qty": 2,
+              "blueprint_shards": 2,
+              "buff_flag": "ch09_hardline_refit",
+              "outcome": "没人再多说废话，所有人沉默地把最后一批高纯零件焊进了你的右臂卡槽与舰炮回路。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_num": 10,
+      "chapter_id": "ch10_kepler186",
+      "planet_id": "kepler_186f",
+      "wild_area_id": "k186_wild",
+      "title": "Kepler-186f · 寒岸霜火矿谷带",
+      "estimated_minutes": 58,
+      "weather_pool": "ch10_deep_k186",
+      "start_weather": "cold_shore",
+      "material_id": "mat_k186_frostfire_ore",
+      "stage_a": {
+        "id": "ch10_stage_a_frostfire_valley",
+        "title": "前线危机突破带 · 寒岸赤光冰谷",
+        "subtitle": "零点三二倍日照下的冰海与地热双相防线",
+        "hazard_desc": "寒岸与热浪交替撕扯战场，双温交叠时的热震破甲与过载散热是取胜关键。",
+        "encounter_ids": [
+          "v3_ch10_vanguard",
+          "v3_ch10_crossfire",
+          "v3_ch10_siege",
+          "v3_ch10_anomaly"
+        ],
+        "branching_optional_encounter_id": "v3_ch10_anomaly",
+        "briefing": [
+          {
+            "speaker": "林砚",
+            "text": "这里的恒星光照只有地球的三成二，全靠厚重二氧化碳温室与地热泉勉强留住液态冰岸。冰谷里守着双相霜火编队。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch10_stage_a_briefing_0.wav"
+          },
+          {
+            "speaker": "417",
+            "text": "冰壳底下就是热泉。趁它们切霜甲时点火，切热炉时压冻，把节奏攥在自己手里。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch10_stage_a_briefing_1.wav"
+          }
+        ],
+        "debrief": [
+          {
+            "speaker": "托马",
+            "text": "赤泉炮阵全拔掉了！这片谷地里到处都是旧热力站值守工的遗物，前面守炉总守卫已经点亮主炉。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch10_stage_a_debrief_0.wav"
+          },
+          {
+            "speaker": "418",
+            "text": "第十段星图就在前方的寒岸站里，我们离星表终点越来越近了。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch10_stage_a_debrief_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 270,
+          "entropy_dust": 105,
+          "material_id": "mat_k186_frostfire_ore",
+          "material_qty": 2,
+          "blueprint_shards": 2
+        }
+      },
+      "stage_b": {
+        "id": "ch10_stage_b_furnace_sanctum",
+        "title": "深层守卫禁区 · 寒岸霜火总守卫",
+        "subtitle": "扼守红光地热泉眼的冰火双相巨型副首领",
+        "sub_boss_enemy_id": "v3_subboss_k186_warden",
+        "sub_boss_name": "寒岸霜火总守卫",
+        "encounter_id": "v3_ch10_subboss",
+        "pre_battle": [
+          {
+            "speaker": "系统",
+            "text": "赤红冰雾在热泉口轰然蒸腾，寒岸霜火总守卫左臂覆霜、右炉赤红，堵死了通往核心炉室的唯一冰桥。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch10_stage_b_pre_battle_0.wav"
+          },
+          {
+            "speaker": "老陈",
+            "text": "冰火双相的铁王八最怕同频热震！别被它的厚盾吓住，抓准天气窗口一轮打穿！",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch10_stage_b_pre_battle_1.wav"
+          }
+        ],
+        "post_battle": [
+          {
+            "speaker": "417",
+            "text": "总守卫的主炉熄灭了。整块霜火矿珀和恒星焚烧蓝图都安全落袋。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch10_stage_b_post_battle_0.wav"
+          },
+          {
+            "speaker": "伊内斯",
+            "text": "哪怕在这冷得发紫的冰岸上，能守住一团不灭的炉火也算难得。走吧，去见寒岸守炉者。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch10_stage_b_post_battle_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 380,
+          "entropy_dust": 150,
+          "material_id": "mat_k186_frostfire_ore",
+          "material_qty": 3,
+          "guaranteed_card_id": "stellar_burn",
+          "singularity_cores": 1
+        }
+      },
+      "wild_encounter_ids": {
+        "wild_pack": "v3_ch10_wild_pack",
+        "apex_bounty": "v3_ch10_apex_bounty",
+        "blueprint_shard_pool": [
+          "frostburn",
+          "solar_mirror",
+          "stellar_burn",
+          "thermal_cryo_nova",
+          "heavy_press"
+        ]
+      },
+      "dilemma_events": [
+        {
+          "id": "evt_ch10_furnace_fuel_dilemma",
+          "title": "熄灭边缘的旧地热值守炉",
+          "speaker": "老陈",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "冰崖下的旧值守站里，一台运行了不知多少年的微型地热炉只剩最后一格燃料，炉膛旁的冰封箱里装着霜火矿珀。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch10_furnace_fuel_dilemma_0.wav"
+            },
+            {
+              "speaker": "老陈",
+              "text": "把最后一罐高能燃料抽走，咱们的补给能立刻宽裕一大截；可如果反过来填进去稳住炉温，能顺带把全队冻伤治好、再熔出完整矿珀。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch10_furnace_fuel_dilemma_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "feed_furnace_warmth",
+              "label": "消耗 60 信用点稳住炉温融冰取矿（恢复 850 HP，获得 3 霜火矿珀 + 2 蓝图碎片）",
+              "hp_delta": 850,
+              "overload_delta": -2000,
+              "credits_delta": -60,
+              "dust_delta": 65,
+              "material_id": "mat_k186_frostfire_ore",
+              "material_qty": 3,
+              "blueprint_shards": 2,
+              "buff_flag": "ch10_hearth_kept",
+              "outcome": "地热炉重新吐出稳定的橘红暖光，坚冰悄然退去，你们带着饱满的体力与三块无瑕矿珀继续前行。"
+            },
+            {
+              "id": "siphon_fuel_cells",
+              "label": "直接抽干残存燃料电池换取军费（获得 230 信用点 + 1 霜火矿珀 + 1 蓝图碎片）",
+              "hp_delta": -200,
+              "overload_delta": 800,
+              "credits_delta": 230,
+              "dust_delta": 45,
+              "material_id": "mat_k186_frostfire_ore",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "",
+              "outcome": "值守炉在你们转身离开后彻底冷透，但高纯燃料电池瞬间填满了星际商队的交易额度。"
+            }
+          ]
+        },
+        {
+          "id": "evt_ch10_ice_bridge_crack",
+          "title": "红光冰桥下的古旧工具袋",
+          "speaker": "417",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "横跨地热裂谷的冰桥中段裂开一道深缝，下缘冰柱上挂着一只防水工具袋与半块刻着十号航标代码的金属板。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch10_ice_bridge_crack_0.wav"
+            },
+            {
+              "speaker": "417",
+              "text": "热泉蒸汽正在从底下往上啃冰桥。我去拉工具袋最多十秒，但冰面一旦塌陷就得硬吃一次坠落冲击。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch10_ice_bridge_crack_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "reach_for_toolbag",
+              "label": "滑下冰柱强取工具袋（损耗 750 HP，获得 2 霜火矿珀 + 170 信用点 + 2 蓝图碎片）",
+              "hp_delta": -750,
+              "overload_delta": 1400,
+              "credits_delta": 170,
+              "dust_delta": 60,
+              "material_id": "mat_k186_frostfire_ore",
+              "material_qty": 2,
+              "blueprint_shards": 2,
+              "buff_flag": "ch10_bridge_salvage",
+              "outcome": "冰柱应声折断，托马死死拽住安全绳把你拉回桥面，工具袋里的精密热能卡具完好无损。"
+            },
+            {
+              "id": "cross_quickly_safe",
+              "label": "全速通过冰桥避免无谓伤亡（恢复 300 HP，获得 55 逆熵尘 + 1 蓝图碎片）",
+              "hp_delta": 300,
+              "overload_delta": -1000,
+              "credits_delta": 75,
+              "dust_delta": 55,
+              "material_id": "mat_k186_frostfire_ore",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "",
+              "outcome": "你们刚踏上对岸，整座冰桥便在蒸汽里轰然垮塌。冷静的判断救了全队一命。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_num": 11,
+      "chapter_id": "ch11_kepler442",
+      "planet_id": "kepler_442b",
+      "wild_area_id": "k442_wild",
+      "title": "Kepler-442b · 长庚古台暮光带",
+      "estimated_minutes": 58,
+      "weather_pool": "ch11_deep_k442",
+      "start_weather": "long_dusk",
+      "material_id": "mat_k442_violet_prism",
+      "stage_a": {
+        "id": "ch11_stage_a_dusk_plateau",
+        "title": "前线危机突破带 · 长庚青铜棱镜高原",
+        "subtitle": "橙红长暮下穿过固体潮微震与初航外围守军",
+        "hazard_desc": "长庚暮光下重力与相位交互频繁，合理运用重力锚定与过载反制拆解古台防线。",
+        "encounter_ids": [
+          "v3_ch11_vanguard",
+          "v3_ch11_crossfire",
+          "v3_ch11_siege",
+          "v3_ch11_anomaly"
+        ],
+        "branching_optional_encounter_id": "v3_ch11_anomaly",
+        "briefing": [
+          {
+            "speaker": "418",
+            "text": "橙色恒星把整座高原染成了青铜色，地球相似指数高达零点八四……可高原深处传来一阵令人发冷的低频震动，像地底下埋着一口看不见的井。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch11_stage_a_briefing_0.wav"
+          },
+          {
+            "speaker": "417",
+            "text": "不管地下埋着什么，古台外环的潮汐骑兵已经围上来了。先撕开防线再看观测台日志。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch11_stage_a_briefing_1.wav"
+          }
+        ],
+        "debrief": [
+          {
+            "speaker": "7",
+            "text": "棱镜谐振台全停转了。我截获了古台底层的一串引力频谱——它不是自然潮汐，它在有节律地抽吸某种能量。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch11_stage_a_debrief_0.wav"
+          },
+          {
+            "speaker": "林砚",
+            "text": "前面就是古台相位总守卫，打完它就能踏进长庚观测台核心。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch11_stage_a_debrief_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 285,
+          "entropy_dust": 111,
+          "material_id": "mat_k442_violet_prism",
+          "material_qty": 2,
+          "blueprint_shards": 2
+        }
+      },
+      "stage_b": {
+        "id": "ch11_stage_b_prism_sanctum",
+        "title": "深层守卫禁区 · 古台相位总守卫",
+        "subtitle": "守卫长庚古台引力观测仪的巨型暮光副首领",
+        "sub_boss_enemy_id": "v3_subboss_k442_warden",
+        "sub_boss_name": "古台相位总守卫",
+        "encounter_id": "v3_ch11_subboss",
+        "pre_battle": [
+          {
+            "speaker": "系统",
+            "text": "巨型青铜棱镜折射出刺眼琥珀强光，古台相位总守卫踏着固体潮微震现身，地面石板寸寸龟裂。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch11_stage_b_pre_battle_0.wav"
+          },
+          {
+            "speaker": "418",
+            "text": "它的震波频率跟高原底下那口井一模一样！压住它的重力锚点，别让它把战局拖进无尽拉锯！",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch11_stage_b_pre_battle_1.wav"
+          }
+        ],
+        "post_battle": [
+          {
+            "speaker": "417",
+            "text": "相位总守卫倒下了。暮光棱镜核心和相位锚定蓝图已全部归档。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch11_stage_b_post_battle_0.wav"
+          },
+          {
+            "speaker": "老陈",
+            "text": "连这颗看着最像家的星底下都有古怪。都打起精神，去揭开长庚台 K-11 的底牌。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch11_stage_b_post_battle_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 400,
+          "entropy_dust": 158,
+          "material_id": "mat_k442_violet_prism",
+          "material_qty": 3,
+          "guaranteed_card_id": "phase_anchor",
+          "singularity_cores": 1
+        }
+      },
+      "wild_encounter_ids": {
+        "wild_pack": "v3_ch11_wild_pack",
+        "apex_bounty": "v3_ch11_apex_bounty",
+        "blueprint_shard_pool": [
+          "phase_anchor",
+          "long_gate",
+          "skyfall",
+          "em_pulse_matrix",
+          "singularity_crush"
+        ]
+      },
+      "dilemma_events": [
+        {
+          "id": "evt_ch11_observatory_frequency",
+          "title": "长庚古台的异常固体潮记录",
+          "speaker": "7",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "观测台外廊一台仍在空转的青铜记录仪上，引力波曲线每隔六分钟就会出现一次违背天体物理规律的尖峰下陷。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch11_observatory_frequency_0.wav"
+            },
+            {
+              "speaker": "7",
+              "text": "这曲线太瘆人了，像是地底那口相位井在呼吸。深度镜像需要拿你的右臂核心做共振桥，会有反冲痛感；也可以只拷贝表层日志。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch11_observatory_frequency_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "bridge_resonance_mirror",
+              "label": "用右臂核心接入共振桥完整镜像（损耗 800 HP，过载 +1800，获得 3 暮光棱镜 + 210 信用点 + 2 蓝图碎片）",
+              "hp_delta": -800,
+              "overload_delta": 1800,
+              "credits_delta": 210,
+              "dust_delta": 75,
+              "material_id": "mat_k442_violet_prism",
+              "material_qty": 3,
+              "blueprint_shards": 2,
+              "buff_flag": "ch11_well_frequency_mapped",
+              "outcome": "尖锐耳鸣几乎撕裂视界，你咬碎牙关稳住共振桥，拿到了极其宝贵的相位引力校准数据与三枚暮光棱镜。"
+            },
+            {
+              "id": "shallow_copy_only",
+              "label": "仅做表层拷贝并休整神经疲劳（恢复 700 HP，过载 -2000，获得 1 暮光棱镜）",
+              "hp_delta": 700,
+              "overload_delta": -2000,
+              "credits_delta": 80,
+              "dust_delta": 45,
+              "material_id": "mat_k442_violet_prism",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "",
+              "outcome": "苗岚强制切断了神经直连，你们安全带走表层数据与一块外露棱镜，避免了核心过早受损。"
+            }
+          ]
+        },
+        {
+          "id": "evt_ch11_bronze_prism_cache",
+          "title": "暮光悬崖的初航勘测石碑",
+          "speaker": "418",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "高原东崖立着一块刻满星历的青铜石碑，底座暗格里封存着一卷早已泛黄的航行手记与两枚棱镜核心。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch11_bronze_prism_cache_0.wav"
+            },
+            {
+              "speaker": "418",
+              "text": "手记最后几页写着「这里太像家了，但不能住」。要带着这些遗物继续前进，还是把暗格里的应急能源全转入战甲护盾？",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch11_bronze_prism_cache_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "archive_journal_and_prisms",
+              "label": "完整收存手记与棱镜核心（获得 2 暮光棱镜 + 80 逆熵尘 + 2 蓝图碎片）",
+              "hp_delta": 200,
+              "overload_delta": -1000,
+              "credits_delta": 110,
+              "dust_delta": 80,
+              "material_id": "mat_k442_violet_prism",
+              "material_qty": 2,
+              "blueprint_shards": 2,
+              "buff_flag": "ch11_dusk_journal",
+              "outcome": "418 把前人的警告逐句收入《名字簿》，两枚完整棱镜折射出温暖却清醒的暮光。"
+            },
+            {
+              "id": "drain_emergency_cells",
+              "label": "将暗格应急电池全数注入战甲回复（恢复 950 HP，过载 -2500，获得 120 信用点）",
+              "hp_delta": 950,
+              "overload_delta": -2500,
+              "credits_delta": 120,
+              "dust_delta": 40,
+              "material_id": "mat_k442_violet_prism",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "ch11_shield_overcharge",
+              "outcome": "稳定电流瞬间充满护甲微电容，队伍以满格状态迎向第十一站的最终试炼。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_num": 12,
+      "chapter_id": "ch12_kepler452",
+      "planet_id": "kepler_452b",
+      "wild_area_id": "k452_wild",
+      "title": "Kepler-452b · 古表深空遗迹带",
+      "estimated_minutes": 60,
+      "weather_pool": "ch12_deep_k452",
+      "start_weather": "ancient_sun",
+      "material_id": "mat_k452_chrono_alloy",
+      "stage_a": {
+        "id": "ch12_stage_a_sundial_ring",
+        "title": "前线危机突破带 · 古表日晷外废环",
+        "subtitle": "一千四百光年外直面井主污染带的铁血突击",
+        "hazard_desc": "一点八八倍重力与古日辐射叠加，外围时计卫兵会抽取熵能，需保持充沛高费斩杀循环。",
+        "encounter_ids": [
+          "v3_ch12_vanguard",
+          "v3_ch12_crossfire",
+          "v3_ch12_siege",
+          "v3_ch12_anomaly"
+        ],
+        "branching_optional_encounter_id": "v3_ch12_anomaly",
+        "briefing": [
+          {
+            "speaker": "417",
+            "text": "一千四百光年外，连太阳光谱都像极了地球——可整片遗迹已被井主的相位迁移污染透了。前面四道日晷哨卡挡死了去路。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch12_stage_a_briefing_0.wav"
+          },
+          {
+            "speaker": "312（旧录音）",
+            "text": "四一七，如果你听见这段最后的校准音，说明你已经走到古表废环。不要留在这颗被污染的星上，打穿守卫，拿走账本与残缺的第十三颗坐标。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch12_stage_a_briefing_1.wav"
+          }
+        ],
+        "debrief": [
+          {
+            "speaker": "418",
+            "text": "外环净除机全灭了。312 留下的四百年账本校验段已经亮起，前面只剩古表日晷总守卫把守的最后一道禁门。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch12_stage_a_debrief_0.wav"
+          },
+          {
+            "speaker": "托马",
+            "text": "原来咱们一直不是在找新家，是在帮四百年前被坑害的人掀翻牌桌。走，把这铁门砸穿！",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch12_stage_a_debrief_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 300,
+          "entropy_dust": 117,
+          "material_id": "mat_k452_chrono_alloy",
+          "material_qty": 2,
+          "blueprint_shards": 2
+        }
+      },
+      "stage_b": {
+        "id": "ch12_stage_b_chrono_sanctum",
+        "title": "深层守卫禁区 · 古表日晷总守卫",
+        "subtitle": "扼守初航之锚 P-12 前庭的四百年时计巨像",
+        "sub_boss_enemy_id": "v3_subboss_k452_warden",
+        "sub_boss_name": "古表日晷总守卫",
+        "encounter_id": "v3_ch12_subboss",
+        "pre_battle": [
+          {
+            "speaker": "系统",
+            "text": "古表日晷石环轰然合拢，巨型时计总守卫亮出冷金探照灯，地面浮现出密密麻麻的相位迁移校验纹。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch12_stage_b_pre_battle_0.wav"
+          },
+          {
+            "speaker": "417",
+            "text": "四百年的谎言到这儿该收尾了。重力坍缩加辐射贯穿，把它的合金垒连根掀翻！",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch12_stage_b_pre_battle_1.wav"
+          }
+        ],
+        "post_battle": [
+          {
+            "speaker": "417",
+            "text": "日晷总守卫停摆。古表时计合金与临界收割蓝图全部入手。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch12_stage_b_post_battle_0.wav"
+          },
+          {
+            "speaker": "418",
+            "text": "四百年账本已经拼到最后一片，前方就是初航之锚 P-12——也是真相彻底摊开的时刻。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch12_stage_b_post_battle_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 420,
+          "entropy_dust": 166,
+          "material_id": "mat_k452_chrono_alloy",
+          "material_qty": 3,
+          "guaranteed_card_id": "rad_critical_harvest",
+          "singularity_cores": 1
+        }
+      },
+      "wild_encounter_ids": {
+        "wild_pack": "v3_ch12_wild_pack",
+        "apex_bounty": "v3_ch12_apex_bounty",
+        "blueprint_shard_pool": [
+          "rad_critical_harvest",
+          "rad_chernobyl_field",
+          "singularity_crush",
+          "entropy_capacitor",
+          "inverse_entropy"
+        ]
+      },
+      "dilemma_events": [
+        {
+          "id": "evt_ch12_chrono_vault_contamination",
+          "title": "被相位污染的古表账本库",
+          "speaker": "7",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "一间半塌的时计合金密室里存着井主外围监测桩的残缺校验码与大量古表合金，但空气中弥漫着致畸相位辐射。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch12_chrono_vault_contamination_0.wav"
+            },
+            {
+              "speaker": "7",
+              "text": "这里记录着永生换体与四百年配额流向的原始对账单。硬闯进去全量拷走会吃一记狠辐射，但能把咱们的武装推到终局档位。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch12_chrono_vault_contamination_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "full_vault_extraction",
+              "label": "顶着相位辐射全量提取密室物资（损耗 850 HP，过载 +1800，获得 3 时计合金 + 240 信用点 + 2 蓝图碎片）",
+              "hp_delta": -850,
+              "overload_delta": 1800,
+              "credits_delta": 240,
+              "dust_delta": 85,
+              "material_id": "mat_k452_chrono_alloy",
+              "material_qty": 3,
+              "blueprint_shards": 2,
+              "buff_flag": "ch12_full_ledger_copy",
+              "outcome": "辐射警报刺耳长鸣，你用右臂逆熵场硬生生撑开三秒净化窗口，抢出了完整对账晶匣与三块时计合金。"
+            },
+            {
+              "id": "remote_probe_only",
+              "label": "用无人机远程抽样并全员避险（恢复 650 HP，过载 -2000，获得 1 时计合金 + 1 蓝图碎片）",
+              "hp_delta": 650,
+              "overload_delta": -2000,
+              "credits_delta": 90,
+              "dust_delta": 55,
+              "material_id": "mat_k452_chrono_alloy",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "",
+              "outcome": "微型探针冒烟前传回了最关键的校验摘要，全员避开了辐射峰值，为决战 P-12 留足血线。"
+            }
+          ]
+        },
+        {
+          "id": "evt_ch12_prosthetic_overhaul",
+          "title": "右臂义体的终局深度改装",
+          "speaker": "苗岚",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "营地灯下，你右臂义体与逆熵核心的同步率已经逼近极限，金属骨节发出细碎的共振微鸣。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch12_prosthetic_overhaul_0.wav"
+            },
+            {
+              "speaker": "苗岚",
+              "text": "312 当年给你留的这道限流阀，现在摆在两个选择前面：彻底解开限流换取爆发上限，或者加装神经缓冲稳住性命。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch12_prosthetic_overhaul_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "unlock_limiter_valve",
+              "label": "解开右臂核心限流阀（损耗 500 HP，获得 95 逆熵尘 + 2 蓝图碎片 + 2 时计合金）",
+              "hp_delta": -500,
+              "overload_delta": 1200,
+              "credits_delta": 120,
+              "dust_delta": 95,
+              "material_id": "mat_k452_chrono_alloy",
+              "material_qty": 2,
+              "blueprint_shards": 2,
+              "buff_flag": "ch12_arm_limiter_unlocked",
+              "outcome": "限流销退出的瞬间，蓝白电光沿着右臂纹路一路攀上肩甲，你清晰听见了整片星空的熵能脉动。"
+            },
+            {
+              "id": "install_neural_buffer",
+              "label": "加装神经兼容缓冲层（恢复 1100 HP，过载 -3000，获得 1 时计合金 + 1 蓝图碎片）",
+              "hp_delta": 1100,
+              "overload_delta": -3000,
+              "credits_delta": 60,
+              "dust_delta": 50,
+              "material_id": "mat_k452_chrono_alloy",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "ch12_neural_buffer",
+              "outcome": "苗岚细致缝合了微导神经垫片，右臂不再灼痛颤抖，接下来的漫长回航战役你有了最稳固的底盘。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_num": 13,
+      "chapter_id": "ch13_earth_final",
+      "planet_id": "earth",
+      "wild_area_id": "earth_wild",
+      "title": "地球回航 · 寂光穹顶外环突围带",
+      "estimated_minutes": 60,
+      "weather_pool": "ch13_deep_earth",
+      "start_weather": "receiver_veil",
+      "material_id": "mat_earth_tungsten_core",
+      "stage_a": {
+        "id": "ch13_stage_a_dome_perimeter",
+        "title": "前线危机突破带 · 寂光穹顶外环防御圈",
+        "subtitle": "新历四零四年春调头回航夜城，强穿十二中继封锁网",
+        "hazard_desc": "接收层帷幕与太阳风交错压制，电磁破盾与高费超限爆发是撕裂夜城禁卫的关键。",
+        "encounter_ids": [
+          "v3_ch13_vanguard",
+          "v3_ch13_crossfire",
+          "v3_ch13_siege",
+          "v3_ch13_anomaly"
+        ],
+        "branching_optional_encounter_id": "v3_ch13_anomaly",
+        "briefing": [
+          {
+            "speaker": "417",
+            "text": "离港六年了，我们回来了。太阳从来没熄过，是穹顶上面那十二座中继节点把整座城蒙在了假夜里。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch13_stage_a_briefing_0.wav"
+          },
+          {
+            "speaker": "凡恩（通讯器）",
+            "text": "四一七，带着逆熵核心与账本回来，你是想替整座夜城掀翻屋顶吗？外环近卫，绝不允许他们踏进中央塔半步。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch13_stage_a_briefing_1.wav"
+          }
+        ],
+        "debrief": [
+          {
+            "speaker": "托马",
+            "text": "以前我穿着夜城治安队的制服替他们守门，今天亲手把这四道禁卫哨卡全砸了，痛快！",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch13_stage_a_debrief_0.wav"
+          },
+          {
+            "speaker": "418",
+            "text": "外环防御圈已撕开缺口，前方高台上站着接管十二节点火控的总守卫。打穿它，就轮到凡恩本人了。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch13_stage_a_debrief_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 315,
+          "entropy_dust": 123,
+          "material_id": "mat_earth_tungsten_core",
+          "material_qty": 2,
+          "blueprint_shards": 2
+        }
+      },
+      "stage_b": {
+        "id": "ch13_stage_b_spire_sanctum",
+        "title": "深层守卫禁区 · 穹顶十二节点总守卫",
+        "subtitle": "凡恩与天幕·牧者降临前最后的钢铁壁垒",
+        "sub_boss_enemy_id": "v3_subboss_earth_warden",
+        "sub_boss_name": "穹顶十二节点总守卫",
+        "encounter_id": "v3_ch13_subboss",
+        "pre_battle": [
+          {
+            "speaker": "系统",
+            "text": "十二道苍白光束从寂光穹顶倾泻而下，汇入中央塔前庭的巨型机甲核心，整条高架铁桥在高压电鸣中剧烈震颤。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch13_stage_b_pre_battle_0.wav"
+          },
+          {
+            "speaker": "凡恩",
+            "text": "四百年来无数人想拆掉天幕，最后都成了配额表上的冷数字。让我看看你凭什么打破这座牢笼。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch13_stage_b_pre_battle_1.wav"
+          }
+        ],
+        "post_battle": [
+          {
+            "speaker": "417",
+            "text": "总守卫彻底崩溃，十二道穹顶光束断了三根！天幕后面透出真正的日光了。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch13_stage_b_post_battle_0.wav"
+          },
+          {
+            "speaker": "老陈",
+            "text": "丫头小子们，这口气咱们憋了六年。往前走，把四百年的总账一次算清！",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch13_stage_b_post_battle_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 440,
+          "entropy_dust": 174,
+          "material_id": "mat_earth_tungsten_core",
+          "material_qty": 3,
+          "guaranteed_card_id": "em_superconductor_core",
+          "singularity_cores": 1
+        }
+      },
+      "wild_encounter_ids": {
+        "wild_pack": "v3_ch13_wild_pack",
+        "apex_bounty": "v3_ch13_apex_bounty",
+        "blueprint_shard_pool": [
+          "em_superconductor_core",
+          "kinetic_rail_colossus",
+          "inverse_entropy",
+          "final_directive",
+          "collapse_form"
+        ]
+      },
+      "dilemma_events": [
+        {
+          "id": "evt_ch13_lower_district_uprising",
+          "title": "第九层管廊的旧街坊求助",
+          "speaker": "伊内斯",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "穿过外环防线时，第九层熟悉的老管廊灯光大片熄灭，门房老李和几十名下城区维修工正被封死在通风闸后面。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch13_lower_district_uprising_0.wav"
+            },
+            {
+              "speaker": "伊内斯",
+              "text": "凡恩切断了底层配额供电想逼我们分兵。回头撬闸会耽误总攻节奏、还可能挨流弹，可门后面全是我们认识的活人。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch13_lower_district_uprising_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "rescue_ninth_floor",
+              "label": "调头强撬通风闸救出第九层街坊（损耗 600 HP，恢复士气获得 3 钨丝管芯 + 220 信用点 + 2 蓝图碎片）",
+              "hp_delta": -600,
+              "overload_delta": -1500,
+              "credits_delta": 220,
+              "dust_delta": 90,
+              "material_id": "mat_earth_tungsten_core",
+              "material_qty": 3,
+              "blueprint_shards": 2,
+              "buff_flag": "ch13_ninth_floor_allies",
+              "outcome": "你一拳轰飞封锁闸门，下城区维修工们搬出了藏了十年的高纯钨丝管芯和备战零件，所有人并肩替你们守住退路。"
+            },
+            {
+              "id": "remote_bypass_power",
+              "label": "让 7 远程改写供电线路并加速直扑中央塔（获得 80 逆熵尘 + 恢复 500 HP + 1 蓝图碎片）",
+              "hp_delta": 500,
+              "overload_delta": -1200,
+              "credits_delta": 100,
+              "dust_delta": 80,
+              "material_id": "mat_earth_tungsten_core",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "ch13_fast_assault",
+              "outcome": "7 在三十秒内黑进了底层配电箱，恢复了应急照明与通风，你们则趁敌军防线未合拢直插塔底。"
+            }
+          ]
+        },
+        {
+          "id": "evt_ch13_fann_ledger_broadcast",
+          "title": "中央塔外环的全城广播站",
+          "speaker": "7",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "高架桥侧翼是一座未被破坏的夜城广播中继站，接通后可将古表四百年账本与真实日光影像同步推上全城公屏。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch13_fann_ledger_broadcast_0.wav"
+            },
+            {
+              "speaker": "7",
+              "text": "强行广播会把凡恩的电子反制火力全引到这儿，但能让整座夜城看清所谓「隐藏之王」四百年的真面目。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch13_fann_ledger_broadcast_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "broadcast_truth_all_city",
+              "label": "全频推送四百年账本与真实阳光（损耗 750 HP，获得 110 逆熵尘 + 2 钨丝管芯 + 2 蓝图碎片）",
+              "hp_delta": -750,
+              "overload_delta": 1500,
+              "credits_delta": 180,
+              "dust_delta": 110,
+              "material_id": "mat_earth_tungsten_core",
+              "material_qty": 2,
+              "blueprint_shards": 2,
+              "buff_flag": "ch13_truth_broadcasted",
+              "outcome": "整座夜城千万块配额屏同时熄灭又重新亮起——画面里是未曾熄灭的太阳，整座城响起了压抑四百年的沸腾回声。"
+            },
+            {
+              "id": "jam_turret_grid_only",
+              "label": "将广播功率转为定向电子干扰保命（恢复 800 HP，过载 -2500，获得 1 蓝图碎片）",
+              "hp_delta": 800,
+              "overload_delta": -2500,
+              "credits_delta": 95,
+              "dust_delta": 55,
+              "material_id": "mat_earth_tungsten_core",
+              "material_qty": 1,
+              "blueprint_shards": 1,
+              "buff_flag": "ch13_jammed_turrets",
+              "outcome": "定向噪波瘫痪了外环半数自动炮台，全队从容整备完毕，以饱满战力踏入中央塔终战。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_num": 14,
+      "chapter_id": "ch14_homecoming",
+      "planet_id": "guichao",
+      "wild_area_id": "guichao_wild",
+      "title": "归巢 · 银白古林静区试炼带",
+      "estimated_minutes": 60,
+      "weather_pool": "ch14_deep_guichao",
+      "start_weather": "homecoming",
+      "material_id": "mat_guichao_silver_amber",
+      "stage_a": {
+        "id": "ch14_stage_a_silver_shore",
+        "title": "前线危机突破带 · 银白古林静区湾",
+        "subtitle": "归巢天然逆熵静区边界的最终资格演武",
+        "hazard_desc": "归巢晴空与极光让全系与形态切换如臂使指，以成熟完备的构筑通过白林试炼。",
+        "encounter_ids": [
+          "v3_ch14_vanguard",
+          "v3_ch14_crossfire",
+          "v3_ch14_siege",
+          "v3_ch14_anomaly"
+        ],
+        "branching_optional_encounter_id": "v3_ch14_anomaly",
+        "briefing": [
+          {
+            "speaker": "守巢者",
+            "text": "跨越十三座星域的旅人，欢迎抵达归巢。这里没有配额与收割，但踏入白林之前，必须证明你们携带的力量不会再次把新家变成牢笼。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch14_stage_a_briefing_0.wav"
+          },
+          {
+            "speaker": "417",
+            "text": "六年前从第九层管廊出来时，我只学会了怎么保命。今天我用七系构筑回答你——我们是来落脚的，不是来掠夺的。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch14_stage_a_briefing_1.wav"
+          }
+        ],
+        "debrief": [
+          {
+            "speaker": "守巢者",
+            "text": "清风记住了你们的克制与锋芒。边界共鸣者正在银白古林深处等候最后的对决。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch14_stage_a_debrief_0.wav"
+          },
+          {
+            "speaker": "418",
+            "text": "二十三岁的海风吹在脸上，真暖和。打完这一场，我们就能把全船和所有同路人的名字都写进归巢第一页。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch14_stage_a_debrief_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 330,
+          "entropy_dust": 129,
+          "material_id": "mat_guichao_silver_amber",
+          "material_qty": 2,
+          "blueprint_shards": 2
+        }
+      },
+      "stage_b": {
+        "id": "ch14_stage_b_grove_sanctum",
+        "title": "深层守卫禁区 · 白林边界共鸣者",
+        "subtitle": "守巢者亲自设下的终极七系构筑试炼副首领",
+        "sub_boss_enemy_id": "v3_subboss_guichao_warden",
+        "sub_boss_name": "白林边界共鸣者",
+        "encounter_id": "v3_ch14_subboss",
+        "pre_battle": [
+          {
+            "speaker": "系统",
+            "text": "银白色古树叶片无风自鸣，白林边界共鸣者自澄澈光雾中凝形，七色光晕在林间静静展开。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch14_stage_b_pre_battle_0.wav"
+          },
+          {
+            "speaker": "守巢者",
+            "text": "展示你们一路走来的全部积累吧——唯有真正驾驭逆熵之人，方能守护这片静区。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch14_stage_b_pre_battle_1.wav"
+          }
+        ],
+        "post_battle": [
+          {
+            "speaker": "417",
+            "text": "边界共鸣散作满林银光。白林逆熵静珀和终局逆熵蓝图都归位了。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch14_stage_b_post_battle_0.wav"
+          },
+          {
+            "speaker": "伊内斯",
+            "text": "这片黑土闻着就能长出满坡青菜！老陈，快把 K-7 的停泊锚落下来吧，这回真的到家了。",
+            "voice": "res://assets/audio/voices_v3/campaign/camp_ch14_stage_b_post_battle_1.wav"
+          }
+        ],
+        "clear_rewards": {
+          "credits": 460,
+          "entropy_dust": 182,
+          "material_id": "mat_guichao_silver_amber",
+          "material_qty": 3,
+          "guaranteed_card_id": "inverse_entropy",
+          "singularity_cores": 1
+        }
+      },
+      "wild_encounter_ids": {
+        "wild_pack": "v3_ch14_wild_pack",
+        "apex_bounty": "v3_ch14_apex_bounty",
+        "blueprint_shard_pool": [
+          "inverse_entropy",
+          "apex_shift_form",
+          "meltdown_form",
+          "collapse_form",
+          "ult_uni_migratory_ark"
+        ]
+      },
+      "dilemma_events": [
+        {
+          "id": "evt_ch14_quiet_zone_oath",
+          "title": "白林古树心的静区契约",
+          "speaker": "守巢者",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "银白古林中央的树心静静析出温润光珀，海风吹过树冠时竟与 417 右臂里的逆熵核心同频共鸣。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch14_quiet_zone_oath_0.wav"
+            },
+            {
+              "speaker": "守巢者",
+              "text": "这颗星的静区拒绝一切强行掠夺。你可以将右臂核心的过载余波彻底归还大地换取全队新生，或与树心共鸣淬炼出最后一批终局静珀。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch14_quiet_zone_oath_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "attune_with_grove",
+              "label": "与古树心和平共鸣淬炼静珀（恢复 900 HP，获得 3 白林静珀 + 120 逆熵尘 + 2 蓝图碎片）",
+              "hp_delta": 900,
+              "overload_delta": -3000,
+              "credits_delta": 180,
+              "dust_delta": 120,
+              "material_id": "mat_guichao_silver_amber",
+              "material_qty": 3,
+              "blueprint_shards": 2,
+              "buff_flag": "ch14_grove_attuned",
+              "outcome": "无需撬凿与强夺，银白树心在共鸣中主动析出三枚澄澈静珀，右臂核心多年来第一次彻底安静下来。"
+            },
+            {
+              "id": "vent_core_to_earth",
+              "label": "将六年积累的核心负荷全数归还大地（恢复 1500 HP，过载清零，获得 2 白林静珀 + 1 蓝图碎片）",
+              "hp_delta": 1500,
+              "overload_delta": -5000,
+              "credits_delta": 100,
+              "dust_delta": 80,
+              "material_id": "mat_guichao_silver_amber",
+              "material_qty": 2,
+              "blueprint_shards": 1,
+              "buff_flag": "ch14_core_purified",
+              "outcome": "温暖气流冲刷过每一条受损神经，你卸下了自十七岁背负至今的沉重过载，以全新姿态迎向终章。"
+            }
+          ]
+        },
+        {
+          "id": "evt_ch14_migrant_first_beacon",
+          "title": "归巢海岸的第一座民用航标",
+          "speaker": "418",
+          "intro": [
+            {
+              "speaker": "系统",
+              "text": "晴朗海岸的礁石上，K-7 全体船员围着一座刚刚焊好的民用归航灯塔，没有三十人上限，没有配额编号，只等着写入第一组明码频率。",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch14_migrant_first_beacon_0.wav"
+            },
+            {
+              "speaker": "418",
+              "text": "把归巢的明码坐标发回地球，每一艘愿意启航的船都能顺着光过来。要不要顺手把咱们一路攒下的战术典籍也做成公开教材？",
+              "voice": "res://assets/audio/voices_v3/campaign/evt_ch14_migrant_first_beacon_1.wav"
+            }
+          ],
+          "choices": [
+            {
+              "id": "publish_open_codex",
+              "label": "将坐标与全套七系生存战术一并明码广播（恢复 600 HP，获得 220 信用点 + 100 逆熵尘 + 2 蓝图碎片）",
+              "hp_delta": 600,
+              "overload_delta": -2000,
+              "credits_delta": 220,
+              "dust_delta": 100,
+              "material_id": "mat_guichao_silver_amber",
+              "material_qty": 2,
+              "blueprint_shards": 2,
+              "buff_flag": "ch14_open_beacon_lit",
+              "outcome": "清亮的光信号穿透银白晴空飞向深空，不再有被删掉的第十三颗星，也不再有被藏起来的归路。"
+            },
+            {
+              "id": "focus_harbor_fortification",
+              "label": "先夯实海岸港湾与静珀储备再发信（获得 3 白林静珀 + 150 信用点 + 2 蓝图碎片）",
+              "hp_delta": 400,
+              "overload_delta": -1500,
+              "credits_delta": 150,
+              "dust_delta": 80,
+              "material_id": "mat_guichao_silver_amber",
+              "material_qty": 3,
+              "blueprint_shards": 2,
+              "buff_flag": "ch14_harbor_fortified",
+              "outcome": "老陈和托马焊牢了第一座可供百艘客船靠泊的海岸浮坞，静珀库里堆满了足以撑过十年拓荒的能源。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "barks": [
+    {
+      "id": "bark_merchant_greet_01",
+      "category": "merchant",
+      "speaker": "老板",
+      "text": "外围野区风浪大，进货先看清元素抗性，别等盾碎了才想起买补给。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_merchant_greet_01.wav"
+    },
+    {
+      "id": "bark_merchant_greet_02",
+      "category": "merchant",
+      "speaker": "老板",
+      "text": "这批行星特产刚从封锁矿脉剥下来，信用点够的话，顺手把蓝图碎片也凑齐吧。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_merchant_greet_02.wav"
+    },
+    {
+      "id": "bark_merchant_deal_01",
+      "category": "merchant",
+      "speaker": "老板",
+      "text": "成交。货箱走防爆通道送进 K-7 了，活下来咱们下个星系再做买卖。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_merchant_deal_01.wav"
+    },
+    {
+      "id": "bark_merchant_forge_01",
+      "category": "merchant",
+      "speaker": "老板",
+      "text": "高费终极蓝图可不是小孩过家家的玩具，把奇点核放稳，锻坏了我概不退换。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_merchant_forge_01.wav"
+    },
+    {
+      "id": "bark_broker_intel_01",
+      "category": "merchant",
+      "speaker": "情报商",
+      "text": "野区每过一轮周期就会冒出新的游荡编队，连清三波还能逼出带稀罕蓝图的异变霸主。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_broker_intel_01.wav"
+    },
+    {
+      "id": "bark_broker_intel_02",
+      "category": "merchant",
+      "speaker": "情报商",
+      "text": "多留心那些背风的废墟和失事残骸，真东西往往藏在没人敢伸手的地方。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_broker_intel_02.wav"
+    },
+    {
+      "id": "bark_comm_418",
+      "category": "commission",
+      "speaker": "418",
+      "text": "我把这片野区的矿脉与游荡点位都标在折纸图上了，跑完委托记得回来核对坐标。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_comm_418.wav"
+    },
+    {
+      "id": "bark_comm_chen",
+      "category": "commission",
+      "speaker": "老陈",
+      "text": "船体承力环还得补几块好料，顺手把外围这批特产矿带回来，老头子替你把战甲焊牢实。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_comm_chen.wav"
+    },
+    {
+      "id": "bark_comm_toma",
+      "category": "commission",
+      "speaker": "托马",
+      "text": "野区巡逻队最近越凑越密，替我清掉前面那股硬茬，回来分你一批破甲改装件。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_comm_toma.wav"
+    },
+    {
+      "id": "bark_comm_ines",
+      "category": "commission",
+      "speaker": "伊内斯",
+      "text": "在外头拼命归拼命，补给和医疗包别省着。顺路捎回几份净水滤芯，回来给你留碗热汤。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_comm_ines.wav"
+    },
+    {
+      "id": "bark_comm_miao",
+      "category": "commission",
+      "speaker": "苗岚",
+      "text": "我要一组未经污染的行星样本做义体抗性校准，采样时盯紧你的过载槽，别硬扛。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_comm_miao.wav"
+    },
+    {
+      "id": "bark_comm_seven",
+      "category": "commission",
+      "speaker": "7",
+      "text": "外围有几台带加密芯片的异变机甲，帮我拆了它们的火控芯，我给你解锁新卡槽算法。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_comm_seven.wav"
+    },
+    {
+      "id": "bark_comm_linyan",
+      "category": "commission",
+      "speaker": "林砚",
+      "text": "地质雷达在深层裂带扫到高纯矿脉异常，去取样时务必注意天气周期和辐射读数。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_comm_linyan.wav"
+    },
+    {
+      "id": "bark_comm_312",
+      "category": "commission",
+      "speaker": "312（旧录音）",
+      "text": "记录编号三一二。每一次深层勘探都要留足撤退余量——记住协议，先保命，后反抗。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_comm_312.wav"
+    },
+    {
+      "id": "bark_subboss_ch01",
+      "category": "sub_boss_bark",
+      "chapter_num": 1,
+      "enemy_id": "v3_subboss_mars_warden",
+      "speaker": "系统",
+      "text": "裂脊闸门守卫启动高能静电屏障。警告：前方航道进入强制清除序列。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_subboss_ch01.wav"
+    },
+    {
+      "id": "bark_subboss_ch02",
+      "category": "sub_boss_bark",
+      "chapter_num": 2,
+      "enemy_id": "v3_subboss_venus_arbiter",
+      "speaker": "系统",
+      "text": "超临界总阀守卫接管舱段气压。警告：泄压口已全数闭锁。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_subboss_ch02.wav"
+    },
+    {
+      "id": "bark_subboss_ch03",
+      "category": "sub_boss_bark",
+      "chapter_num": 3,
+      "enemy_id": "v3_subboss_proxima_warden",
+      "speaker": "系统",
+      "text": "晨昏镜阵守卫校准聚光倾角。警告：红矮星耀斑聚焦已锁定当前战区。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_subboss_ch03.wav"
+    },
+    {
+      "id": "bark_subboss_ch04",
+      "category": "sub_boss_bark",
+      "chapter_num": 4,
+      "enemy_id": "v3_subboss_tauceti_warden",
+      "speaker": "系统",
+      "text": "弹射环重锤守卫锁定质量轨道。警告：撞击平原进入全向弹射管制。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_subboss_ch04.wav"
+    },
+    {
+      "id": "bark_subboss_ch05",
+      "category": "sub_boss_bark",
+      "chapter_num": 5,
+      "enemy_id": "v3_subboss_teegarden_warden",
+      "speaker": "系统",
+      "text": "灼缘冷却塔守卫开启全炉喷口。警告：热交换回路进入过载焚烧模式。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_subboss_ch05.wav"
+    },
+    {
+      "id": "bark_subboss_ch06",
+      "category": "sub_boss_bark",
+      "chapter_num": 6,
+      "enemy_id": "v3_subboss_trappist_warden",
+      "speaker": "系统",
+      "text": "磁层线圈总守卫接入七星共振频段。警告：全战场电磁势能即将过载。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_subboss_ch06.wav"
+    },
+    {
+      "id": "bark_subboss_ch07",
+      "category": "sub_boss_bark",
+      "chapter_num": 7,
+      "enemy_id": "v3_subboss_lhs_warden",
+      "speaker": "系统",
+      "text": "竖井承重总守卫解除配重限位。警告：局部重力场读数急剧攀升。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_subboss_ch07.wav"
+    },
+    {
+      "id": "bark_subboss_ch08",
+      "category": "sub_boss_bark",
+      "chapter_num": 8,
+      "enemy_id": "v3_subboss_toi700_warden",
+      "speaker": "系统",
+      "text": "紫晶风带总守卫展开极光折翼。警告：暮光晶峡进入超音速风剪封锁。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_subboss_ch08.wav"
+    },
+    {
+      "id": "bark_subboss_ch09",
+      "category": "sub_boss_bark",
+      "chapter_num": 9,
+      "enemy_id": "v3_subboss_k218_warden",
+      "speaker": "系统",
+      "text": "洋渊母巢总守卫释放高压甲烷菌雾。警告：甲板结构完整度持续下降。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_subboss_ch09.wav"
+    },
+    {
+      "id": "bark_subboss_ch10",
+      "category": "sub_boss_bark",
+      "chapter_num": 10,
+      "enemy_id": "v3_subboss_k186_warden",
+      "speaker": "系统",
+      "text": "寒岸霜火总守卫点火双相核心。警告：冰热相变冲击波即将横扫桥面。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_subboss_ch10.wav"
+    },
+    {
+      "id": "bark_subboss_ch11",
+      "category": "sub_boss_bark",
+      "chapter_num": 11,
+      "enemy_id": "v3_subboss_k442_warden",
+      "speaker": "系统",
+      "text": "古台相位总守卫同步固体潮共振。警告：长庚高原引力场进入锁定阶段。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_subboss_ch11.wav"
+    },
+    {
+      "id": "bark_subboss_ch12",
+      "category": "sub_boss_bark",
+      "chapter_num": 12,
+      "enemy_id": "v3_subboss_k452_warden",
+      "speaker": "系统",
+      "text": "古表日晷总守卫启动四百年净除协议。警告：检测到未授权逆熵载体接近。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_subboss_ch12.wav"
+    },
+    {
+      "id": "bark_subboss_ch13",
+      "category": "sub_boss_bark",
+      "chapter_num": 13,
+      "enemy_id": "v3_subboss_earth_warden",
+      "speaker": "凡恩",
+      "text": "十二节点火控已合流。四一七，今天让你亲眼看看四百年秩序的分量。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_subboss_ch13.wav"
+    },
+    {
+      "id": "bark_subboss_ch14",
+      "category": "sub_boss_bark",
+      "chapter_num": 14,
+      "enemy_id": "v3_subboss_guichao_warden",
+      "speaker": "守巢者",
+      "text": "白林边界共鸣者已就位。请以你们跨越十三星域的全部信念，接下这场终局试炼。",
+      "voice": "res://assets/audio/voices_v3/barks/bark_subboss_ch14.wav"
+    }
+  ]
+}

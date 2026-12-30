@@ -156,25 +156,25 @@ func _run_all() -> void:
 	assert_eq(main_node.p_state.current_area, "m1_utopia", "still in m1 after intro dialogue")
 
 	# ---------------- 4. 三处元素修复 ----------------
-	# 起落架：选错（动能）不生效；再选重力生效
+	# 起落架：选错（索引 0 动能）不生效；再选索引 2 重力生效
 	main_node._handle_hotspot("M1-02", { "type": "mars_repair", "repair_kind": "gear", "requires_element": "gravity", "label": "起落架", "dialogue_id": "d_m1_gear" })
 	await process_frame
-	await _drain_dialogue(main_node, 1)  # kinetic = wrong
-	assert_eq(main_node.p_state.is_flag_true("m1_gear_fixed"), false, "wrong element does not fix the gear")
-	await _drain_dialogue(main_node, 0)  # gravity = right
+	await _drain_dialogue(main_node, 0)  # index 0 = kinetic (wrong)
+	assert_eq(main_node.p_state.is_flag_true("m1_gear_fixed"), false, "wrong element (index 0) does not fix the gear")
+	await _drain_dialogue(main_node, 2)  # index 2 = gravity (right)
 	assert_true(main_node.p_state.is_flag_true("m1_gear_fixed"), "gravity fixes the gear")
 	assert_true(main_node.p_state.is_flag_true("m1_gear_fixed"), "gear fixed flag stays set")
 
-	# 进气口：动能
+	# 进气口：索引 1 动能
 	main_node._handle_hotspot("M1-03", { "type": "mars_repair", "repair_kind": "intake", "requires_element": "kinetic", "label": "进气口", "dialogue_id": "d_m1_intake" })
 	await process_frame
-	await _drain_dialogue(main_node, 0)
+	await _drain_dialogue(main_node, 1)  # index 1 = kinetic (right)
 	assert_true(main_node.p_state.is_flag_true("m1_intake_fixed"), "kinetic clears the intake")
 
-	# 冰层：热能
+	# 冰层：索引 2 热能
 	main_node._handle_hotspot("M1-04", { "type": "mars_repair", "repair_kind": "ice", "requires_element": "thermal", "label": "冰层", "dialogue_id": "d_m1_ice" })
 	await process_frame
-	await _drain_dialogue(main_node, 0)
+	await _drain_dialogue(main_node, 2)  # index 2 = thermal (right)
 	assert_true(main_node.p_state.is_flag_true("m1_ice_fixed"), "thermal melts the ice")
 
 	# ---------------- 5. 7 的旧天线 ----------------
@@ -189,6 +189,10 @@ func _run_all() -> void:
 	if eng != null:
 		assert_eq(eng.state.enemies.size(), 2, "M1-01 has 2 sweepers")
 		assert_eq(str(eng.state.enemies[0].get("enemy_id", "")), "mars_sweeper", "M1-01 enemy is mars_sweeper")
+		var xy0: Vector2i = GridSystem.xy_of(eng.state, int(eng.state.enemies[0].get("tile", -1)))
+		var xy1: Vector2i = GridSystem.xy_of(eng.state, int(eng.state.enemies[1].get("tile", -1)))
+		assert_true(xy0.x != xy1.x, "M1-01 mars_sweeper pair occupies distinct columns (%s vs %s)" % [str(xy0), str(xy1)])
+		assert_true(xy0.y != xy1.y, "M1-01 mars_sweeper pair occupies distinct rows (%s vs %s)" % [str(xy0), str(xy1)])
 
 	main_node._handle_hotspot("M1-06", { "type": "mars_battle", "battle_id": "M1-01", "dialogue_id": "d_m1_sweeper" })
 	await process_frame

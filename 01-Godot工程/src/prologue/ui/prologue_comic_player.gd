@@ -423,14 +423,14 @@ func _make_bg_rect(node_name: String) -> TextureRect:
 func _build_audio() -> void:
 	_voice_player = AudioStreamPlayer.new()
 	_voice_player.name = "VoicePlayer"
-	_voice_player.bus = &"Master"
+	_voice_player.bus = GameSettings.BUS_VOICE if AudioServer.get_bus_index(GameSettings.BUS_VOICE) >= 0 else &"Master"
 	_voice_player.volume_db = 0.0
 	add_child(_voice_player)
 	_voice_player.finished.connect(_on_voice_finished)
 
 	_bgm_player = AudioStreamPlayer.new()
 	_bgm_player.name = "BgmPlayer"
-	_bgm_player.bus = &"Master"
+	_bgm_player.bus = GameSettings.BUS_BGM if AudioServer.get_bus_index(GameSettings.BUS_BGM) >= 0 else &"Master"
 	_bgm_player.volume_db = BGM_SILENCE_DB
 	add_child(_bgm_player)
 
@@ -481,18 +481,25 @@ func _refresh_layout() -> void:
 		_apply_subtitle_text(_current_text)
 
 
+static func format_subtitle_text(raw_text: String, font: Font, line_size: int, max_w: float) -> String:
+	if raw_text == "" or font == null or max_w <= 40.0:
+		return raw_text
+	return UiTheme.wrap_cjk_kinsoku_balanced(raw_text, font, line_size, max_w)
+
+
 func _apply_subtitle_text(raw_text: String) -> void:
 	if _subtitle_label == null:
 		return
+	var fmt_text: String = PrologueStateManager.format_from_tree(self, raw_text, "", true)
 	if _is_headless or size.x <= 100.0 or _font_regular == null:
-		_subtitle_label.text = raw_text
+		_subtitle_label.text = fmt_text
 		return
 	var w: float = maxf(size.x, 1.0)
 	var h: float = maxf(size.y, 1.0)
 	var margin_x: float = clampf(w * 0.055, 24.0, 140.0)
 	var line_size: int = int(clampf(roundf(h * 0.044), 20.0, 64.0))
 	var max_w: float = maxf(w - margin_x * 2.0 - 8.0, 200.0)
-	_subtitle_label.text = UiTheme.wrap_cjk_kinsoku(raw_text, _font_regular, line_size, max_w)
+	_subtitle_label.text = format_subtitle_text(fmt_text, _font_regular, line_size, max_w)
 
 
 func _read_data(data_path: String) -> Dictionary:
@@ -550,6 +557,10 @@ func _start_bgm() -> void:
 	if _is_headless:
 		return
 	var bgm_path: String = str(_data.get("bm", ""))
+	if bgm_path == "":
+		bgm_path = str(_data.get("bgm", ""))
+	if bgm_path == "":
+		bgm_path = str(_data.get("music", ""))
 	if bgm_path == "":
 		return
 	var stream: AudioStream = _get_audio_stream(bgm_path)
@@ -797,7 +808,7 @@ func _start_finish() -> void:
 	_voice_player.stream = null
 	_voice_active = false
 	_voice_finished = true
-	if _is_headless:
+	if _is_headless or _bgm_player == null or not _bgm_player.playing:
 		_finish_playback()
 		return
 	_finishing = true

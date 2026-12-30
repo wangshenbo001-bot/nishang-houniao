@@ -43,6 +43,7 @@ func _run_all() -> void:
 		"test_minimap_realtime_tracking_and_collapse",
 		"test_world_map_m_esc_and_stage_presets",
 		"test_world_map_fast_travel_and_exploration_feel",
+		"test_star_globe_front_label_pass_and_zero_overlap",
 		"test_save_load_position_and_legacy_fallback",
 	]
 	for t: String in tests:
@@ -372,6 +373,138 @@ func test_world_map_fast_travel_and_exploration_feel() -> bool:
 
 	main_node.queue_free()
 	await process_frame
+	await process_frame
+	return true
+
+
+func test_star_globe_front_label_pass_and_zero_overlap() -> bool:
+	var vp: SubViewport = SubViewport.new()
+	vp.size = Vector2i(1280, 720)
+	root.add_child(vp)
+
+	var sm: PrologueStarMapOverlay = PrologueStarMapOverlay.new()
+	vp.add_child(sm)
+	await process_frame
+	sm.set_unlocked_flags({
+		"chapter1_done": true,
+		"m5_complete": true,
+		"ch2_venus_complete": true,
+		"ch3_proxima_complete": true,
+		"ch4_tauceti_complete": true,
+		"ch5_teegarden_complete": true,
+		"ch6_trappist_complete": true,
+		"ch7_lhs1140_complete": true,
+		"ch8_toi700_complete": true,
+		"ch9_k218b_complete": true,
+		"ch10_kepler186_complete": true,
+		"ch11_kepler442_complete": true,
+		"ch12_kepler452_complete": true,
+		"ch13_earth_complete": true,
+		"ch14_guichao_named": true,
+	})
+	sm.open_map()
+	await process_frame
+	await process_frame
+
+	var globe: PrologueStarGlobe = sm._globe as PrologueStarGlobe
+	assert_true(globe != null, "P1-4: PrologueStarMapOverlay mounts PrologueStarGlobe")
+	if globe != null:
+		globe.recompute_layout_now()
+		assert_eq(globe.planet_nodes.size(), 14, "P1-4: all 14 planets mounted with real sphere Sprite2D textures")
+		var diag: Array[Dictionary] = globe.get_drawn_sphere_diagnostics()
+		assert_eq(diag.size(), 14, "P1-2: all 14/14 planet spheres queued in drawn sphere diagnostics")
+		var all_14_ids: Array[String] = [
+			"earth", "mars", "venus", "proxima_b", "tau_ceti_e", "teegarden_b", "trappist_1e",
+			"lhs_1140_b", "toi_700_d", "k2_18b", "kepler_186f", "kepler_442b", "kepler_452b", "guichao",
+		]
+		for wid: String in all_14_ids:
+			assert_true(globe.planet_nodes.has(wid), "P1-2: sphere Sprite2D loaded for %s" % wid)
+			if globe.planet_nodes.has(wid):
+				var sp_n: Sprite2D = globe.planet_nodes[wid] as Sprite2D
+				assert_true(sp_n != null and sp_n.texture != null and sp_n.texture.get_size() == Vector2(512.0, 512.0), "P1-2: %s sphere texture is 512x512" % wid)
+				var expected_suffix: String = "/pink_planet_sphere.png" if wid == "toi_700_d" else ("/" + wid + ".png")
+				assert_true(sp_n.texture.resource_path.ends_with(expected_suffix), "P1-2: %s maps to its own sphere texture %s (got %s)" % [wid, expected_suffix, sp_n.texture.resource_path])
+		var label_z: int = globe.get_label_layer_z_index()
+		var max_sphere_z: int = globe.get_max_planet_sphere_z_index()
+		var min_sphere_z: int = globe.get_min_planet_sphere_z_index()
+		assert_true(min_sphere_z > 0, "P1-2: ALL 14 planet spheres have z_index > 0 (min=%d) so none sink behind opaque starfield bg (z=0)" % min_sphere_z)
+		assert_true(label_z > max_sphere_z, "P1-4: dedicated front label layer z_index (%d) strictly > max planet sphere z_index (%d)" % [label_z, max_sphere_z])
+
+		var panel_rect: Rect2 = sm._info_panel.get_global_rect()
+		var sphere_min_r: float = 999.0
+		var sphere_min_a: float = 999.0
+		var hidden_spheres: int = 0
+		var panel_sphere_hits: int = 0
+		for d_item: Dictionary in diag:
+			var r_val: float = float(d_item["radius"])
+			var a_val: float = float(d_item["alpha"])
+			var p_val: Vector2 = d_item["pos"] as Vector2
+			sphere_min_r = minf(sphere_min_r, r_val)
+			sphere_min_a = minf(sphere_min_a, a_val)
+			if not bool(d_item["visible"]) or not bool(d_item["tex_valid"]) or int(d_item["z_index"]) <= 0:
+				hidden_spheres += 1
+			var sp_box: Rect2 = Rect2(p_val - Vector2(r_val, r_val), Vector2(r_val * 2.0, r_val * 2.0))
+			if sp_box.intersects(panel_rect):
+				panel_sphere_hits += 1
+		assert_eq(hidden_spheres, 0, "P1-2: 0 hidden/invalid/behind-bg spheres across all 14 planets")
+		assert_true(sphere_min_r >= 18.0, "P1-2: all 14 spheres have screen_radius >= 18px (min=%.1f)" % sphere_min_r)
+		assert_true(sphere_min_a >= 0.85, "P1-2: all 14 unlocked spheres have alpha >= 0.85 (min=%.2f)" % sphere_min_a)
+		assert_eq(panel_sphere_hits, 0, "P1-2: 0 planet spheres overlap right info panel")
+
+		var min_edge_gap: float = 999.0
+		for i: int in range(diag.size()):
+			for j: int in range(i + 1, diag.size()):
+				var pi: Vector2 = diag[i]["pos"] as Vector2
+				var pj: Vector2 = diag[j]["pos"] as Vector2
+				var ri: float = float(diag[i]["radius"])
+				var rj: float = float(diag[j]["radius"])
+				min_edge_gap = minf(min_edge_gap, pi.distance_to(pj) - (ri + rj))
+		assert_true(min_edge_gap >= 20.0, "P1-2: all 14 spheres well separated with 0 sphere-on-sphere occlusion (min_edge_gap=%.1fpx)" % min_edge_gap)
+
+		# Verify right-panel text has 0 orphan leading punctuation and 0 1-2 char widow tail lines
+		for plbl: Label in [sm._desc_lbl, sm._status_lbl]:
+			var plines: PackedStringArray = plbl.text.split("\n")
+			for li: int in range(plines.size()):
+				var ln: String = plines[li].strip_edges()
+				assert_true(ln == "" or not UiTheme.CJK_NO_LINE_START.contains(ln[0]), "P1-2: right panel line %d has 0 orphan leading punct (%s)" % [li, ln])
+		var desc_lines: PackedStringArray = sm._desc_lbl.text.split("\n")
+		if desc_lines.size() >= 2:
+			var last_desc: String = desc_lines[desc_lines.size() - 1]
+			assert_true(UiTheme._line_clean_char_count(last_desc) >= 3, "P1-2: right panel overview desc has no 1-2 char widow tail (last='%s')" % last_desc)
+
+		var lrects: Dictionary = globe.get_planet_label_rects()
+		var circles: Dictionary = globe.get_planet_sphere_circles()
+		assert_eq(lrects.size(), 14, "P1-4: all 14 planets (earth .. guichao) have projected label rects")
+		assert_eq(circles.size(), 14, "P1-4: all 14 planets (earth .. guichao) have projected sphere circles")
+
+		var safe: Rect2 = Rect2(8.0, 92.0, 1280.0 - 360.0 - 16.0, 720.0 - 92.0 - 8.0)
+		var sphere_hits: int = 0
+		var label_hits: int = 0
+		var oob_hits: int = 0
+		var ids: Array = lrects.keys()
+		ids.sort()
+		for id_v: Variant in ids:
+			var id: String = str(id_v)
+			var lr: Rect2 = lrects[id] as Rect2
+			if not safe.encloses(lr):
+				oob_hits += 1
+			for sid_v: Variant in circles.keys():
+				var c: Dictionary = circles[str(sid_v)] as Dictionary
+				var cp: Vector2 = c["pos"] as Vector2
+				var cr: float = float(c["radius"])
+				var nx: float = clampf(cp.x, lr.position.x, lr.end.x)
+				var ny: float = clampf(cp.y, lr.position.y, lr.end.y)
+				if cp.distance_to(Vector2(nx, ny)) < cr - 0.5:
+					sphere_hits += 1
+		for i: int in range(ids.size()):
+			for j: int in range(i + 1, ids.size()):
+				if (lrects[str(ids[i])] as Rect2).intersects(lrects[str(ids[j])] as Rect2):
+					label_hits += 1
+		assert_eq(oob_hits, 0, "P1-4: all 14 star-map labels inside safe bounds at default camera")
+		assert_eq(sphere_hits, 0, "P1-4: 0 label-vs-sphere occlusions across all 14 unlocked planets")
+		assert_eq(label_hits, 0, "P1-4: 0 label-vs-label overlaps across all 14 unlocked planets")
+
+	vp.queue_free()
 	await process_frame
 	return true
 

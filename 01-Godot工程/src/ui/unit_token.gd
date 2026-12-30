@@ -41,6 +41,10 @@ var _wind_strength: float = 0.35
 var _sprite_tex: Texture2D = null
 var _sprite_aspect: float = 0.76
 var _foot_norm: float = 0.992
+var _ambient_tint: Color = Color(0.95, 0.92, 0.88)
+var _shadow_color: Color = Color(0.04, 0.04, 0.06)
+var _light_dir_x: float = 0.15
+var _row_index: int = 1
 var _intent_kind: String = "" # attack | attack_ff | shield | skill | ""
 var _intent_value: String = ""
 var _intent_col: Color = UiTheme.COL_DANGER
@@ -242,8 +246,9 @@ func get_tooltip_data(state: BattleState) -> Dictionary:
 		var p_sts: Array[String] = []
 		for sk: Variant in state.player_statuses.keys():
 			p_sts.append(UiTheme.status_cn(str(sk), state.player_statuses[sk] as Dictionary))
+		var h_name_tt: String = _name_lbl.text if (_name_lbl != null and _name_lbl.text != "") else state.hero_display_name
 		return {
-			"title": "417 · %s" % UiTheme.element_cn(_element),
+			"title": "%s · %s" % [h_name_tt, UiTheme.element_cn(_element)],
 			"color": UiTheme.element_color(_element),
 			"body": "生命 %d/%d  ·  护盾 %d%s\n过载 %d%%  ·  闪避 %d\n站位 (%d, %d) · %s\n相变：%s%s\n状态：%s" % [
 				_hp, _max_hp, _shield,
@@ -433,23 +438,20 @@ func _layout_children() -> void:
 		return
 	var foot_y: float = size.y - _strip_h()
 	var avail_h: float = maxf(48.0, foot_y - 22.0)
-	var avail_w: float = maxf(48.0, size.x + 28.0)
+	var avail_w: float = maxf(48.0, size.x)
 
-	# Aspect-correct fit anchored squarely onto foot_y
+	# Aspect-correct fit anchored squarely onto foot_y (never squashes width against size.x)
 	var draw_h: float = avail_h
 	var draw_w: float = draw_h * _sprite_aspect
 	if draw_w > avail_w:
 		draw_w = avail_w
 		draw_h = draw_w / maxf(0.15, _sprite_aspect)
-	# Clamp mesh box horizontally so UnitToken stays strictly neat on screen
 	var mx: float = clampf((size.x - draw_w) * 0.5, 0.0, maxf(0.0, size.x - draw_w))
-	var my: float = maxf(0.0, foot_y - draw_h * _foot_norm)
-	if draw_w > size.x:
-		mx = (size.x - draw_w) * 0.5
-		if global_position.x + mx < 2.0:
-			mx = 2.0 - global_position.x
-	_mesh_view.position = Vector2(clampf(mx, 0.0, maxf(0.0, size.x - 10.0)), my)
-	_mesh_view.size = Vector2(minf(draw_w, size.x), minf(draw_h, maxf(24.0, foot_y - my + 6.0)))
+	var my: float = foot_y - draw_h * _foot_norm
+	_mesh_view.position = Vector2(mx, my)
+	# Never clamp draw_h downward: transparent bottom padding below _foot_norm is invisible and keeping exact draw_h
+	# guarantees the lowest opaque boot-sole pixel lands at 0.0px vertical error right on foot_y!
+	_mesh_view.size = Vector2(draw_w, draw_h)
 	if _sprite_mat != null:
 		_sprite_mat.set_shader_parameter("sprite_size", _mesh_view.size)
 
@@ -500,11 +502,38 @@ func _profile_for_unit() -> int:
 	if entity_kind == "obstacle":
 		return 4
 	match unit_def_id:
-		"boss_arbiter":
+		"boss_arbiter", "boss_shepherd", "boss_keeper":
 			return 3
-		"boss_smelter", "boss_sweeper", "steam_walker", "mortar_unit", "hound_unit":
+		"k218b_biomass", "boss_d1", "v3_k218_abyss_leech", "v3_subboss_k218_warden":
+			return 5
+		"boss_smelter", "boss_sweeper", "steam_walker", "mortar_unit", "hound_unit", \
+		"mars_sweeper", "mars_maintenance", "boss_mars_seeder", \
+		"boss_a1", "boss_b1", "boss_c1", "boss_t1", \
+		"trappist_mag_guard", "trappist_reclaimer", "boss_e1", \
+		"lhs_ore_hauler", "lhs_mine_guard", "boss_l1", \
+		"toi700_night_guard", "toi700_reclaimer", "boss_n1", \
+		"k218b_diver", \
+		"k186_coast_guard", "k186_reclaimer", "boss_furnace", \
+		"k442_long_guard", "k442_reclaimer", "boss_k11", \
+		"k452_guard", "k452_reclaimer", "boss_p12", \
+		"earth_guard", "earth_reclaimer", \
+		"v3_mars_sand_skirmisher", "v3_mars_rail_mortar", \
+		"v3_venus_acid_condenser", "v3_venus_steam_lancer", \
+		"v3_proxima_flare_drone", "v3_proxima_shadow_hound", \
+		"v3_tauceti_shrapnel_ram", "v3_tauceti_sling_turret", \
+		"v3_teegarden_magma_strider", "v3_teegarden_vent_blaster", \
+		"v3_trappist_arc_pylon", "v3_trappist_pulse_hound", \
+		"v3_lhs_grav_crusher", "v3_lhs_anchor_drone", \
+		"v3_toi700_frost_blade", "v3_toi700_crystal_turret", \
+		"v3_k218_hydro_turret", \
+		"v3_k186_frost_sentinel", "v3_k186_geyser_mortar", \
+		"v3_k442_tide_lancer", "v3_k442_prism_weaver", \
+		"v3_k452_chrono_warden", "v3_k452_void_reclaimer", \
+		"v3_earth_dome_praetorian", "v3_earth_relay_enforcer", \
+		"v3_guichao_echo_sentinel", "v3_guichao_amber_weaver":
 			return 2
 		_:
+			# Humanoid units (incl. boss_fann) use grounded breathing + coat-hem sway
 			return 1
 
 
@@ -515,6 +544,31 @@ func set_environment_context(wind_str: float, rim_col: Color, rim_dir: float, bo
 		_sprite_mat.set_shader_parameter("zone_rim_color", rim_col)
 		_sprite_mat.set_shader_parameter("zone_rim_dir", rim_dir)
 		_sprite_mat.set_shader_parameter("zone_bounce_color", bounce_col)
+
+
+## v3.0.2 Grounding & 2.5D environmental integration context (per-backdrop ambient tint, tinted floor shadow, cast light dir, depth row).
+func set_grounding_context(ambient_tint: Color, shadow_color: Color, light_dir_x: float, row_idx: int) -> void:
+	_ambient_tint = ambient_tint
+	_shadow_color = shadow_color
+	_light_dir_x = clampf(light_dir_x, -1.0, 1.0)
+	_row_index = clampi(row_idx, 0, 2)
+	if _sprite_mat != null:
+		var tint_str: float = 0.10 if _row_index == 0 else (0.08 if _row_index == 1 else 0.06)
+		var depth_cool: float = 0.065 if _row_index == 0 else (0.020 if _row_index == 1 else 0.0)
+		_sprite_mat.set_shader_parameter("ambient_tint", _ambient_tint)
+		_sprite_mat.set_shader_parameter("ambient_tint_strength", tint_str)
+		_sprite_mat.set_shader_parameter("depth_tint_cool", depth_cool)
+	queue_redraw()
+
+
+func get_boot_sole_local_y() -> float:
+	if _mesh_view != null:
+		return _mesh_view.position.y + _mesh_view.size.y * _foot_norm
+	return size.y - _strip_h()
+
+
+func get_foot_contact_local_y() -> float:
+	return size.y - _strip_h()
 
 
 func _update_hp_bars(new_hp: int, new_max: int, fill_col: Color) -> void:
@@ -573,11 +627,18 @@ func sync_player(state: BattleState) -> void:
 	_intent_crest.visible = false
 	_anim_phase = 0.0
 
-	_name_lbl.text = "417"
+	var h_disp_tok: String = state.hero_display_name if state.hero_display_name != "" else "417"
+	if h_disp_tok == "417":
+		h_disp_tok = PrologueStateManager.resolve_active_hero_name_from_tree(self)
+	_name_lbl.text = h_disp_tok
 	_name_lbl.add_theme_color_override("font_color", UiTheme.element_color(_element).lerp(Color.WHITE, 0.25))
 	_update_hp_bars(_hp, _max_hp, Color("#2EA075"))
 
 	_apply_sprite("player", "417")
+	if not _dying and (_entry_tween == null or not _entry_tween.is_valid()):
+		modulate.a = 1.0
+		if _mesh_view != null and _occlusion_alpha >= 0.99:
+			_mesh_view.modulate.a = 1.0
 	if _sprite_mat != null:
 		_sprite_mat.set_shader_parameter("element_color", UiTheme.element_color(_element))
 		_sprite_mat.set_shader_parameter("overdrive_amount", 1.0 if _in_overdrive else 0.0)
@@ -662,6 +723,10 @@ func sync_enemy(state: BattleState, e: Dictionary) -> void:
 		_intent_crest.visible = false
 
 	_apply_sprite("enemy", unit_def_id)
+	if not _dying and (_entry_tween == null or not _entry_tween.is_valid()):
+		modulate.a = 1.0
+		if _mesh_view != null and _occlusion_alpha >= 0.99:
+			_mesh_view.modulate.a = 1.0
 	if _sprite_mat != null:
 		_sprite_mat.set_shader_parameter("element_color", _intent_col)
 		_sprite_mat.set_shader_parameter("overdrive_amount", 0.0)
@@ -845,15 +910,16 @@ func play_entry_dash(from_dx: float, is_boss_drop: bool, delay_s: float, vfx: Vf
 		_entry_tween.kill()
 	if is_boss_drop:
 		offset_transform_position = Vector2(0.0, -135.0)
-		modulate.a = 0.0
+		modulate.a = 0.20
 		_entry_tween = create_tween()
 		_entry_tween.set_ignore_time_scale(true)
 		if delay_s > 0.0:
 			_entry_tween.tween_interval(delay_s)
 		_entry_tween.set_parallel(true)
 		_entry_tween.tween_property(self, "offset_transform_position", Vector2.ZERO, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		_entry_tween.tween_property(self, "modulate:a", 1.0, 0.10)
+		_entry_tween.tween_property(self, "modulate:a", 1.0, 0.12)
 		_entry_tween.chain().tween_callback(func() -> void:
+			modulate.a = 1.0
 			_squash_vec = Vector2(1.28, 0.74)
 			_push_shader_action()
 			var mr: Rect2 = get_mesh_global_rect()
@@ -873,7 +939,7 @@ func play_entry_dash(from_dx: float, is_boss_drop: bool, delay_s: float, vfx: Vf
 		, Vector2(1.28, 0.74), Vector2.ONE, 0.26).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	else:
 		offset_transform_position = Vector2(from_dx, -8.0)
-		modulate.a = 0.0
+		modulate.a = 0.20
 		var ghost_col: Color = UiTheme.element_color(_element) if entity_kind == "player" else UiTheme.COL_DANGER
 		_entry_tween = create_tween()
 		_entry_tween.set_ignore_time_scale(true)
@@ -890,6 +956,7 @@ func play_entry_dash(from_dx: float, is_boss_drop: bool, delay_s: float, vfx: Vf
 		_entry_tween.tween_property(self, "offset_transform_position", Vector2.ZERO, 0.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		_entry_tween.tween_property(self, "modulate:a", 1.0, 0.12)
 		_entry_tween.chain().tween_callback(func() -> void:
+			modulate.a = 1.0
 			var mr2: Rect2 = get_mesh_global_rect()
 			if vfx != null:
 				vfx.spawn_dust_puff(Vector2(mr2.position.x + mr2.size.x * 0.5, mr2.end.y), -signf(from_dx), 5)
@@ -1178,20 +1245,25 @@ func _draw() -> void:
 	var body_w: float = _mesh_view.size.x if _mesh_view != null else size.x * 0.7
 	var foot_r: float = clampf(body_w * 0.34, 18.0, 74.0) * (1.25 if size_tiles >= 2 else 1.0)
 
-	# 1. Grounding: long soft cast shadow toward bottom-right, layered ambient occlusion and a
-	#    tight contact shadow right under the boots (no pedestal / plate under the feet).
+	# 1. v3.0.2 Dual-Layer Grounded Contact & Cast Shadow (locked strictly to boot-sole line, moves with lunges/slides)
 	var sx_shift: float = _lunge_lean * 22.0
-	var fc: Vector2 = Vector2(cx + sx_shift, foot_y - 1.0)
-	draw_set_transform(fc + Vector2(foot_r * 0.55, foot_r * 0.10), -0.30, Vector2(1.0, 0.20))
-	for li: int in range(4):
-		var lr: float = foot_r * (1.55 - float(li) * 0.18)
-		draw_circle(Vector2(foot_r * 0.55, 0.0), lr, Color(0.0, 0.0, 0.0, 0.07))
-	draw_set_transform(fc, 0.0, Vector2(1.0, 0.26))
-	draw_circle(Vector2.ZERO, foot_r * 1.18, Color(0.0, 0.0, 0.0, 0.16))
-	draw_circle(Vector2.ZERO, foot_r * 0.92, Color(0.0, 0.0, 0.0, 0.22))
-	draw_circle(Vector2.ZERO, foot_r * 0.66, Color(0.0, 0.0, 0.0, 0.30))
-	draw_set_transform(fc + Vector2(0.0, 1.0), 0.0, Vector2(1.0, 0.24))
-	draw_circle(Vector2.ZERO, foot_r * 0.40, Color(0.0, 0.0, 0.0, 0.55))
+	var fc: Vector2 = Vector2(cx + sx_shift, foot_y)
+	var sc: Color = _shadow_color
+	# Layer B: Soft wide perspective floor cast shadow offset along backdrop's light_dir_x (alpha ~ 0.36 peak falloff)
+	var cast_off: Vector2 = Vector2(_light_dir_x * foot_r * 0.58, 2.5)
+	draw_set_transform(fc + cast_off, _light_dir_x * -0.14, Vector2(1.0, 0.23))
+	draw_circle(Vector2.ZERO, foot_r * 1.48, Color(sc.r, sc.g, sc.b, 0.08))
+	draw_circle(Vector2.ZERO, foot_r * 1.24, Color(sc.r, sc.g, sc.b, 0.13))
+	draw_circle(Vector2.ZERO, foot_r * 0.98, Color(sc.r, sc.g, sc.b, 0.15))
+	# Layer A: Tight high-opacity Boot-Sole Ambient Occlusion (AO) Contact Shadow (alpha ~ 0.78, height ~ 10-14px, width ~ 62% stance)
+	var ao_rx: float = maxf(18.0, body_w * 0.31) * (1.22 if size_tiles >= 2 else 1.0)
+	var ao_ry_ratio: float = clampf(6.5 / maxf(18.0, ao_rx), 0.11, 0.22)
+	draw_set_transform(fc + Vector2(0.0, 0.5), 0.0, Vector2(1.0, ao_ry_ratio * 1.45))
+	draw_circle(Vector2.ZERO, ao_rx * 1.18, Color(sc.r, sc.g, sc.b, 0.26))
+	draw_set_transform(fc + Vector2(0.0, 0.5), 0.0, Vector2(1.0, ao_ry_ratio))
+	draw_circle(Vector2.ZERO, ao_rx * 0.96, Color(sc.r, sc.g, sc.b, 0.42))
+	draw_circle(Vector2.ZERO, ao_rx * 0.74, Color(sc.r, sc.g, sc.b, 0.60))
+	draw_circle(Vector2.ZERO, ao_rx * 0.48, Color(sc.r, sc.g, sc.b, 0.78))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 	# 2. Living aura motes (smoke, embers, element energy, overdrive flames)

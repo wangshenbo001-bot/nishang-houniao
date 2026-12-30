@@ -56,18 +56,18 @@ func _draw() -> void:
 	var mc: Vector2 = Vector2(medal_r + 4.0, h * 0.5) if _is_current else Vector2(w * 0.5, h * 0.5 - 2.0)
 
 	if _is_current:
-		# Sleek dark brass-trimmed backing capsule behind active astrolabe dial + tiny name/mult
+		# Sleek chamfered cosmic-cyberpunk backing capsule behind active astrolabe dial + name/mult
 		var cap: Rect2 = Rect2(medal_r + 2.0, h * 0.5 - 15.0, maxf(60.0, w - medal_r - 6.0), 30.0)
-		draw_rect(cap, Color(0.032, 0.105, 0.115, 0.88))
-		draw_rect(cap, col if _is_overclock else Color(0.58, 0.44, 0.28, 0.72), false, 1.5 if _is_overclock else 1.1)
+		CommercialUiTheme.draw_chamfered_frame(self, cap, col if _is_overclock else CommercialUiTheme.COL_CYBER_CYAN, Color(0.032, 0.058, 0.122, 0.88), 6.0, false, false, _anim_t)
 		if _is_overclock:
 			var p: float = 0.65 + 0.35 * sin(_anim_t * 5.2)
-			draw_circle(mc, medal_r + 6.0, Color(col.r * 1.4, col.g * 1.4, col.b * 1.4, 0.22 * p))
-		var font: Font = UiTheme.get_ui_font()
+			draw_circle(mc, medal_r + 6.0, Color(col.r * 1.4, col.g * 1.4, col.b * 1.4, 0.24 * p))
+		var font: Font = CommercialUiTheme.get_tactical_font(true)
+		var mfont: Font = CommercialUiTheme.get_telemetry_font()
 		if font != null:
-			draw_string(font, Vector2(mc.x + medal_r + 7.0, h * 0.5 - 1.0), _name_short, HORIZONTAL_ALIGNMENT_LEFT, w - mc.x - medal_r - 12.0, 11, col.lerp(Color.WHITE, 0.22))
-			if _mult_tag != "":
-				draw_string(font, Vector2(mc.x + medal_r + 7.0, h * 0.5 + 11.0), _mult_tag, HORIZONTAL_ALIGNMENT_LEFT, w - mc.x - medal_r - 12.0, 9, Color("#D8C7A6"))
+			draw_string(font, Vector2(mc.x + medal_r + 7.0, h * 0.5 - 1.0), _name_short, HORIZONTAL_ALIGNMENT_LEFT, w - mc.x - medal_r - 12.0, 11, col.lerp(Color.WHITE, 0.28))
+			if _mult_tag != "" and mfont != null:
+				draw_string(mfont, Vector2(mc.x + medal_r + 7.0, h * 0.5 + 11.0), _mult_tag, HORIZONTAL_ALIGNMENT_LEFT, w - mc.x - medal_r - 12.0, 9, CommercialUiTheme.COL_GOLD_BRIGHT)
 
 	# Sculpted brass astrolabe medallion bezel
 	draw_circle(mc, medal_r + 2.0, Color(0.04, 0.05, 0.08, 0.96))
@@ -83,9 +83,9 @@ func _draw() -> void:
 	_draw_weather_glyph(mc, medal_r * 0.56, _weather_id, col.lerp(Color.WHITE, 0.20))
 
 	if not _is_current and _badge_tag != "":
-		var font2: Font = UiTheme.get_ui_font()
+		var font2: Font = CommercialUiTheme.get_telemetry_font()
 		if font2 != null:
-			draw_string(font2, Vector2(0.0, h - 1.0), _badge_tag, HORIZONTAL_ALIGNMENT_CENTER, w, 8, Color(0.84, 0.78, 0.66, 0.82))
+			draw_string(font2, Vector2(0.0, h - 1.0), _badge_tag, HORIZONTAL_ALIGNMENT_CENTER, w, 8, Color(CommercialUiTheme.COL_CYAN_BRIGHT.r, CommercialUiTheme.COL_CYAN_BRIGHT.g, CommercialUiTheme.COL_CYAN_BRIGHT.b, 0.82))
 
 
 func _draw_weather_glyph(c: Vector2, r: float, wid: String, col: Color) -> void:

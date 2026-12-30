@@ -3128,6 +3128,2416 @@
       ],
       "optional_battles": [],
       "event_anchors": []
+    },
+    {
+      "id": "trappist_plain",
+      "code": "E6-1",
+      "floor": "E6-1",
+      "short_name": "黑岩原野",
+      "name": "TRAPPIST-1e · 黑岩原野",
+      "subtitle": "磁暴",
+      "scene": "res://src/prologue/scenes/areas/trappist_plain.tscn",
+      "background": "res://assets/prologue/map/trappist_plain/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "start",
+      "spawns": {
+        "start": [
+          280,
+          740
+        ],
+        "from_relay": [
+          1505,
+          645
+        ]
+      },
+      "next": [
+        "trappist_relay"
+      ],
+      "can_return": true,
+      "can_return_from": [
+        "trappist_relay"
+      ],
+      "bgm": "trappist_ambient",
+      "ambient": "trappist_ambient",
+      "exits": [
+        {
+          "id": "E6-14H",
+          "target_area": "trappist_relay",
+          "target_spawn": "from_plain",
+          "position": [
+            1635,
+            625
+          ],
+          "requires_flag": "ch6_p1_gate_open",
+          "unlock_hint": "先完成停泊坪与地磁测绘并击退磁暴守卫，解除地下防磁闸门封锁",
+          "label": "进入：磁层中继控制室",
+          "direction": "right",
+          "one_way": false,
+          "confirm_no_return": false
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "E6-01H",
+          "name": "K-7 绝缘停泊坪",
+          "type": "trappist_log",
+          "dialogue_id": "d_tp6_landing",
+          "sets_flag": "ch6_p1_landing",
+          "position": [
+            345,
+            635
+          ]
+        },
+        {
+          "id": "E6-02H",
+          "name": "地磁测绘桩",
+          "type": "trappist_log",
+          "dialogue_id": "d_tp6_geology",
+          "sets_flag": "ch6_p1_geology",
+          "position": [
+            740,
+            575
+          ]
+        },
+        {
+          "id": "E6-03H",
+          "name": "旧 K 系列船残骸",
+          "type": "trappist_log",
+          "dialogue_id": "d_tp6_wreck",
+          "sets_flag": "ch6_p1_wreck",
+          "position": [
+            1065,
+            585
+          ]
+        },
+        {
+          "id": "E6-04H",
+          "name": "磁暴守卫×2",
+          "type": "trappist_battle",
+          "battle_id": "E6-01",
+          "dialogue_id": "d_tp6_guards_pre",
+          "position": [
+            1265,
+            700
+          ]
+        },
+        {
+          "id": "E6-05H",
+          "name": "磁暴回收机（可选）",
+          "type": "trappist_battle",
+          "battle_id": "E6-O1",
+          "dialogue_id": "d_tp6_reclaimer_pre",
+          "position": [
+            825,
+            845
+          ]
+        },
+        {
+          "id": "E6-10H",
+          "name": "老陈",
+          "type": "trappist_crew",
+          "dialogue_id": "d_tp6_chen",
+          "sets_flag": "ch6_crew_chen",
+          "position": [
+            540,
+            725
+          ]
+        },
+        {
+          "id": "E6-11H",
+          "name": "伊内斯",
+          "type": "trappist_crew",
+          "dialogue_id": "d_tp6_ines",
+          "sets_flag": "ch6_crew_ines",
+          "position": [
+            220,
+            815
+          ]
+        },
+        {
+          "id": "E6-12H",
+          "name": "托马",
+          "type": "trappist_crew",
+          "dialogue_id": "d_tp6_toma",
+          "sets_flag": "ch6_crew_toma",
+          "position": [
+            945,
+            785
+          ]
+        },
+        {
+          "id": "E6-13H",
+          "name": "超导铜缆残段",
+          "type": "trappist_gather",
+          "resource_id": "coil",
+          "amount": 1,
+          "position": [
+            1150,
+            915
+          ]
+        }
+      ],
+      "optional_battles": [
+        "E6-O1"
+      ],
+      "event_anchors": []
+    },
+    {
+      "id": "trappist_relay",
+      "code": "E6-2",
+      "floor": "E6-2",
+      "short_name": "中继控制室",
+      "name": "TRAPPIST-1e · 磁层中继控制室",
+      "subtitle": "磁暴",
+      "scene": "res://src/prologue/scenes/areas/trappist_relay.tscn",
+      "background": "res://assets/prologue/map/trappist_relay/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "from_plain",
+      "spawns": {
+        "from_plain": [
+          255,
+          875
+        ],
+        "start": [
+          255,
+          875
+        ],
+        "s4_decision": [
+          1335,
+          650
+        ]
+      },
+      "next": [],
+      "can_return": true,
+      "can_return_from": [
+        "trappist_plain"
+      ],
+      "bgm": "trappist_ambient",
+      "ambient": "trappist_ambient",
+      "exits": [
+        {
+          "id": "E6R-00",
+          "target_area": "trappist_plain",
+          "target_spawn": "from_relay",
+          "position": [
+            120,
+            895
+          ],
+          "requires_flag": "",
+          "unlock_hint": "",
+          "label": "返回：黑岩原野",
+          "direction": "left",
+          "one_way": false,
+          "confirm_no_return": false
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "E6R-01",
+          "name": "线圈维护日志",
+          "type": "trappist_log",
+          "dialogue_id": "d_tp6_coil_log",
+          "sets_flag": "ch6_s2_coil_log",
+          "position": [
+            640,
+            585
+          ]
+        },
+        {
+          "id": "E6R-02",
+          "name": "磁层天线控制台",
+          "type": "trappist_antenna_puzzle",
+          "dialogue_id": "d_tp6_puzzle_intro",
+          "position": [
+            785,
+            595
+          ]
+        },
+        {
+          "id": "E6R-03",
+          "name": "余熵电容缓存柜",
+          "type": "trappist_capacitor_reward",
+          "dialogue_id": "d_tp6_capacitor_room",
+          "position": [
+            1010,
+            540
+          ]
+        },
+        {
+          "id": "E6R-04",
+          "name": "中继主控记录仪",
+          "type": "trappist_log",
+          "dialogue_id": "d_tp6_312_seg5",
+          "sets_flag": "ch6_312_seg5",
+          "position": [
+            1220,
+            610
+          ]
+        },
+        {
+          "id": "E6R-06",
+          "name": "磁暴中继 E-1",
+          "type": "trappist_battle",
+          "battle_id": "E6-BOSS",
+          "dialogue_id": "d_tp6_boss_pre",
+          "position": [
+            1595,
+            665
+          ]
+        },
+        {
+          "id": "E6R-07",
+          "name": "磁层航线结算台",
+          "type": "trappist_decide",
+          "dialogue_id": "d_tp6_s4_decide",
+          "position": [
+            1385,
+            615
+          ]
+        },
+        {
+          "id": "E6R-05",
+          "name": "苗岚",
+          "type": "trappist_crew",
+          "dialogue_id": "d_tp6_miao",
+          "sets_flag": "ch6_crew_miao",
+          "position": [
+            365,
+            835
+          ]
+        },
+        {
+          "id": "E6R-10",
+          "name": "7",
+          "type": "trappist_crew",
+          "dialogue_id": "d_tp6_seven",
+          "sets_flag": "ch6_crew_seven",
+          "position": [
+            620,
+            760
+          ]
+        },
+        {
+          "id": "E6R-11",
+          "name": "林砚 · 大气谱仪台",
+          "type": "trappist_crew",
+          "dialogue_id": "d_tp6_linyan",
+          "sets_flag": "ch6_crew_linyan",
+          "position": [
+            700,
+            920
+          ]
+        },
+        {
+          "id": "E6R-12",
+          "name": "418",
+          "type": "trappist_crew",
+          "dialogue_id": "d_tp6_418",
+          "sets_flag": "ch6_crew_418",
+          "position": [
+            1320,
+            815
+          ]
+        }
+      ],
+      "optional_battles": [],
+      "event_anchors": []
+    },
+    {
+      "id": "lhs_canyon",
+      "code": "L7-1",
+      "floor": "L7-1",
+      "short_name": "高重峡谷",
+      "name": "LHS 1140 b · 高重峡谷",
+      "subtitle": "高重",
+      "scene": "res://src/prologue/scenes/areas/lhs_canyon.tscn",
+      "background": "res://assets/prologue/map/lhs_canyon/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "start",
+      "spawns": {
+        "start": [
+          280,
+          745
+        ],
+        "from_mine": [
+          1505,
+          650
+        ]
+      },
+      "next": [
+        "lhs_mine"
+      ],
+      "can_return": true,
+      "can_return_from": [
+        "lhs_mine"
+      ],
+      "bgm": "lhs1140_ambient",
+      "ambient": "lhs1140_ambient",
+      "exits": [
+        {
+          "id": "L7-14H",
+          "target_area": "lhs_mine",
+          "target_spawn": "from_canyon",
+          "position": [
+            1635,
+            625
+          ],
+          "requires_flag": "ch7_p1_gate_open",
+          "unlock_hint": "先核查着陆坪与岩层测绘并击退高重矿机，解除配重井闸口封锁",
+          "label": "进入：矿站配重层",
+          "direction": "right",
+          "one_way": false,
+          "confirm_no_return": false
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "L7-01H",
+          "name": "K-7 沉重着陆坪",
+          "type": "lhs_log",
+          "dialogue_id": "d_l7_landing",
+          "sets_flag": "ch7_p1_landing",
+          "position": [
+            345,
+            640
+          ]
+        },
+        {
+          "id": "L7-02H",
+          "name": "压弯的旧钢桁架",
+          "type": "lhs_log",
+          "dialogue_id": "d_l7_truss",
+          "sets_flag": "ch7_p1_truss",
+          "position": [
+            760,
+            580
+          ]
+        },
+        {
+          "id": "L7-03H",
+          "name": "致密岩层测绘点",
+          "type": "lhs_log",
+          "dialogue_id": "d_l7_geology",
+          "sets_flag": "ch7_p1_geology",
+          "position": [
+            1060,
+            600
+          ]
+        },
+        {
+          "id": "L7-04H",
+          "name": "高重矿机×2",
+          "type": "lhs_battle",
+          "battle_id": "L7-01",
+          "dialogue_id": "d_l7_haulers_pre",
+          "position": [
+            1270,
+            705
+          ]
+        },
+        {
+          "id": "L7-05H",
+          "name": "旧矿站守卫（可选）",
+          "type": "lhs_battle",
+          "battle_id": "L7-O1",
+          "dialogue_id": "d_l7_guard_pre",
+          "position": [
+            830,
+            850
+          ]
+        },
+        {
+          "id": "L7-10H",
+          "name": "托马",
+          "type": "lhs_crew",
+          "dialogue_id": "d_l7_toma",
+          "sets_flag": "ch7_crew_toma",
+          "position": [
+            950,
+            790
+          ]
+        },
+        {
+          "id": "L7-11H",
+          "name": "伊内斯",
+          "type": "lhs_crew",
+          "dialogue_id": "d_l7_ines",
+          "sets_flag": "ch7_crew_ines",
+          "position": [
+            220,
+            820
+          ]
+        },
+        {
+          "id": "L7-13H",
+          "name": "玄武岩铁屑",
+          "type": "lhs_gather",
+          "resource_id": "iron_dust",
+          "amount": 1,
+          "position": [
+            1150,
+            915
+          ]
+        }
+      ],
+      "optional_battles": [
+        "L7-O1"
+      ],
+      "event_anchors": []
+    },
+    {
+      "id": "lhs_mine",
+      "code": "L7-2",
+      "floor": "L7-2",
+      "short_name": "矿站配重层",
+      "name": "LHS 1140 b · 旧矿站配重层",
+      "subtitle": "高重",
+      "scene": "res://src/prologue/scenes/areas/lhs_mine.tscn",
+      "background": "res://assets/prologue/map/lhs_mine/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "from_canyon",
+      "spawns": {
+        "from_canyon": [
+          255,
+          875
+        ],
+        "start": [
+          255,
+          875
+        ],
+        "s4_decision": [
+          1335,
+          645
+        ]
+      },
+      "next": [],
+      "can_return": true,
+      "can_return_from": [
+        "lhs_canyon"
+      ],
+      "bgm": "lhs1140_ambient",
+      "ambient": "lhs1140_ambient",
+      "exits": [
+        {
+          "id": "L7R-00",
+          "target_area": "lhs_canyon",
+          "target_spawn": "from_mine",
+          "position": [
+            120,
+            895
+          ],
+          "requires_flag": "",
+          "unlock_hint": "",
+          "label": "返回：高重峡谷",
+          "direction": "left",
+          "one_way": false,
+          "confirm_no_return": false
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "L7R-01",
+          "name": "矿工配重手册",
+          "type": "lhs_log",
+          "dialogue_id": "d_l7_manual",
+          "sets_flag": "ch7_s2_manual",
+          "position": [
+            420,
+            720
+          ]
+        },
+        {
+          "id": "L7R-02",
+          "name": "配重升降控制台",
+          "type": "lhs_counterweight_puzzle",
+          "dialogue_id": "d_l7_puzzle_intro",
+          "position": [
+            785,
+            595
+          ]
+        },
+        {
+          "id": "L7R-03",
+          "name": "旧排异原型档案柜",
+          "type": "lhs_log",
+          "dialogue_id": "d_l7_proto_log",
+          "sets_flag": "ch7_s2_proto",
+          "position": [
+            1010,
+            545
+          ]
+        },
+        {
+          "id": "L7R-04",
+          "name": "L-1 晶振握手总线",
+          "type": "lhs_core_bus",
+          "dialogue_id": "d_l7_bus",
+          "position": [
+            1220,
+            610
+          ]
+        },
+        {
+          "id": "L7R-06",
+          "name": "沉锚 L-1",
+          "type": "lhs_battle",
+          "battle_id": "L7-BOSS",
+          "dialogue_id": "d_l7_boss_pre",
+          "position": [
+            1595,
+            665
+          ]
+        },
+        {
+          "id": "L7R-07",
+          "name": "矿站航线结算台",
+          "type": "lhs_decide",
+          "dialogue_id": "d_l7_s4_decide",
+          "position": [
+            1385,
+            615
+          ]
+        },
+        {
+          "id": "L7R-05",
+          "name": "苗岚",
+          "type": "lhs_crew",
+          "dialogue_id": "d_l7_miao_truth",
+          "sets_flag": "ch7_crew_miao",
+          "position": [
+            365,
+            835
+          ]
+        },
+        {
+          "id": "L7R-10",
+          "name": "7",
+          "type": "lhs_crew",
+          "dialogue_id": "d_l7_seven",
+          "sets_flag": "ch7_crew_seven",
+          "position": [
+            620,
+            760
+          ]
+        },
+        {
+          "id": "L7R-11",
+          "name": "林砚 · 重力测绘台",
+          "type": "lhs_crew",
+          "dialogue_id": "d_l7_linyan",
+          "sets_flag": "ch7_crew_linyan",
+          "position": [
+            700,
+            920
+          ]
+        },
+        {
+          "id": "L7R-12",
+          "name": "418",
+          "type": "lhs_crew",
+          "dialogue_id": "d_l7_418",
+          "sets_flag": "ch7_crew_418",
+          "position": [
+            1320,
+            815
+          ]
+        }
+      ],
+      "optional_battles": [],
+      "event_anchors": []
+    },
+    {
+      "id": "toi700_night",
+      "code": "N8-1",
+      "floor": "N8-1",
+      "short_name": "永夜冰海",
+      "name": "TOI-700 d · 永夜冰海",
+      "subtitle": "长夜",
+      "scene": "res://src/prologue/scenes/areas/toi700_night.tscn",
+      "background": "res://assets/prologue/map/toi700_night/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "start",
+      "spawns": {
+        "start": [
+          280,
+          745
+        ],
+        "from_tower": [
+          1505,
+          650
+        ]
+      },
+      "next": [
+        "toi700_tower"
+      ],
+      "can_return": true,
+      "can_return_from": [
+        "toi700_tower"
+      ],
+      "bgm": "toi700_ambient",
+      "ambient": "toi700_ambient",
+      "exits": [
+        {
+          "id": "N8-14H",
+          "target_area": "toi700_tower",
+          "target_spawn": "from_night",
+          "position": [
+            1635,
+            625
+          ],
+          "requires_flag": "ch8_p1_gate_open",
+          "unlock_hint": "先检查停泊坪、风标与旧信标并击退夜航守卫，解除发电站防风闸门封锁",
+          "label": "进入：风带发电站",
+          "direction": "right",
+          "one_way": false,
+          "confirm_no_return": false
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "N8-01H",
+          "name": "K-7 冰脊停泊坪",
+          "type": "toi700_log",
+          "dialogue_id": "d_n8_landing",
+          "sets_flag": "ch8_p1_landing",
+          "position": [
+            345,
+            640
+          ]
+        },
+        {
+          "id": "N8-02H",
+          "name": "极夜气象风标",
+          "type": "toi700_log",
+          "dialogue_id": "d_n8_windvane",
+          "sets_flag": "ch8_p1_windvane",
+          "position": [
+            755,
+            580
+          ]
+        },
+        {
+          "id": "N8-03H",
+          "name": "风塔旧信标",
+          "type": "toi700_log",
+          "dialogue_id": "d_n8_slot13_log",
+          "sets_flag": "ch8_p1_beacon",
+          "position": [
+            1070,
+            595
+          ]
+        },
+        {
+          "id": "N8-04H",
+          "name": "夜航守卫×2",
+          "type": "toi700_battle",
+          "battle_id": "N8-01",
+          "dialogue_id": "d_n8_guards_pre",
+          "position": [
+            1275,
+            705
+          ]
+        },
+        {
+          "id": "N8-05H",
+          "name": "风带回收机（可选）",
+          "type": "toi700_battle",
+          "battle_id": "N8-O1",
+          "dialogue_id": "d_n8_reclaimer_pre",
+          "position": [
+            835,
+            855
+          ]
+        },
+        {
+          "id": "N8-10H",
+          "name": "托马",
+          "type": "toi700_crew",
+          "dialogue_id": "d_n8_toma",
+          "sets_flag": "ch8_crew_toma",
+          "position": [
+            955,
+            790
+          ]
+        },
+        {
+          "id": "N8-11H",
+          "name": "伊内斯",
+          "type": "toi700_crew",
+          "dialogue_id": "d_n8_ice_cliff",
+          "sets_flag": "ch8_crew_ines",
+          "position": [
+            225,
+            825
+          ]
+        },
+        {
+          "id": "N8-13H",
+          "name": "冰海干冰晶",
+          "type": "toi700_gather",
+          "resource_id": "dry_ice",
+          "amount": 1,
+          "position": [
+            1155,
+            915
+          ]
+        }
+      ],
+      "optional_battles": [
+        "N8-O1"
+      ],
+      "event_anchors": []
+    },
+    {
+      "id": "toi700_tower",
+      "code": "N8-2",
+      "floor": "N8-2",
+      "short_name": "风带发电站",
+      "name": "TOI-700 d · 风带发电站控制室",
+      "subtitle": "长夜",
+      "scene": "res://src/prologue/scenes/areas/toi700_tower.tscn",
+      "background": "res://assets/prologue/map/toi700_tower/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "from_night",
+      "spawns": {
+        "from_night": [
+          255,
+          875
+        ],
+        "start": [
+          255,
+          875
+        ],
+        "s4_decision": [
+          1335,
+          645
+        ]
+      },
+      "next": [],
+      "can_return": true,
+      "can_return_from": [
+        "toi700_night"
+      ],
+      "bgm": "toi700_ambient",
+      "ambient": "toi700_ambient",
+      "exits": [
+        {
+          "id": "N8R-00",
+          "target_area": "toi700_night",
+          "target_spawn": "from_tower",
+          "position": [
+            120,
+            895
+          ],
+          "requires_flag": "",
+          "unlock_hint": "",
+          "label": "返回：永夜冰海",
+          "direction": "left",
+          "one_way": false,
+          "confirm_no_return": false
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "N8R-01",
+          "name": "涡轮维护志",
+          "type": "toi700_log",
+          "dialogue_id": "d_n8_blade_log",
+          "sets_flag": "ch8_s2_blade_log",
+          "position": [
+            420,
+            720
+          ]
+        },
+        {
+          "id": "N8R-02",
+          "name": "风带叶片调角台",
+          "type": "toi700_blade_puzzle",
+          "dialogue_id": "d_n8_puzzle_intro",
+          "position": [
+            785,
+            595
+          ]
+        },
+        {
+          "id": "N8R-03",
+          "name": "冷存导航主柜",
+          "type": "toi700_nav_cabinet",
+          "dialogue_id": "d_n8_nav_cabinet",
+          "position": [
+            1015,
+            545
+          ]
+        },
+        {
+          "id": "N8R-04",
+          "name": "312 第 7 段录音终端",
+          "type": "toi700_log",
+          "dialogue_id": "d_n8_312_seg7",
+          "sets_flag": "ch8_312_seg7",
+          "position": [
+            1220,
+            610
+          ]
+        },
+        {
+          "id": "N8R-06",
+          "name": "夜航守卫 N-1",
+          "type": "toi700_battle",
+          "battle_id": "N8-BOSS",
+          "dialogue_id": "d_n8_boss_pre",
+          "position": [
+            1595,
+            665
+          ]
+        },
+        {
+          "id": "N8R-07",
+          "name": "风塔航线结算台",
+          "type": "toi700_decide",
+          "dialogue_id": "d_n8_s4_decide",
+          "position": [
+            1385,
+            615
+          ]
+        },
+        {
+          "id": "N8R-05",
+          "name": "苗岚",
+          "type": "toi700_crew",
+          "dialogue_id": "d_n8_miao",
+          "sets_flag": "ch8_crew_miao",
+          "position": [
+            365,
+            835
+          ]
+        },
+        {
+          "id": "N8R-11",
+          "name": "林砚 · 环流统计台",
+          "type": "toi700_crew",
+          "dialogue_id": "d_n8_linyan",
+          "sets_flag": "ch8_crew_linyan",
+          "position": [
+            705,
+            915
+          ]
+        },
+        {
+          "id": "N8R-12",
+          "name": "418",
+          "type": "toi700_crew",
+          "dialogue_id": "d_n8_418",
+          "sets_flag": "ch8_crew_418",
+          "position": [
+            1320,
+            815
+          ]
+        }
+      ],
+      "optional_battles": [],
+      "event_anchors": []
+    },
+    {
+      "id": "k218b_sea",
+      "code": "D9-1",
+      "floor": "D9-1",
+      "short_name": "漂浮前哨外环",
+      "name": "K2-18b · 漂浮前哨外环",
+      "chapter": 9,
+      "subtitle": "深蓝",
+      "scene": "res://src/prologue/scenes/areas/k218b_sea.tscn",
+      "background": "res://assets/prologue/map/k218b_sea/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "start",
+      "spawns": {
+        "start": [
+          300,
+          645
+        ],
+        "from_lab": [
+          1485,
+          500
+        ]
+      },
+      "exits": [
+        {
+          "id": "D9-14H",
+          "target_area": "k218b_lab",
+          "target_spawn": "from_sea",
+          "label": "下潜：水下耐压培养舱",
+          "requires_flag": "ch9_p1_gate_open"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "D9-01H",
+          "name": "K-7 浮环系泊坪",
+          "type": "k218b_log",
+          "dialogue_id": "d_k9_landing",
+          "sets_flag": "ch9_p1_landing",
+          "position": [
+            420,
+            575
+          ]
+        },
+        {
+          "id": "D9-02H",
+          "name": "Hycean 大气采样桅",
+          "type": "k218b_log",
+          "dialogue_id": "d_k9_atmo",
+          "sets_flag": "ch9_p1_atmo",
+          "position": [
+            980,
+            625
+          ]
+        },
+        {
+          "id": "D9-03H",
+          "name": "深海潜航机×2",
+          "type": "k218b_battle",
+          "battle_id": "D9-01",
+          "dialogue_id": "d_k9_divers_pre",
+          "position": [
+            1365,
+            520
+          ]
+        },
+        {
+          "id": "D9-04H",
+          "name": "深海有机物群（可选）",
+          "type": "k218b_battle",
+          "battle_id": "D9-O1",
+          "dialogue_id": "d_k9_biomass_pre",
+          "position": [
+            480,
+            485
+          ]
+        },
+        {
+          "id": "D9-10H",
+          "name": "伊内斯",
+          "type": "k218b_crew",
+          "dialogue_id": "d_k9_ines",
+          "sets_flag": "ch9_crew_ines",
+          "position": [
+            235,
+            565
+          ]
+        },
+        {
+          "id": "D9-11H",
+          "name": "托马",
+          "type": "k218b_crew",
+          "dialogue_id": "d_k9_toma",
+          "sets_flag": "ch9_crew_toma",
+          "position": [
+            860,
+            710
+          ]
+        },
+        {
+          "id": "D9-12H",
+          "name": "老陈",
+          "type": "k218b_crew",
+          "dialogue_id": "d_k9_chen",
+          "sets_flag": "ch9_crew_chen",
+          "position": [
+            1170,
+            680
+          ]
+        }
+      ],
+      "optional_battles": [
+        "D9-O1"
+      ],
+      "event_anchors": []
+    },
+    {
+      "id": "k218b_lab",
+      "code": "D9-2",
+      "floor": "D9-2",
+      "short_name": "水下耐压培养舱",
+      "name": "K2-18b · 水下耐压培养舱",
+      "chapter": 9,
+      "subtitle": "深蓝",
+      "scene": "res://src/prologue/scenes/areas/k218b_lab.tscn",
+      "background": "res://assets/prologue/map/k218b_lab/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "from_sea",
+      "spawns": {
+        "start": [
+          390,
+          685
+        ],
+        "from_sea": [
+          390,
+          685
+        ],
+        "s4_decision": [
+          1335,
+          645
+        ]
+      },
+      "exits": [
+        {
+          "id": "D9L-00",
+          "target_area": "k218b_sea",
+          "target_spawn": "from_lab",
+          "label": "返回：漂浮前哨外环"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "D9L-01",
+          "name": "菌群酶系日志",
+          "type": "k218b_log",
+          "dialogue_id": "d_k9_miao_log",
+          "sets_flag": "ch9_s2_miao_log",
+          "position": [
+            500,
+            745
+          ]
+        },
+        {
+          "id": "D9L-02",
+          "name": "三培养槽配比控制台",
+          "type": "k218b_biovat_puzzle",
+          "dialogue_id": "d_k9_puzzle_intro",
+          "position": [
+            825,
+            725
+          ]
+        },
+        {
+          "id": "D9L-03",
+          "name": "旧队分裂通讯终端",
+          "type": "k218b_split_comms",
+          "dialogue_id": "d_k9_seven",
+          "position": [
+            1055,
+            695
+          ]
+        },
+        {
+          "id": "D9L-04",
+          "name": "312 第 8 段录音终端",
+          "type": "k218b_seg8",
+          "dialogue_id": "d_k9_312_seg8",
+          "position": [
+            1235,
+            620
+          ]
+        },
+        {
+          "id": "D9L-06",
+          "name": "深海主机 D-1",
+          "type": "k218b_battle",
+          "battle_id": "D9-BOSS",
+          "dialogue_id": "d_k9_boss_pre",
+          "position": [
+            1595,
+            665
+          ]
+        },
+        {
+          "id": "D9L-07",
+          "name": "深蓝航线结算台",
+          "type": "k218b_decide",
+          "dialogue_id": "d_k9_s4_decide",
+          "position": [
+            1385,
+            615
+          ]
+        },
+        {
+          "id": "D9L-05",
+          "name": "苗岚",
+          "type": "k218b_crew",
+          "dialogue_id": "d_k9_miao_bio",
+          "sets_flag": "ch9_crew_miao",
+          "position": [
+            615,
+            845
+          ]
+        },
+        {
+          "id": "D9L-11",
+          "name": "林砚 · 深海高压冰相台",
+          "type": "k218b_crew",
+          "dialogue_id": "d_k9_linyan",
+          "sets_flag": "ch9_crew_linyan",
+          "position": [
+            920,
+            855
+          ]
+        }
+      ],
+      "optional_battles": [],
+      "event_anchors": []
+    },
+    {
+      "id": "k186_coast",
+      "code": "K10-1",
+      "floor": "K10-1",
+      "short_name": "寒岸冰原",
+      "name": "Kepler-186f · 寒岸冰原与黑海",
+      "chapter": 10,
+      "subtitle": "寒岸",
+      "scene": "res://src/prologue/scenes/areas/k186_coast.tscn",
+      "background": "res://assets/prologue/map/k186_coast/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "start",
+      "spawns": {
+        "start": [
+          300,
+          650
+        ],
+        "from_station": [
+          1485,
+          500
+        ]
+      },
+      "exits": [
+        {
+          "id": "K10-14H",
+          "label": "进入：旧热力站回路室",
+          "target_area": "k186_station",
+          "target_spawn": "from_coast"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "K10-01H",
+          "name": "K-7 冻岩停泊坪",
+          "type": "k186_log",
+          "dialogue_id": "d_k10_landing",
+          "sets_flag": "ch10_p1_landing",
+          "position": [
+            415,
+            575
+          ]
+        },
+        {
+          "id": "K10-02H",
+          "name": "红光温室测绘桩",
+          "type": "k186_log",
+          "dialogue_id": "d_k10_survey",
+          "sets_flag": "ch10_p1_survey",
+          "position": [
+            970,
+            625
+          ]
+        },
+        {
+          "id": "K10-03H",
+          "name": "寒岸守卫×2",
+          "type": "k186_battle",
+          "battle_id": "K10-01",
+          "dialogue_id": "d_k10_guards_pre",
+          "position": [
+            1365,
+            520
+          ]
+        },
+        {
+          "id": "K10-04H",
+          "name": "冰原回收机（可选）",
+          "type": "k186_battle",
+          "battle_id": "K10-O1",
+          "dialogue_id": "d_k10_reclaimer_pre",
+          "position": [
+            475,
+            485
+          ]
+        },
+        {
+          "id": "K10-10H",
+          "name": "伊内斯 · 黑海冰崖",
+          "type": "k186_crew",
+          "dialogue_id": "d_k10_cliff",
+          "sets_flag": "ch10_crew_cliff",
+          "position": [
+            240,
+            565
+          ]
+        },
+        {
+          "id": "K10-11H",
+          "name": "托马",
+          "type": "k186_crew",
+          "dialogue_id": "d_k10_toma",
+          "sets_flag": "ch10_crew_toma",
+          "position": [
+            855,
+            710
+          ]
+        },
+        {
+          "id": "K10-12H",
+          "name": "老陈",
+          "type": "k186_crew",
+          "dialogue_id": "d_k10_chen_pipe",
+          "sets_flag": "ch10_crew_chen_pipe",
+          "position": [
+            1170,
+            680
+          ]
+        }
+      ],
+      "optional_battles": [
+        "K10-O1"
+      ],
+      "event_anchors": []
+    },
+    {
+      "id": "k186_station",
+      "code": "K10-2",
+      "floor": "K10-2",
+      "short_name": "旧热力站",
+      "name": "Kepler-186f · 旧热力站回路室",
+      "chapter": 10,
+      "subtitle": "寒岸",
+      "scene": "res://src/prologue/scenes/areas/k186_station.tscn",
+      "background": "res://assets/prologue/map/k186_station/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "from_coast",
+      "spawns": {
+        "from_coast": [
+          390,
+          685
+        ],
+        "start": [
+          390,
+          685
+        ],
+        "s4_decision": [
+          1335,
+          645
+        ]
+      },
+      "exits": [
+        {
+          "id": "K10S-00",
+          "label": "返回：寒岸冰原与黑海",
+          "target_area": "k186_coast",
+          "target_spawn": "from_station"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "K10S-01",
+          "name": "旧工人防冻记录",
+          "type": "k186_log",
+          "dialogue_id": "d_k10_worker_log",
+          "sets_flag": "ch10_s2_worker_log",
+          "position": [
+            500,
+            745
+          ]
+        },
+        {
+          "id": "K10S-02",
+          "name": "热泉四阀回路控制台",
+          "type": "k186_thermal_puzzle",
+          "dialogue_id": "d_k10_puzzle_intro",
+          "position": [
+            825,
+            725
+          ]
+        },
+        {
+          "id": "K10S-03",
+          "name": "冷备份铁柜终端",
+          "type": "k186_hash_cabinet",
+          "dialogue_id": "d_k10_hash_log",
+          "position": [
+            1055,
+            695
+          ]
+        },
+        {
+          "id": "K10S-04",
+          "name": "312 第 9 段录音终端",
+          "type": "k186_seg9",
+          "dialogue_id": "d_k10_312_seg9",
+          "position": [
+            1235,
+            620
+          ]
+        },
+        {
+          "id": "K10S-06",
+          "name": "寒岸守炉者",
+          "type": "k186_battle",
+          "battle_id": "K10-BOSS",
+          "dialogue_id": "d_k10_boss_pre",
+          "position": [
+            1595,
+            665
+          ]
+        },
+        {
+          "id": "K10S-07",
+          "name": "寒岸航线结算台",
+          "type": "k186_decide",
+          "dialogue_id": "d_k10_s4_decide",
+          "position": [
+            1385,
+            615
+          ]
+        },
+        {
+          "id": "K10S-05",
+          "name": "老陈 · 旧地热炉前",
+          "type": "k186_crew",
+          "dialogue_id": "d_k10_puzzle_done",
+          "sets_flag": "ch10_crew_chen_furnace",
+          "position": [
+            615,
+            845
+          ]
+        },
+        {
+          "id": "K10S-11",
+          "name": "苗岚 · 恒温监护台",
+          "type": "k186_crew",
+          "dialogue_id": "d_k10_landing",
+          "sets_flag": "ch10_crew_miao",
+          "position": [
+            920,
+            855
+          ]
+        }
+      ],
+      "optional_battles": [],
+      "event_anchors": []
+    },
+    {
+      "id": "k442_plateau",
+      "code": "K11-1",
+      "floor": "K11-1",
+      "short_name": "长庚高原",
+      "name": "Kepler-442b · 长庚高原与观测台外垣",
+      "chapter": 11,
+      "subtitle": "长庚",
+      "scene": "res://src/prologue/scenes/areas/k442_plateau.tscn",
+      "background": "res://assets/prologue/map/k442_plateau/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "start",
+      "spawns": {
+        "start": [
+          300,
+          650
+        ],
+        "from_observatory": [
+          1485,
+          500
+        ]
+      },
+      "exits": [
+        {
+          "id": "K11-14H",
+          "label": "进入：环形引力观测台",
+          "target_area": "k442_observatory",
+          "target_spawn": "from_plateau"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "K11-01H",
+          "name": "K-7 高原着陆坪",
+          "type": "k442_log",
+          "dialogue_id": "d_k11_landing",
+          "sets_flag": "ch11_p1_landing",
+          "position": [
+            415,
+            575
+          ]
+        },
+        {
+          "id": "K11-02H",
+          "name": "固体潮切变测绘点",
+          "type": "k442_log",
+          "dialogue_id": "d_k11_survey",
+          "sets_flag": "ch11_p1_survey",
+          "position": [
+            970,
+            625
+          ]
+        },
+        {
+          "id": "K11-03H",
+          "name": "长庚守卫×2",
+          "type": "k442_battle",
+          "battle_id": "K11-01",
+          "dialogue_id": "d_k11_guards_pre",
+          "position": [
+            1365,
+            520
+          ]
+        },
+        {
+          "id": "K11-04H",
+          "name": "观测台回收机（可选）",
+          "type": "k442_battle",
+          "battle_id": "K11-O1",
+          "dialogue_id": "d_k11_reclaimer_pre",
+          "position": [
+            475,
+            485
+          ]
+        },
+        {
+          "id": "K11-10H",
+          "name": "老陈 · 百年钢锚遗迹",
+          "type": "k442_crew",
+          "dialogue_id": "d_k11_chen_anchor",
+          "sets_flag": "ch11_crew_chen",
+          "position": [
+            240,
+            565
+          ]
+        },
+        {
+          "id": "K11-11H",
+          "name": "伊内斯 · 高原外廊",
+          "type": "k442_crew",
+          "dialogue_id": "d_k11_ines",
+          "sets_flag": "ch11_crew_ines",
+          "position": [
+            1170,
+            680
+          ]
+        },
+        {
+          "id": "K11-12H",
+          "name": "托马",
+          "type": "k442_crew",
+          "dialogue_id": "d_k11_toma",
+          "sets_flag": "ch11_crew_toma",
+          "position": [
+            855,
+            710
+          ]
+        }
+      ],
+      "optional_battles": [
+        "K11-O1"
+      ],
+      "event_anchors": []
+    },
+    {
+      "id": "k442_observatory",
+      "code": "K11-2",
+      "floor": "K11-2",
+      "short_name": "引力观测台",
+      "name": "Kepler-442b · 环形引力观测台",
+      "chapter": 11,
+      "subtitle": "长庚",
+      "scene": "res://src/prologue/scenes/areas/k442_observatory.tscn",
+      "background": "res://assets/prologue/map/k442_observatory/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "from_plateau",
+      "spawns": {
+        "from_plateau": [
+          390,
+          685
+        ],
+        "start": [
+          390,
+          685
+        ],
+        "s4_decision": [
+          1335,
+          645
+        ]
+      },
+      "exits": [
+        {
+          "id": "K11O-00",
+          "label": "返回：长庚高原与观测台外垣",
+          "target_area": "k442_plateau",
+          "target_spawn": "from_observatory"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "K11O-01",
+          "name": "观测台三环校准志",
+          "type": "k442_log",
+          "dialogue_id": "d_k11_lens_log",
+          "sets_flag": "ch11_s2_lens_log",
+          "position": [
+            500,
+            745
+          ]
+        },
+        {
+          "id": "K11O-02",
+          "name": "引力透镜三环调焦台",
+          "type": "k442_lens_puzzle",
+          "dialogue_id": "d_k11_puzzle_intro",
+          "position": [
+            825,
+            725
+          ]
+        },
+        {
+          "id": "K11O-03",
+          "name": "初航队全员体检合影台",
+          "type": "k442_photo_log",
+          "dialogue_id": "d_k11_crew_photo",
+          "position": [
+            1030,
+            715
+          ]
+        },
+        {
+          "id": "K11O-04",
+          "name": "7 · 星表校验终端",
+          "type": "k442_seven_log",
+          "dialogue_id": "d_k11_seven",
+          "position": [
+            1145,
+            665
+          ]
+        },
+        {
+          "id": "K11O-05",
+          "name": "312 第 10 段录音终端",
+          "type": "k442_seg10",
+          "dialogue_id": "d_k11_312_seg10",
+          "position": [
+            1255,
+            615
+          ]
+        },
+        {
+          "id": "K11O-06",
+          "name": "长庚台 K-11",
+          "type": "k442_battle",
+          "battle_id": "K11-BOSS",
+          "dialogue_id": "d_k11_boss_pre",
+          "position": [
+            1595,
+            665
+          ]
+        },
+        {
+          "id": "K11O-07",
+          "name": "长庚航线结算台",
+          "type": "k442_decide",
+          "dialogue_id": "d_k11_s4_decide",
+          "position": [
+            1385,
+            615
+          ]
+        },
+        {
+          "id": "K11O-11",
+          "name": "苗岚 · 档案检视台",
+          "type": "k442_crew",
+          "dialogue_id": "d_k11_crew_photo",
+          "sets_flag": "ch11_crew_miao",
+          "position": [
+            920,
+            855
+          ]
+        }
+      ],
+      "optional_battles": [],
+      "event_anchors": []
+    },
+    {
+      "id": "k452_plain",
+      "code": "K12-1",
+      "floor": "K12-1",
+      "short_name": "古表平原",
+      "name": "Kepler-452b · 古表平原与初航营地",
+      "chapter": 12,
+      "subtitle": "古表",
+      "scene": "res://src/prologue/scenes/areas/k452_plain.tscn",
+      "background": "res://assets/prologue/map/k452_plain/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "start",
+      "spawns": {
+        "start": [
+          280,
+          640
+        ],
+        "from_well": [
+          1480,
+          560
+        ]
+      },
+      "exits": [
+        {
+          "id": "K12-14H",
+          "label": "进入：相位井外环 · 初航之锚",
+          "target_area": "k452_well",
+          "target_spawn": "from_plain"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "K12-01H",
+          "name": "十二把空铁椅",
+          "type": "k452_log",
+          "dialogue_id": "d_k12_chairs",
+          "sets_flag": "ch12_p1_chairs",
+          "position": [
+            470,
+            585
+          ]
+        },
+        {
+          "id": "K12-02H",
+          "name": "初航旧登陆舱与合照",
+          "type": "k452_log",
+          "dialogue_id": "d_k12_lander",
+          "sets_flag": "ch12_p1_lander",
+          "position": [
+            760,
+            540
+          ]
+        },
+        {
+          "id": "K12-03H",
+          "name": "林砚 · 古日湿温室测绘桩",
+          "type": "k452_log",
+          "dialogue_id": "d_k12_survey",
+          "sets_flag": "ch12_p1_survey",
+          "position": [
+            1045,
+            525
+          ]
+        },
+        {
+          "id": "K12-04H",
+          "name": "初航守卫×2",
+          "type": "k452_battle",
+          "battle_id": "K12-01",
+          "dialogue_id": "d_k12_guards_pre",
+          "position": [
+            1385,
+            565
+          ]
+        },
+        {
+          "id": "K12-05H",
+          "name": "深空回收机（可选）",
+          "type": "k452_battle",
+          "battle_id": "K12-O1",
+          "dialogue_id": "d_k12_reclaimer_pre",
+          "position": [
+            1240,
+            745
+          ]
+        },
+        {
+          "id": "K12-10H",
+          "name": "老陈 · 椅脚焊缝",
+          "type": "k452_crew",
+          "dialogue_id": "d_k12_chen_chairs",
+          "sets_flag": "ch12_crew_chen",
+          "position": [
+            345,
+            720
+          ]
+        },
+        {
+          "id": "K12-11H",
+          "name": "托马",
+          "type": "k452_crew",
+          "dialogue_id": "d_k12_toma",
+          "sets_flag": "ch12_crew_toma",
+          "position": [
+            920,
+            765
+          ]
+        },
+        {
+          "id": "K12-12H",
+          "name": "伊内斯 · 古表营地",
+          "type": "k452_crew",
+          "dialogue_id": "d_k12_ines",
+          "sets_flag": "ch12_crew_ines",
+          "position": [
+            620,
+            755
+          ]
+        }
+      ],
+      "optional_battles": [
+        "K12-O1"
+      ],
+      "event_anchors": []
+    },
+    {
+      "id": "k452_well",
+      "code": "K12-2",
+      "floor": "K12-2",
+      "short_name": "相位井外环",
+      "name": "Kepler-452b · 相位井外环与初航之锚",
+      "chapter": 12,
+      "subtitle": "古表",
+      "scene": "res://src/prologue/scenes/areas/k452_well.tscn",
+      "background": "res://assets/prologue/map/k452_well/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "from_plain",
+      "spawns": {
+        "from_plain": [
+          445,
+          565
+        ],
+        "start": [
+          445,
+          565
+        ],
+        "s4_decision": [
+          1335,
+          645
+        ]
+      },
+      "exits": [
+        {
+          "id": "K12W-00",
+          "label": "返回：古表平原 · 初航营地",
+          "target_area": "k452_plain",
+          "target_spawn": "from_well"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "K12W-01",
+          "name": "井口四通道谐波志",
+          "type": "k452_log",
+          "dialogue_id": "d_k12_well_log",
+          "sets_flag": "ch12_s2_well_log",
+          "position": [
+            720,
+            725
+          ]
+        },
+        {
+          "id": "K12W-02",
+          "name": "相位井四通道解析台",
+          "type": "k452_well_puzzle",
+          "dialogue_id": "d_k12_puzzle_intro",
+          "position": [
+            870,
+            695
+          ]
+        },
+        {
+          "id": "K12W-03",
+          "name": "井心账本交叉核验台",
+          "type": "k452_ledger",
+          "dialogue_id": "d_k12_seven_ledger",
+          "position": [
+            1070,
+            725
+          ]
+        },
+        {
+          "id": "K12W-04",
+          "name": "312 第 11 段录音终端",
+          "type": "k452_seg11",
+          "dialogue_id": "d_k12_312_seg11",
+          "position": [
+            1265,
+            600
+          ]
+        },
+        {
+          "id": "K12W-05",
+          "name": "初航之锚 P-12",
+          "type": "k452_battle",
+          "battle_id": "K12-BOSS",
+          "dialogue_id": "d_k12_boss_pre",
+          "position": [
+            1595,
+            675
+          ]
+        },
+        {
+          "id": "K12W-06",
+          "name": "古表航线抉择台",
+          "type": "k452_decide",
+          "dialogue_id": "d_k12_s4_decide",
+          "position": [
+            1395,
+            615
+          ]
+        },
+        {
+          "id": "K12W-11",
+          "name": "7 · 账本备份",
+          "type": "k452_crew",
+          "dialogue_id": "d_k12_seven_ledger",
+          "sets_flag": "ch12_crew_seven",
+          "position": [
+            1140,
+            860
+          ]
+        }
+      ],
+      "optional_battles": [],
+      "event_anchors": []
+    },
+    {
+      "id": "earth_return",
+      "code": "E13-1",
+      "floor": "E13-1",
+      "short_name": "夜城下层回廊",
+      "name": "地球 · 夜城下层回廊",
+      "chapter": 13,
+      "subtitle": "第十三章《逆潮》· 归航暗街",
+      "scene": "res://src/prologue/scenes/areas/earth_return.tscn",
+      "background": "res://assets/prologue/map/earth_return/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "start",
+      "spawns": {
+        "start": [
+          260,
+          650
+        ],
+        "from_tower": [
+          1505,
+          565
+        ]
+      },
+      "exits": [
+        {
+          "id": "E13R-14",
+          "target_area": "earth_tower",
+          "target_spawn": "from_return",
+          "label": "进入：中央塔 · 王座厅",
+          "requires_flag": "ch13_p1_lift_open",
+          "unlock_hint": "先检视 312 旧门、截断暗市广播、砸开封锁链并击破夜城禁卫机兵"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "E13R-01",
+          "name": "被拆除的 312 旧门残骸",
+          "type": "e13_log",
+          "dialogue_id": "d_e13_old_door",
+          "sets_flag": "ch13_p1_door",
+          "position": [
+            455,
+            585
+          ]
+        },
+        {
+          "id": "E13R-02",
+          "name": "暗市旧广播塔",
+          "type": "e13_log",
+          "dialogue_id": "d_e13_broadcast",
+          "sets_flag": "ch13_p1_broadcast",
+          "position": [
+            745,
+            535
+          ]
+        },
+        {
+          "id": "E13R-03",
+          "name": "名单核对终端",
+          "type": "e13_log",
+          "dialogue_id": "d_e13_list_term",
+          "sets_flag": "ch13_p1_list",
+          "position": [
+            1030,
+            530
+          ]
+        },
+        {
+          "id": "E13R-04",
+          "name": "夜城禁卫机兵×2",
+          "type": "e13_battle",
+          "battle_id": "E13-01",
+          "dialogue_id": "d_e13_guards_pre",
+          "position": [
+            1385,
+            565
+          ]
+        },
+        {
+          "id": "E13R-05",
+          "name": "中央塔回收机（可选）",
+          "type": "e13_battle",
+          "battle_id": "E13-O1",
+          "dialogue_id": "d_e13_reclaimer_pre",
+          "position": [
+            1245,
+            745
+          ]
+        },
+        {
+          "id": "E13R-06",
+          "name": "林砚 · 穹顶大气光谱仪",
+          "type": "e13_crew",
+          "dialogue_id": "d_e13_linyan_dome",
+          "sets_flag": "ch13_crew_linyan",
+          "position": [
+            895,
+            760
+          ]
+        },
+        {
+          "id": "E13R-10",
+          "name": "老陈 · 暗街管廊",
+          "type": "e13_crew",
+          "dialogue_id": "d_e13_chen",
+          "sets_flag": "ch13_crew_chen",
+          "position": [
+            345,
+            730
+          ]
+        },
+        {
+          "id": "E13R-11",
+          "name": "伊内斯 · 旧食堂门前",
+          "type": "e13_crew",
+          "dialogue_id": "d_e13_ines",
+          "sets_flag": "ch13_crew_ines",
+          "position": [
+            615,
+            755
+          ]
+        }
+      ],
+      "optional_battles": [
+        "E13-O1"
+      ],
+      "event_anchors": []
+    },
+    {
+      "id": "earth_tower",
+      "code": "E13-2",
+      "floor": "E13-2",
+      "short_name": "中央塔王座厅",
+      "name": "地球 · 中央塔王座厅",
+      "chapter": 13,
+      "subtitle": "第十三章《逆潮》· 铁座清算",
+      "scene": "res://src/prologue/scenes/areas/earth_tower.tscn",
+      "background": "res://assets/prologue/map/earth_tower/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "from_return",
+      "spawns": {
+        "from_return": [
+          310,
+          625
+        ],
+        "start": [
+          310,
+          625
+        ],
+        "from_receiver": [
+          1495,
+          590
+        ]
+      },
+      "exits": [
+        {
+          "id": "E13T-00",
+          "target_area": "earth_return",
+          "target_spawn": "from_tower",
+          "label": "返回：夜城下层回廊",
+          "requires_flag": ""
+        },
+        {
+          "id": "E13T-05",
+          "target_area": "earth_receiver",
+          "target_spawn": "from_tower",
+          "label": "登上：天幕之上 · 接收层甲板",
+          "requires_flag": "ch13_s2_fann_won",
+          "unlock_hint": "先在王座厅正面对峙并击败凡恩·王"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "E13T-01",
+          "name": "苗岚 · 换体医疗舱",
+          "type": "e13_log",
+          "dialogue_id": "d_e13_miao_throne",
+          "sets_flag": "ch13_s2_miao",
+          "position": [
+            620,
+            715
+          ]
+        },
+        {
+          "id": "E13T-02",
+          "name": "凡恩 · 旧王座前",
+          "type": "e13_fann_confront",
+          "dialogue_id": "d_e13_fann_confront",
+          "position": [
+            1065,
+            585
+          ]
+        },
+        {
+          "id": "E13T-03",
+          "name": "凡恩·王",
+          "type": "e13_battle",
+          "battle_id": "E13-BOSS-FANN",
+          "dialogue_id": "d_e13_fann_battle_pre",
+          "position": [
+            1240,
+            610
+          ]
+        },
+        {
+          "id": "E13T-04",
+          "name": "崩裂的铁架王座",
+          "type": "e13_log",
+          "dialogue_id": "d_e13_after_fann",
+          "position": [
+            1070,
+            680
+          ]
+        }
+      ],
+      "optional_battles": [],
+      "event_anchors": []
+    },
+    {
+      "id": "earth_receiver",
+      "code": "E13-3",
+      "floor": "E13-3",
+      "short_name": "天幕之上接收层",
+      "name": "地球 · 天幕之上接收层",
+      "chapter": 13,
+      "subtitle": "第十三章《逆潮》· 破幕日出",
+      "scene": "res://src/prologue/scenes/areas/earth_receiver.tscn",
+      "background": "res://assets/prologue/map/earth_receiver/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "from_tower",
+      "spawns": {
+        "from_tower": [
+          360,
+          600
+        ],
+        "start": [
+          360,
+          600
+        ],
+        "s4_decision": [
+          1335,
+          645
+        ]
+      },
+      "exits": [
+        {
+          "id": "E13V-00",
+          "target_area": "earth_tower",
+          "target_spawn": "from_receiver",
+          "label": "返回：中央塔 · 王座厅",
+          "requires_flag": ""
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "E13V-01",
+          "name": "接收层三节点勘测仪",
+          "type": "e13_log",
+          "dialogue_id": "d_e13_receiver_log",
+          "sets_flag": "ch13_s3_log",
+          "position": [
+            630,
+            675
+          ]
+        },
+        {
+          "id": "E13V-02",
+          "name": "接收层三节点释放台",
+          "type": "e13_receiver_puzzle",
+          "dialogue_id": "d_e13_puzzle_intro",
+          "position": [
+            860,
+            620
+          ]
+        },
+        {
+          "id": "E13V-03",
+          "name": "312 最终留言终端",
+          "type": "e13_seg_final",
+          "dialogue_id": "d_e13_312_final",
+          "position": [
+            1135,
+            590
+          ]
+        },
+        {
+          "id": "E13V-04",
+          "name": "天幕·牧者（井主投影）",
+          "type": "e13_battle",
+          "battle_id": "E13-BOSS-SHEPHERD",
+          "dialogue_id": "d_e13_shepherd_pre",
+          "position": [
+            1560,
+            650
+          ]
+        },
+        {
+          "id": "E13V-05",
+          "name": "天幕破晓抉择台",
+          "type": "e13_decide",
+          "dialogue_id": "d_e13_s4_decide",
+          "position": [
+            1395,
+            615
+          ]
+        },
+        {
+          "id": "E13V-10",
+          "name": "7 · 静区坐标冷库",
+          "type": "e13_log",
+          "dialogue_id": "d_e13_seven_coord",
+          "sets_flag": "ch13_crew_seven",
+          "position": [
+            1110,
+            775
+          ]
+        }
+      ],
+      "optional_battles": [],
+      "event_anchors": []
+    },
+    {
+      "id": "home_coast",
+      "name": "归巢海岸 · 白色森林",
+      "short_name": "归巢海岸",
+      "scene": "res://src/prologue/scenes/areas/home_coast.tscn",
+      "bg": "res://assets/prologue/map/home_coast/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "start",
+      "spawns": {
+        "start": [
+          360,
+          625
+        ],
+        "from_tower": [
+          1595,
+          595
+        ]
+      },
+      "exits": [
+        {
+          "id": "H14C-06",
+          "target_area": "home_tower",
+          "target_spawn": "from_coast",
+          "label": "前往：守巢者塔 · 迁徙门广场",
+          "requires_flag": "ch14_bridge_open",
+          "unlock_hint": "先在海岸与船员完成环境与核心复核，再踏上通往守巢者塔的古石桥。"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "H14C-01",
+          "name": "伊内斯 · 白色古树林",
+          "type": "h14_log",
+          "dialogue_id": "d_h14_forest",
+          "sets_flag": "ch14_p1_forest",
+          "position": [
+            540,
+            620
+          ]
+        },
+        {
+          "id": "H14C-02",
+          "name": "无字几何石碑",
+          "type": "h14_log",
+          "dialogue_id": "d_h14_stele",
+          "sets_flag": "ch14_p1_stele",
+          "position": [
+            820,
+            585
+          ]
+        },
+        {
+          "id": "H14C-03",
+          "name": "林砚 · 归巢测绘标尺",
+          "type": "h14_log",
+          "dialogue_id": "d_h14_linyan",
+          "sets_flag": "ch14_p1_linyan",
+          "position": [
+            1070,
+            650
+          ]
+        },
+        {
+          "id": "H14C-04",
+          "name": "老陈与托马 · 海岸平地",
+          "type": "h14_log",
+          "dialogue_id": "d_h14_chen_toma",
+          "sets_flag": "ch14_p1_chen",
+          "position": [
+            760,
+            770
+          ]
+        },
+        {
+          "id": "H14C-05",
+          "name": "苗岚 · 静区核心监测",
+          "type": "h14_miao_check",
+          "dialogue_id": "d_h14_miao",
+          "sets_flag": "ch14_p1_miao",
+          "position": [
+            1320,
+            635
+          ]
+        }
+      ],
+      "optional_battles": [],
+      "event_anchors": []
+    },
+    {
+      "id": "home_tower",
+      "name": "守巢者塔 · 迁徙门广场",
+      "short_name": "守巢者塔",
+      "scene": "res://src/prologue/scenes/areas/home_tower.tscn",
+      "bg": "res://assets/prologue/map/home_tower/background.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "default_spawn": "from_coast",
+      "spawns": {
+        "from_coast": [
+          360,
+          610
+        ],
+        "start": [
+          360,
+          610
+        ],
+        "s4_decision": [
+          1335,
+          645
+        ]
+      },
+      "exits": [
+        {
+          "id": "H14T-00",
+          "target_area": "home_coast",
+          "target_spawn": "from_tower",
+          "label": "返回：归巢海岸 · 白色森林",
+          "requires_flag": ""
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "H14T-01",
+          "name": "守巢者（七系试炼）",
+          "type": "h14_battle",
+          "battle_id": "H14-BOSS-KEEPER",
+          "dialogue_id": "d_h14_keeper_pre",
+          "position": [
+            690,
+            620
+          ]
+        },
+        {
+          "id": "H14T-02",
+          "name": "迁徙信标三环控制台",
+          "type": "h14_beacon_puzzle",
+          "dialogue_id": "d_h14_puzzle_intro",
+          "position": [
+            955,
+            595
+          ]
+        },
+        {
+          "id": "H14T-03",
+          "name": "312 最后核心影像",
+          "type": "h14_312_echo",
+          "dialogue_id": "d_h14_312_echo",
+          "position": [
+            1170,
+            665
+          ]
+        },
+        {
+          "id": "H14T-04",
+          "name": "相位迁徙巨门启动台",
+          "type": "h14_gate_launch",
+          "dialogue_id": "d_h14_gate_launch",
+          "position": [
+            1415,
+            615
+          ]
+        },
+        {
+          "id": "H14T-10",
+          "name": "418 · 门边《名字簿》",
+          "type": "h14_log",
+          "dialogue_id": "d_h14_epilogue_418",
+          "sets_flag": "ch14_crew_418",
+          "position": [
+            1305,
+            765
+          ]
+        }
+      ],
+      "optional_battles": [],
+      "event_anchors": []
     }
   ]
 }

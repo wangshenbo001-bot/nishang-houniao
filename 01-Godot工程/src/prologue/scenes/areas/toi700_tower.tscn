@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/prologue/world/area_toi700_tower.gd" id="1_tt"]
+
+[node name="AreaToi700Tower" type="Node2D"]
+script = ExtResource("1_tt")

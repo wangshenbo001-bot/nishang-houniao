@@ -3,12 +3,16 @@ extends Control
 
 signal new_game_pressed
 signal continue_pressed
+signal slot_load_requested(slot_idx: int)
 signal free_battle_pressed
 signal settings_pressed
 signal quit_pressed
 
 var _continue_btn: Button = null
 var _new_btn: Button = null
+var _slot_picker_btn: Button = null
+var _slot_picker_panel: PanelContainer = null
+var _slot_list_vb: VBoxContainer = null
 var _particles_layer: Control = null
 var _emblem_holder: Control = null
 var _emblem_rect: TextureRect = null
@@ -243,6 +247,26 @@ func _build_ui() -> void:
 	_continue_btn.pressed.connect(func() -> void: continue_pressed.emit())
 	btn_vb.add_child(_continue_btn)
 
+	_slot_picker_btn = Button.new()
+	_slot_picker_btn.name = "TitleSaveSlotsButton"
+	_slot_picker_btn.text = "读取存档槽位（自动 + 3 槽）"
+	_slot_picker_btn.custom_minimum_size = Vector2(310.0, 38.0)
+	_slot_picker_btn.pressed.connect(func() -> void:
+		if _slot_picker_panel != null:
+			_slot_picker_panel.visible = not _slot_picker_panel.visible
+	)
+	btn_vb.add_child(_slot_picker_btn)
+
+	_slot_picker_panel = PanelContainer.new()
+	_slot_picker_panel.name = "TitleSaveSlotPickerPanel"
+	_slot_picker_panel.visible = false
+	_slot_picker_panel.add_theme_stylebox_override("panel", PrologueTheme.make_panel(Color(0.016, 0.052, 0.072, 0.94), PrologueTheme.COL_CYAN, 1, 8, 10, 8))
+	btn_vb.add_child(_slot_picker_panel)
+
+	_slot_list_vb = VBoxContainer.new()
+	_slot_list_vb.add_theme_constant_override("separation", 6)
+	_slot_picker_panel.add_child(_slot_list_vb)
+
 	var battle_btn: Button = Button.new()
 	battle_btn.text = "战术演练"
 	battle_btn.custom_minimum_size = Vector2(310.0, 40.0)
@@ -326,6 +350,39 @@ func set_has_save(has_save: bool) -> void:
 	if _continue_btn != null:
 		_continue_btn.disabled = not has_save
 		_continue_btn.text = "继续存档" if has_save else "继续存档（暂无记录）"
+
+
+func refresh_save_slots(summaries: Array[Dictionary]) -> void:
+	if _slot_list_vb == null:
+		return
+	for ch: Node in _slot_list_vb.get_children():
+		_slot_list_vb.remove_child(ch)
+		ch.queue_free()
+	var any_exists: bool = false
+	for s: Dictionary in summaries:
+		var idx: int = int(s.get("slot_idx", 0))
+		var ex: bool = bool(s.get("exists", false))
+		if ex:
+			any_exists = true
+		var b: Button = Button.new()
+		b.custom_minimum_size = Vector2(280.0, 32.0)
+		if ex:
+			var area_s: String = str(s.get("current_area", ""))
+			var hero_s: String = str(s.get("hero_name", "417"))
+			var lbl_s: String = str(s.get("label", "自动存档" if idx == 0 else ("手动档位 %d" % idx)))
+			b.text = "读取 [%s] %s · %s" % [lbl_s, hero_s, area_s]
+			var idx_local: int = idx
+			b.pressed.connect(func() -> void:
+				if _slot_picker_panel != null:
+					_slot_picker_panel.visible = false
+				slot_load_requested.emit(idx_local)
+			)
+		else:
+			b.text = "[%s] 空档位" % ("自动存档" if idx == 0 else ("手动档位 %d" % idx))
+			b.disabled = true
+		_slot_list_vb.add_child(b)
+	if _slot_picker_btn != null:
+		_slot_picker_btn.disabled = not any_exists
 
 
 func grab_default_focus() -> void:

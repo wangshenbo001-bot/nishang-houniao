@@ -3,11 +3,11 @@ extends PanelContainer
 
 signal world_map_requested
 
-const EXPANDED_W: float = 212.0
-const EXPANDED_H: float = 152.0
+const EXPANDED_W: float = 276.0
+const EXPANDED_H: float = 156.0
 const COLLAPSED_H: float = 32.0
-const CANVAS_W: float = 196.0
-const CANVAS_H: float = 110.0
+const CANVAS_W: float = 260.0
+const CANVAS_H: float = 114.0
 
 var _title_lbl: Label = null
 var _toggle_btn: Button = null
@@ -15,6 +15,7 @@ var _canvas: Control = null
 var _collapsed: bool = false
 
 var _area_id: String = "p1_pipe"
+var _bg_path: String = ""
 var _area_size: Vector2 = Vector2(1920.0, 1080.0)
 var _walls: Array[PackedVector2Array] = []
 var _portals: Array[Dictionary] = []
@@ -28,9 +29,25 @@ var _t: float = 0.0
 func _ready() -> void:
 	theme = PrologueTheme.build_theme()
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	add_theme_stylebox_override("panel", PrologueTheme.make_panel(Color(0.020, 0.062, 0.078, 0.94), Color("#55C7B8"), 1, 8, 8, 6))
+	var empty_sb: StyleBoxEmpty = StyleBoxEmpty.new()
+	empty_sb.content_margin_left = 8.0
+	empty_sb.content_margin_right = 8.0
+	empty_sb.content_margin_top = 6.0
+	empty_sb.content_margin_bottom = 6.0
+	add_theme_stylebox_override("panel", empty_sb)
 	_build_ui()
 	_apply_size()
+
+
+func _draw() -> void:
+	V2MetaUiChrome.draw_cyber_armor_plate(
+		self,
+		Rect2(Vector2.ZERO, size),
+		V2MetaUiChrome.COL_CYBER_CYAN,
+		V2MetaUiChrome.COL_ENTROPY_GOLD,
+		Color(0.018, 0.042, 0.082, 0.84),
+		12.0, 14.0, "", false, false
+	)
 
 
 func _build_ui() -> void:
@@ -39,7 +56,7 @@ func _build_ui() -> void:
 	add_child(vb)
 
 	var hdr: HBoxContainer = HBoxContainer.new()
-	hdr.add_theme_constant_override("separation", 6)
+	hdr.add_theme_constant_override("separation", 10)
 	hdr.mouse_filter = Control.MOUSE_FILTER_STOP
 	hdr.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	hdr.tooltip_text = "点击或按 M 打开夜城全地图总览"
@@ -51,16 +68,14 @@ func _build_ui() -> void:
 	_title_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title_lbl.clip_text = true
-	_title_lbl.add_theme_font_override("font", UiTheme.get_ui_font_bold())
-	_title_lbl.add_theme_font_size_override("font_size", 12)
-	_title_lbl.add_theme_color_override("font_color", PrologueTheme.COL_GOLD_BRIGHT)
+	V2MetaUiChrome.style_cyber_title(_title_lbl, 11, V2MetaUiChrome.COL_ENTROPY_GOLD, V2MetaUiChrome.COL_CYBER_CYAN)
 	hdr.add_child(_title_lbl)
 
 	var m_hint: Label = Label.new()
+	m_hint.name = "MapHotkeyHint"
 	m_hint.text = "[M]"
 	m_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	m_hint.add_theme_font_size_override("font_size", 11)
-	m_hint.add_theme_color_override("font_color", PrologueTheme.COL_MUTED)
+	V2MetaUiChrome.style_cyber_telemetry(m_hint, 11, V2MetaUiChrome.COL_CYBER_CYAN)
 	hdr.add_child(m_hint)
 
 	_toggle_btn = Button.new()
@@ -68,8 +83,7 @@ func _build_ui() -> void:
 	_toggle_btn.focus_mode = Control.FOCUS_NONE
 	_toggle_btn.custom_minimum_size = Vector2(22.0, 20.0)
 	_toggle_btn.add_theme_font_size_override("font_size", 12)
-	_toggle_btn.add_theme_stylebox_override("normal", PrologueTheme.make_button(Color(0.040, 0.135, 0.145, 0.92), PrologueTheme.COL_GOLD_DIM, 4, 4, 0))
-	_toggle_btn.add_theme_stylebox_override("hover", PrologueTheme.make_button(Color(0.070, 0.200, 0.210, 0.96), PrologueTheme.COL_GOLD_BRIGHT, 4, 4, 0))
+	V2MetaUiChrome.style_cyber_button(_toggle_btn, V2MetaUiChrome.COL_CYBER_CYAN, V2MetaUiChrome.COL_ENTROPY_GOLD, Color(0.032, 0.072, 0.128, 0.92), 4, 0, 5.0, 5.0, false)
 	_toggle_btn.pressed.connect(toggle_collapsed)
 	hdr.add_child(_toggle_btn)
 
@@ -114,6 +128,7 @@ func _apply_size() -> void:
 
 func set_area_snapshot(snapshot: Dictionary, short_title: String) -> void:
 	_area_id = str(snapshot.get("area_id", _area_id))
+	_bg_path = str(snapshot.get("bg_path", ""))
 	var sz_var: Variant = snapshot.get("size", Vector2(1920.0, 1080.0))
 	if sz_var is Vector2:
 		_area_size = sz_var as Vector2
@@ -154,6 +169,23 @@ func get_portal_count() -> int:
 	return _portals.size()
 
 
+func get_title_text() -> String:
+	return _title_lbl.text if _title_lbl != null else ""
+
+
+func get_resolved_minimap_bg_path() -> String:
+	if _bg_path != "" and ResourceLoader.exists(_bg_path):
+		return _bg_path
+	if _area_id == "toi700_night" and ResourceLoader.exists(WorldExpansionRegistry.PINK_PLANET_EXPLORE_MAIN_PATH):
+		return WorldExpansionRegistry.PINK_PLANET_EXPLORE_MAIN_PATH
+	if _area_id == "toi700_wild" and ResourceLoader.exists(WorldExpansionRegistry.PINK_PLANET_EXPLORE_WILD_PATH):
+		return WorldExpansionRegistry.PINK_PLANET_EXPLORE_WILD_PATH
+	var fallback: String = "res://assets/prologue/map/%s/background.png" % _area_id
+	if ResourceLoader.exists(fallback):
+		return fallback
+	return ""
+
+
 func _process(delta: float) -> void:
 	if not visible or _collapsed:
 		return
@@ -190,10 +222,12 @@ func _draw_minimap() -> void:
 	if r.size.x < 10.0 or r.size.y < 10.0:
 		return
 
-	# 1. Actual area art as the base layer (v0.5 teal/brass maps) instead of a flat rectangle.
-	var area_tex: Texture2D = PrologueTheme.load_tex_optional("map/%s/background.png" % _area_id)
+	# 1. Actual area art as the base layer (resolves v2 pink-planet / wild maps before legacy map/<id>/background.png).
+	var resolved_bg: String = get_resolved_minimap_bg_path()
+	var area_tex: Texture2D = PrologueTheme.load_tex_optional(resolved_bg) if resolved_bg != "" else null
 	if area_tex != null:
-		_canvas.draw_texture_rect(area_tex, r, false, Color(0.62, 0.78, 0.82, 1.0))
+		var tint: Color = Color(0.92, 0.88, 0.96, 1.0) if resolved_bg.contains("pink_planet") else Color(0.62, 0.78, 0.82, 1.0)
+		_canvas.draw_texture_rect(area_tex, r, false, tint)
 	else:
 		_canvas.draw_rect(r, Color("#0E3440"))
 
@@ -277,13 +311,22 @@ func _draw_minimap() -> void:
 	if not _draw_icon_or_fallback("player", plp, 22.0):
 		_canvas.draw_circle(plp, 4.5, Color("#FF6B5B"))
 
-	# 8. Crisp frame border (teal accent instead of old brass-only frame)
-	_canvas.draw_rect(r, Color("#55C7B8"), false, 1.4)
+	# 8. Crisp Cyber-Radar Bezel + Corner Targeting Reticles + Subtle Scanline
+	var scan_y: float = fmod(_t * 28.0, r.size.y)
+	_canvas.draw_line(Vector2(0.0, scan_y), Vector2(r.size.x, scan_y), Color(0.0, 0.90, 1.0, 0.22), 1.4)
+	_canvas.draw_rect(r, V2MetaUiChrome.COL_INK_DEEP, false, 2.2)
+	_canvas.draw_rect(r.grow(-1.0), Color(0.0, 0.90, 1.0, 0.72), false, 1.2)
+	var bl: float = 10.0
+	_canvas.draw_polyline(PackedVector2Array([Vector2(0.0, bl), Vector2.ZERO, Vector2(bl, 0.0)]), V2MetaUiChrome.COL_ENTROPY_GOLD, 2.0)
+	_canvas.draw_polyline(PackedVector2Array([Vector2(r.size.x - bl, 0.0), Vector2(r.size.x, 0.0), Vector2(r.size.x, bl)]), V2MetaUiChrome.COL_ENTROPY_GOLD, 2.0)
+	_canvas.draw_polyline(PackedVector2Array([Vector2(0.0, r.size.y - bl), Vector2(0.0, r.size.y), Vector2(bl, r.size.y)]), V2MetaUiChrome.COL_ENTROPY_GOLD, 2.0)
+	_canvas.draw_polyline(PackedVector2Array([Vector2(r.size.x - bl, r.size.y), Vector2(r.size.x, r.size.y), Vector2(r.size.x, r.size.y - bl)]), V2MetaUiChrome.COL_ENTROPY_GOLD, 2.0)
 	# 9. Region label chips inside the map canvas so the minimap reads as a block view.
 	if _area_id != "":
 		var chip_txt: String = str(_title_lbl.text if _title_lbl != null else _area_id)
 		if chip_txt.find("·") >= 0:
 			chip_txt = chip_txt.split("·")[chip_txt.split("·").size() - 1].strip_edges()
-		var sub_font: Font = UiTheme.get_ui_font_bold()
+		var sub_font: Font = V2MetaUiChrome.get_cyber_display_font()
 		if sub_font != null and chip_txt != "":
-			_canvas.draw_string(sub_font, Vector2(8.0, r.size.y - 8.0), chip_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.90, 0.96, 0.92, 0.92))
+			_canvas.draw_string_outline(sub_font, Vector2(8.0, r.size.y - 8.0), chip_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 3, V2MetaUiChrome.COL_INK_DEEP)
+			_canvas.draw_string(sub_font, Vector2(8.0, r.size.y - 8.0), chip_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.92, 0.98, 1.0, 0.95))

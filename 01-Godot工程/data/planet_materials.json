@@ -1,0 +1,535 @@
+{
+  "version": "2.0",
+  "tiers": {
+    "tier1": [
+      {
+        "id": "star_credits",
+        "name": "星际信用点",
+        "legacy_alias": "shards",
+        "desc": "航行通用结算货币（兼容光铸点），由主线战斗与基础探索稳定产出，保障主线畅通无阻。"
+      },
+      {
+        "id": "entropy_dust",
+        "name": "逆熵晶尘",
+        "desc": "逆熵核心战斗副产物，用于常规卡牌拷贝铸造与基础科技树节点升级。"
+      }
+    ],
+    "tier2_note": "14 颗星球独占生态/地质特产，驱动跨星合成、中阶科技与星际返航循环。",
+    "tier3": [
+      {
+        "id": "singularity_cores",
+        "name": "逆熵奇点母核",
+        "desc": "高阶稀缺催化母核，仅产自隐秘解谜、动态悬赏精英、船员羁绊委托与小游戏 S 级成就，用于合成 11-14 EP 神话终极卡与终阶科技基石。"
+      }
+    ]
+  },
+  "sector_alert_rules": {
+    "active_count_per_chapter_advance": 2,
+    "min_visited_planets": 2,
+    "alert_types": [
+      {
+        "id": "star_tide_surge",
+        "name": "星象丰产潮",
+        "yield_mult": 2,
+        "bonus_entropy_dust": 25,
+        "desc": "星象潮汐激活地表富矿，该星球 Tier 2 特产采集与巡逻掉落翻倍。"
+      },
+      {
+        "id": "elite_bounty",
+        "name": "异变悬赏信标",
+        "bonus_material_qty": 3,
+        "guaranteed_singularity_core": 1,
+        "bonus_star_credits": 55,
+        "desc": "野区刷出带词缀的异变精英单位，击败必掉 3 份本星特产与 1 枚逆熵奇点母核。"
+      }
+    ]
+  },
+  "materials": [
+    {
+      "id": "mat_earth_tungsten_core",
+      "planet_id": "earth",
+      "chapter_num": 0,
+      "name": "废灯钨丝管芯",
+      "color": "#4AA7B8",
+      "lore": "夜城第九层旧配电管网拆解出的高纯钨丝管芯，是基础电容与防反模块的廉价耗材。",
+      "patrol_encounter_id": "z1_riot_pair",
+      "patrol_drop_min": 2,
+      "patrol_drop_max": 3,
+      "patrol_credits": 22,
+      "patrol_dust": 14,
+      "harvest_nodes": [
+        "p1_pipe_junction",
+        "p4_market_scrap"
+      ],
+      "sealed_vein": {
+        "id": "vein_earth_subgrid",
+        "name": "暗渠高压残箱",
+        "requires_element": "electromagnetic",
+        "requires_skill": "",
+        "yield_qty": 4,
+        "bonus_dust": 30,
+        "desc": "需返回地球并启用电磁脉冲开启暗渠封锁箱。"
+      }
+    },
+    {
+      "id": "mat_mars_hematite_core",
+      "planet_id": "mars",
+      "chapter_num": 1,
+      "name": "赤铁磁核簇",
+      "color": "#C06A3B",
+      "lore": "水手谷磁选层在沙尘摩擦起电中凝结的赤铁矿磁核，富含铁磁粉与静电储能介质。",
+      "patrol_encounter_id": "m1_sweeper_pair",
+      "patrol_drop_min": 2,
+      "patrol_drop_max": 3,
+      "patrol_credits": 26,
+      "patrol_dust": 16,
+      "harvest_nodes": [
+        "m1_utopia_ridge",
+        "m2_valles_sorter"
+      ],
+      "sealed_vein": {
+        "id": "vein_mars_canyon_deep",
+        "name": "水手谷沙封富矿",
+        "requires_element": "pressure",
+        "requires_skill": "",
+        "yield_qty": 4,
+        "bonus_dust": 35,
+        "desc": "需解锁金星气压后返航，用高压风壁吹散深层赤沙开启富矿。"
+      }
+    },
+    {
+      "id": "mat_venus_sulfur_crystal",
+      "planet_id": "venus",
+      "chapter_num": 2,
+      "name": "超临界硫晶",
+      "color": "#D9A14A",
+      "lore": "悬停于 50 km 硫酸云层的耐压锚站外壁结晶出的耐高压硫晶，可承受极端气压冲击。",
+      "patrol_encounter_id": "v1_valve_pair",
+      "patrol_drop_min": 2,
+      "patrol_drop_max": 3,
+      "patrol_credits": 30,
+      "patrol_dust": 18,
+      "harvest_nodes": [
+        "venus_cloud_rail",
+        "venus_anchor_vent"
+      ],
+      "sealed_vein": {
+        "id": "vein_venus_acid_vault",
+        "name": "耐酸盲区结晶舱",
+        "requires_element": "radiation",
+        "requires_skill": "",
+        "yield_qty": 4,
+        "bonus_dust": 40,
+        "desc": "需解锁比邻星辐射穿透后返航探测锚站夹层结晶。"
+      }
+    },
+    {
+      "id": "mat_proxima_flarestone",
+      "planet_id": "proxima_b",
+      "chapter_num": 3,
+      "name": "晨昏耀斑晶石",
+      "color": "#A85A4A",
+      "lore": "红矮星高频耀斑炙烤晨昏线玄武岩形成的抗辐射光敏晶石，是辐射与双温光学的核心原料。",
+      "patrol_encounter_id": "p3_day_guards",
+      "patrol_drop_min": 2,
+      "patrol_drop_max": 3,
+      "patrol_credits": 32,
+      "patrol_dust": 20,
+      "harvest_nodes": [
+        "proxima_term_ridge",
+        "proxima_base_mirror"
+      ],
+      "sealed_vein": {
+        "id": "vein_proxima_flare_pit",
+        "name": "永昼耀斑塌方槽",
+        "requires_element": "gravity",
+        "requires_skill": "",
+        "yield_qty": 5,
+        "bonus_dust": 45,
+        "desc": "用重力锚稳固塌方岩桥后即可采掘深层耀斑晶石。"
+      }
+    },
+    {
+      "id": "mat_tauceti_meteor_alloy",
+      "planet_id": "tau_ceti_e",
+      "chapter_num": 4,
+      "name": "碎环陨铁合金",
+      "color": "#7AA6C2",
+      "lore": "天仓五碎屑环高速撞击烧结出的致密陨铁合金，专用于强化动能撞击与护壁模块。",
+      "patrol_encounter_id": "c4_sweepers",
+      "patrol_drop_min": 2,
+      "patrol_drop_max": 3,
+      "patrol_credits": 35,
+      "patrol_dust": 22,
+      "harvest_nodes": [
+        "tauceti_ring_catapult",
+        "tauceti_crater_rim"
+      ],
+      "sealed_vein": {
+        "id": "vein_tauceti_orbital_net",
+        "name": "残环偏轨富铁带",
+        "requires_element": "electromagnetic",
+        "requires_skill": "",
+        "yield_qty": 5,
+        "bonus_dust": 45,
+        "desc": "启用电磁捕网牵引轨道高速高纯陨铁块。"
+      }
+    },
+    {
+      "id": "mat_teegarden_basalt_core",
+      "planet_id": "teegarden_b",
+      "chapter_num": 5,
+      "name": "灼缘玄武地热核",
+      "color": "#D96B43",
+      "lore": "潮汐锁定热边地热裂隙缓慢冷热交替凝结的双温热核，驱动热冲击脆裂与散热回路。",
+      "patrol_encounter_id": "t5_patrols",
+      "patrol_drop_min": 2,
+      "patrol_drop_max": 3,
+      "patrol_credits": 38,
+      "patrol_dust": 24,
+      "harvest_nodes": [
+        "teegarden_fissure_east",
+        "teegarden_cooling_sump"
+      ],
+      "sealed_vein": {
+        "id": "vein_teegarden_magma_pocket",
+        "name": "地热深缝冷萃点",
+        "requires_element": "thermal",
+        "requires_skill": "",
+        "yield_qty": 5,
+        "bonus_dust": 50,
+        "desc": "以热能霜灼冷萃裂隙炽热岩壳，完好取出高纯地热核。"
+      }
+    },
+    {
+      "id": "mat_trappist_magnet_coil",
+      "planet_id": "trappist_1e",
+      "chapter_num": 6,
+      "name": "共振磁层超导丝",
+      "color": "#6495C8",
+      "lore": "七星共振磁暴下自然退火形成的超导线圈纤维，能承载高倍率电荷弹射与超容蓄电。",
+      "patrol_encounter_id": "e6_mag_guards",
+      "patrol_drop_min": 2,
+      "patrol_drop_max": 3,
+      "patrol_credits": 40,
+      "patrol_dust": 26,
+      "harvest_nodes": [
+        "trappist_blackrock_tower",
+        "trappist_coil_gallery"
+      ],
+      "sealed_vein": {
+        "id": "vein_trappist_arc_vault",
+        "name": "稀薄大气电弧窖",
+        "requires_element": "pressure",
+        "requires_skill": "",
+        "yield_qty": 5,
+        "bonus_dust": 50,
+        "desc": "注入局部气压护气层抑弧，安全回收超导丝束。"
+      }
+    },
+    {
+      "id": "mat_lhs_heavy_iridium",
+      "planet_id": "lhs_1140_b",
+      "chapter_num": 7,
+      "name": "高重深层铱核",
+      "color": "#7C6EA8",
+      "lore": "1.87g 高重力致密岩石深矿层压铸出的重金属铱核，是质量碾压与奇点壁垒的核心载体。",
+      "patrol_encounter_id": "l7_ore_haulers",
+      "patrol_drop_min": 2,
+      "patrol_drop_max": 3,
+      "patrol_credits": 42,
+      "patrol_dust": 28,
+      "harvest_nodes": [
+        "lhs_canyon_truss",
+        "lhs_mine_shaft"
+      ],
+      "sealed_vein": {
+        "id": "vein_lhs_deep_shaft",
+        "name": "配重层底部铱脉",
+        "requires_element": "gravity",
+        "requires_skill": "",
+        "yield_qty": 5,
+        "bonus_dust": 55,
+        "desc": "以重力反卸载稳住矿梯，直达深层铱核主脉。"
+      }
+    },
+    {
+      "id": "mat_toi700_aurora_frost",
+      "planet_id": "toi_700_d",
+      "chapter_num": 8,
+      "name": "极夜极光凝冰盐",
+      "color": "#D872C8",
+      "lore": "粉紫紫晶极光星 TOI-700 d 永夜冰海与高能紫晶极光风带交汇处结晶出的超导低温盐晶，用于低温控场与高速切态散热。",
+      "patrol_encounter_id": "n8_night_guards",
+      "patrol_drop_min": 2,
+      "patrol_drop_max": 3,
+      "patrol_credits": 44,
+      "patrol_dust": 30,
+      "harvest_nodes": [
+        "toi700_ice_ridge",
+        "toi700_turbine_intake"
+      ],
+      "sealed_vein": {
+        "id": "vein_toi700_ice_cavern",
+        "name": "冰脊风带暗窟",
+        "requires_element": "kinetic",
+        "requires_skill": "",
+        "yield_qty": 5,
+        "bonus_dust": 55,
+        "desc": "用动能重击震碎高压挤压冰壁，采得高纯凝冰盐。"
+      }
+    },
+    {
+      "id": "mat_k218_spore_nucleus",
+      "planet_id": "k2_18b",
+      "chapter_num": 9,
+      "name": "深蓝洋渊孢核",
+      "color": "#2F7FA6",
+      "lore": "富氢全海洋深处甲烷菌落演化出的活性共生孢核，支撑生化酸蚀破甲与寄生再生体系。",
+      "patrol_encounter_id": "d9_divers",
+      "patrol_drop_min": 2,
+      "patrol_drop_max": 3,
+      "patrol_credits": 46,
+      "patrol_dust": 32,
+      "harvest_nodes": [
+        "k218_outer_pontoon",
+        "k218_biovat_drain"
+      ],
+      "sealed_vein": {
+        "id": "vein_k218_thermal_vent",
+        "name": "深海热泉菌囊簇",
+        "requires_element": "biochemical",
+        "requires_skill": "",
+        "yield_qty": 6,
+        "bonus_dust": 60,
+        "desc": "激活生化共生信号诱导深海菌囊自然开裂采集。"
+      }
+    },
+    {
+      "id": "mat_k186_frostfire_ore",
+      "planet_id": "kepler_186f",
+      "chapter_num": 10,
+      "name": "寒岸霜火矿珀",
+      "color": "#4F6D96",
+      "lore": "猩红低辐照冰原与地热泉眼交界处封存的冰火双相矿珀，极度契合双温爆发与高阶蓄能。",
+      "patrol_encounter_id": "k10_coast_guards",
+      "patrol_drop_min": 2,
+      "patrol_drop_max": 3,
+      "patrol_credits": 48,
+      "patrol_dust": 34,
+      "harvest_nodes": [
+        "k186_blacksea_pier",
+        "k186_geothermal_pipe"
+      ],
+      "sealed_vein": {
+        "id": "vein_k186_cryo_geyser",
+        "name": "冰崖赤光泉眼",
+        "requires_element": "thermal",
+        "requires_skill": "",
+        "yield_qty": 6,
+        "bonus_dust": 60,
+        "desc": "维持暖核平衡稳态下剥离泉口冰珀矿脉。"
+      }
+    },
+    {
+      "id": "mat_k442_violet_prism",
+      "planet_id": "kepler_442b",
+      "chapter_num": 11,
+      "name": "长庚暮光棱镜",
+      "color": "#C9854A",
+      "lore": "K1V 长寿橙矮星行星 Kepler-442b 的标志性特产：温厚琥珀橙金暮光与周期固体潮共振凝成的青铜折射棱镜。",
+      "patrol_encounter_id": "k11_long_guards",
+      "patrol_drop_min": 2,
+      "patrol_drop_max": 4,
+      "patrol_credits": 52,
+      "patrol_dust": 36,
+      "harvest_nodes": [
+        "k442_violet_plateau",
+        "k442_lens_crypt"
+      ],
+      "sealed_vein": {
+        "id": "vein_k442_amethyst_grotto",
+        "name": "长庚引力晶窟",
+        "requires_element": "biochemical",
+        "requires_skill": "",
+        "yield_qty": 6,
+        "bonus_dust": 65,
+        "desc": "以生化共鸣唤醒固体潮棱镜晶簇，开启高产长庚暮光棱镜矿脉。"
+      }
+    },
+    {
+      "id": "mat_k452_chrono_alloy",
+      "planet_id": "kepler_452b",
+      "chapter_num": 12,
+      "name": "古表时计合金",
+      "color": "#C8A45C",
+      "lore": "1.88g 高重古表平原下留存的高精密相位计时合金，能锁住超容熵能与全系谐波共振。",
+      "patrol_encounter_id": "k12_guards",
+      "patrol_drop_min": 2,
+      "patrol_drop_max": 4,
+      "patrol_credits": 55,
+      "patrol_dust": 40,
+      "harvest_nodes": [
+        "k452_sundial_ring",
+        "k452_camp_cache"
+      ],
+      "sealed_vein": {
+        "id": "vein_k452_phase_vault",
+        "name": "古表封存时计库",
+        "requires_element": "gravity",
+        "requires_skill": "overcap_bank_1",
+        "yield_qty": 6,
+        "bonus_dust": 70,
+        "desc": "需装配超容电容科技并结合重力谐波打开封存合金库。"
+      }
+    },
+    {
+      "id": "mat_guichao_silver_amber",
+      "planet_id": "guichao",
+      "chapter_num": 14,
+      "name": "白林逆熵静珀",
+      "color": "#5EC7A8",
+      "lore": "归巢海岸银白古树林在天然逆熵静区中凝结的温润琥珀，记录着无需收割的晴空频率。",
+      "patrol_encounter_id": "h14_boss_keeper",
+      "patrol_drop_min": 3,
+      "patrol_drop_max": 4,
+      "patrol_credits": 65,
+      "patrol_dust": 45,
+      "harvest_nodes": [
+        "home_silver_grove",
+        "home_tide_shore"
+      ],
+      "sealed_vein": {
+        "id": "vein_guichao_heart_tree",
+        "name": "白林静区古树心",
+        "requires_element": "biochemical",
+        "requires_skill": "",
+        "yield_qty": 6,
+        "bonus_dust": 80,
+        "desc": "静心聆听白林共鸣，收获天然析出的逆熵静珀。"
+      }
+    }
+  ],
+  "chapter_mainline_income": [
+    {
+      "chapter": 0,
+      "planet_id": "earth",
+      "star_credits": 90,
+      "entropy_dust": 50,
+      "material_qty": 2,
+      "singularity_cores": 0
+    },
+    {
+      "chapter": 1,
+      "planet_id": "mars",
+      "star_credits": 110,
+      "entropy_dust": 65,
+      "material_qty": 3,
+      "singularity_cores": 0
+    },
+    {
+      "chapter": 2,
+      "planet_id": "venus",
+      "star_credits": 125,
+      "entropy_dust": 75,
+      "material_qty": 3,
+      "singularity_cores": 1
+    },
+    {
+      "chapter": 3,
+      "planet_id": "proxima_b",
+      "star_credits": 135,
+      "entropy_dust": 85,
+      "material_qty": 3,
+      "singularity_cores": 0
+    },
+    {
+      "chapter": 4,
+      "planet_id": "tau_ceti_e",
+      "star_credits": 145,
+      "entropy_dust": 95,
+      "material_qty": 3,
+      "singularity_cores": 1
+    },
+    {
+      "chapter": 5,
+      "planet_id": "teegarden_b",
+      "star_credits": 155,
+      "entropy_dust": 100,
+      "material_qty": 3,
+      "singularity_cores": 0
+    },
+    {
+      "chapter": 6,
+      "planet_id": "trappist_1e",
+      "star_credits": 165,
+      "entropy_dust": 110,
+      "material_qty": 3,
+      "singularity_cores": 1
+    },
+    {
+      "chapter": 7,
+      "planet_id": "lhs_1140_b",
+      "star_credits": 175,
+      "entropy_dust": 120,
+      "material_qty": 3,
+      "singularity_cores": 0
+    },
+    {
+      "chapter": 8,
+      "planet_id": "toi_700_d",
+      "star_credits": 185,
+      "entropy_dust": 130,
+      "material_qty": 3,
+      "singularity_cores": 1
+    },
+    {
+      "chapter": 9,
+      "planet_id": "k2_18b",
+      "star_credits": 195,
+      "entropy_dust": 140,
+      "material_qty": 3,
+      "singularity_cores": 0
+    },
+    {
+      "chapter": 10,
+      "planet_id": "kepler_186f",
+      "star_credits": 205,
+      "entropy_dust": 150,
+      "material_qty": 3,
+      "singularity_cores": 1
+    },
+    {
+      "chapter": 11,
+      "planet_id": "kepler_442b",
+      "star_credits": 220,
+      "entropy_dust": 165,
+      "material_qty": 4,
+      "singularity_cores": 1
+    },
+    {
+      "chapter": 12,
+      "planet_id": "kepler_452b",
+      "star_credits": 240,
+      "entropy_dust": 180,
+      "material_qty": 4,
+      "singularity_cores": 1
+    },
+    {
+      "chapter": 13,
+      "planet_id": "earth",
+      "star_credits": 260,
+      "entropy_dust": 200,
+      "material_qty": 4,
+      "singularity_cores": 1
+    },
+    {
+      "chapter": 14,
+      "planet_id": "guichao",
+      "star_credits": 280,
+      "entropy_dust": 220,
+      "material_qty": 4,
+      "singularity_cores": 1
+    }
+  ]
+}

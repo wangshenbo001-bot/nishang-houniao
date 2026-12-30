@@ -125,6 +125,7 @@ func _build_area_entities() -> void:
 		96.0,
 		to_base
 	)
+	mount_hub_wild_portal("proxima_b", true)
 
 
 func refresh_visual_state(p_state: PrologueStateManager) -> void:

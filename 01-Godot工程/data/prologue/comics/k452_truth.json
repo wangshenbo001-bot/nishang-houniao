@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "id": "k452_truth",
+  "title": "Kepler-452b · 古表",
+  "subtitle": "古表真相",
+  "bgm": "res://assets/audio/bgm/main_bgm.ogg",
+  "source": "依据 CH12_CH14_BATCH4_BLUEPRINT.md §2.3（6 格《古表真相》高密度真相动态漫，含 12 条原生 BreezeBlue 配音；首次合法揭示井主/永生换体/相位迁移/第13颗残缺坐标，严守 CH13/CH14 闸门；Stage 3A 合入真实面板图后自动切真资产）。",
+  "scenes": [
+    {
+      "bg": "res://assets/prologue/comic/k452_truth/panel_01.png",
+      "lines": [
+        {
+          "text": "四百年前，初航队十二人降落在厚云金日的古表平原。十二把铁椅围成一圈，远方如倒扣巨型日晷的相位井缓缓张开。",
+          "voice": "res://assets/prologue/voice/comic/k452_01.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        },
+        {
+          "text": "他们原以为找到了新家园，却不知道那是跨星系网络伸进银河的一道触角。",
+          "voice": "res://assets/prologue/voice/comic/k452_02.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/k452_truth/panel_02.png",
+      "lines": [
+        {
+          "text": "深夜，井心亮起冰冷的几何星瞳。凡恩独自走近井口，井主向他开出交易价码——技术、权力与永生换体。",
+          "voice": "res://assets/prologue/voice/comic/k452_03.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        },
+        {
+          "text": "只要给我续命的相位迁移和遮蔽天幕，其余十一人……以及身后那颗星球，都可以按期交货。",
+          "voice": "res://assets/prologue/voice/comic/k452_04.mp3",
+          "hold": 0.35,
+          "speaker": "凡恩"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/k452_truth/panel_03.png",
+      "lines": [
+        {
+          "text": "黎明前，蒙在鼓里的十一名队员陆续步入冷白井光，连名字都没能留在这片平原上。",
+          "voice": "res://assets/prologue/voice/comic/k452_05.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        },
+        {
+          "text": "凡恩独自背对井口回头，苍白光线斜切过他的侧脸，他带着外方的协议独自返航。",
+          "voice": "res://assets/prologue/voice/comic/k452_06.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/k452_truth/panel_04.png",
+      "lines": [
+        {
+          "text": "漆黑的寂光穹顶很快合拢在地球上空，遮断了真正的太阳。人们被赶进霓虹不灭的夜城，新历元年就此开启。",
+          "voice": "res://assets/prologue/voice/comic/k452_07.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        },
+        {
+          "text": "从今天起，夜城只认名单，不认太阳。一切由我替你们安排。",
+          "voice": "res://assets/prologue/voice/comic/k452_08.mp3",
+          "hold": 0.35,
+          "speaker": "凡恩"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/k452_truth/panel_05.png",
+      "lines": [
+        {
+          "text": "四百年轮回不止。病榻上的老躯在冷光下通过相位迁移换入新体，一页页迁徙名单与探索队化作送往井口的货款。",
+          "voice": "res://assets/prologue/voice/comic/k452_09.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        },
+        {
+          "text": "在井主与牧者的网络里，整座夜城只是一座安静产出的牧场。",
+          "voice": "res://assets/prologue/voice/comic/k452_10.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/k452_truth/panel_06.png",
+      "lines": [
+        {
+          "text": "影像熄灭，风再次吹过空荡荡的十二把铁椅。井边只剩下四一七与四一八并肩的影子，右臂琥珀核心灼亮如火。",
+          "voice": "res://assets/prologue/voice/comic/k452_11.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        },
+        {
+          "text": "我们看清全部账本了。第 13 颗不在名单里不是因为它不好；是因为井吃不到它。",
+          "voice": "res://assets/prologue/voice/comic/k452_12.mp3",
+          "hold": 1.0,
+          "speaker": "418"
+        }
+      ]
+    }
+  ]
+}

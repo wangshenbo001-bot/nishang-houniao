@@ -166,8 +166,8 @@ func open_ending(p_state: PrologueStateManager) -> void:
 		var prog: Dictionary = p_state.get_clue_progress()
 		var opt_count: int = int(p_state.is_battle_won("O01")) + int(p_state.is_battle_won("O02"))
 		_stats_lbl.text = "通关统计 — 主角：%s · 同伴：%s\n用时：%02d:%02d | 线索：%d/%d | 拼合结论：%d/4\n持久牌组：%d 张 | 剩余光铸点：%d | 可选战斗：%d/2" % [
-			p_state.hero_name,
-			p_state.guide_name,
+			p_state.get_hero_display_name(),
+			p_state.get_companion_display_name(),
 			mins,
 			secs,
 			int(prog.get("total_found", 0)),

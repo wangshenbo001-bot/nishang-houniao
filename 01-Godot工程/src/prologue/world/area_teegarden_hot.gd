@@ -127,6 +127,7 @@ func _build_area_entities() -> void:
 		96.0,
 		to_station
 	)
+	mount_hub_wild_portal("teegarden_b", true)
 
 
 func refresh_visual_state(p_state: PrologueStateManager) -> void:

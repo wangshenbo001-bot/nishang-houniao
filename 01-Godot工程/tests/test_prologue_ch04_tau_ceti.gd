@@ -169,20 +169,20 @@ func _test_ballistic_puzzle_and_save(gd: GameData, pd: PrologueData) -> void:
 	st.claim_ch3_phase_battery()
 
 	# Wrong combination fails cleanly without locking
-	var fail_res: Dictionary = st.solve_tauceti_ballistic({ "D1": 1, "D2": 3, "D3": 1 })
+	var fail_res: Dictionary = st.solve_tauceti_ballistic({ "D1": 1, "D2": 4, "D3": 1 })
 	assert_eq(bool(fail_res.get("ok", true)), false, "initial deflectors ricochet")
 	assert_eq(int(fail_res.get("hits", -1)), 0, "initial deflectors clear 0 blockages")
 	assert_eq(st.is_flag_true("ch4_ballistic_solved"), false, "flag stays false on wrong angles")
 
-	# Partial hit D1=2, D2=1, D3=2 -> 2 hits, still false
-	var part_res: Dictionary = st.solve_tauceti_ballistic({ "D1": 2, "D2": 1, "D3": 2 })
+	# Partial hit D1=3, D2=2, D3=2 -> 2 hits, still false
+	var part_res: Dictionary = st.solve_tauceti_ballistic({ "D1": 3, "D2": 2, "D3": 2 })
 	assert_eq(bool(part_res.get("ok", true)), false, "partial alignment fails cleanly")
 	assert_eq(int(part_res.get("hits", -1)), 2, "partial alignment clears 2 blockages")
 
-	# Exact solution D1=2, D2=1, D3=3 -> 3 hits
-	var ok_res: Dictionary = st.solve_tauceti_ballistic({ "D1": 2, "D2": 1, "D3": 3 })
-	assert_eq(bool(ok_res.get("ok", false)), true, "2-1-3 solves ballistic puzzle")
-	assert_eq(int(ok_res.get("hits", 0)), 3, "2-1-3 clears all 3 blockages")
+	# Exact solution D1=3, D2=2, D3=4 -> 3 hits
+	var ok_res: Dictionary = st.solve_tauceti_ballistic({ "D1": 3, "D2": 2, "D3": 4 })
+	assert_eq(bool(ok_res.get("ok", false)), true, "3-2-4 solves ballistic puzzle")
+	assert_eq(int(ok_res.get("hits", 0)), 3, "3-2-4 clears all 3 blockages")
 	assert_true(st.is_flag_true("ch4_ballistic_solved"), "ch4_ballistic_solved flag set")
 
 	# Verify bridge passes EP=5 (phase_battery) & collision_bonus_pct=150 for C4-BOSS
@@ -376,7 +376,7 @@ func _test_bgm_sfx_and_voice_manifest() -> void:
 				breeze_count += 1
 			if str(item.get("speaker", "")) == "林砚":
 				linyan_count += 1
-				assert_eq(str(item.get("breeze_voice_id", "")), "voc_bhb3j9r3hjfx", "linyan reuses dedicated BreezeBlue personal voice_id")
+				assert_eq(str(item.get("breeze_voice_id", "")), "voc_mbxnyzdjwqv9", "linyan reuses dedicated BreezeBlue personal voice_id")
 			var mp3_path: String = str(item.get("path", ""))
 			assert_true(FileAccess.file_exists(mp3_path), "CH04 voice mp3 exists: %s" % mp3_path)
 	assert_eq(ch04_count, 42, "exactly 42 CH04 voice entries in voice_manifest.json")

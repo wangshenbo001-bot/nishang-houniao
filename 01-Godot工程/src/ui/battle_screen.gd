@@ -3,6 +3,7 @@ extends Control
 
 signal battle_completed(result: String, final_state: BattleState)
 signal external_battle_finished(outcome: String, final_state: BattleState)
+signal battle_retreated(payload: Dictionary)
 signal return_to_menu_requested
 
 const CORE_IDS: Array[String] = ["furnace", "catapult", "singularity", "phase_prism"]
@@ -10,8 +11,9 @@ const DIFFICULTY_STANDARD: String = "standard"
 const DIFFICULTY_HIGH_PRESSURE: String = "high_pressure"
 
 # Explicit Global UI Z-Index hierarchy (BattleScreen root = 0)
-# Strict monotonic order: Modals (80..100) > Hover Detail (55) > Card Preview (45) > Hand (30..40) > VFX (24) > Top HUD (20) > Stage (0)
+# Strict monotonic order: Modals (80..100) > Hover Detail (55) > Card Preview (45) > Hand (30..40) > VFX Layer (24) > Top HUD (20) > Flipbook VFX (16) > Stage (0)
 const Z_STAGE: int = 0
+const Z_VFX_FLIPBOOK: int = 16
 const Z_TOP_HUD: int = 20
 const Z_HEADLINE: int = 22
 const Z_VFX: int = 24
@@ -21,8 +23,12 @@ const Z_TOOLTIP: int = 55
 const Z_PILE_VIEWER: int = 80
 const Z_LOG_OVERLAY: int = 85
 const Z_SETTINGS_OVERLAY: int = 90
+const Z_MULLIGAN_OVERLAY: int = 92
 const Z_SETUP_OVERLAY: int = 95
+const Z_PREBATTLE_OVERLAY: int = 96
+const Z_RETREAT_MODAL: int = 98
 const Z_RESULT_OVERLAY: int = 100
+const Z_CEREMONY_OVERLAY: int = 105
 const ENCOUNTER_IDS: Array[String] = [
 	"z1_riot_pair",
 	"z1_alley_ambush",
@@ -41,6 +47,11 @@ var engine: BattleEngine = null
 var juice: ArenaJuice = null
 var sfx: SfxSynth = null
 var vfx: VfxLayer = null
+var vfx_director: CardVfxDirector = null
+var pre_battle_ui: PreBattleLoadoutUI = null
+var ep_ceremony_ui: EpBreakthroughCeremonyUI = null
+var enable_prebattle_ui: bool = false
+var _pending_prebattle_ctx: Dictionary = {}
 
 var ui_mode: String = "setup" # setup | normal | targeting | discard | enemy_turn | result
 var run_mode: bool = false
@@ -99,6 +110,8 @@ var _ui_player_stats_lbl: Label = null
 var _ui_player_status_icons: HBoxContainer = null
 var _ui_player_status_flow: HFlowContainer = null
 var _ui_player_status_lbl: Label = null
+var _weakness_badge_pill: PanelContainer = null
+var _weakness_badge_lbl: Label = null
 var _ui_enemy_panel: PanelContainer = null
 var _ui_enemy_rows: VBoxContainer = null
 var _ui_enemy_row_refs: Array[Dictionary] = []
@@ -107,13 +120,16 @@ var _weather_slots: Array[WeatherAstrolabeSlot] = []
 var _weather_meta_lbl: Label = null
 
 var _ov_boiler: OverloadBoilerBar = null
+var _retreat_btn: HudIconBtn = null
 var _cfg_btn: HudIconBtn = null
 
 # Transient guidance/warning ribbon (hidden by default so scene breathes!)
 var _headline_pill: PanelContainer = null
 var _headline_lbl: Label = null
 
-# Bespoke Forged-Iron Bottom Console
+# Bespoke Forged-Iron Bottom Console & v3.0 Tactical Modules
+var _prosthetic_widget: ProstheticArmHudWidget = null
+var _mulligan_btn: Button = null
 var _left_wing: Control = null
 var _right_wing: Control = null
 var _left_wing_bg: TextureRect = null
@@ -132,6 +148,8 @@ var _cancel_btn: Button = null
 var _card_preview: CardPreviewPopup = null
 var _pile_viewer: PileViewerOverlay = null
 var _settings_overlay: SettingsOverlay = null
+var _mulligan_overlay: MulliganOverlay = null
+var _retreat_modal: TacticalRetreatConfirmModal = null
 var _tooltip_panel: PanelContainer = null
 var _tooltip_inner: Control = null
 var _tooltip_title: Label = null
@@ -167,18 +185,29 @@ func _ready() -> void:
 		gd = loaded["data"] as GameData
 
 	# Enable true 2D HDR Bloom on real GPU (skip headless so tests stay leak-free)
+	GameSettingsV3.ensure_loaded()
+	GameSettings.ensure_loaded()
 	if DisplayServer.get_name() != "headless":
 		_setup_hdr_bloom()
-		# Main-scene launch only: open at ~1280x720 logical points on Retina instead of 640x360
+		GameSettings.apply_quality(get_viewport(), _world_env.environment if _world_env != null else null)
+		GameSettingsV3.apply_graphics(get_viewport(), null, _world_env.environment if _world_env != null else null)
+		# Main-scene launch only: apply saved display/resolution or fit Retina window
 		(func() -> void:
 			if is_inside_tree() and get_tree().current_scene == self:
-				WindowFit.fit_main_window(get_window())
+				GameSettings.apply_all(get_viewport(), get_window(), _world_env.environment if _world_env != null else null, null, sfx, true)
+				GameSettingsV3.apply_all(get_viewport(), get_window(), _world_env.environment if _world_env != null else null)
 		).call_deferred()
+	else:
+		GameSettings.apply_quality(get_viewport(), null)
+		GameSettingsV3.apply_graphics(get_viewport(), null, null)
 
-	var bg: ColorRect = ColorRect.new()
-	bg.color = Color("#080B10")
+	var bg: Control = Control.new()
+	bg.name = "CommercialBgCanvas"
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.draw.connect(func() -> void:
+		CommercialUiTheme.draw_holo_astrolabe_bg(bg, Rect2(Vector2.ZERO, bg.size), CommercialUiTheme.COL_GOLD_DIM, 0.0)
+	)
 	add_child(bg)
 
 	if juice == null:
@@ -196,6 +225,17 @@ func _ready() -> void:
 	vfx.theme = theme
 	add_child(vfx)
 
+	vfx_director = CardVfxDirector.new()
+	vfx_director.z_index = Z_VFX_FLIPBOOK
+	vfx_director.theme = theme
+	vfx_director.mythic_callout_started.connect(func() -> void:
+		if vfx != null:
+			vfx.clear_intro_overlay()
+	)
+	add_child(vfx_director)
+	if _stage != null:
+		_stage.vfx_director = vfx_director
+
 	_build_floating_tooltip()
 	_card_preview = CardPreviewPopup.new()
 	_card_preview.z_index = Z_CARD_PREVIEW
@@ -210,18 +250,62 @@ func _ready() -> void:
 	_settings_overlay = SettingsOverlay.new()
 	_settings_overlay.z_index = Z_SETTINGS_OVERLAY
 	_settings_overlay.bind_audio(sfx)
+	_settings_overlay.bind_world_env(_world_env.environment if _world_env != null else null)
+	juice.set_reduce_shake(GameSettings.reduce_shake)
+	juice.reduce_flash = GameSettings.reduce_flash
 	_settings_overlay.shake_toggled.connect(func(red: bool) -> void: juice.set_reduce_shake(red))
 	_settings_overlay.flash_toggled.connect(func(red: bool) -> void:
 		juice.reduce_flash = red
 		if engine != null:
 			vfx.set_overdrive_visual(engine.state.in_overdrive, juice.reduce_flash)
 	)
-	_settings_overlay.closed.connect(_on_sub_overlay_closed)
+	_settings_overlay.auto_shift_toggled.connect(func(on: bool) -> void:
+		if engine != null:
+			engine.state.auto_element_shift = on
+			refresh_all(false)
+	)
+	_settings_overlay.keybinds_changed.connect(func() -> void:
+		if engine != null:
+			_refresh_hand_and_piles(false)
+	)
+	_settings_overlay.tactical_retreat_requested.connect(open_tactical_retreat_modal)
+	_settings_overlay.return_to_menu_requested.connect(_on_cfg_or_menu_pressed)
+	_settings_overlay.closed.connect(func() -> void:
+		if _stage != null:
+			_stage.refresh_grid_visibility(true)
+		_on_sub_overlay_closed()
+	)
 	add_child(_settings_overlay)
+	GameSettings.apply_audio_buses(null, sfx)
+	GameSettingsV3.apply_audio()
+
+	_mulligan_overlay = MulliganOverlay.new()
+	_mulligan_overlay.z_index = Z_MULLIGAN_OVERLAY
+	_mulligan_overlay.mulligan_confirmed.connect(_on_mulligan_confirmed)
+	_mulligan_overlay.cancelled.connect(_on_sub_overlay_closed)
+	add_child(_mulligan_overlay)
+
+	_retreat_modal = TacticalRetreatConfirmModal.new()
+	_retreat_modal.z_index = Z_RETREAT_MODAL
+	_retreat_modal.retreat_confirmed.connect(_on_tactical_retreat_confirmed)
+	_retreat_modal.cancelled.connect(_on_sub_overlay_closed)
+	add_child(_retreat_modal)
 
 	_build_setup_overlay()
 	_build_result_overlay()
 	_build_log_overlay()
+
+	pre_battle_ui = PreBattleLoadoutUI.new()
+	pre_battle_ui.z_index = Z_PREBATTLE_OVERLAY
+	pre_battle_ui.theme = theme
+	pre_battle_ui.loadout_confirmed.connect(_on_prebattle_loadout_confirmed)
+	pre_battle_ui.cancelled.connect(_on_prebattle_cancelled)
+	add_child(pre_battle_ui)
+
+	ep_ceremony_ui = EpBreakthroughCeremonyUI.new()
+	ep_ceremony_ui.z_index = Z_CEREMONY_OVERLAY
+	ep_ceremony_ui.theme = theme
+	add_child(ep_ceremony_ui)
 
 	juice.bind_target(_arena_panel)
 	if not _external_mode:
@@ -286,7 +370,7 @@ func _build_battle_layout() -> void:
 	_headline_pill.offset_top = 60.0
 	_headline_pill.offset_bottom = 84.0
 	_headline_pill.visible = false
-	_headline_pill.add_theme_stylebox_override("panel", UiTheme.make_pill_badge(Color(0.03, 0.08, 0.09, 0.88), UiTheme.COL_GOLD, 12, 2))
+	_headline_pill.add_theme_stylebox_override("panel", CommercialUiTheme.make_badge_pill(Color(0.032, 0.058, 0.132, 0.90), CommercialUiTheme.COL_CYBER_CYAN, 12, 2))
 	_battle_root.add_child(_headline_pill)
 
 	_headline_lbl = Label.new()
@@ -294,20 +378,17 @@ func _build_battle_layout() -> void:
 	_headline_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_headline_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_headline_lbl.clip_text = true
-	_headline_lbl.add_theme_font_size_override("font_size", 11)
-	_headline_lbl.add_theme_color_override("font_color", UiTheme.COL_TEXT)
+	CommercialUiTheme.apply_cyber_label_style(_headline_lbl, "header", CommercialUiTheme.COL_TEXT_PRIMARY, 11)
 	_headline_pill.add_child(_headline_lbl)
 
-	# Row 1: Sleek 44px Slay-the-Spire Iconic Top Forge Bar (redundant green HP bar merged into left player card!)
+	# Row 1: Sleek 44px Cosmic-Cyberpunk Top Visor Bar (authoritative HP bar lives in left player card!)
 	_top_bar = PanelContainer.new()
 	_top_bar.z_index = Z_TOP_HUD
 	_top_bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	_top_bar.offset_bottom = 44.0
-	var top_sb: StyleBoxFlat = UiTheme.make_box(Color(0.04, 0.06, 0.09, 0.90), Color(0.60, 0.46, 0.28, 0.85), 0, 0, 12, 3)
-	top_sb.border_width_bottom = 2
-	top_sb.shadow_color = Color(0.0, 0.0, 0.0, 0.58)
-	top_sb.shadow_size = 8
+	var top_sb: StyleBoxFlat = CommercialUiTheme.make_beveled_panel(CommercialUiTheme.COL_CYBER_CYAN, 0.80, 6, 12, 3)
 	_top_bar.add_theme_stylebox_override("panel", top_sb)
+	CommercialUiTheme.attach_cyber_plate(_top_bar, CommercialUiTheme.COL_CYBER_CYAN, 0.80, 12.0, 12.0, false, true, "cyber_header_banner_plate.png", false)
 	_battle_root.add_child(_top_bar)
 
 	var top_hb: HBoxContainer = HBoxContainer.new()
@@ -349,6 +430,59 @@ func _build_battle_layout() -> void:
 	_right_wing = _build_right_console_wing()
 	bottom_hb.add_child(_right_wing)
 
+	# v3.0 0-EP Right-Arm Mechanical Prosthetic Elemental Strike Module (cleanly docked above Left Console Wing)
+	_prosthetic_widget = ProstheticArmHudWidget.new()
+	_prosthetic_widget.z_index = Z_BOTTOM_HUD
+	_prosthetic_widget.anchor_left = 0.0
+	_prosthetic_widget.anchor_right = 0.0
+	_prosthetic_widget.anchor_top = 1.0
+	_prosthetic_widget.anchor_bottom = 1.0
+	_prosthetic_widget.offset_left = 10.0
+	_prosthetic_widget.offset_right = 236.0
+	_prosthetic_widget.offset_top = -314.0
+	_prosthetic_widget.offset_bottom = -240.0
+	_prosthetic_widget.strike_requested.connect(func() -> void: handle_prosthetic_strike())
+	_prosthetic_widget.widget_hovered.connect(func(entering: bool) -> void:
+		if entering and engine != null:
+			var tip: Dictionary = _prosthetic_widget.get_tooltip_info()
+			_show_tooltip(str(tip["title"]), str(tip["body"]), tip["color"] as Color, _prosthetic_widget.get_global_rect())
+			if _stage != null and ui_mode == "normal":
+				var alive_p: Array[Dictionary] = engine.state.get_alive_enemies()
+				var p_idx: int = _resolve_prosthetic_target_idx()
+				if p_idx >= 0 and p_idx < alive_p.size():
+					var p_tiles: Array[int] = []
+					var pe: Dictionary = alive_p[p_idx]
+					var bt: int = int(pe.get("tile", 0))
+					var sz_p: int = maxi(1, int(pe.get("size_tiles", 1)))
+					for dt_p: int in range(sz_p):
+						p_tiles.append(bt + dt_p)
+					_stage.set_card_preview_tiles(p_tiles, "prosthetic", false)
+		else:
+			_hide_tooltip()
+			if _stage != null:
+				_stage.clear_card_preview_tiles()
+	)
+	_battle_root.add_child(_prosthetic_widget)
+
+	# v3.0.2 Turn-1 Optional Pre-Combat Mulligan Trigger (docked cleanly in bottom-right tactical HUD directly above End Turn — 0 overlap with floor deck, front-row units, FannedHand, or End Turn!)
+	_mulligan_btn = Button.new()
+	_mulligan_btn.name = "Turn1MulliganButton"
+	_mulligan_btn.text = "【起手调度 · 换3张】"
+	_mulligan_btn.z_index = Z_BOTTOM_HUD
+	_mulligan_btn.visible = false
+	_mulligan_btn.anchor_left = 1.0
+	_mulligan_btn.anchor_right = 1.0
+	_mulligan_btn.anchor_top = 1.0
+	_mulligan_btn.anchor_bottom = 1.0
+	_mulligan_btn.offset_left = -192.0
+	_mulligan_btn.offset_right = -10.0
+	_mulligan_btn.offset_top = -234.0
+	_mulligan_btn.offset_bottom = -198.0
+	_mulligan_btn.add_theme_font_size_override("font_size", 11)
+	CommercialUiTheme.style_cta_button(_mulligan_btn, CommercialUiTheme.COL_CYBER_CYAN, Color("#0E3044"))
+	_mulligan_btn.pressed.connect(open_mulligan_overlay)
+	_battle_root.add_child(_mulligan_btn)
+
 
 func _build_player_strip() -> HBoxContainer:
 	var hb: HBoxContainer = HBoxContainer.new()
@@ -360,31 +494,32 @@ func _build_player_strip() -> HBoxContainer:
 	# Compact core title + survival goal / stage label (authoritative HP bar lives in left Player Info Card!)
 	var meta_box: PanelContainer = PanelContainer.new()
 	meta_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	meta_box.add_theme_stylebox_override("panel", UiTheme.make_box(Color(0.032, 0.115, 0.125, 0.88), Color(0.62, 0.48, 0.28, 0.72), 1, 6, 8, 3))
+	meta_box.add_theme_stylebox_override("panel", CommercialUiTheme.make_badge_pill(Color(0.032, 0.062, 0.135, 0.88), CommercialUiTheme.COL_CYAN_DIM, 8, 3))
 	hb.add_child(meta_box)
 
 	var r1: HBoxContainer = HBoxContainer.new()
 	r1.add_theme_constant_override("separation", 6)
 	meta_box.add_child(r1)
-	_core_name_lbl = _make_hud_lbl("熔炉", 12, UiTheme.COL_GOLD)
-	_core_name_lbl.add_theme_font_override("font", UiTheme.get_ui_font_bold())
+	_core_name_lbl = _make_hud_lbl("熔炉", 12, CommercialUiTheme.COL_GOLD_BRIGHT)
+	CommercialUiTheme.apply_cyber_label_style(_core_name_lbl, "header", CommercialUiTheme.COL_GOLD_BRIGHT, 12)
 	r1.add_child(_core_name_lbl)
-	_meta_lbl = _make_hud_lbl("", 11, UiTheme.COL_TEXT)
-	_meta_lbl.custom_minimum_size = Vector2(156.0, 0.0)
+	_meta_lbl = _make_hud_lbl("", 11, CommercialUiTheme.COL_TEXT_PRIMARY)
+	CommercialUiTheme.apply_cyber_label_style(_meta_lbl, "tactical", CommercialUiTheme.COL_TEXT_PRIMARY, 11)
+	_meta_lbl.custom_minimum_size = Vector2(166.0, 0.0)
 	_meta_lbl.clip_text = false
 	r1.add_child(_meta_lbl)
 
 	# Compact EP badge with badged commercial stat_ep icon
 	var ep_pill: PanelContainer = PanelContainer.new()
 	ep_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	ep_pill.add_theme_stylebox_override("panel", UiTheme.make_box(Color(0.032, 0.115, 0.125, 0.90), Color(0.90, 0.72, 0.34, 0.78), 1, 6, 6, 2))
+	ep_pill.add_theme_stylebox_override("panel", CommercialUiTheme.make_badge_pill(Color(0.04, 0.075, 0.16, 0.90), CommercialUiTheme.COL_ENTROPY_GOLD, 6, 2))
 	hb.add_child(ep_pill)
 	var ep_hb: HBoxContainer = HBoxContainer.new()
 	ep_hb.add_theme_constant_override("separation", 4)
 	ep_pill.add_child(ep_hb)
-	ep_hb.add_child(_make_badged_icon(16.0, "stat_ep", UiTheme.COL_GOLD))
+	ep_hb.add_child(_make_badged_icon(16.0, "stat_ep", CommercialUiTheme.COL_ENTROPY_GOLD))
 	_top_ep_lbl = _make_hud_lbl("4/4", 11, Color("#FEF3C7"))
-	_top_ep_lbl.add_theme_font_override("font", UiTheme.get_ui_font_bold())
+	CommercialUiTheme.apply_cyber_label_style(_top_ep_lbl, "display", Color("#FEF3C7"), 11)
 	ep_hb.add_child(_top_ep_lbl)
 
 	# Heater Shield Crest badge (commercial mipmapped stat_shield.png!)
@@ -404,7 +539,7 @@ func _build_player_strip() -> HBoxContainer:
 				sc + Vector2(0.0, -11.0), sc + Vector2(9.5, -7.0), sc + Vector2(8.0, 3.5),
 				sc + Vector2(0.0, 11.5), sc + Vector2(-8.0, 3.5), sc + Vector2(-9.5, -7.0),
 			])
-			_shield_chip.draw_colored_polygon(pts, Color("#1D4E89"))
+			CommercialUiTheme.safe_draw_polygon(_shield_chip, pts, Color("#1D4E89"))
 	)
 	_shield_num_lbl = _make_hud_lbl("0", 9, Color("#FFFFFF"))
 	_shield_num_lbl.add_theme_font_override("font", UiTheme.get_ui_font_bold())
@@ -460,23 +595,26 @@ func _build_right_top_strip() -> HBoxContainer:
 	_ov_boiler.mouse_exited.connect(_hide_tooltip)
 	hb.add_child(_ov_boiler)
 
-	var icons: Array[String] = ["deck", "log", "settings", "config"]
-	var tips: Array[String] = ["完整牌组 (D)", "战斗日志 (L)", "音频与显示设置", "切换配置 / 菜单"]
-	var cbs: Array[Callable] = [_open_full_deck_viewer, _open_log_overlay, _open_settings_overlay, _on_cfg_or_menu_pressed]
-	for i: int in range(4):
+	var icons: Array[String] = ["deck", "log", "settings", "retreat", "config"]
+	var tips: Array[String] = ["完整牌组 (D)", "战斗日志 (L)", "系统设置 (清晰度/音频/键位)", "紧急撤退 (承受熵蚀虚弱)", "切换配置 / 菜单"]
+	var cbs: Array[Callable] = [_open_full_deck_viewer, _open_log_overlay, _open_settings_overlay, open_tactical_retreat_modal, _on_cfg_or_menu_pressed]
+	for i: int in range(icons.size()):
 		var btn: HudIconBtn = HudIconBtn.new(icons[i])
+		btn.name = "TopHudBtn_%s" % icons[i]
 		btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		btn.pressed.connect(cbs[i])
 		var tip_s: String = tips[i]
 		btn.hovered_changed.connect(func(entering: bool) -> void:
 			if entering:
-				_show_tooltip(tip_s, "", UiTheme.COL_GOLD, btn.get_global_rect())
+				_show_tooltip(tip_s, "", Color("#FB7185") if icons[i] == "retreat" else UiTheme.COL_GOLD, btn.get_global_rect())
 			else:
 				_hide_tooltip()
 		)
 		hb.add_child(btn)
 		if icons[i] == "config":
 			_cfg_btn = btn
+		elif icons[i] == "retreat":
+			_retreat_btn = btn
 	return hb
 
 
@@ -528,10 +666,11 @@ func _build_left_console_wing() -> Control:
 	turn_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	turn_plate.position = Vector2(106.0, 154.0)
 	turn_plate.size = Vector2(102.0, 38.0)
-	turn_plate.add_theme_stylebox_override("panel", UiTheme.make_box(Color(0.032, 0.105, 0.115, 0.90), Color(0.68, 0.52, 0.32, 0.84), 1, 6, 6, 3))
+	turn_plate.add_theme_stylebox_override("panel", CommercialUiTheme.make_badge_pill(Color(0.032, 0.062, 0.138, 0.90), CommercialUiTheme.COL_CYBER_CYAN, 6, 3))
 	wing.add_child(turn_plate)
 
-	_turn_lbl = _make_hud_lbl("回合 1", 13, UiTheme.COL_GOLD)
+	_turn_lbl = _make_hud_lbl("回合 1", 13, CommercialUiTheme.COL_GOLD_BRIGHT)
+	CommercialUiTheme.apply_cyber_label_style(_turn_lbl, "display", CommercialUiTheme.COL_GOLD_BRIGHT, 13)
 	_turn_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_turn_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	turn_plate.add_child(_turn_lbl)
@@ -740,18 +879,21 @@ func _build_setup_overlay() -> void:
 
 	var box: PanelContainer = PanelContainer.new()
 	box.custom_minimum_size = Vector2(680.0, 0.0)
-	box.add_theme_stylebox_override("panel", UiTheme.make_forge_panel(0.96, UiTheme.COL_GOLD, 12, 24, 20))
+	box.add_theme_stylebox_override("panel", CommercialUiTheme.make_beveled_panel(CommercialUiTheme.COL_GOLD_CORE, 0.96, 12, 24, 20))
+	CommercialUiTheme.attach_beveled_chrome(box, CommercialUiTheme.COL_GOLD_CORE, 12.0, true)
 	center.add_child(box)
 
 	var vb: VBoxContainer = VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 10)
 	box.add_child(vb)
 
-	var title: Label = _make_hud_lbl("逆熵-候鸟 · 战术演练", 22, UiTheme.COL_GOLD)
+	var title: Label = _make_hud_lbl("逆熵-候鸟 · 战术演练", 22, CommercialUiTheme.COL_GOLD_BRIGHT)
+	CommercialUiTheme.apply_cyber_label_style(title, "display", CommercialUiTheme.COL_GOLD_BRIGHT, 22)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(title)
 
-	var sub: Label = _make_hud_lbl("自由挑选核心芯片、遭遇关卡与成型卡组，测试连环撞击与狂暴爽杀", 12, UiTheme.COL_MUTED)
+	var sub: Label = _make_hud_lbl("自由挑选核心芯片、遭遇关卡与成型卡组，测试连环撞击与狂暴爽杀", 12, CommercialUiTheme.COL_TEXT_SECONDARY)
+	CommercialUiTheme.apply_cyber_label_style(sub, "tactical", CommercialUiTheme.COL_TEXT_SECONDARY, 12)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(sub)
 
@@ -829,12 +971,26 @@ func _build_setup_overlay() -> void:
 	)
 	opt_hb.add_child(rand_btn)
 
+	var cta_hb: HBoxContainer = HBoxContainer.new()
+	cta_hb.add_theme_constant_override("separation", 10)
+	vb.add_child(cta_hb)
+
+	var prebattle_btn: Button = Button.new()
+	prebattle_btn.name = "OpenPreBattleBriefingButton"
+	prebattle_btn.text = "战前整备 (3元素 / 30卡)"
+	prebattle_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	prebattle_btn.custom_minimum_size = Vector2(0.0, 44.0)
+	CommercialUiTheme.style_cta_button(prebattle_btn, CommercialUiTheme.COL_CYAN_HOLO, Color("#0F3946"))
+	prebattle_btn.pressed.connect(open_prebattle_for_current_setup)
+	cta_hb.add_child(prebattle_btn)
+
 	_start_btn = Button.new()
 	_start_btn.text = "开始战斗"
+	_start_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_start_btn.custom_minimum_size = Vector2(0.0, 44.0)
-	_start_btn.add_theme_stylebox_override("normal", UiTheme.make_brass_button(Color("#125B4B"), UiTheme.COL_TARGET, 8))
+	CommercialUiTheme.style_cta_button(_start_btn, CommercialUiTheme.COL_GOLD_CORE, Color("#125B4B"))
 	_start_btn.pressed.connect(func() -> void: start_new_battle(setup_core_id, setup_encounter_id, setup_seed, setup_use_built_deck, setup_difficulty))
-	vb.add_child(_start_btn)
+	cta_hb.add_child(_start_btn)
 
 	_on_setup_core_selected(setup_core_id)
 	_on_setup_difficulty_selected(setup_difficulty)
@@ -852,18 +1008,21 @@ func _build_result_overlay() -> void:
 	_result_overlay.add_child(center)
 	var box: PanelContainer = PanelContainer.new()
 	box.custom_minimum_size = Vector2(460.0, 0.0)
-	box.add_theme_stylebox_override("panel", UiTheme.make_forge_panel(0.96, UiTheme.COL_GOLD, 12, 24, 20))
+	box.add_theme_stylebox_override("panel", CommercialUiTheme.make_beveled_panel(CommercialUiTheme.COL_GOLD_CORE, 0.96, 12, 24, 20))
+	CommercialUiTheme.attach_beveled_chrome(box, CommercialUiTheme.COL_GOLD_CORE, 12.0, true)
 	center.add_child(box)
 
 	var vb: VBoxContainer = VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
 	box.add_child(vb)
 
-	_result_title_lbl = _make_hud_lbl("战斗结束", 24, UiTheme.COL_GOLD)
+	_result_title_lbl = _make_hud_lbl("战斗结束", 24, CommercialUiTheme.COL_GOLD_BRIGHT)
+	CommercialUiTheme.apply_cyber_label_style(_result_title_lbl, "display", CommercialUiTheme.COL_GOLD_BRIGHT, 24)
 	_result_title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(_result_title_lbl)
 
-	_result_stats_lbl = _make_hud_lbl("", 14, UiTheme.COL_TEXT)
+	_result_stats_lbl = _make_hud_lbl("", 14, CommercialUiTheme.COL_TEXT_PRIMARY)
+	CommercialUiTheme.apply_cyber_label_style(_result_stats_lbl, "tactical", CommercialUiTheme.COL_TEXT_PRIMARY, 14)
 	_result_stats_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(_result_stats_lbl)
 
@@ -902,7 +1061,8 @@ func _build_log_overlay() -> void:
 	add_child(_log_overlay)
 
 	var box: PanelContainer = PanelContainer.new()
-	box.add_theme_stylebox_override("panel", UiTheme.make_forge_panel(0.96, UiTheme.COL_BORDER, 10, 16, 12))
+	box.add_theme_stylebox_override("panel", CommercialUiTheme.make_beveled_panel(CommercialUiTheme.COL_CYAN_DIM, 0.96, 10, 16, 12))
+	CommercialUiTheme.attach_beveled_chrome(box, CommercialUiTheme.COL_GOLD_CORE, 10.0, true)
 	_log_overlay.add_child(box)
 
 	var vb: VBoxContainer = VBoxContainer.new()
@@ -989,24 +1149,42 @@ func _open_setup_modal() -> void:
 	if _headline_pill != null:
 		_headline_pill.visible = false
 	vfx.clear_transient()
+	if vfx_director != null:
+		vfx_director.play_sfx_v3("tactical_retreat_siren", -3.5)
+		vfx_director.clear_transient()
 	vfx.set_overdrive_visual(false, juice.reduce_flash)
 	_setup_overlay.visible = true
+	if pre_battle_ui != null:
+		pre_battle_ui.visible = false
 	_result_overlay.visible = false
 	_log_overlay.visible = false
 	_pile_viewer.visible = false
 	_settings_overlay.visible = false
+	if _mulligan_overlay != null:
+		_mulligan_overlay.visible = false
+	if _retreat_modal != null:
+		_retreat_modal.visible = false
+	if _mulligan_btn != null:
+		_mulligan_btn.visible = false
 	_set_battle_interactive(false)
 	_on_setup_difficulty_selected(setup_difficulty)
 	_start_btn.grab_focus()
+
+
+func open_settings_modal() -> void:
+	_open_settings_overlay()
 
 
 func _open_settings_overlay() -> void:
 	_card_preview.hide_preview()
 	_hide_tooltip()
 	_settings_overlay.bind_audio(sfx)
+	_settings_overlay.bind_world_env(_world_env.environment if _world_env != null else null)
 	_settings_overlay.sync_accessibility(juice.reduce_shake, juice.reduce_flash)
 	_set_battle_interactive(false)
-	_settings_overlay.open_overlay()
+	var in_b: bool = (engine != null and ui_mode != "setup" and ui_mode != "result")
+	var wk: int = engine.state.weakness_stacks if engine != null else 0
+	_settings_overlay.open_overlay(in_b, wk)
 
 
 func _open_pile_viewer(which: String) -> void:
@@ -1055,10 +1233,164 @@ func _open_full_deck_viewer() -> void:
 func _on_sub_overlay_closed() -> void:
 	_card_preview.z_index = Z_CARD_PREVIEW
 	_card_preview.hide_preview()
-	var blocked: bool = (_setup_overlay.visible or _result_overlay.visible or _log_overlay.visible or _pile_viewer.visible or _settings_overlay.visible)
+	var blocked: bool = (
+		_setup_overlay.visible
+		or _result_overlay.visible
+		or _log_overlay.visible
+		or _pile_viewer.visible
+		or _settings_overlay.visible
+		or (_mulligan_overlay != null and _mulligan_overlay.visible)
+		or (_retreat_modal != null and _retreat_modal.visible)
+	)
 	_set_battle_interactive(not blocked)
 	if not blocked and (ui_mode == "normal" or ui_mode == "targeting" or ui_mode == "discard"):
 		_focus_default_battle_control()
+
+
+func open_mulligan_overlay() -> void:
+	if engine == null or ui_mode != "normal" or _mulligan_overlay == null:
+		return
+	var chk: Dictionary = engine.can_mulligan()
+	if not bool(chk.get("ok", false)):
+		_show_transient_headline("无法起手调度: %s" % _reason_cn(str(chk.get("reason", ""))), 1.6)
+		return
+	_card_preview.hide_preview()
+	_hide_tooltip()
+	_set_battle_interactive(false)
+	_mulligan_overlay.open_for_engine(engine)
+
+
+func _on_mulligan_confirmed(instance_ids: Array[int]) -> void:
+	if engine == null:
+		_on_sub_overlay_closed()
+		return
+	var res: Dictionary = engine.mulligan_cards(instance_ids)
+	_on_sub_overlay_closed()
+	if not bool(res.get("ok", false)):
+		_show_transient_headline("换牌失败: %s" % _reason_cn(str(res.get("reason", ""))), 1.8)
+		refresh_all(false)
+		return
+	var redrawn: int = int(res.get("redrawn", 0))
+	if vfx_director != null:
+		vfx_director.play_sfx_v3("mulligan_card_swap", -4.5)
+	elif sfx != null:
+		sfx.play("card_draw", -8.0)
+	engine.drain_visual_events()
+	refresh_all(true)
+	_show_transient_headline("起手战术调度完成 · 重抽 %d 张新牌" % redrawn, 2.2)
+
+
+func open_tactical_retreat_modal() -> void:
+	if engine == null or ui_mode == "setup" or ui_mode == "result" or _retreat_modal == null:
+		return
+	_card_preview.hide_preview()
+	_hide_tooltip()
+	_set_battle_interactive(false)
+	_retreat_modal.open_modal(engine.state.weakness_stacks)
+
+
+func _on_tactical_retreat_confirmed(payload: Dictionary) -> void:
+	_playback_generation += 1
+	_skip_enemy_wait = false
+	ui_mode = "result"
+	_card_preview.z_index = Z_CARD_PREVIEW
+	_card_preview.hide_preview()
+	_hide_tooltip()
+	if _stage != null:
+		_stage.clear_hover_and_effects()
+	if _headline_pill != null:
+		_headline_pill.visible = false
+	if _mulligan_btn != null:
+		_mulligan_btn.visible = false
+	if vfx != null:
+		vfx.clear_transient()
+	if vfx_director != null:
+		vfx_director.play_sfx_v3("tactical_retreat_siren", -3.5)
+		vfx_director.clear_transient()
+	_set_battle_interactive(false)
+	var full_payload: Dictionary = payload.duplicate(true)
+	if engine != null:
+		full_payload["encounter_id"] = engine.state.encounter_id
+		full_payload["turn"] = engine.state.turn
+		full_payload["player_hp"] = engine.state.player_hp
+		full_payload["player_max_hp"] = engine.state.player_max_hp
+		engine.state.result = "retreated"
+	battle_retreated.emit(full_payload)
+	if not external_result and not run_mode and not _external_mode:
+		_result_title_lbl.text = "紧急撤退脱离战斗"
+		_result_title_lbl.add_theme_color_override("font_color", Color("#FDA4AF"))
+		_result_stats_lbl.text = "遭受【熵蚀虚弱 ×%d】（生命上限 -%d%%）\n可前往各星球/航站【星际商人 → 医疗与战术补给】购买《逆熵活性修复剂》解除虚弱。" % [
+			int(full_payload.get("next_weakness_stacks", 1)),
+			int(full_payload.get("next_penalty_pct", 20)),
+		]
+		_result_overlay.z_index = Z_RESULT_OVERLAY
+		_result_overlay.visible = true
+		_result_new_btn.grab_focus()
+
+
+func _resolve_prosthetic_target_idx() -> int:
+	if engine == null:
+		return 0
+	var alive: Array[Dictionary] = engine.state.get_alive_enemies()
+	if alive.is_empty():
+		return 0
+	if _hover_stage_tile >= 0:
+		var occ: Dictionary = engine.state.get_entity_at_tile(_hover_stage_tile)
+		if str(occ.get("kind", "")) == "enemy":
+			var h_uid: int = int(occ.get("uid", -1))
+			for idx: int in range(alive.size()):
+				if int(alive[idx].get("uid", -1)) == h_uid:
+					return idx
+	var best_idx: int = 0
+	var best_dist: int = 999
+	for i: int in range(alive.size()):
+		var d: int = GridSystem.enemy_distance_to_tile(engine.state, alive[i], engine.state.player_tile)
+		if d < best_dist:
+			best_dist = d
+			best_idx = i
+	return best_idx
+
+
+func handle_prosthetic_strike(target_idx: int = -1) -> Dictionary:
+	if engine == null or (ui_mode != "normal" and ui_mode != "targeting"):
+		return { "ok": false, "reason": "not_ready" }
+	var chosen: int = target_idx if target_idx >= 0 else _resolve_prosthetic_target_idx()
+	var res: Dictionary = engine.use_prosthetic_strike(chosen)
+	if not bool(res.get("ok", false)):
+		_show_transient_headline("义体普攻冷却中: %s" % _reason_cn(str(res.get("reason", ""))), 1.6)
+		refresh_all(false)
+		return res
+	selected_card_id = -1
+	_dragging_card_id = -1
+	ui_mode = "normal"
+	_card_preview.hide_preview()
+	_hide_tooltip()
+	vfx.set_aim_arrow(false, Vector2.ZERO, Vector2.ZERO, UiTheme.COL_TARGET)
+	var evs: Array[Dictionary] = engine.drain_visual_events()
+	refresh_all(true)
+	_stage.play_visual_events(evs, vfx, juice, sfx)
+	if vfx_director != null:
+		vfx_director.play_prosthetic_strike_sfx(str(res.get("element", "kinetic")), -3.5)
+	var od_tag: String = " · 应急超载 +35%!" if bool(res.get("overdrive", false)) else ""
+	_show_transient_headline("%s 命中（伤 %d%s）" % [str(res.get("strike_name", "义体普攻")), int(res.get("damage", 0)), od_tag], 2.0)
+	_notify_survive_cleared_if_any(evs)
+	_check_result_modal()
+	if ui_mode == "normal":
+		_focus_default_battle_control()
+	return res
+
+
+func _notify_auto_element_resonance(evs: Array[Dictionary]) -> void:
+	for ev: Dictionary in evs:
+		if str(ev.get("type", "")) == "element_switched" and bool(ev.get("auto", false)):
+			var to_el: String = str(ev.get("to", engine.state.current_element if engine != null else "kinetic"))
+			if _shift_console != null:
+				_shift_console.pulse_resonance(to_el)
+			var banner_txt: String = "相位自动共鸣 · %s" % UiTheme.element_cn(to_el)
+			if vfx != null:
+				vfx.show_phase_banner(banner_txt, UiTheme.element_color(to_el))
+			_show_transient_headline(banner_txt, 2.0)
+			return
 
 
 func _open_log_overlay() -> void:
@@ -1114,8 +1446,17 @@ func start_external_battle(battle_eng: BattleEngine, meta_info: Dictionary) -> v
 		_pile_viewer.visible = false
 	if _settings_overlay != null:
 		_settings_overlay.visible = false
+	if _mulligan_overlay != null:
+		_mulligan_overlay.visible = false
+	if _retreat_modal != null:
+		_retreat_modal.visible = false
 	if vfx != null:
 		vfx.clear_transient()
+	if vfx_director != null:
+		vfx_director.play_sfx_v3("tactical_retreat_siren", -3.5)
+		vfx_director.clear_transient()
+	if pre_battle_ui != null:
+		pre_battle_ui.visible = false
 	_set_battle_interactive(true)
 	refresh_all(false)
 	_last_player_hp = engine.state.player_hp
@@ -1163,7 +1504,16 @@ func start_new_battle(core_id: String, encounter_id: String, seed_val: int, use_
 	_log_overlay.visible = false
 	_pile_viewer.visible = false
 	_settings_overlay.visible = false
+	if _mulligan_overlay != null:
+		_mulligan_overlay.visible = false
+	if _retreat_modal != null:
+		_retreat_modal.visible = false
+	if pre_battle_ui != null:
+		pre_battle_ui.visible = false
 	vfx.clear_transient()
+	if vfx_director != null:
+		vfx_director.play_sfx_v3("tactical_retreat_siren", -3.5)
+		vfx_director.clear_transient()
 	_set_battle_interactive(true)
 	refresh_all(false)
 	_last_player_hp = engine.state.player_hp
@@ -1254,6 +1604,9 @@ func trigger_shift(target_elem: String) -> void:
 	var evs: Array[Dictionary] = engine.drain_visual_events()
 	refresh_all(true)
 	_stage.play_visual_events(evs, vfx, juice, sfx)
+	if vfx_director != null:
+		vfx_director.play_prosthetic_strike_sfx(str(res.get("element", "kinetic")), -3.5)
+	_notify_auto_element_resonance(evs)
 	_notify_survive_cleared_if_any(evs)
 	_check_result_modal()
 
@@ -1327,9 +1680,85 @@ func _on_hand_card_hovered(instance_id: int, entering: bool) -> void:
 		sfx.play("card_hover", -15.0)
 
 
+func preview_hand_card_on_stage(instance_id: int, entering: bool) -> void:
+	if _stage == null or engine == null:
+		return
+	if not entering or ui_mode != "normal" or _dragging_card_id != -1:
+		if ui_mode == "normal":
+			_stage.clear_card_preview_tiles()
+		return
+	var ci: CardInstance = engine.state.get_card_in_hand(instance_id)
+	if ci == null:
+		_stage.clear_card_preview_tiles()
+		return
+	var prev: Dictionary = _compute_card_hover_preview(ci)
+	var raw_tiles: Variant = prev.get("tiles", [])
+	var ptiles: Array[int] = []
+	if typeof(raw_tiles) == TYPE_ARRAY:
+		for t_v: Variant in (raw_tiles as Array):
+			ptiles.append(int(t_v))
+	if ptiles.is_empty():
+		_stage.clear_card_preview_tiles()
+	else:
+		_stage.set_card_preview_tiles(ptiles, str(prev.get("kind", "attack")), bool(prev.get("show_danger", false)))
+
+
+func _compute_card_hover_preview(ci: CardInstance) -> Dictionary:
+	if engine == null or ci == null:
+		return {}
+	var cdef: Dictionary = gd.get_card(ci.card_id)
+	var tgt_kind: String = _infer_target_kind(cdef)
+	if tgt_kind == "move_tile":
+		var mv_tiles: Array[int] = _get_legal_target_tiles(ci)
+		return { "tiles": mv_tiles, "kind": "move", "show_danger": true }
+	var has_positional_op: bool = false
+	var is_move_self: bool = false
+	var move_self_delta: int = 0
+	var is_displacement: bool = false
+	for op_raw: Variant in (cdef.get("ops", []) as Array):
+		var od: Dictionary = op_raw as Dictionary
+		var op_n: String = str(od.get("op", ""))
+		if op_n in ["move_self", "move_to_tile", "move_player", "step_forward", "step_back", "dash", "swap_tile"]:
+			is_move_self = true
+			has_positional_op = true
+			if op_n == "move_self":
+				move_self_delta += int(roundf(float(od.get("delta", 0))))
+		elif op_n in ["push", "pull", "pull_to_center", "gather_enemies"]:
+			is_displacement = true
+			has_positional_op = true
+		elif op_n in ["place_tile", "spawn_obstacle"]:
+			has_positional_op = true
+		var rng_p: String = str(od.get("range", od.get("pattern", "")))
+		if rng_p in ["row", "player_row", "col", "player_col", "line", "line_right", "front_1", "front_2", "front_3"]:
+			has_positional_op = true
+	if is_move_self:
+		var mv_t2: Array[int] = []
+		if move_self_delta != 0:
+			var px: int = engine.state.tile_x(engine.state.player_tile)
+			var py: int = engine.state.tile_y(engine.state.player_tile)
+			var dest_x: int = clampi(px + move_self_delta, 0, BattleStage.GRID_W - 1)
+			mv_t2.append(py * BattleStage.GRID_W + dest_x)
+		elif bool(cdef.get("needs_target", false)):
+			mv_t2 = _get_legal_target_tiles(ci)
+		if mv_t2.is_empty():
+			var py2: int = engine.state.tile_y(engine.state.player_tile)
+			for cx: int in range(BattleStage.GRID_W):
+				mv_t2.append(py2 * BattleStage.GRID_W + cx)
+		return { "tiles": mv_t2, "kind": "move", "show_danger": true }
+	if has_positional_op:
+		var pos_tiles: Array[int] = _get_legal_target_tiles(ci)
+		if pos_tiles.is_empty():
+			for ae: Dictionary in engine.state.get_alive_enemies():
+				pos_tiles.append(int(ae.get("tile", 0)))
+		return { "tiles": pos_tiles, "kind": "push" if is_displacement else "attack", "show_danger": false }
+	return {}
+
+
 func _on_hand_card_hovered_view(cv: CardView, entering: bool) -> void:
 	if not entering or _dragging_card_id != -1 or ui_mode == "targeting" or engine == null or cv == null:
 		_card_preview.hide_preview()
+		if ui_mode == "normal" and _stage != null:
+			_stage.clear_card_preview_tiles()
 		return
 	if vfx != null and vfx.is_intro_active():
 		_card_preview.hide_preview()
@@ -1340,6 +1769,7 @@ func _on_hand_card_hovered_view(cv: CardView, entering: bool) -> void:
 	var ci: CardInstance = engine.state.get_card_in_hand(cv.instance_id)
 	if ci != null:
 		_card_preview.show_for_card(ci, engine, cv.get_global_rect(), get_viewport_rect().size)
+		preview_hand_card_on_stage(cv.instance_id, true)
 
 
 func _on_preview_def_hovered(card_id: String, muts: Array[String], anchor_rect: Rect2, entering: bool) -> void:
@@ -1401,11 +1831,87 @@ static func element_hotkey_index(keycode: int) -> int:
 	return idx
 
 
+## Opens the full Pre-Battle Tactical Briefing & 3-Element / 5x30 Loadout screen.
+func show_pre_battle_briefing(
+	encounter_id: String,
+	core_id: String = "furnace",
+	seed_val: int = 20261222,
+	unlocked_elements: Array[String] = [],
+	collection: Dictionary = {},
+	presets: Array = [],
+	active_preset_idx: int = 0,
+	battle_opts: Dictionary = {},
+	prologue_state: Node = null
+) -> void:
+	if pre_battle_ui == null or gd == null:
+		return
+	var u_elems: Array[String] = unlocked_elements.duplicate()
+	if u_elems.is_empty():
+		u_elems = gd.element_order.duplicate()
+	_pending_prebattle_ctx = {
+		"encounter_id": encounter_id,
+		"core_id": core_id,
+		"seed_val": seed_val,
+		"battle_opts": battle_opts.duplicate(true),
+		"unlocked_elements": u_elems,
+	}
+	_setup_overlay.visible = false
+	_set_battle_interactive(false)
+	pre_battle_ui.open_briefing(gd, encounter_id, u_elems, collection, presets, active_preset_idx, battle_opts, null, prologue_state)
+
+
+func open_prebattle_for_current_setup() -> void:
+	var u_elems: Array[String] = gd.element_order.duplicate() if gd != null else DeckBuilder.DEFAULT_STARTER_ELEMENTS.duplicate()
+	var col: Dictionary = DeckBuilder.build_starter_collection(gd)
+	var b_opts: Dictionary = get_difficulty_battle_opts(setup_difficulty)
+	show_pre_battle_briefing(setup_encounter_id, setup_core_id, setup_seed, u_elems, col, [], 0, b_opts, null)
+
+
+func _on_prebattle_loadout_confirmed(equipped_elements: Array, deck_cards: Array, _preset_idx: int) -> void:
+	var enc_id: String = str(_pending_prebattle_ctx.get("encounter_id", setup_encounter_id))
+	var core_id: String = str(_pending_prebattle_ctx.get("core_id", setup_core_id))
+	var seed_val: int = int(_pending_prebattle_ctx.get("seed_val", setup_seed))
+	var b_opts: Dictionary = (_pending_prebattle_ctx.get("battle_opts", {}) as Dictionary).duplicate(true)
+	var eq_typed: Array[String] = []
+	for el_v: Variant in equipped_elements:
+		eq_typed.append(str(el_v))
+	b_opts["equipped_elements"] = eq_typed
+	b_opts["unlocked_elements"] = _pending_prebattle_ctx.get("unlocked_elements", gd.element_order.duplicate())
+	var deck_entries: Array = []
+	for cid_v: Variant in deck_cards:
+		deck_entries.append({ "card_id": str(cid_v), "mutations": [] })
+	var built_eng: BattleEngine = BattleEngine.create_battle(gd, enc_id, core_id, seed_val, deck_entries, [], b_opts)
+	var enc_name: String = str(gd.get_encounter(enc_id).get("name", enc_id))
+	start_external_battle(built_eng, {
+		"run_mode": false,
+		"external_result": false,
+		"node_label": enc_name,
+		"deck_entries": deck_entries,
+	})
+
+
+func _on_prebattle_cancelled() -> void:
+	if engine == null:
+		_open_setup_modal()
+	else:
+		_set_battle_interactive(true)
+
+
+## Displays the full-screen Story Entropy Breakthrough Ceremony (4 -> 5..12 EP).
+func show_ep_breakthrough_ceremony(chapter_id_or_dict: Variant) -> bool:
+	if ep_ceremony_ui == null:
+		return false
+	return ep_ceremony_ui.play_ceremony(chapter_id_or_dict, sfx)
+
+
 ## 快捷键切换：未解锁（灰锁）的元素直接忽略，其余走 trigger_shift。返回是否已发起切换。
 func hotkey_shift(idx: int) -> bool:
-	if engine == null or idx < 0 or idx >= gd.element_order.size():
+	if engine == null or idx < 0:
 		return false
-	var el: String = gd.element_order[idx]
+	var active_order: Array[String] = _shift_console.get_order() if (_shift_console != null and not _shift_console.get_order().is_empty()) else gd.element_order
+	if idx >= active_order.size():
+		return false
+	var el: String = active_order[idx]
 	if engine.state.locked_elements.has(el):
 		return false
 	trigger_shift(el)
@@ -1514,6 +2020,9 @@ func _commit_play_card(instance_id: int, target_info: Dictionary) -> void:
 	var evs: Array[Dictionary] = engine.drain_visual_events()
 	refresh_all(true)
 	_stage.play_visual_events(evs, vfx, juice, sfx)
+	if vfx_director != null:
+		vfx_director.play_prosthetic_strike_sfx(str(res.get("element", "kinetic")), -3.5)
+	_notify_auto_element_resonance(evs)
 	_notify_survive_cleared_if_any(evs)
 	_check_result_modal()
 	if ui_mode == "normal":
@@ -1788,6 +2297,12 @@ func _exit_tree() -> void:
 
 
 func _on_cancel_action() -> void:
+	if _retreat_modal != null and _retreat_modal.visible:
+		_retreat_modal.close_cancel()
+		return
+	if _mulligan_overlay != null and _mulligan_overlay.visible:
+		_mulligan_overlay.close_cancel()
+		return
 	if _settings_overlay.visible:
 		_settings_overlay.close_overlay()
 		return
@@ -1883,7 +2398,13 @@ func tutorial_extra_rects() -> Array[Rect2]:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _setup_overlay.visible or _result_overlay.visible:
+	if GameSettings.is_fullscreen_toggle_event(event):
+		get_viewport().set_input_as_handled()
+		GameSettings.toggle_fullscreen(get_window())
+		if _settings_overlay != null and _settings_overlay.visible:
+			_settings_overlay.sync_from_settings()
+		return
+	if _setup_overlay.visible or _result_overlay.visible or (pre_battle_ui != null and pre_battle_ui.visible) or (ep_ceremony_ui != null and ep_ceremony_ui.visible):
 		return
 	if event is InputEventMouseButton:
 		var mb: InputEventMouseButton = event as InputEventMouseButton
@@ -1903,12 +2424,24 @@ func _unhandled_input(event: InputEvent) -> void:
 		if ek.keycode == KEY_ESCAPE:
 			_on_cancel_action()
 			get_viewport().set_input_as_handled()
-		elif not _log_overlay.visible and not _pile_viewer.visible and not _settings_overlay.visible:
-			var hk_idx: int = element_hotkey_index(ek.keycode)
+		elif not _log_overlay.visible and not _pile_viewer.visible and not _settings_overlay.visible and (_mulligan_overlay == null or not _mulligan_overlay.visible) and (_retreat_modal == null or not _retreat_modal.visible):
+			var prosthetic_kc: int = GameSettingsV3.get_keybind("prosthetic_strike")
+			var end_turn_kc: int = GameSettingsV3.get_keybind("end_turn")
+			if ek.keycode == prosthetic_kc and prosthetic_kc > 0:
+				handle_prosthetic_strike()
+				get_viewport().set_input_as_handled()
+				return
+			var custom_el_idx: int = -1
+			for ei: int in range(3):
+				var ek_bind: int = GameSettingsV3.get_keybind("elem_%d" % (ei + 1))
+				if ek_bind > 0 and ek.keycode == ek_bind:
+					custom_el_idx = ei
+					break
+			var hk_idx: int = custom_el_idx if custom_el_idx >= 0 else element_hotkey_index(ek.keycode)
 			if hk_idx >= 0 and hk_idx < gd.element_order.size():
 				hotkey_shift(hk_idx)
 				get_viewport().set_input_as_handled()
-			elif ek.keycode == KEY_E:
+			elif ek.keycode == KEY_E or (end_turn_kc > 0 and ek.keycode == end_turn_kc):
 				handle_end_turn_button()
 				get_viewport().set_input_as_handled()
 			elif ek.keycode == KEY_D:
@@ -1933,6 +2466,9 @@ func _check_result_modal() -> void:
 	if _headline_pill != null:
 		_headline_pill.visible = false
 	vfx.clear_transient()
+	if vfx_director != null:
+		vfx_director.play_sfx_v3("tactical_retreat_siren", -3.5)
+		vfx_director.clear_transient()
 	var st: BattleState = engine.state
 	var is_win: bool = (st.result == "victory")
 	sfx.play("victory" if is_win else "defeat", -6.0)
@@ -1987,7 +2523,11 @@ func _refresh_top_hud() -> void:
 		_hp_bar.value = float(st.player_hp)
 		_hp_lbl.text = "%d / %d" % [st.player_hp, st.player_max_hp]
 	if _top_ep_lbl != null:
-		_top_ep_lbl.text = "%d/%d" % [st.ep, st.ep_max]
+		var ep_s: String = "%d/%d" % [st.ep, st.ep_max]
+		if st.stored_ep > 0:
+			ep_s += " (+%d)" % st.stored_ep
+		_top_ep_lbl.text = ep_s
+		_top_ep_lbl.add_theme_color_override("font_color", CommercialUiTheme.COL_OVERCAP_GOLD if st.ep > st.ep_max else (CommercialUiTheme.COL_OVERCAP_VIOLET.lightened(0.25) if st.stored_ep > 0 else Color("#FEF3C7")))
 	if _last_player_hp > 0 and st.player_hp < _last_player_hp and DisplayServer.get_name() != "headless" and _ui_player_hp_bar != null:
 		_ui_player_hp_bar.add_theme_stylebox_override("fill", UiTheme.make_box(Color("#E5484D"), Color("#FCA5A5"), 0, 3, 0, 0))
 		var tw_hp: Tween = create_tween()
@@ -2057,13 +2597,15 @@ func _refresh_top_hud() -> void:
 	# Industrial Overload Boiler Tube
 	_ov_boiler.update_overload(st.overload, st.in_overdrive, st.is_critical())
 
-	# EP Plasma Reactor + Element Shift Switchboard
-	_ep_reactor.update_state(st.ep, st.ep_max, st.current_element, st.in_overdrive, st.capacitor_stored_ep, st.capacitor_turns)
+	# EP Dual-Ring Overcap Plasma Reactor + 3-Element Triad Switchboard (or legacy 7-element order)
+	_ep_reactor.update_state(st.ep, st.ep_max, st.current_element, st.in_overdrive, st.capacitor_stored_ep, st.capacitor_turns, st.stored_ep, st.overcap_max_ep)
 
+	var desired_order: Array[String] = st.equipped_elements if not st.equipped_elements.is_empty() else gd.element_order
+	_shift_console.setup_order(desired_order)
+	_shift_console.size = Vector2(116.0, 96.0) if desired_order.size() > ElementShiftConsole.ROW_SPLIT else Vector2(114.0, 100.0)
 	var can_map: Dictionary = {}
 	var locked_map: Dictionary = {}
-	for i: int in range(gd.element_order.size()):
-		var el: String = gd.element_order[i]
+	for el: String in desired_order:
 		can_map[el] = bool(engine.can_shift_element(el).get("ok", false))
 		locked_map[el] = st.locked_elements.has(el)
 	_shift_console.update_state(st.current_element, engine.get_shift_ep_cost(), can_map, locked_map)
@@ -2077,11 +2619,14 @@ func _refresh_stage(animate: bool = true) -> void:
 		return
 	var legal_tiles: Array[int] = []
 	var push_delta: int = 0
+	var targeting_move: bool = false
 	if ui_mode == "targeting" and selected_card_id != -1:
 		var sel_ci: CardInstance = engine.state.get_card_in_hand(selected_card_id)
 		if sel_ci != null:
 			legal_tiles = _get_legal_target_tiles(sel_ci)
 			push_delta = _estimate_push_pull(sel_ci)
+			targeting_move = (_infer_target_kind(gd.get_card(sel_ci.card_id)) == "move_tile")
+	_stage._preview_card_show_danger = targeting_move if ui_mode == "targeting" else _stage._preview_card_show_danger
 	_stage.sync_from_state(engine.state, ui_mode == "targeting", legal_tiles, _hover_stage_tile, push_delta, animate)
 
 
@@ -2105,16 +2650,31 @@ func _refresh_hand_and_piles(animate: bool = true) -> void:
 			any_playable = true
 			break
 
+	if _prosthetic_widget != null:
+		_prosthetic_widget.sync_from_engine(engine, _resolve_prosthetic_target_idx())
+
+	if _mulligan_btn != null:
+		var can_mul: bool = bool(engine.can_mulligan().get("ok", false))
+		_mulligan_btn.visible = can_mul and ui_mode == "normal"
+
 	if ui_mode == "discard":
 		_end_turn_btn.set_mode("确认结束", "已弃 %d / 2" % pending_discards.size(), "discard")
 		_cancel_btn.visible = true
 	elif ui_mode == "targeting":
-		_end_turn_btn.set_mode("结束回合", "[ E ]", "idle")
+		_end_turn_btn.set_mode("结束回合", _end_turn_key_badge(), "idle")
 		_cancel_btn.visible = true
 	else:
 		var glow_m: String = "ready" if (not any_playable or st.ep <= 0) else "idle"
-		_end_turn_btn.set_mode("结束回合", "[ E ]", glow_m)
+		_end_turn_btn.set_mode("结束回合", _end_turn_key_badge(), glow_m)
 		_cancel_btn.visible = false
+
+
+func _end_turn_key_badge() -> String:
+	var kc: int = GameSettingsV3.get_keybind("end_turn")
+	var kn: String = OS.get_keycode_string(kc) if kc > 0 else "Space"
+	if kn == "":
+		kn = "Space"
+	return "[ %s ]" % kn
 
 
 func _update_aim_arrow(end_global: Vector2, hover_tile: int) -> void:
@@ -2245,10 +2805,7 @@ func _infer_target_kind(cdef: Dictionary) -> String:
 # ---------------------------------------------------------------------------
 
 func _info_panel_style() -> StyleBoxFlat:
-	var sb: StyleBoxFlat = UiTheme.make_box(Color(0.04, 0.06, 0.09, 0.84), Color(0.60, 0.46, 0.28, 0.80), 1, 6, 8, 5)
-	sb.shadow_color = Color(0.0, 0.0, 0.0, 0.45)
-	sb.shadow_size = 6
-	return sb
+	return CommercialUiTheme.make_beveled_panel(CommercialUiTheme.COL_CYBER_CYAN, 0.76, 8, 16, 9)
 
 
 func _make_icon_rect(side: float, icon_id: String = "") -> TextureRect:
@@ -2297,23 +2854,38 @@ func _make_info_hp_bar(min_w: float, h: float, fill: Color) -> Array:
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bar.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bar.show_percentage = false
-	bar.add_theme_stylebox_override("background", UiTheme.make_box(Color("#080B10"), Color("#6B5538"), 1, 3, 0, 0))
-	bar.add_theme_stylebox_override("fill", UiTheme.make_box(fill, fill.lightened(0.20), 0, 3, 0, 0))
+	CommercialUiTheme.apply_specular_bar_styles(bar, fill, CommercialUiTheme.COL_GUNMETAL_BEVEL)
 	bar_wrap.add_child(bar)
+
+	# Slanted tactical segment ticks drawn crisply over the cyber armor HP bar
+	var seg_ov: Control = Control.new()
+	seg_ov.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	seg_ov.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	seg_ov.draw.connect(func() -> void:
+		var bw: float = seg_ov.size.x
+		var bh: float = seg_ov.size.y
+		if bw < 28.0 or bh < 6.0:
+			return
+		var segs: int = 8
+		for si: int in range(1, segs):
+			var sx: float = bw * float(si) / float(segs)
+			seg_ov.draw_line(Vector2(sx + 2.0, 1.0), Vector2(sx - 2.0, bh - 1.0), Color(0.02, 0.03, 0.06, 0.55), 1.4, true)
+	)
+	bar_wrap.add_child(seg_ov)
+
 	var lbl: Label = _make_hud_lbl("", 10, Color("#FFFFFF"))
 	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	lbl.add_theme_font_override("font", UiTheme.get_ui_font_bold())
+	CommercialUiTheme.apply_cyber_label_style(lbl, "display", Color("#FFFFFF"), 10)
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	lbl.add_theme_color_override("font_outline_color", Color("#020305"))
 	lbl.add_theme_constant_override("outline_size", 4)
 	bar_wrap.add_child(lbl)
 	return [bar_wrap, bar, lbl]
 
 
 func _build_unit_info_bar() -> void:
-	# Left: player core panel (authoritative HP / shield / wrapping status pills — zero right clipping!)
+	# Left: player core panel (45° cut-corner Cyberpunk Armor HUD Plate, zero overlap with 680px Overcap callout!)
 	_ui_player_panel = PanelContainer.new()
 	_ui_player_panel.name = "UnitInfoPlayer"
 	_ui_player_panel.z_index = Z_TOP_HUD
@@ -2326,6 +2898,7 @@ func _build_unit_info_bar() -> void:
 	_ui_player_panel.offset_top = 48.0
 	_ui_player_panel.offset_bottom = 160.0
 	_ui_player_panel.add_theme_stylebox_override("panel", _info_panel_style())
+	CommercialUiTheme.attach_cyber_plate(_ui_player_panel, CommercialUiTheme.COL_CYBER_CYAN, 0.76, 14.0, 18.0, true, true, "cyber_hud_unit_frame.png", true)
 	_battle_root.add_child(_ui_player_panel)
 
 	var phb: HBoxContainer = HBoxContainer.new()
@@ -2345,20 +2918,46 @@ func _build_unit_info_bar() -> void:
 	pname_hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pname_hb.add_theme_constant_override("separation", 5)
 	pvb.add_child(pname_hb)
-	var elem_badge: PanelContainer = _make_badged_icon(16.0, "elem_kinetic", UiTheme.COL_GOLD)
+	var elem_badge: PanelContainer = _make_badged_icon(16.0, "elem_kinetic", CommercialUiTheme.COL_CYBER_CYAN)
 	_ui_player_elem_icon = elem_badge.get_meta("icon_rect") as TextureRect
 	pname_hb.add_child(elem_badge)
-	_ui_player_name = _make_hud_lbl("417", 13, UiTheme.COL_GOLD)
-	_ui_player_name.add_theme_font_override("font", UiTheme.get_ui_font_bold())
+	_ui_player_name = _make_hud_lbl("417", 13, CommercialUiTheme.COL_GOLD_BRIGHT)
+	CommercialUiTheme.apply_cyber_label_style(_ui_player_name, "header", CommercialUiTheme.COL_GOLD_BRIGHT, 13)
 	_ui_player_name.clip_text = true
 	_ui_player_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_ui_player_name.custom_minimum_size = Vector2(60.0, 0.0)
 	pname_hb.add_child(_ui_player_name)
-	var hp_parts: Array = _make_info_hp_bar(120.0, 15.0, Color("#248C66"))
+
+	# v3.0 Entropic Weakness HUD Badge (visible whenever weakness_stacks > 0 from Tactical Retreat)
+	_weakness_badge_pill = PanelContainer.new()
+	_weakness_badge_pill.name = "EntropicWeaknessBadge"
+	_weakness_badge_pill.visible = false
+	_weakness_badge_pill.mouse_filter = Control.MOUSE_FILTER_STOP
+	_weakness_badge_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_weakness_badge_pill.add_theme_stylebox_override("panel", CommercialUiTheme.make_badge_pill(Color(0.28, 0.04, 0.08, 0.95), Color("#FB7185"), 5, 1))
+	_weakness_badge_pill.mouse_entered.connect(func() -> void:
+		if engine != null and engine.state.weakness_stacks > 0:
+			var pen: int = mini(50, engine.state.weakness_stacks * 20)
+			_show_tooltip(
+				"【熵蚀虚弱 ×%d · 生命上限 -%d%%】" % [engine.state.weakness_stacks, pen],
+				"紧急撤退造成的虚弱惩罚。前往各星球/航站【星际商人 → 医疗与战术补给】购买《逆熵活性修复剂》即可解除虚弱并恢复生命！",
+				Color("#FB7185"),
+				_weakness_badge_pill.get_global_rect()
+			)
+	)
+	_weakness_badge_pill.mouse_exited.connect(_hide_tooltip)
+	pname_hb.add_child(_weakness_badge_pill)
+
+	_weakness_badge_lbl = _make_hud_lbl("", 9, Color("#FECDD3"))
+	_weakness_badge_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	CommercialUiTheme.apply_cyber_label_style(_weakness_badge_lbl, "header", Color("#FECDD3"), 9)
+	_weakness_badge_pill.add_child(_weakness_badge_lbl)
+	var hp_parts: Array = _make_info_hp_bar(120.0, 15.0, Color("#1FB886"))
 	pvb.add_child(hp_parts[0] as Control)
 	_ui_player_hp_bar = hp_parts[1] as ProgressBar
 	_ui_player_hp_lbl = hp_parts[2] as Label
-	_ui_player_stats_lbl = _make_hud_lbl("", 10, UiTheme.COL_TEXT)
+	_ui_player_stats_lbl = _make_hud_lbl("", 10, CommercialUiTheme.COL_TEXT_SECONDARY)
+	CommercialUiTheme.apply_cyber_label_style(_ui_player_stats_lbl, "telemetry", CommercialUiTheme.COL_TEXT_SECONDARY, 10)
 	_ui_player_stats_lbl.clip_text = true
 	_ui_player_stats_lbl.custom_minimum_size = Vector2(60.0, 0.0)
 	pvb.add_child(_ui_player_stats_lbl)
@@ -2380,7 +2979,7 @@ func _build_unit_info_bar() -> void:
 	_ui_player_status_lbl.visible = false
 	pvb.add_child(_ui_player_status_lbl)
 
-	# Right: enemy roster (one row per enemy)
+	# Right: enemy roster (45° cut-corner Cyberpunk Armor HUD Plate, zero overlap with 680px Overcap callout!)
 	_ui_enemy_panel = PanelContainer.new()
 	_ui_enemy_panel.name = "UnitInfoEnemies"
 	_ui_enemy_panel.z_index = Z_TOP_HUD
@@ -2388,11 +2987,12 @@ func _build_unit_info_bar() -> void:
 	_ui_enemy_panel.clip_contents = true
 	_ui_enemy_panel.anchor_left = 1.0
 	_ui_enemy_panel.anchor_right = 1.0
-	_ui_enemy_panel.offset_left = -376.0
+	_ui_enemy_panel.offset_left = -382.0
 	_ui_enemy_panel.offset_right = -10.0
 	_ui_enemy_panel.offset_top = 48.0
 	_ui_enemy_panel.offset_bottom = 160.0
 	_ui_enemy_panel.add_theme_stylebox_override("panel", _info_panel_style())
+	CommercialUiTheme.attach_cyber_plate(_ui_enemy_panel, CommercialUiTheme.COL_CYBER_MAGENTA.lerp(CommercialUiTheme.COL_ENTROPY_GOLD, 0.30), 0.76, 14.0, 18.0, true, true, "cyber_hud_unit_frame.png", true)
 	_battle_root.add_child(_ui_enemy_panel)
 	_ui_enemy_rows = VBoxContainer.new()
 	_ui_enemy_rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2404,7 +3004,7 @@ func _build_unit_info_bar() -> void:
 func _make_status_capsule(txt: String, icon_id: String, accent: Color) -> PanelContainer:
 	var pill: PanelContainer = PanelContainer.new()
 	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pill.add_theme_stylebox_override("panel", UiTheme.make_box(Color(0.032, 0.115, 0.125, 0.92), Color(accent.r, accent.g, accent.b, 0.78), 1, 5, 4, 1))
+	pill.add_theme_stylebox_override("panel", CommercialUiTheme.make_badge_pill(Color(0.032, 0.062, 0.135, 0.92), Color(accent.r, accent.g, accent.b, 0.80), 4, 1))
 	var hb: HBoxContainer = HBoxContainer.new()
 	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hb.add_theme_constant_override("separation", 3)
@@ -2413,6 +3013,7 @@ func _make_status_capsule(txt: String, icon_id: String, accent: Color) -> PanelC
 		var ir: TextureRect = _make_icon_rect(12.0, icon_id)
 		hb.add_child(ir)
 	var lbl: Label = _make_hud_lbl(txt, 9, accent.lerp(Color.WHITE, 0.42))
+	CommercialUiTheme.apply_cyber_label_style(lbl, "tactical", accent.lerp(Color.WHITE, 0.42), 9)
 	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hb.add_child(lbl)
 	return pill
@@ -2427,8 +3028,17 @@ func _refresh_unit_info_bar() -> void:
 	_ui_player_avatar.texture = ArtRegistry.get_unit_avatar("player", "417")
 	if _ui_player_elem_icon != null:
 		_ui_player_elem_icon.texture = ArtRegistry.get_element_icon(st.current_element)
-	_ui_player_name.text = "417 · %s" % str(core.get("name", st.starter_core_id))
+	var hero_disp: String = st.hero_display_name
+	if hero_disp == "" or hero_disp == "417":
+		hero_disp = PrologueStateManager.resolve_active_hero_name_from_tree(self)
+	_ui_player_name.text = "%s · %s" % [hero_disp, str(core.get("name", st.starter_core_id))]
 	_ui_player_name.add_theme_color_override("font_color", el_col.lerp(UiTheme.COL_GOLD, 0.45))
+	if _weakness_badge_pill != null and _weakness_badge_lbl != null:
+		var has_wk: bool = st.weakness_stacks > 0
+		_weakness_badge_pill.visible = has_wk
+		if has_wk:
+			var wk_pen: int = mini(50, st.weakness_stacks * 20)
+			_weakness_badge_lbl.text = "【熵蚀虚弱 ×%d · 生命上限 -%d%%】" % [st.weakness_stacks, wk_pen]
 	_ui_player_hp_bar.max_value = float(maxi(1, st.player_max_hp))
 	_ui_player_hp_bar.value = float(st.player_hp)
 	_ui_player_hp_lbl.text = "%d / %d" % [st.player_hp, st.player_max_hp]
@@ -2454,6 +3064,11 @@ func _refresh_unit_info_bar() -> void:
 	if st.in_overdrive:
 		parts.append("失控狂暴")
 		capsules.append({ "txt": "失控狂暴", "icon": "stat_overload", "col": UiTheme.COL_OVERDRIVE })
+	if st.weakness_stacks > 0:
+		var wk_pen_c: int = mini(50, st.weakness_stacks * 20)
+		var wk_txt_c: String = "熵蚀虚弱×%d (-%d%%)" % [st.weakness_stacks, wk_pen_c]
+		parts.append(wk_txt_c)
+		capsules.append({ "txt": wk_txt_c, "icon": "stat_weak", "col": Color("#FB7185") })
 	for sk: Variant in st.player_statuses.keys():
 		var sk_s: String = str(sk)
 		var sdict: Dictionary = st.player_statuses[sk] as Dictionary
@@ -2485,11 +3100,27 @@ func _refresh_unit_info_bar() -> void:
 
 func _build_enemy_info_row(st: BattleState, e: Dictionary) -> HBoxContainer:
 	var eid: String = str(e.get("enemy_id", ""))
+	var euid: int = int(e.get("uid", -1))
 	var row: HBoxContainer = HBoxContainer.new()
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.mouse_filter = Control.MOUSE_FILTER_STOP
 	row.add_theme_constant_override("separation", 6)
-	row.custom_minimum_size = Vector2(0.0, 32.0)
-	var av: TextureRect = _make_avatar_rect(32.0)
+	row.custom_minimum_size = Vector2(0.0, 36.0)
+	row.mouse_entered.connect(func() -> void:
+		if _stage != null and ui_mode == "normal":
+			_stage.set_external_hovered_enemy(euid)
+			if engine != null:
+				var he_cur: Dictionary = engine.state.get_enemy_by_uid(euid)
+				if not he_cur.is_empty():
+					var tip_e: Dictionary = _stage.get_tooltip_at_tile(int(he_cur.get("tile", -1)))
+					if not tip_e.is_empty():
+						_show_tooltip(str(tip_e["title"]), str(tip_e["body"]), tip_e["color"] as Color, row.get_global_rect(), false)
+	)
+	row.mouse_exited.connect(func() -> void:
+		if _stage != null:
+			_stage.clear_external_hovered_enemy()
+		_hide_tooltip()
+	)
+	var av: TextureRect = _make_avatar_rect(34.0)
 	av.texture = ArtRegistry.get_unit_avatar("enemy", eid)
 	row.add_child(av)
 
@@ -2501,12 +3132,13 @@ func _build_enemy_info_row(st: BattleState, e: Dictionary) -> HBoxContainer:
 
 	var l1: HBoxContainer = HBoxContainer.new()
 	l1.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	l1.add_theme_constant_override("separation", 4)
+	l1.add_theme_constant_override("separation", 3)
 	vb.add_child(l1)
-	var name_lbl: Label = _make_hud_lbl(str(e.get("name", eid)), 11, Color("#F7E6D8"))
-	name_lbl.add_theme_font_override("font", UiTheme.get_ui_font_bold())
-	name_lbl.clip_text = true
-	name_lbl.custom_minimum_size = Vector2(64.0, 0.0)
+	var name_lbl: Label = _make_hud_lbl(str(e.get("name", eid)), 11, Color("#F7ECE0"))
+	CommercialUiTheme.apply_cyber_label_style(name_lbl, "header", Color("#F7ECE0"), 11)
+	name_lbl.clip_text = false
+	var min_name_w: float = UiTheme.get_ui_font_bold().get_string_size(name_lbl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+	name_lbl.custom_minimum_size = Vector2(ceilf(min_name_w), 0.0)
 	l1.add_child(name_lbl)
 	var wr: Array[String] = []
 	var weak: String = str(e.get("weak", ""))
@@ -2518,6 +3150,7 @@ func _build_enemy_info_row(st: BattleState, e: Dictionary) -> HBoxContainer:
 		l1.add_child(_make_badged_icon(14.0, "stat_resist", Color("#94A3B8")))
 		wr.append("抗%s" % UiTheme.element_cn(resist).left(1))
 	var wr_lbl: Label = _make_hud_lbl(" ".join(wr), 10, UiTheme.element_color(weak).lerp(Color.WHITE, 0.20) if weak != "" else UiTheme.COL_MUTED)
+	wr_lbl.clip_text = false
 	l1.add_child(wr_lbl)
 	var e_sts: Dictionary = e.get("statuses", {}) as Dictionary
 	if e_sts.has("burn"):
@@ -2534,6 +3167,7 @@ func _build_enemy_info_row(st: BattleState, e: Dictionary) -> HBoxContainer:
 	var intent_rim: Color = Color("#FF6B63") if intent_kind == "attack" else (UiTheme.COL_GOLD if intent_kind == "pursuit" or intent_kind == "hazard" else UiTheme.COL_KINETIC)
 	var intent_badge: PanelContainer = _make_badged_icon(16.0, "", intent_rim, ArtRegistry.get_intent_icon(intent_kind))
 	var intent_lbl: Label = _make_hud_lbl(_enemy_intent_text(st, e), 10, Color("#FECACA"))
+	CommercialUiTheme.apply_cyber_label_style(intent_lbl, "tactical", Color("#FECACA"), 10)
 	intent_lbl.clip_text = true
 	intent_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	intent_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -2541,7 +3175,7 @@ func _build_enemy_info_row(st: BattleState, e: Dictionary) -> HBoxContainer:
 	l1.add_child(intent_lbl)
 	l1.add_child(intent_badge)
 
-	var hp_parts: Array = _make_info_hp_bar(100.0, 14.0, Color("#B92D36"))
+	var hp_parts: Array = _make_info_hp_bar(100.0, 20.0, Color("#D62E58"))
 	vb.add_child(hp_parts[0] as Control)
 	var bar: ProgressBar = hp_parts[1] as ProgressBar
 	var hp_lbl: Label = hp_parts[2] as Label
@@ -2614,6 +3248,8 @@ func _reason_cn(reason: String) -> String:
 	match reason:
 		"no_ep", "not_enough_ep":
 			return "EP 不足"
+		"overcap_warmup_turn1":
+			return "超限终极卡需第 2 回合起方可释放"
 		"player_anchored":
 			return "锚定中无法位移"
 		"wrong_element":
@@ -2636,6 +3272,14 @@ func _reason_cn(reason: String) -> String:
 			return "最多弃 2 张"
 		"discard_not_in_hand":
 			return "弃牌不在手牌中"
+		"already_used_this_turn":
+			return "本回合已使用"
+		"only_turn_1":
+			return "仅第 1 回合可用"
+		"mulligan_already_used":
+			return "本场已使用起手调度"
+		"already_played_card":
+			return "出牌后不可调度"
 		"not_found":
 			return "卡牌不存在"
 		_:

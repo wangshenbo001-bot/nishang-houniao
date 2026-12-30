@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "id": "kepler442_arrival",
+  "title": "Kepler-442b · 长庚",
+  "subtitle": "长庚古台",
+  "music": "res://assets/audio/bgm/main_bgm.ogg",
+  "scenes": [
+    {
+      "bg": "res://assets/prologue/comic/kepler442_arrival/panel_01.png",
+      "lines": [
+        {
+          "text": "年老的 K1V 橙矮星像一颗长庚星低悬在紫暮地平线，苍茫岩石高原上矗立着倾斜的环形引力观测台。",
+          "voice": "res://assets/prologue/voice/comic/kepler442_01.mp3",
+          "hold": 0.4,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/kepler442_arrival/panel_02.png",
+      "lines": [
+        {
+          "text": "这颗星老得很慢。我们到这里的时候，它还在。",
+          "voice": "res://assets/prologue/voice/comic/kepler442_02.mp3",
+          "hold": 0.4,
+          "speaker": "418"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/kepler442_arrival/panel_03.png",
+      "lines": [
+        {
+          "text": "观测台穹顶之下，三座青铜与冷钢铸成的同心引力透镜环静悬石厅，橙紫暮光穿过岩隙缓缓折射。",
+          "voice": "res://assets/prologue/voice/comic/kepler442_03.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/kepler442_arrival/panel_04.png",
+      "lines": [
+        {
+          "text": "老旧观测仪投影出十二道静默并肩的身影——初航队抵达第十一站时，尚未少去任何一人。",
+          "voice": "res://assets/prologue/voice/comic/kepler442_04.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/kepler442_arrival/panel_05.png",
+      "lines": [
+        {
+          "text": "双层环形透镜机翼缓缓展开，长庚台 K-11 在扭曲空气的引力波纹里沉重苏醒。",
+          "voice": "res://assets/prologue/voice/comic/kepler442_05.mp3",
+          "hold": 0.3,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/kepler442_arrival/panel_06.png",
+      "lines": [
+        {
+          "text": "星图尽头，古铜色的第十二颗星 Kepler-452b 亮了起来——前面，就是他们停下的地方。",
+          "voice": "res://assets/prologue/voice/comic/kepler442_06.mp3",
+          "hold": 1.0,
+          "speaker": "418"
+        }
+      ]
+    }
+  ]
+}

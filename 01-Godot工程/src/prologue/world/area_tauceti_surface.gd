@@ -112,6 +112,7 @@ func _build_area_entities() -> void:
 	n418.visible = false
 	add_actor("C4S-12", Vector2(1245.0, 835.0), n418)
 	add_interactable("C4S-12", Vector2(1245.0, 835.0), 95.0, "interact", "与 418 交谈（频谱区分）", { "hotspot_id": "C4S-12", "type": "tauceti_crew", "dialogue_id": "d_c4_418", "sets_flag": "ch4_crew_418" }, n418)
+	mount_hub_wild_portal("tau_ceti_e", true)
 
 
 func refresh_visual_state(p_state: PrologueStateManager) -> void:

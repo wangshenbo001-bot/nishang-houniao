@@ -212,6 +212,9 @@ static func is_in_range(state: BattleState, range_band: String, target_tile: int
 
 
 static func is_enemy_rooted(state: BattleState, enemy: Dictionary) -> bool:
+	# CH07 沉锚 L-1「沉锚锁地」：自身锚定状态期间免疫推拉
+	if (enemy.get("statuses", {}) as Dictionary).has("anchored"):
+		return true
 	for idx: int in enemy_footprint(state, enemy):
 		var te: Dictionary = state.tile_effects[idx]
 		if bool(te.get("anchor", false)):
@@ -344,6 +347,16 @@ static func place_tile(state: BattleState, tile_idx: int, tile_id: String, turns
 		existing["turns"] = maxi(int(existing.get("turns", 1)), effective_turns)
 		state.logs.append("TILE_REFRESH %d thermal_fissure" % tile_idx)
 		state.push_visual_event({ "type": "tile_place", "tile": tile_idx, "tile_id": "thermal_fissure", "upgraded": false })
+		return
+	if ex_kind == "charged_field" and tile_id == "charged_field":
+		existing["turns"] = maxi(int(existing.get("turns", 1)), effective_turns)
+		state.logs.append("TILE_REFRESH %d charged_field" % tile_idx)
+		state.push_visual_event({ "type": "tile_place", "tile": tile_idx, "tile_id": "charged_field", "upgraded": false })
+		return
+	if ex_kind == "blight_mat" and tile_id == "blight_mat":
+		existing["turns"] = maxi(int(existing.get("turns", 1)), effective_turns)
+		state.logs.append("TILE_REFRESH %d blight_mat" % tile_idx)
+		state.push_visual_event({ "type": "tile_place", "tile": tile_idx, "tile_id": "blight_mat", "upgraded": false })
 		return
 	if tile_id == "singularity_well" and (ex_kind == "gravity_well" or ex_kind == "singularity_well"):
 		var s2: Dictionary = _make_tile_entry(state, "singularity_well", maxi(3, effective_turns), 2)
@@ -488,6 +501,7 @@ static func displace_unit_dir(
 			elif tk == "gravity_well" or tk == "singularity_well":
 				break
 		if moved_total > 0:
+			state.tiles_displaced_this_turn += moved_total
 			state.push_visual_event({ "type": "move", "kind": "player", "uid": 0, "from_tile": p_start, "to_tile": state.player_tile })
 		return moved_total
 
@@ -514,6 +528,8 @@ static func displace_unit_dir(
 			if leading.has(-1) or leading.is_empty():
 				if engine != null:
 					engine.call("apply_collision_damage", "enemy", uid, 100, source_card)
+					if state.phase == "player" and state.has_prosthetic_core("core_ch01_mars_ram"):
+						engine.call("on_prosthetic_wall_collision", uid)
 				break
 			var occ: Dictionary = {}
 			var check_tile: int = -1
@@ -558,6 +574,8 @@ static func displace_unit_dir(
 			var next_origin: int = step(state, cur_tile, dir)
 			enemy["tile"] = next_origin
 			enemy["displaced_this_turn"] = true
+			if moved_total == 0:
+				state.enemies_displaced_this_turn += 1
 			moved_total += 1
 			steps_left -= 1
 			steps_done += 1
@@ -634,6 +652,7 @@ static func displace_unit_dir(
 				state.push_visual_event({ "type": "reaction", "id": "heavy_pinball", "tile": stepped_tile })
 				break
 		if moved_total > 0:
+			state.tiles_displaced_this_turn += moved_total
 			state.push_visual_event({ "type": "move", "kind": "enemy", "uid": uid, "from_tile": e_start, "to_tile": int(enemy.get("tile", 0)) })
 		return moved_total
 
@@ -790,10 +809,15 @@ static func get_danger_tiles(state: BattleState) -> Array[int]:
 # ---------------------------------------------------------------------------
 
 static func get_enemy_pursuit_steps(state: BattleState, enemy: Dictionary, act: Dictionary) -> int:
+	var base_steps: int = 0
 	if act.has("pursuit_steps"):
-		return maxi(0, int(roundf(float(act.get("pursuit_steps", 0)))))
-	var edef: Dictionary = state.gd.get_enemy(str(enemy.get("enemy_id", ""))) if state.gd != null else {}
-	return maxi(0, int(roundf(float(edef.get("pursuit_steps", 0)))))
+		base_steps = maxi(0, int(roundf(float(act.get("pursuit_steps", 0)))))
+	else:
+		var edef: Dictionary = state.gd.get_enemy(str(enemy.get("enemy_id", ""))) if state.gd != null else {}
+		base_steps = maxi(0, int(roundf(float(edef.get("pursuit_steps", 0)))))
+	if base_steps > 0 and (enemy.get("statuses", {}) as Dictionary).has("chill"):
+		base_steps = maxi(1, base_steps - 1)
+	return base_steps
 
 
 static func get_enemy_pursuit_shield(state: BattleState, enemy: Dictionary, act: Dictionary) -> int:
@@ -814,7 +838,7 @@ static func _origin_hazard_score(state: BattleState, origin: int, size_tiles: in
 	var pen: int = 0
 	for ft: int in footprint_at(state, origin, size_tiles):
 		var tk: String = str(state.tile_effects[ft].get("kind", ""))
-		if tk == "fire" or tk == "lava" or tk == "gravity_well" or tk == "singularity_well" or tk == "emp_field" or tk == "radiation_field" or tk == "debris_field" or tk == "thermal_fissure":
+		if tk == "fire" or tk == "lava" or tk == "gravity_well" or tk == "singularity_well" or tk == "emp_field" or tk == "radiation_field" or tk == "debris_field" or tk == "thermal_fissure" or tk == "charged_field" or tk == "blight_mat":
 			pen += 1
 	return pen
 

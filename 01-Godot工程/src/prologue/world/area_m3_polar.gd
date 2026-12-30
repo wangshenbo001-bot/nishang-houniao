@@ -13,8 +13,8 @@ func _configure_area_meta() -> void:
 	primary_light_radius = 620.0
 	particle_mode = "wind"
 
-	register_spawn("from_m2", Vector2(260.0, 840.0))
-	register_spawn("start", Vector2(260.0, 840.0))
+	register_spawn("from_m2", Vector2(260.0, 885.0))
+	register_spawn("start", Vector2(260.0, 885.0))
 
 
 func _build_area_collisions() -> void:
@@ -42,8 +42,8 @@ func _build_area_entities() -> void:
 	# M3-01 冰桥（重力压塌）
 	var bridge: PrologueMapActor = PrologueMapActor.new()
 	bridge.setup_prop("M3-01", "mars_icebridge.png", "main", 0.58, 0.84, "冰桥")
-	add_actor("M3-01", Vector2(560.0, 780.0), bridge)
-	add_interactable("M3-01", Vector2(560.0, 800.0), 100.0, "interact", "处理冰桥", { "hotspot_id": "M3-01", "type": "mars_repair", "repair_kind": "bridge", "requires_element": "gravity", "label": "冰桥", "dialogue_id": "d_m3_bridge" }, bridge)
+	add_actor("M3-01", Vector2(640.0, 765.0), bridge)
+	add_interactable("M3-01", Vector2(640.0, 765.0), 100.0, "interact", "处理冰桥", { "hotspot_id": "M3-01", "type": "mars_repair", "repair_kind": "bridge", "requires_element": "gravity", "label": "冰桥", "dialogue_id": "d_m3_bridge" }, bridge)
 
 	# M3-02 钻井平台电梯
 	var lift: PrologueMapActor = PrologueMapActor.new()
@@ -66,10 +66,10 @@ func _build_area_entities() -> void:
 
 	# 采集点：水冰 ×3、干冰 ×2
 	for g in [
-		["M3-06", "水冰", Vector2(450.0, 700.0), "water_ice"],
-		["M3-07", "水冰", Vector2(950.0, 700.0), "water_ice"],
-		["M3-08", "水冰", Vector2(1250.0, 950.0), "water_ice"],
-		["M3-09", "干冰", Vector2(700.0, 950.0), "dry_ice"],
+		["M3-06", "水冰", Vector2(345.0, 870.0), "water_ice"],
+		["M3-07", "水冰", Vector2(975.0, 725.0), "water_ice"],
+		["M3-08", "水冰", Vector2(1335.0, 910.0), "water_ice"],
+		["M3-09", "干冰", Vector2(240.0, 950.0), "dry_ice"],
 		["M3-10", "干冰", Vector2(1350.0, 700.0), "dry_ice"],
 	]:
 		var g_mark: PrologueMapActor = PrologueMapActor.new()
@@ -80,8 +80,8 @@ func _build_area_entities() -> void:
 	# M3-05 平台喇叭（S3 收尾）
 	var finish_mark: PrologueMapActor = PrologueMapActor.new()
 	finish_mark.setup_marker_only("M3-05", "main", "平台喇叭")
-	add_actor("M3-05", Vector2(900.0, 500.0), finish_mark)
-	add_interactable("M3-05", Vector2(900.0, 520.0), 95.0, "interact", "平台喇叭", { "hotspot_id": "M3-05", "type": "mars_s3_finish", "dialogue_id": "d_m3_s3_end" }, finish_mark)
+	add_actor("M3-05", Vector2(965.0, 585.0), finish_mark)
+	add_interactable("M3-05", Vector2(965.0, 585.0), 95.0, "interact", "平台喇叭", { "hotspot_id": "M3-05", "type": "mars_s3_finish", "dialogue_id": "d_m3_s3_end" }, finish_mark)
 
 
 func refresh_visual_state(p_state: PrologueStateManager) -> void:
@@ -142,13 +142,13 @@ func get_active_objective_target(p_state: PrologueStateManager) -> Vector2:
 	if p_state == null:
 		return Vector2(560.0, 800.0)
 	if not p_state.is_flag_true("m3_bridge_fixed"):
-		return Vector2(560.0, 800.0)
+		return Vector2(640.0, 765.0)
 	if not p_state.is_flag_true("m3_elevator_fixed"):
-		return Vector2(900.0, 640.0)
+		return Vector2(925.0, 650.0)
 	if not p_state.is_flag_true("m3_subglacial_seen"):
 		return Vector2(1180.0, 760.0)
 	if not p_state.is_battle_won("M3-01"):
-		return Vector2(1520.0, 700.0)
+		return Vector2(1520.0, 705.0)
 	if not p_state.is_flag_true("m3_s3_complete"):
-		return Vector2(900.0, 520.0)
-	return Vector2(120.0, 900.0)
+		return Vector2(965.0, 585.0)
+	return Vector2(130.0, 920.0)

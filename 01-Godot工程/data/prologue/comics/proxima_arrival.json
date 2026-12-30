@@ -16,7 +16,7 @@
           "speaker": "旁白"
         },
         {
-          "text": "四点二四光年外，一颗巨大的暗红矮星贴在舷窗上，\n像一只永远不会闭合的眼睛。",
+          "text": "四点二四光年外，一颗巨大的暗红矮星贴在舷窗上，像一只永远不会闭合的眼睛。",
           "voice": "res://assets/prologue/voice/comic/proxima_02.mp3",
           "hold": 0.3,
           "speaker": "418"
@@ -27,7 +27,7 @@
       "bg": "res://assets/prologue/comic/proxima_arrival/panel_02.png",
       "lines": [
         {
-          "text": "潮汐锁定把整颗行星劈成两半：\n一面赤红炙烤、耀斑横扫，一面蓝黑冰封、永不见日。",
+          "text": "潮汐锁定把整颗行星劈成两半：一面赤红炙烤、耀斑横扫，一面蓝黑冰封、永不见日。",
           "voice": "res://assets/prologue/voice/comic/proxima_03.mp3",
           "hold": 0.3,
           "speaker": "旁白"
@@ -71,7 +71,7 @@
       "bg": "res://assets/prologue/comic/proxima_arrival/panel_06.png",
       "lines": [
         {
-          "text": "B-1 核心舱里红蓝光瀑对撞苏醒，\n第三段星图和还活着的人，都在这道铅门后面。",
+          "text": "B-1 核心舱里红蓝光瀑对撞苏醒，第三段星图和还活着的人，都在这道铅门后面。",
           "voice": "res://assets/prologue/voice/comic/proxima_07.mp3",
           "hold": 0.3,
           "speaker": "旁白"

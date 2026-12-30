@@ -151,16 +151,23 @@ func _run_all() -> void:
 	assert_eq(main_node.p_state.is_flag_true("m4_found_depart"), false, "stay branch does not set depart")
 	assert_true(main_node._compute_objective_text().contains("登舰"), "objective switches to launch after S4")
 
-	# ---------------- 4. S5 登舰 → 章末字幕 ----------------
+	# ---------------- 4. S5 登舰 → v3.0 无缝动态漫直达第二章金星 ----------------
 	main_node._handle_hotspot("M2-11", { "type": "mars_launch", "dialogue_id": "d_m5_k7" })
 	await process_frame
 	await _drain_dialogue(main_node)
+	# Drain headless dynamic comic frames until Venus landing zone loads
+	var guard_c: int = 0
+	while (main_node.comic_player.is_playing() or main_node._seamless_chapter_transitioning) and guard_c < 180:
+		main_node.comic_player._process(0.05)
+		await process_frame
+		guard_c += 1
+	await process_frame
 	assert_true(main_node.p_state.is_flag_true("m5_complete"), "S5 launch sets m5_complete")
 	assert_true(main_node.p_state.is_flag_true("chapter1_done"), "S5 launch sets chapter1_done")
-	assert_true(main_node.chapter_end_overlay.visible, "chapter end overlay shown")
-	assert_true(main_node.chapter_end_overlay._lines_lbl.text.contains("金星"), "chapter end overlay mentions Venus")
-	assert_true(main_node.chapter_end_overlay._lines_lbl.text.contains("离开火星"), "chapter end overlay has the departure text")
-	assert_eq(main_node.dialogue_box.is_dialogue_open(), false, "dialogue closed after chapter end")
+	assert_eq(main_node.chapter_end_overlay.visible, false, "v3.0 seamless transition skips intermediate chapter end overlay")
+	assert_true(main_node.last_transition_comic_path.contains("venus_arrival"), "S5 departure plays Venus opening dynamic comic directly")
+	assert_eq(main_node.p_state.current_area, "venus_cloud", "S5 departure lands directly in CH02 venus_cloud")
+	await _drain_dialogue(main_node)
 
 	# 星图：S5 完成后金星解锁
 	main_node._on_star_map_requested()
@@ -172,7 +179,7 @@ func _run_all() -> void:
 	await process_frame
 
 	# 返回标题
-	main_node.chapter_end_overlay._title_btn.pressed.emit()
+	main_node.show_title()
 	await process_frame
 	assert_eq(main_node.chapter_end_overlay.visible, false, "return-to-title hides chapter end overlay")
 	assert_true(main_node.title_overlay.visible, "return-to-title shows the title screen")

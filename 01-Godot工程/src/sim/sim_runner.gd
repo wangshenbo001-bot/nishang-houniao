@@ -39,6 +39,46 @@ func _initialize() -> void:
 		_run_ch05_sims(gd, bot)
 		quit(0)
 		return
+	if _has_flag("--ch06"):
+		_run_ch06_sims(gd, bot)
+		quit(0)
+		return
+	if _has_flag("--ch07"):
+		_run_ch07_sims(gd, bot)
+		quit(0)
+		return
+	if _has_flag("--ch08"):
+		_run_ch08_sims(gd, bot)
+		quit(0)
+		return
+	if _has_flag("--ch09"):
+		_run_ch09_sims(gd, bot)
+		quit(0)
+		return
+	if _has_flag("--ch10"):
+		_run_ch10_sims(gd, bot)
+		quit(0)
+		return
+	if _has_flag("--ch11"):
+		_run_ch11_sims(gd, bot)
+		quit(0)
+		return
+	if _has_flag("--ch12"):
+		_run_ch12_sims(gd, bot)
+		quit(0)
+		return
+	if _has_flag("--ch13"):
+		_run_ch13_sims(gd, bot)
+		quit(0)
+		return
+	if _has_flag("--ch14"):
+		_run_ch14_sims(gd, bot)
+		quit(0)
+		return
+	if _has_flag("--v2-archetypes"):
+		_run_v2_archetype_sims(gd, bot)
+		quit(0)
+		return
 
 	var cells: Array[Dictionary] = []
 	for core_id: String in CORES:
@@ -321,6 +361,633 @@ func _run_ch05_sims(gd: GameData, bot: StrategyBot) -> void:
 	print("CH05 sim total_errs=%d" % total_errs)
 
 
+func _run_ch06_sims(gd: GameData, bot: StrategyBot) -> void:
+	var trials: int = maxi(1, _parse_int_arg("--trials=", 20))
+	var base_4elem: Array = [
+		{ "card_id": "pulse", "mutations": [] }, { "card_id": "pulse", "mutations": [] },
+		{ "card_id": "hard_shell", "mutations": [] }, { "card_id": "hard_shell", "mutations": [] },
+		{ "card_id": "static_needle", "mutations": [] }, { "card_id": "static_needle", "mutations": [] },
+		{ "card_id": "arc_lance", "mutations": [] }, { "card_id": "magnet_shield", "mutations": [] },
+		{ "card_id": "emp_cannon", "mutations": [] }, { "card_id": "coolant_shield", "mutations": [] },
+		{ "card_id": "micro_well", "mutations": [] }, { "card_id": "phase_blink", "mutations": [] },
+	]
+	var em_ch06: Array = [
+		{ "card_id": "charge_primer", "mutations": [] }, { "card_id": "charge_primer", "mutations": [] },
+		{ "card_id": "ion_storm", "mutations": [] }, { "card_id": "ion_storm", "mutations": [] },
+		{ "card_id": "surge_coil", "mutations": [] }, { "card_id": "surge_coil", "mutations": [] },
+		{ "card_id": "entropy_capacitor", "mutations": [] }, { "card_id": "arc_lance", "mutations": [] },
+		{ "card_id": "static_needle", "mutations": [] }, { "card_id": "magnet_shield", "mutations": [] },
+		{ "card_id": "hard_shell", "mutations": [] }, { "card_id": "coolant_shield", "mutations": [] },
+	]
+	var configs: Array[Dictionary] = [
+		{ "label": "E6-01 MagGuards (base)", "enc": "e6_mag_guards", "pool": "trappist_pool", "sw": "magnet_storm", "deck": base_4elem, "mods": ["entropy_expander", "phase_battery"] },
+		{ "label": "E6-O1 Reclaimer (base)", "enc": "e6_reclaimer", "pool": "trappist_pool", "sw": "thin_air", "deck": base_4elem, "mods": ["entropy_expander", "phase_battery"] },
+		{ "label": "E6-BOSS E-1 (base4)", "enc": "e6_boss_e1", "pool": "trappist_boss_pool", "sw": "magnet_storm", "deck": base_4elem, "mods": ["entropy_expander", "phase_battery"] },
+		{ "label": "E6-BOSS E-1 (ch06)", "enc": "e6_boss_e1", "pool": "trappist_boss_pool", "sw": "magnet_storm", "deck": em_ch06, "mods": ["entropy_expander", "phase_battery"] },
+	]
+	print("=== CH06 TRAPPIST-1e 双牌组无头平衡模拟 (EP=5, 磁暴/稀薄大气, trials=%d per bucket) ===" % trials)
+	var total_errs: int = 0
+	for cfg: Dictionary in configs:
+		var wins: int = 0
+		var hp_sum: float = 0.0
+		var turns_sum: float = 0.0
+		var errs: int = 0
+		var mod_arr: Array[String] = []
+		for m_raw: Variant in (cfg["mods"] as Array):
+			mod_arr.append(str(m_raw))
+		for i: int in range(trials):
+			var opts: Dictionary = {
+				"weather_pool_override": str(cfg["pool"]),
+				"start_weather": str(cfg["sw"]),
+				"unlocked_elements": ["pressure", "radiation"],
+			}
+			var eng: BattleEngine = BattleEngine.create_battle(
+				gd,
+				str(cfg["enc"]),
+				"furnace",
+				40060 + i * 31,
+				cfg["deck"] as Array,
+				mod_arr,
+				opts
+			)
+			if eng == null:
+				errs += 1
+				continue
+			bot.play_battle(eng)
+			if not eng.state.check_zone_invariant().is_empty():
+				errs += 1
+			if eng.state.result == "victory":
+				wins += 1
+			hp_sum += float(eng.state.player_hp) / maxf(1.0, float(eng.state.player_max_hp)) * 100.0
+			turns_sum += float(eng.state.turn)
+		total_errs += errs
+		print("%-24s | N=%2d | Win=%5.1f%% | AvgHP=%5.1f%% | AvgT=%4.1f | Errs=%d" % [
+			str(cfg["label"]), trials, float(wins) * 100.0 / float(trials), hp_sum / float(trials), turns_sum / float(trials), errs
+		])
+	print("CH06 sim total_errs=%d" % total_errs)
+
+
+func _run_ch07_sims(gd: GameData, bot: StrategyBot) -> void:
+	var trials: int = maxi(1, _parse_int_arg("--trials=", 20))
+	var base_4elem: Array = [
+		{ "card_id": "pulse", "mutations": [] }, { "card_id": "pulse", "mutations": [] },
+		{ "card_id": "hard_shell", "mutations": [] }, { "card_id": "hard_shell", "mutations": [] },
+		{ "card_id": "static_needle", "mutations": [] }, { "card_id": "static_needle", "mutations": [] },
+		{ "card_id": "arc_lance", "mutations": [] }, { "card_id": "magnet_shield", "mutations": [] },
+		{ "card_id": "emp_cannon", "mutations": [] }, { "card_id": "coolant_shield", "mutations": [] },
+		{ "card_id": "micro_well", "mutations": [] }, { "card_id": "phase_blink", "mutations": [] },
+	]
+	var grav_ch07: Array = [
+		{ "card_id": "ballast_drop", "mutations": [] }, { "card_id": "ballast_drop", "mutations": [] },
+		{ "card_id": "deep_well", "mutations": [] }, { "card_id": "deep_well", "mutations": [] },
+		{ "card_id": "heavy_press", "mutations": [] }, { "card_id": "heavy_press", "mutations": [] },
+		{ "card_id": "singularity_crush", "mutations": [] }, { "card_id": "micro_well", "mutations": [] },
+		{ "card_id": "gravity_lash", "mutations": [] }, { "card_id": "hard_shell", "mutations": [] },
+		{ "card_id": "magnet_shield", "mutations": [] }, { "card_id": "coolant_shield", "mutations": [] },
+	]
+	var mods_ep6: Array[String] = ["phase_battery", "resonance_capacitor"]
+	var mods_ep6_hg: Array[String] = ["phase_battery", "resonance_capacitor", "high_g_reflex"]
+	var configs: Array[Dictionary] = [
+		{ "label": "L7-01 Haulers (base)", "enc": "l7_ore_haulers", "pool": "lhs1140_pool", "sw": "high_gravity", "deck": base_4elem, "mods": mods_ep6 },
+		{ "label": "L7-O1 MineGuard (base)", "enc": "l7_mine_guard", "pool": "lhs1140_pool", "sw": "high_gravity", "deck": base_4elem, "mods": mods_ep6 },
+		{ "label": "L7-BOSS L-1 (base4)", "enc": "l7_boss_l1", "pool": "lhs1140_boss_pool", "sw": "high_gravity", "deck": base_4elem, "mods": mods_ep6 },
+		{ "label": "L7-BOSS L-1 (ch07)", "enc": "l7_boss_l1", "pool": "lhs1140_boss_pool", "sw": "high_gravity", "deck": grav_ch07, "mods": mods_ep6_hg },
+	]
+	print("=== CH07 LHS 1140 b 双牌组无头平衡模拟 (EP=6, 高重压境, trials=%d per bucket) ===" % trials)
+	var total_errs: int = 0
+	for cfg: Dictionary in configs:
+		var wins: int = 0
+		var hp_sum: float = 0.0
+		var turns_sum: float = 0.0
+		var errs: int = 0
+		var mod_arr: Array[String] = []
+		for m_raw: Variant in (cfg["mods"] as Array):
+			mod_arr.append(str(m_raw))
+		for i: int in range(trials):
+			var opts: Dictionary = {
+				"weather_pool_override": str(cfg["pool"]),
+				"start_weather": str(cfg["sw"]),
+				"unlocked_elements": ["pressure", "radiation"],
+			}
+			var eng: BattleEngine = BattleEngine.create_battle(
+				gd,
+				str(cfg["enc"]),
+				"furnace",
+				40070 + i * 31,
+				cfg["deck"] as Array,
+				mod_arr,
+				opts
+			)
+			if eng == null:
+				errs += 1
+				continue
+			if eng.state.ep_max != 6:
+				errs += 1
+			bot.play_battle(eng)
+			if not eng.state.check_zone_invariant().is_empty():
+				errs += 1
+			if eng.state.result == "victory":
+				wins += 1
+			hp_sum += float(eng.state.player_hp) / maxf(1.0, float(eng.state.player_max_hp)) * 100.0
+			turns_sum += float(eng.state.turn)
+		total_errs += errs
+		print("%-24s | N=%2d | Win=%5.1f%% | AvgHP=%5.1f%% | AvgT=%4.1f | Errs=%d" % [
+			str(cfg["label"]), trials, float(wins) * 100.0 / float(trials), hp_sum / float(trials), turns_sum / float(trials), errs
+		])
+	print("CH07 sim total_errs=%d" % total_errs)
+
+
+func _run_ch08_sims(gd: GameData, bot: StrategyBot) -> void:
+	var trials: int = maxi(1, _parse_int_arg("--trials=", 20))
+	var base_4elem: Array = [
+		{ "card_id": "pulse", "mutations": [] }, { "card_id": "pulse", "mutations": [] },
+		{ "card_id": "hard_shell", "mutations": [] }, { "card_id": "hard_shell", "mutations": [] },
+		{ "card_id": "rocket_punch", "mutations": [] }, { "card_id": "rocket_punch", "mutations": [] },
+		{ "card_id": "momentum_rush", "mutations": [] }, { "card_id": "debris_sling", "mutations": [] },
+		{ "card_id": "magnet_shield", "mutations": [] }, { "card_id": "coolant_shield", "mutations": [] },
+		{ "card_id": "phase_blink", "mutations": [] }, { "card_id": "static_needle", "mutations": [] },
+	]
+	var kinetic_ch08: Array = [
+		{ "card_id": "aurora_dash", "mutations": [] }, { "card_id": "aurora_dash", "mutations": [] },
+		{ "card_id": "gale_combo", "mutations": [] }, { "card_id": "gale_combo", "mutations": [] },
+		{ "card_id": "wind_shear", "mutations": [] }, { "card_id": "wind_shear", "mutations": [] },
+		{ "card_id": "debris_sling", "mutations": [] }, { "card_id": "impact_plate", "mutations": [] },
+		{ "card_id": "momentum_rush", "mutations": [] }, { "card_id": "hard_shell", "mutations": [] },
+		{ "card_id": "magnet_shield", "mutations": [] }, { "card_id": "coolant_shield", "mutations": [] },
+	]
+	var mods_ep6: Array[String] = ["phase_battery", "resonance_capacitor"]
+	var configs: Array[Dictionary] = [
+		{ "label": "N8-01 NightGuards (base)", "enc": "n8_night_guards", "pool": "toi700_pool", "sw": "wind_band", "deck": base_4elem, "mods": mods_ep6 },
+		{ "label": "N8-O1 Reclaimer (base)", "enc": "n8_reclaimer", "pool": "toi700_pool", "sw": "eternal_frost", "deck": base_4elem, "mods": mods_ep6 },
+		{ "label": "N8-BOSS N-1 (base4)", "enc": "n8_boss_n1", "pool": "toi700_boss_pool", "sw": "wind_band", "deck": base_4elem, "mods": mods_ep6 },
+		{ "label": "N8-BOSS N-1 (ch08)", "enc": "n8_boss_n1", "pool": "toi700_boss_pool", "sw": "wind_band", "deck": kinetic_ch08, "mods": mods_ep6 },
+	]
+	print("=== CH08 TOI-700 d 双牌组无头平衡模拟 (EP=6, 极夜风带, trials=%d per bucket) ===" % trials)
+	var total_errs: int = 0
+	for cfg: Dictionary in configs:
+		var wins: int = 0
+		var hp_sum: float = 0.0
+		var turns_sum: float = 0.0
+		var errs: int = 0
+		var mod_arr: Array[String] = []
+		for m_raw: Variant in (cfg["mods"] as Array):
+			mod_arr.append(str(m_raw))
+		for i: int in range(trials):
+			var opts: Dictionary = {
+				"weather_pool_override": str(cfg["pool"]),
+				"start_weather": str(cfg["sw"]),
+				"unlocked_elements": ["pressure", "radiation"],
+			}
+			var eng: BattleEngine = BattleEngine.create_battle(
+				gd,
+				str(cfg["enc"]),
+				"furnace",
+				40080 + i * 31,
+				cfg["deck"] as Array,
+				mod_arr,
+				opts
+			)
+			if eng == null:
+				errs += 1
+				continue
+			if eng.state.ep_max != 6:
+				errs += 1
+			bot.play_battle(eng)
+			if not eng.state.check_zone_invariant().is_empty():
+				errs += 1
+			if eng.state.result == "victory":
+				wins += 1
+			hp_sum += float(eng.state.player_hp) / maxf(1.0, float(eng.state.player_max_hp)) * 100.0
+			turns_sum += float(eng.state.turn)
+		total_errs += errs
+		print("%-24s | N=%2d | Win=%5.1f%% | AvgHP=%5.1f%% | AvgT=%4.1f | Errs=%d" % [
+			str(cfg["label"]), trials, float(wins) * 100.0 / float(trials), hp_sum / float(trials), turns_sum / float(trials), errs
+		])
+	print("CH08 sim total_errs=%d" % total_errs)
+
+
+func _run_ch09_sims(gd: GameData, bot: StrategyBot) -> void:
+	var trials: int = maxi(1, _parse_int_arg("--trials=", 20))
+	var base_4elem: Array = [
+		{ "card_id": "pulse", "mutations": [] }, { "card_id": "pulse", "mutations": [] },
+		{ "card_id": "hard_shell", "mutations": [] }, { "card_id": "hard_shell", "mutations": [] },
+		{ "card_id": "arc_lance", "mutations": [] }, { "card_id": "arc_lance", "mutations": [] },
+		{ "card_id": "charge_primer", "mutations": [] }, { "card_id": "ion_storm", "mutations": [] },
+		{ "card_id": "magnet_shield", "mutations": [] }, { "card_id": "coolant_shield", "mutations": [] },
+		{ "card_id": "phase_blink", "mutations": [] }, { "card_id": "static_needle", "mutations": [] },
+	]
+	var bio_ch09: Array = [
+		{ "card_id": "bite", "mutations": [] }, { "card_id": "bite", "mutations": [] },
+		{ "card_id": "corrode", "mutations": [] }, { "card_id": "corrode", "mutations": [] },
+		{ "card_id": "blight", "mutations": [] }, { "card_id": "spore_burst", "mutations": [] },
+		{ "card_id": "spore_cloud", "mutations": [] }, { "card_id": "regrow", "mutations": [] },
+		{ "card_id": "parasite", "mutations": [] }, { "card_id": "parasite", "mutations": [] },
+		{ "card_id": "bio_armor", "mutations": [] }, { "card_id": "bio_armor", "mutations": [] },
+	]
+	var mods_ep6: Array[String] = ["phase_battery", "resonance_capacitor"]
+	var mods_bio: Array[String] = ["phase_battery", "resonance_capacitor", "bio_loop"]
+	var configs: Array[Dictionary] = [
+		{ "label": "D9-01 Divers (base)", "enc": "d9_divers", "pool": "k218b_pool", "sw": "deep_sea", "deck": base_4elem, "mods": mods_ep6 },
+		{ "label": "D9-O1 Biomass (base)", "enc": "d9_biomass", "pool": "k218b_pool", "sw": "deep_sea", "deck": base_4elem, "mods": mods_ep6 },
+		{ "label": "D9-BOSS D-1 (base4)", "enc": "d9_boss_d1", "pool": "k218b_boss_pool", "sw": "deep_sea", "deck": base_4elem, "mods": mods_ep6 },
+		{ "label": "D9-BOSS D-1 (bio)", "enc": "d9_boss_d1", "pool": "k218b_boss_pool", "sw": "deep_sea", "deck": bio_ch09, "mods": mods_bio },
+	]
+	print("=== CH09 K2-18b 双牌组无头平衡模拟 (EP=6, 深蓝洋面/no_ground, trials=%d per bucket) ===" % trials)
+	var total_errs: int = 0
+	for cfg: Dictionary in configs:
+		var wins: int = 0
+		var hp_sum: float = 0.0
+		var turns_sum: float = 0.0
+		var errs: int = 0
+		var mod_arr: Array[String] = []
+		for m_raw: Variant in (cfg["mods"] as Array):
+			mod_arr.append(str(m_raw))
+		for i: int in range(trials):
+			var opts: Dictionary = {
+				"weather_pool_override": str(cfg["pool"]),
+				"start_weather": str(cfg["sw"]),
+				"no_ground": true,
+				"unlocked_elements": ["pressure", "radiation", "biochemical"],
+			}
+			var eng: BattleEngine = BattleEngine.create_battle(
+				gd,
+				str(cfg["enc"]),
+				"furnace",
+				40090 + i * 31,
+				cfg["deck"] as Array,
+				mod_arr,
+				opts
+			)
+			if eng == null:
+				errs += 1
+				continue
+			if eng.state.ep_max != 6:
+				errs += 1
+			bot.play_battle(eng)
+			if not eng.state.check_zone_invariant().is_empty():
+				errs += 1
+			if eng.state.result == "victory":
+				wins += 1
+			hp_sum += float(eng.state.player_hp) / maxf(1.0, float(eng.state.player_max_hp)) * 100.0
+			turns_sum += float(eng.state.turn)
+		total_errs += errs
+		print("%-24s | N=%2d | Win=%5.1f%% | AvgHP=%5.1f%% | AvgT=%4.1f | Errs=%d" % [
+			str(cfg["label"]), trials, float(wins) * 100.0 / float(trials), hp_sum / float(trials), turns_sum / float(trials), errs
+		])
+	print("CH09 sim total_errs=%d" % total_errs)
+
+
+func _run_ch10_sims(gd: GameData, bot: StrategyBot) -> void:
+	var trials: int = maxi(1, _parse_int_arg("--trials=", 20))
+	var base_4elem: Array = [
+		{ "card_id": "pulse", "mutations": [] }, { "card_id": "pulse", "mutations": [] },
+		{ "card_id": "hard_shell", "mutations": [] }, { "card_id": "hard_shell", "mutations": [] },
+		{ "card_id": "coolant_shield", "mutations": [] }, { "card_id": "coolant_shield", "mutations": [] },
+		{ "card_id": "micro_well", "mutations": [] }, { "card_id": "gravity_pull", "mutations": [] },
+		{ "card_id": "heavy_press", "mutations": [] }, { "card_id": "counterweight_drop", "mutations": [] },
+		{ "card_id": "ember_spark", "mutations": [] }, { "card_id": "phase_blink", "mutations": [] },
+	]
+	var thermal_ch10: Array = [
+		{ "card_id": "warm_core", "mutations": [] }, { "card_id": "warm_core", "mutations": [] },
+		{ "card_id": "steam_burst", "mutations": [] }, { "card_id": "steam_burst", "mutations": [] },
+		{ "card_id": "frostburn", "mutations": [] }, { "card_id": "frostburn", "mutations": [] },
+		{ "card_id": "hot_edge", "mutations": [] }, { "card_id": "heat_sink", "mutations": [] },
+		{ "card_id": "ember_storm", "mutations": [] }, { "card_id": "coolant_shield", "mutations": [] },
+		{ "card_id": "ember_spark", "mutations": [] }, { "card_id": "hard_shell", "mutations": [] },
+	]
+	var mods_ep7: Array[String] = ["phase_battery", "resonance_capacitor", "bio_reactor"]
+	var mods_thermal: Array[String] = ["phase_battery", "resonance_capacitor", "bio_reactor", "solar_furnace"]
+	var configs: Array[Dictionary] = [
+		{ "label": "K10-01 Guards (base)", "enc": "k10_coast_guards", "pool": "kepler186_pool", "sw": "cold_shore", "deck": base_4elem, "mods": mods_ep7 },
+		{ "label": "K10-O1 Reclaimer (base)", "enc": "k10_reclaimer", "pool": "kepler186_pool", "sw": "cold_shore", "deck": base_4elem, "mods": mods_ep7 },
+		{ "label": "K10-BOSS Furnace (base4)", "enc": "k10_boss_furnace", "pool": "kepler186_boss_pool", "sw": "cold_shore", "deck": base_4elem, "mods": mods_ep7 },
+		{ "label": "K10-BOSS Furnace (thermal)", "enc": "k10_boss_furnace", "pool": "kepler186_boss_pool", "sw": "cold_shore", "deck": thermal_ch10, "mods": mods_thermal },
+	]
+	print("=== CH10 Kepler-186f 双牌组无头平衡模拟 (EP=7, 寒岸极寒/暖核, trials=%d per bucket) ===" % trials)
+	var total_errs: int = 0
+	for cfg: Dictionary in configs:
+		var wins: int = 0
+		var hp_sum: float = 0.0
+		var turns_sum: float = 0.0
+		var errs: int = 0
+		var mod_arr: Array[String] = []
+		for m_raw: Variant in (cfg["mods"] as Array):
+			mod_arr.append(str(m_raw))
+		for i: int in range(trials):
+			var opts: Dictionary = {
+				"weather_pool_override": str(cfg["pool"]),
+				"start_weather": str(cfg["sw"]),
+				"unlocked_elements": ["pressure", "radiation", "biochemical"],
+			}
+			var eng: BattleEngine = BattleEngine.create_battle(
+				gd,
+				str(cfg["enc"]),
+				"furnace",
+				40100 + i * 31,
+				cfg["deck"] as Array,
+				mod_arr,
+				opts
+			)
+			if eng == null:
+				errs += 1
+				continue
+			if eng.state.ep_max != 7:
+				errs += 1
+			bot.play_battle(eng)
+			if not eng.state.check_zone_invariant().is_empty():
+				errs += 1
+			if eng.state.result == "victory":
+				wins += 1
+			hp_sum += float(eng.state.player_hp) / maxf(1.0, float(eng.state.player_max_hp)) * 100.0
+			turns_sum += float(eng.state.turn)
+		total_errs += errs
+		print("%-26s | N=%2d | Win=%5.1f%% | AvgHP=%5.1f%% | AvgT=%4.1f | Errs=%d" % [
+			str(cfg["label"]), trials, float(wins) * 100.0 / float(trials), hp_sum / float(trials), turns_sum / float(trials), errs
+		])
+	print("CH10 sim total_errs=%d" % total_errs)
+
+
+func _run_ch11_sims(gd: GameData, bot: StrategyBot) -> void:
+	var trials: int = maxi(1, _parse_int_arg("--trials=", 20))
+	var base_4elem: Array = [
+		{ "card_id": "pulse", "mutations": [] }, { "card_id": "pulse", "mutations": [] },
+		{ "card_id": "hard_shell", "mutations": [] }, { "card_id": "hard_shell", "mutations": [] },
+		{ "card_id": "coolant_shield", "mutations": [] }, { "card_id": "coolant_shield", "mutations": [] },
+		{ "card_id": "micro_well", "mutations": [] }, { "card_id": "gravity_pull", "mutations": [] },
+		{ "card_id": "heavy_press", "mutations": [] }, { "card_id": "counterweight_drop", "mutations": [] },
+		{ "card_id": "ember_spark", "mutations": [] }, { "card_id": "phase_blink", "mutations": [] },
+	]
+	var gravity_ch11: Array = [
+		{ "card_id": "tidal_lash", "mutations": [] }, { "card_id": "tidal_lash", "mutations": [] },
+		{ "card_id": "gravity_crush", "mutations": [] }, { "card_id": "gravity_crush", "mutations": [] },
+		{ "card_id": "long_gate", "mutations": [] }, { "card_id": "long_gate", "mutations": [] },
+		{ "card_id": "deep_well", "mutations": [] }, { "card_id": "heavy_press", "mutations": [] },
+		{ "card_id": "hard_shell", "mutations": [] }, { "card_id": "hard_shell", "mutations": [] },
+		{ "card_id": "coolant_shield", "mutations": [] }, { "card_id": "bio_armor", "mutations": [] },
+	]
+	var mods_ep7: Array[String] = ["phase_battery", "resonance_capacitor", "bio_reactor"]
+	var mods_grav: Array[String] = ["phase_battery", "resonance_capacitor", "bio_reactor", "grav_death_boom"]
+	var configs: Array[Dictionary] = [
+		{ "label": "K11-01 Guards (base)", "enc": "k11_long_guards", "pool": "kepler442_pool", "sw": "long_dusk", "deck": base_4elem, "mods": mods_ep7 },
+		{ "label": "K11-O1 Reclaimer (base)", "enc": "k11_reclaimer", "pool": "kepler442_pool", "sw": "long_dusk", "deck": base_4elem, "mods": mods_ep7 },
+		{ "label": "K11-BOSS K-11 (base4)", "enc": "k11_boss_k11", "pool": "kepler442_boss_pool", "sw": "long_dusk", "deck": base_4elem, "mods": mods_ep7 },
+		{ "label": "K11-BOSS K-11 (gravity)", "enc": "k11_boss_k11", "pool": "kepler442_boss_pool", "sw": "long_dusk", "deck": gravity_ch11, "mods": mods_grav },
+	]
+	print("=== CH11 Kepler-442b 双牌组无头平衡模拟 (EP=7, 长庚潮汐/长门重力, trials=%d per bucket) ===" % trials)
+	var total_errs: int = 0
+	for cfg: Dictionary in configs:
+		var wins: int = 0
+		var hp_sum: float = 0.0
+		var turns_sum: float = 0.0
+		var errs: int = 0
+		var mod_arr: Array[String] = []
+		for m_raw: Variant in (cfg["mods"] as Array):
+			mod_arr.append(str(m_raw))
+		for i: int in range(trials):
+			var opts: Dictionary = {
+				"weather_pool_override": str(cfg["pool"]),
+				"start_weather": str(cfg["sw"]),
+				"unlocked_elements": ["pressure", "radiation", "biochemical"],
+			}
+			var eng: BattleEngine = BattleEngine.create_battle(
+				gd,
+				str(cfg["enc"]),
+				"furnace",
+				40110 + i * 37,
+				cfg["deck"] as Array,
+				mod_arr,
+				opts
+			)
+			if eng == null:
+				errs += 1
+				continue
+			if eng.state.ep_max != 7:
+				errs += 1
+			bot.play_battle(eng)
+			if not eng.state.check_zone_invariant().is_empty():
+				errs += 1
+			if eng.state.result == "victory":
+				wins += 1
+			hp_sum += float(eng.state.player_hp) / maxf(1.0, float(eng.state.player_max_hp)) * 100.0
+			turns_sum += float(eng.state.turn)
+		total_errs += errs
+		print("%-26s | N=%2d | Win=%5.1f%% | AvgHP=%5.1f%% | AvgT=%4.1f | Errs=%d" % [
+			str(cfg["label"]), trials, float(wins) * 100.0 / float(trials), hp_sum / float(trials), turns_sum / float(trials), errs
+		])
+	print("CH11 sim total_errs=%d" % total_errs)
+
+
+func _run_ch12_sims(gd: GameData, bot: StrategyBot) -> void:
+	var trials: int = maxi(1, _parse_int_arg("--trials=", 20))
+	var base_4elem: Array = [
+		{ "card_id": "pulse", "mutations": [] }, { "card_id": "pulse", "mutations": [] },
+		{ "card_id": "hard_shell", "mutations": [] }, { "card_id": "hard_shell", "mutations": [] },
+		{ "card_id": "coolant_shield", "mutations": [] }, { "card_id": "coolant_shield", "mutations": [] },
+		{ "card_id": "micro_well", "mutations": [] }, { "card_id": "gravity_pull", "mutations": [] },
+		{ "card_id": "heavy_press", "mutations": [] }, { "card_id": "counterweight_drop", "mutations": [] },
+		{ "card_id": "ember_spark", "mutations": [] }, { "card_id": "phase_blink", "mutations": [] },
+	]
+	var gravity_ch12: Array = [
+		{ "card_id": "quiet_star", "mutations": [] }, { "card_id": "phase_anchor", "mutations": [] },
+		{ "card_id": "ancient_sun", "mutations": [] }, { "card_id": "gravity_crush", "mutations": [] },
+		{ "card_id": "gravity_crush", "mutations": [] }, { "card_id": "long_gate", "mutations": [] },
+		{ "card_id": "tidal_lash", "mutations": [] }, { "card_id": "deep_well", "mutations": [] },
+		{ "card_id": "penetrating_beam", "mutations": [] }, { "card_id": "hard_shell", "mutations": [] },
+		{ "card_id": "coolant_shield", "mutations": [] }, { "card_id": "bio_armor", "mutations": [] },
+	]
+	var mods_ep7: Array[String] = ["phase_battery", "resonance_capacitor", "bio_reactor"]
+	var mods_ch12: Array[String] = ["phase_battery", "resonance_capacitor", "bio_reactor", "phase_anchor_kit", "grav_death_boom"]
+	var configs: Array[Dictionary] = [
+		{ "label": "K12-01 Guards (base)", "enc": "k12_guards", "pool": "kepler452_pool", "sw": "ancient_sun", "deck": base_4elem, "mods": mods_ep7 },
+		{ "label": "K12-O1 Reclaimer (base)", "enc": "k12_reclaimer", "pool": "kepler452_pool", "sw": "ancient_sun", "deck": base_4elem, "mods": mods_ep7 },
+		{ "label": "K12-BOSS P-12 (base4)", "enc": "k12_boss_p12", "pool": "kepler452_boss_pool", "sw": "ancient_sun", "deck": base_4elem, "mods": mods_ep7 },
+		{ "label": "K12-BOSS P-12 (ch12)", "enc": "k12_boss_p12", "pool": "kepler452_boss_pool", "sw": "ancient_sun", "deck": gravity_ch12, "mods": mods_ch12 },
+	]
+	print("=== CH12 Kepler-452b 双牌组无头平衡模拟 (EP=7, 古日/相位锚重力, trials=%d per bucket) ===" % trials)
+	var total_errs: int = 0
+	for cfg: Dictionary in configs:
+		var wins: int = 0
+		var hp_sum: float = 0.0
+		var turns_sum: float = 0.0
+		var errs: int = 0
+		var mod_arr: Array[String] = []
+		for m_raw: Variant in (cfg["mods"] as Array):
+			mod_arr.append(str(m_raw))
+		for i: int in range(trials):
+			var opts: Dictionary = {
+				"weather_pool_override": str(cfg["pool"]),
+				"start_weather": str(cfg["sw"]),
+				"unlocked_elements": ["pressure", "radiation", "biochemical"],
+			}
+			var eng: BattleEngine = BattleEngine.create_battle(
+				gd,
+				str(cfg["enc"]),
+				"furnace",
+				40120 + i * 37,
+				cfg["deck"] as Array,
+				mod_arr,
+				opts
+			)
+			if eng == null:
+				errs += 1
+				continue
+			if eng.state.ep_max != 7:
+				errs += 1
+			bot.play_battle(eng)
+			if not eng.state.check_zone_invariant().is_empty():
+				errs += 1
+			if eng.state.result == "victory":
+				wins += 1
+			hp_sum += float(eng.state.player_hp) / maxf(1.0, float(eng.state.player_max_hp)) * 100.0
+			turns_sum += float(eng.state.turn)
+		total_errs += errs
+		print("%-26s | N=%2d | Win=%5.1f%% | AvgHP=%5.1f%% | AvgT=%4.1f | Errs=%d" % [
+			str(cfg["label"]), trials, float(wins) * 100.0 / float(trials), hp_sum / float(trials), turns_sum / float(trials), errs
+		])
+	print("CH12 sim total_errs=%d" % total_errs)
+
+
+func _run_ch13_sims(gd: GameData, bot: StrategyBot) -> void:
+	var trials: int = maxi(1, _parse_int_arg("--trials=", 20))
+	var base_4elem: Array = [
+		{ "card_id": "ember_storm", "mutations": [] }, { "card_id": "ember_storm", "mutations": [] },
+		{ "card_id": "deflagration", "mutations": [] }, { "card_id": "deflagration", "mutations": [] },
+		{ "card_id": "backdraft", "mutations": [] }, { "card_id": "solar_beacon", "mutations": [] },
+		{ "card_id": "gravity_crush", "mutations": [] }, { "card_id": "gravity_crush", "mutations": [] },
+		{ "card_id": "coolant_shield", "mutations": [] }, { "card_id": "coolant_shield", "mutations": [] },
+		{ "card_id": "hard_shell", "mutations": [] }, { "card_id": "phase_anchor", "mutations": [] },
+	]
+	var ch13_full_deck: Array = [
+		{ "card_id": "inverse_entropy", "mutations": [] }, { "card_id": "inverse_entropy", "mutations": [] },
+		{ "card_id": "sunrise", "mutations": [] }, { "card_id": "quiet_star", "mutations": [] },
+		{ "card_id": "phase_anchor", "mutations": [] }, { "card_id": "ancient_sun", "mutations": [] },
+		{ "card_id": "gravity_crush", "mutations": [] }, { "card_id": "gravity_crush", "mutations": [] },
+		{ "card_id": "long_gate", "mutations": [] }, { "card_id": "tidal_lash", "mutations": [] },
+		{ "card_id": "deep_well", "mutations": [] }, { "card_id": "hard_shell", "mutations": [] },
+	]
+	var mods_ep8: Array[String] = ["phase_battery", "resonance_capacitor", "bio_reactor", "phase_sink"]
+	var mods_ch13: Array[String] = ["phase_battery", "resonance_capacitor", "bio_reactor", "phase_sink", "phase_anchor_kit", "entropy_expander"]
+	var configs: Array[Dictionary] = [
+		{ "label": "E13-01 Guards (base)", "enc": "e13_guards", "pool": "earth_final_pool", "sw": "receiver_veil", "deck": base_4elem, "mods": mods_ep8, "rx_off": false },
+		{ "label": "E13-O1 Reclaimer (base)", "enc": "e13_reclaimer", "pool": "earth_final_pool", "sw": "receiver_veil", "deck": base_4elem, "mods": mods_ep8, "rx_off": false },
+		{ "label": "E13-BOSS Fann (no-IE)", "enc": "e13_boss_fann", "pool": "earth_fann_pool", "sw": "receiver_veil", "deck": base_4elem, "mods": mods_ep8, "rx_off": false },
+		{ "label": "E13-BOSS Fann (ch13)", "enc": "e13_boss_fann", "pool": "earth_fann_pool", "sw": "receiver_veil", "deck": ch13_full_deck, "mods": mods_ch13, "rx_off": false },
+		{ "label": "E13-BOSS Shep (base4)", "enc": "e13_boss_shepherd", "pool": "earth_shepherd_pool", "sw": "receiver_veil", "deck": base_4elem, "mods": mods_ep8, "rx_off": true },
+		{ "label": "E13-BOSS Shep (ch13)", "enc": "e13_boss_shepherd", "pool": "earth_shepherd_pool", "sw": "receiver_veil", "deck": ch13_full_deck, "mods": mods_ch13, "rx_off": true },
+	]
+	print("=== CH13 地球重返《逆潮》双牌组双 Boss 无头平衡模拟 (EP=8/9, 零软锁双轨打断+七元素轮换, trials=%d per bucket) ===" % trials)
+	var total_errs: int = 0
+	for cfg: Dictionary in configs:
+		var wins: int = 0
+		var hp_sum: float = 0.0
+		var turns_sum: float = 0.0
+		var errs: int = 0
+		var mod_arr: Array[String] = []
+		for m_raw: Variant in (cfg["mods"] as Array):
+			mod_arr.append(str(m_raw))
+		for i: int in range(trials):
+			var opts: Dictionary = {
+				"weather_pool_override": str(cfg["pool"]),
+				"start_weather": str(cfg["sw"]),
+				"unlocked_elements": ["pressure", "radiation", "biochemical"],
+				"receiver_disabled": bool(cfg["rx_off"]),
+			}
+			var eng: BattleEngine = BattleEngine.create_battle(
+				gd,
+				str(cfg["enc"]),
+				"furnace",
+				40130 + i * 37,
+				cfg["deck"] as Array,
+				mod_arr,
+				opts
+			)
+			if eng == null:
+				errs += 1
+				continue
+			if eng.state.ep_max < 8:
+				errs += 1
+			bot.play_battle(eng)
+			if not eng.state.check_zone_invariant().is_empty():
+				errs += 1
+			if eng.state.result == "victory":
+				wins += 1
+			hp_sum += float(eng.state.player_hp) / maxf(1.0, float(eng.state.player_max_hp)) * 100.0
+			turns_sum += float(eng.state.turn)
+		total_errs += errs
+		print("%-26s | N=%2d | Win=%5.1f%% | AvgHP=%5.1f%% | AvgT=%4.1f | Errs=%d" % [
+			str(cfg["label"]), trials, float(wins) * 100.0 / float(trials), hp_sum / float(trials), turns_sum / float(trials), errs
+		])
+	print("CH13 sim total_errs=%d" % total_errs)
+
+
+func _run_ch14_sims(gd: GameData, bot: StrategyBot) -> void:
+	var trials: int = maxi(1, _parse_int_arg("--trials=", 20))
+	var base_4elem: Array = [
+		{ "card_id": "ember_storm", "mutations": [] }, { "card_id": "ember_storm", "mutations": [] },
+		{ "card_id": "deflagration", "mutations": [] }, { "card_id": "deflagration", "mutations": [] },
+		{ "card_id": "backdraft", "mutations": [] }, { "card_id": "solar_beacon", "mutations": [] },
+		{ "card_id": "gravity_crush", "mutations": [] }, { "card_id": "gravity_crush", "mutations": [] },
+		{ "card_id": "coolant_shield", "mutations": [] }, { "card_id": "coolant_shield", "mutations": [] },
+		{ "card_id": "hard_shell", "mutations": [] }, { "card_id": "phase_anchor", "mutations": [] },
+	]
+	var ch14_finale_deck: Array = [
+		{ "card_id": "all_hands", "mutations": [] }, { "card_id": "homecoming", "mutations": [] },
+		{ "card_id": "nest", "mutations": [] }, { "card_id": "sunrise", "mutations": [] },
+		{ "card_id": "inverse_entropy", "mutations": [] }, { "card_id": "inverse_entropy", "mutations": [] },
+		{ "card_id": "ancient_sun", "mutations": [] }, { "card_id": "ancient_sun", "mutations": [] },
+		{ "card_id": "gravity_crush", "mutations": [] }, { "card_id": "gravity_crush", "mutations": [] },
+		{ "card_id": "ember_storm", "mutations": [] }, { "card_id": "deflagration", "mutations": [] },
+	]
+	var mods_ep8: Array[String] = ["phase_battery", "resonance_capacitor", "bio_reactor", "phase_sink"]
+	var mods_ch14: Array[String] = ["phase_battery", "resonance_capacitor", "bio_reactor", "phase_sink", "phase_anchor_kit", "entropy_expander"]
+	var configs: Array[Dictionary] = [
+		{ "label": "H14-BOSS Keeper (base4)", "enc": "h14_boss_keeper", "pool": "homecoming_boss_pool", "sw": "homecoming", "deck": base_4elem, "mods": mods_ep8 },
+		{ "label": "H14-BOSS Keeper (ch14)", "enc": "h14_boss_keeper", "pool": "homecoming_boss_pool", "sw": "homecoming", "deck": ch14_finale_deck, "mods": mods_ch14 },
+	]
+	print("=== CH14 第 13 颗「归巢」《候鸟》终章试炼无头平衡模拟 (EP=8/9, 静区全系×125%%/0切态/相变×2, trials=%d per bucket) ===" % trials)
+	var total_errs: int = 0
+	for cfg: Dictionary in configs:
+		var wins: int = 0
+		var hp_sum: float = 0.0
+		var turns_sum: float = 0.0
+		var errs: int = 0
+		var mod_arr: Array[String] = []
+		for m_raw: Variant in (cfg["mods"] as Array):
+			mod_arr.append(str(m_raw))
+		for i: int in range(trials):
+			var opts: Dictionary = {
+				"weather_pool_override": str(cfg["pool"]),
+				"start_weather": str(cfg["sw"]),
+				"unlocked_elements": ["pressure", "radiation", "biochemical"],
+			}
+			var eng: BattleEngine = BattleEngine.create_battle(
+				gd,
+				str(cfg["enc"]),
+				"furnace",
+				40140 + i * 37,
+				cfg["deck"] as Array,
+				mod_arr,
+				opts
+			)
+			if eng == null:
+				errs += 1
+				continue
+			if eng.state.ep_max < 8:
+				errs += 1
+			bot.play_battle(eng)
+			if not eng.state.check_zone_invariant().is_empty():
+				errs += 1
+			if eng.state.result == "victory":
+				wins += 1
+			hp_sum += float(eng.state.player_hp) / maxf(1.0, float(eng.state.player_max_hp)) * 100.0
+			turns_sum += float(eng.state.turn)
+		total_errs += errs
+		print("%-26s | N=%2d | Win=%5.1f%% | AvgHP=%5.1f%% | AvgT=%4.1f | Errs=%d" % [
+			str(cfg["label"]), trials, float(wins) * 100.0 / float(trials), hp_sum / float(trials), turns_sum / float(trials), errs
+		])
+	print("CH14 sim total_errs=%d" % total_errs)
+
+
 func _run_prologue_battles(gd: GameData, bot: StrategyBot) -> void:
 	var pd_res: Dictionary = PrologueData.load_all("res://data/prologue", gd)
 	if not bool(pd_res.get("ok", false)):
@@ -506,3 +1173,151 @@ func _build_archetype(gd: GameData, core_id: String) -> Dictionary:
 		mods = ["phase_capacitor", "entropy_expander"]
 
 	return { "deck": deck, "modules": mods }
+
+
+## v2.0 5-Archetype x 30-Card x 3-Element Balance Benchmark (Smart Bot vs Naive Random Bot)
+func _run_v2_archetype_sims(gd: GameData, bot: StrategyBot) -> void:
+	var trials: int = maxi(4, _parse_int_arg("--trials=", 12))
+	var archetypes: Array[Dictionary] = [
+		{
+			"name": "1.Aggro Low-Curve",
+			"elements": ["kinetic", "thermal", "electromagnetic"] as Array[String],
+			"core": "catapult",
+			"ep_max": 7,
+			"enc": "c4_boss_c1",
+			"weather_pool": "tauceti_boss_pool",
+			"start_weather": "debris_storm",
+			"cards": [
+				"pulse", "pulse", "forward_lunge", "forward_lunge", "backdraft", "backdraft",
+				"hard_shell", "hard_shell", "phase_blink", "phase_blink", "tactical_dash", "tactical_dash",
+				"insulation_tape", "insulation_tape", "charge_primer", "charge_primer",
+				"debris_sling", "debris_sling", "rocket_punch", "rocket_punch", "momentum_rush", "momentum_rush",
+				"kinetic_gather_hook", "kinetic_gather_hook", "kinetic_momentum_drive", "kinetic_momentum_drive",
+				"battering_ram", "battering_ram", "mass_driver", "overcap_surge_cell",
+			],
+		},
+		{
+			"name": "2.Kinetic+Grav Collision",
+			"elements": ["kinetic", "gravity", "pressure"] as Array[String],
+			"core": "catapult",
+			"ep_max": 9,
+			"enc": "n8_boss_n1",
+			"weather_pool": "toi700_boss_pool",
+			"start_weather": "wind_band",
+			"cards": [
+				"pulse", "pulse", "hard_shell", "hard_shell", "phase_blink", "phase_blink", "tactical_dash", "tactical_dash",
+				"capacitor_array_v2", "overcap_surge_cell", "insulation_tape", "insulation_tape",
+				"kinetic_gather_hook", "kinetic_gather_hook", "kinetic_scatter_blast", "kinetic_pinball_barrage", "battering_ram", "battering_ram", "rocket_punch", "kinetic_momentum_drive",
+				"micro_well", "deep_well", "gravity_mass_barrier", "gravity_mass_crush", "gravity_crush", "singularity_crush",
+				"pressure_pneumatic_wave", "pressure_vacuum_strip", "ult_kinetic_orbital_drop", "ult_gravity_event_horizon",
+			],
+		},
+		{
+			"name": "3.Thermal+Press DualTemp",
+			"elements": ["thermal", "pressure", "kinetic"] as Array[String],
+			"core": "furnace",
+			"ep_max": 11,
+			"enc": "e13_boss_fann",
+			"weather_pool": "earth_fann_pool",
+			"start_weather": "receiver_veil",
+			"cards": [
+				"hard_shell", "hard_shell", "phase_blink", "phase_blink", "tactical_dash", "tactical_dash", "coolant_shield", "insulation_tape",
+				"capacitor_array_v2", "overcap_surge_cell", "orbital_supply_drop",
+				"warm_core", "warm_core", "igniter_fuse", "igniter_fuse", "ember_storm", "ember_storm", "deflagration",
+				"thermal_cryo_lance", "thermal_cryo_lance", "thermal_cryo_field", "thermal_shock_breaker", "thermal_shock_breaker", "thermal_cryo_nova",
+				"pressure_oxy_vent", "pressure_oxy_vent", "pressure_vacuum_strip", "pressure_hyper_oxy_blast",
+				"kinetic_gather_hook", "ult_thermal_supernova",
+			],
+		},
+		{
+			"name": "4.EM+Rad Overclock",
+			"elements": ["electromagnetic", "radiation", "gravity"] as Array[String],
+			"core": "phase_prism",
+			"ep_max": 11,
+			"enc": "k12_boss_p12",
+			"weather_pool": "kepler452_boss_pool",
+			"start_weather": "ancient_sun",
+			"cards": [
+				"hard_shell", "hard_shell", "phase_blink", "phase_blink", "tactical_dash", "tactical_dash", "insulation_tape", "capacitor_array_v2", "overcap_surge_cell",
+				"static_needle", "em_arc_conductor", "em_arc_conductor", "em_rail_capacitor", "em_emp_paralyzer",
+				"em_overclock_discharge", "em_overclock_discharge", "em_storm_lance", "em_superconductor_core",
+				"contaminate", "rad_gamma_pulse", "rad_fission_spread", "rad_fission_spread", "rad_reactor_tap", "rad_reactor_tap",
+				"rad_neutron_lance", "rad_critical_harvest", "rad_chernobyl_field",
+				"gravity_mass_barrier", "ult_em_global_blackout", "ult_radiation_critical_core",
+			],
+		},
+		{
+			"name": "5.Bio+Grav Overcap",
+			"elements": ["biochemical", "gravity", "radiation"] as Array[String],
+			"core": "singularity",
+			"ep_max": 12,
+			"enc": "e13_boss_shepherd",
+			"weather_pool": "earth_shepherd_pool",
+			"start_weather": "solar_wind",
+			"cards": [
+				"hard_shell", "hard_shell", "phase_blink", "capacitor_array_v2", "overcap_surge_cell", "orbital_supply_drop", "tactical_evac_matrix",
+				"bite", "bite", "bio_acid_spit", "bio_acid_spit", "bio_spore_turret_card", "bio_spore_turret_card",
+				"bio_leech_tendril", "bio_acid_deluge", "bio_mycelium_carapace", "bio_enzyme_dissolve", "bio_hive_colony", "bio_predator_maw",
+				"micro_well", "deep_well", "gravity_mass_barrier", "gravity_mass_barrier", "gravity_mass_crush", "gravity_crush",
+				"rad_reactor_tap", "rad_critical_harvest", "ult_bio_apex_bloom", "ult_uni_entropy_reversal", "ult_uni_migratory_ark",
+			],
+		},
+	]
+	print("=== v2.0 5-Archetype x 30-Card x 3-Element Balance Benchmark (trials=%d each) ===" % trials)
+	print("Archetype                | Legal | EP | SmartWin% | NaiveWin% | AvgTurns | AvgHP% | UltPlays | TShock | Corrode | Errs")
+	print("-------------------------|-------|----|-----------|-----------|----------|--------|----------|--------|---------|-----")
+	var total_errs: int = 0
+	for arc: Dictionary in archetypes:
+		var elems: Array[String] = arc["elements"] as Array[String]
+		var cards: Array = arc["cards"] as Array
+		var vres: Dictionary = DeckBuilder.validate_deck(gd, cards, elems)
+		var is_ok: bool = bool(vres.get("ok", false))
+		if not is_ok:
+			push_error("Archetype %s invalid: %s" % [str(arc["name"]), str(vres.get("errors", []))])
+			total_errs += 1
+		var smart_wins: int = 0
+		var naive_wins: int = 0
+		var sum_t: float = 0.0
+		var sum_hp: float = 0.0
+		var sum_ult: int = 0
+		var sum_ts: int = 0
+		var sum_cr: int = 0
+		var a_errs: int = 0
+		for i: int in range(trials):
+			var opts: Dictionary = {
+				"equipped_elements": elems,
+				"ep_max_override": int(arc["ep_max"]),
+				"overcap_enabled": true,
+				"weather_pool_override": str(arc["weather_pool"]),
+				"start_weather": str(arc["start_weather"]),
+				"receiver_disabled": true,
+			}
+			var eng_s: BattleEngine = BattleEngine.create_battle(gd, str(arc["enc"]), str(arc["core"]), 60000 + i * 41, cards, ["entropy_expander"], opts)
+			bot.play_battle(eng_s)
+			if not eng_s.state.check_zone_invariant().is_empty():
+				a_errs += 1
+			if eng_s.state.result == "victory":
+				smart_wins += 1
+				sum_t += float(eng_s.state.turn)
+				sum_hp += float(eng_s.state.player_hp) / maxf(1.0, float(eng_s.state.player_max_hp)) * 100.0
+			sum_ult += eng_s.state.stats_overcap_plays
+			sum_ts += eng_s.state.stats_thermal_shocks
+			sum_cr += eng_s.state.stats_corrode_melts
+
+			var eng_n: BattleEngine = BattleEngine.create_battle(gd, str(arc["enc"]), str(arc["core"]), 60000 + i * 41, cards, ["entropy_expander"], opts)
+			bot.play_battle_naive(eng_n, 70000 + i * 29)
+			if eng_n.state.result == "victory":
+				naive_wins += 1
+		total_errs += a_errs
+		var wf: float = float(maxi(1, smart_wins))
+		print("%-24s | %-5s | %2d | %8.1f%% | %8.1f%% | %8.2f | %5.1f%% | %8d | %6d | %7d | %4d" % [
+			str(arc["name"]),
+			"OK" if is_ok else "FAIL",
+			int(arc["ep_max"]),
+			float(smart_wins) * 100.0 / float(trials),
+			float(naive_wins) * 100.0 / float(trials),
+			sum_t / wf if smart_wins > 0 else 0.0,
+			sum_hp / wf if smart_wins > 0 else 0.0,
+			sum_ult, sum_ts, sum_cr, a_errs,
+		])
+	print("v2.0 5-Archetype Benchmark complete. total_errors=%d" % total_errs)

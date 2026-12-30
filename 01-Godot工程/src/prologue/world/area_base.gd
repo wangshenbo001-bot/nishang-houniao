@@ -5,10 +5,20 @@ signal interact_requested(hotspot_id: String, meta: Dictionary)
 signal proximity_triggered(hotspot_id: String, meta: Dictionary)
 signal portal_walked_in(portal_id: String, meta: Dictionary)
 signal portal_locked_bumped(portal_id: String, lock_hint: String)
+# v2.0 World Expansion & Crew Side-Quests decoupled integration signals (consumed by Wave 3 UI/controller)
+signal merchant_terminal_activated(planet_id: String)
+signal arcade_terminal_activated(planet_id: String)
+signal crew_commission_activated(crew_id: String)
+signal wild_expedition_requested(planet_id: String, wild_area_id: String, return_area_id: String)
+signal wild_patrol_requested(planet_id: String, battle_payload: Dictionary)
+signal resource_harvested(planet_id: String, harvest_result: Dictionary)
+signal crew_quest_stage_triggered(quest_id: String, stage_index: int, payload: Dictionary)
 
 const MAP_WIDTH: float = 1920.0
 const MAP_HEIGHT: float = 1080.0
 
+var map_width: float = MAP_WIDTH
+var map_height: float = MAP_HEIGHT
 var area_id: String = ""
 var bg_path: String = ""
 var bg_fallback_path: String = ""
@@ -16,7 +26,7 @@ var bg_fallback_tint: Color = Color.WHITE
 var primary_light_pos: Vector2 = Vector2(960.0, 420.0)
 var primary_light_color: Color = Color(1.0, 0.84, 0.56, 0.22)
 var primary_light_radius: float = 420.0
-var particle_mode: String = "dust" # dust | steam | wind | warm_dust | sparks | mist
+var particle_mode: String = "dust" # dust | steam | wind | warm_dust | sparks | mist | slow_dust | pink_crystal_spores
 var blackout_factor: float = 0.0
 
 var bg_sprite: Sprite2D = null
@@ -35,6 +45,7 @@ var actors: Dictionary[String, PrologueMapActor] = {}
 var interactables: Array[Dictionary] = []
 var portals: Array[Dictionary] = []
 var spawn_points: Dictionary[String, Vector2] = {}
+var nav_pathfinder: NavMeshPathfinder = null
 var _fg_occluders: Array[Dictionary] = []
 var _particles: Array[Dictionary] = []
 var _atmo_t: float = 0.0
@@ -65,7 +76,7 @@ func build_area() -> void:
 	bg_sprite.z_index = -10
 	if bg_path != "":
 		var full_bg: String = bg_path if bg_path.begins_with("res://") else ("res://assets/prologue/" + bg_path)
-		if ResourceLoader.exists(full_bg) or FileAccess.file_exists(full_bg):
+		if ResourceLoader.exists(full_bg):
 			bg_sprite.texture = PrologueTheme.load_tex(bg_path)
 		elif bg_fallback_path != "":
 			bg_sprite.texture = PrologueTheme.load_tex_optional(bg_fallback_path)
@@ -97,6 +108,7 @@ func build_area() -> void:
 	add_child(y_sort_layer)
 
 	_build_area_entities()
+	_init_nav_mesh_and_calibrate()
 
 	foreground_layer = Node2D.new()
 	foreground_layer.name = "ForegroundLayer"
@@ -142,10 +154,201 @@ func refresh_visual_state(_p_state: PrologueStateManager) -> void:
 
 
 func _build_outer_frame_walls() -> void:
-	add_wall_rect(Rect2(-40.0, -40.0, MAP_WIDTH + 80.0, 44.0))
-	add_wall_rect(Rect2(-40.0, MAP_HEIGHT - 4.0, MAP_WIDTH + 80.0, 44.0))
-	add_wall_rect(Rect2(-40.0, 0.0, 44.0, MAP_HEIGHT))
-	add_wall_rect(Rect2(MAP_WIDTH - 4.0, 0.0, 44.0, MAP_HEIGHT))
+	add_wall_rect(Rect2(-40.0, -40.0, map_width + 80.0, 44.0))
+	add_wall_rect(Rect2(-40.0, map_height - 4.0, map_width + 80.0, 44.0))
+	add_wall_rect(Rect2(-40.0, 0.0, 44.0, map_height))
+	add_wall_rect(Rect2(map_width - 4.0, 0.0, 44.0, map_height))
+
+
+func get_map_size() -> Vector2:
+	return Vector2(map_width, map_height)
+
+
+func get_nav_pathfinder() -> NavMeshPathfinder:
+	return nav_pathfinder
+
+
+func is_point_walkable(world_pos: Vector2) -> bool:
+	if nav_pathfinder != null and nav_pathfinder.is_loaded():
+		return nav_pathfinder.is_point_walkable(world_pos)
+	return world_pos.x >= 20.0 and world_pos.x <= map_width - 20.0 and world_pos.y >= 40.0 and world_pos.y <= map_height - 20.0
+
+
+func _init_nav_mesh_and_calibrate() -> void:
+	nav_pathfinder = NavMeshPathfinder.new()
+	nav_pathfinder.load_for_area(area_id, Vector2(map_width, map_height), get_wall_polygons())
+	if wall_body != null and nav_pathfinder.is_loaded():
+		if nav_pathfinder.replace_walls and not nav_pathfinder.wall_polygons.is_empty():
+			for ch: Node in wall_body.get_children():
+				wall_body.remove_child(ch)
+				ch.queue_free()
+			for wp: PackedVector2Array in nav_pathfinder.wall_polygons:
+				add_wall_polygon(wp)
+		elif not nav_pathfinder.obstacle_polygons.is_empty():
+			for op: PackedVector2Array in nav_pathfinder.obstacle_polygons:
+				add_wall_polygon(op)
+	# Apply calibrated spawn overrides so every spawn sits on painted walkable floor
+	for sp_key: Variant in nav_pathfinder.spawn_overrides.keys():
+		var sk: String = str(sp_key)
+		var sv: Vector2 = nav_pathfinder.spawn_overrides[sp_key] as Vector2
+		spawn_points[sk] = sv
+	for sk_existing: String in spawn_points.keys():
+		var cur_sp: Vector2 = spawn_points[sk_existing]
+		if not nav_pathfinder.is_point_walkable(cur_sp):
+			spawn_points[sk_existing] = nav_pathfinder.find_nearest_walkable(cur_sp)
+	# Apply calibrated hotspot / portal / actor coordinate overrides
+	for hs_key: Variant in nav_pathfinder.hotspot_overrides.keys():
+		var hid: String = str(hs_key)
+		var new_pos: Vector2 = nav_pathfinder.hotspot_overrides[hs_key] as Vector2
+		_relocate_hotspot_and_actor(hid, new_pos)
+	_maybe_mount_chapter_deep_portal()
+	if portal_floor_layer != null:
+		portal_floor_layer.queue_redraw()
+	if portal_label_layer != null:
+		portal_label_layer.queue_redraw()
+
+
+## Automatically mounts the v3.0 Deep-Sector Stage A portal on every CH01-CH14 planetary landing hub
+## (leaving CH00 Night City Prologue untouched as the crisp tutorial chapter).
+func _maybe_mount_chapter_deep_portal() -> void:
+	var ch_num: int = DeepCampaignSectorArea.get_chapter_num_for_hub(area_id)
+	if ch_num < 1 or ch_num > 14:
+		return
+	var deep_id: String = DeepCampaignSectorArea.make_area_id(ch_num, "a")
+	var pid_portal: String = "DEEP_GATE_CH%02d" % ch_num
+	if not get_portal(pid_portal).is_empty():
+		return
+	var sp: Vector2 = get_spawn_position("start")
+	var cand: Vector2 = sp + Vector2(150.0, 92.0)
+	if nav_pathfinder != null and nav_pathfinder.is_loaded():
+		cand = nav_pathfinder.find_nearest_walkable(cand, sp)
+		if cand.distance_to(sp) < 42.0:
+			cand = nav_pathfinder.find_nearest_walkable(sp + Vector2(-150.0, 72.0), sp)
+	var ch_d: Dictionary = ChapterCampaignDirector.get_chapter(ch_num)
+	var lbl: String = "深入纵深战区：%s" % str((ch_d.get("stage_a", {}) as Dictionary).get("title", "Stage A"))
+	var act: PrologueMapActor = PrologueMapActor.new()
+	act.setup_marker_only(pid_portal, "exit", lbl)
+	add_actor(pid_portal, cand, act)
+	add_portal(pid_portal, cand, deep_id, "from_hub", lbl, "right", "", 50.0, 98.0, act)
+	var p_entry: Dictionary = get_portal(pid_portal)
+	if not p_entry.is_empty():
+		var m: Dictionary = p_entry["meta"] as Dictionary
+		m["deep_portal"] = true
+		m["chapter_num"] = ch_num
+		m["deep_area_id"] = deep_id
+	set_portal_state(pid_portal, true)
+
+
+func _relocate_hotspot_and_actor(hid: String, new_pos: Vector2) -> void:
+	for item: Dictionary in interactables:
+		if str(item.get("id", "")) == hid:
+			item["pos"] = new_pos
+	for p: Dictionary in portals:
+		if str(p.get("id", "")) == hid:
+			p["pos"] = new_pos
+	var act: PrologueMapActor = actors.get(hid, null)
+	if act != null and is_instance_valid(act):
+		act.position = new_pos
+
+
+## Safely upgrades area background to a Wave 1/2 painted art asset when present, preserving fallback cleanly.
+func resolve_guarded_bg_path(preferred_path: String, fallback_path: String) -> String:
+	return WorldExpansionRegistry.resolve_guarded_art_path(preferred_path, fallback_path)
+
+
+## Mounts an always-accessible portal from a planetary mainline hub into its expanded Wild Expedition Sector.
+func mount_hub_wild_portal(p_planet_id: String, unlocked_by_default: bool = true) -> String:
+	var sec: Dictionary = WorldExpansionRegistry.get_sector_for_planet(p_planet_id)
+	if sec.is_empty():
+		return ""
+	var wild_id: String = str(sec.get("id", ""))
+	var pid_portal: String = "WILD_GATE_" + p_planet_id.to_upper()
+	if not get_portal(pid_portal).is_empty():
+		return pid_portal
+	var pos_arr: Array = sec.get("hub_portal_pos", [340, 740]) as Array
+	var ppos: Vector2 = Vector2(float(pos_arr[0]), float(pos_arr[1])) if pos_arr.size() >= 2 else Vector2(340.0, 740.0)
+	var lbl: String = str(sec.get("hub_portal_label", "外围深层勘探区"))
+	var act: PrologueMapActor = PrologueMapActor.new()
+	act.setup_marker_only(pid_portal, "exit", lbl)
+	add_actor(pid_portal, ppos, act)
+	add_portal(
+		pid_portal,
+		ppos,
+		wild_id,
+		"from_hub",
+		lbl,
+		"down",
+		"",
+		52.0,
+		98.0,
+		act
+	)
+	var p_entry: Dictionary = get_portal(pid_portal)
+	if not p_entry.is_empty():
+		var m: Dictionary = p_entry["meta"] as Dictionary
+		m["wild_portal"] = true
+		m["planet_id"] = p_planet_id
+		m["wild_area_id"] = wild_id
+		m["return_area_id"] = area_id
+	set_portal_state(pid_portal, unlocked_by_default)
+	return pid_portal
+
+
+## Decoupled dispatcher for v2.0 expansion hotspots (veins, sealed veins, wild patrols, merchant/arcade/commission, crew quests).
+func dispatch_expansion_interaction(
+	hotspot_id: String,
+	meta: Dictionary,
+	p_state: PrologueStateManager,
+	gd: GameData,
+	current_chapter: int = 99
+) -> Dictionary:
+	var htype: String = str(meta.get("type", ""))
+	var pid: String = str(meta.get("planet_id", ""))
+	match htype:
+		"merchant_beacon":
+			merchant_terminal_activated.emit(pid)
+			return { "ok": true, "signal": "merchant_terminal_activated", "planet_id": pid }
+		"arcade_terminal":
+			arcade_terminal_activated.emit(pid)
+			return { "ok": true, "signal": "arcade_terminal_activated", "planet_id": pid }
+		"crew_commission":
+			var cid: String = str(meta.get("crew_id", ""))
+			crew_commission_activated.emit(cid)
+			return { "ok": true, "signal": "crew_commission_activated", "crew_id": cid, "planet_id": pid }
+		"specialty_vein":
+			var vid: String = str(meta.get("vein_id", hotspot_id))
+			var byld: int = int(roundf(float(meta.get("base_yield", 2))))
+			var hres: Dictionary = WorldExpansionRegistry.harvest_specialty_vein(p_state, gd, pid, vid, byld)
+			if bool(hres.get("ok", false)):
+				resource_harvested.emit(pid, hres)
+			return hres
+		"sealed_vein":
+			var sres: Dictionary = WorldExpansionRegistry.harvest_sealed_vein(p_state, gd, pid)
+			if bool(sres.get("ok", false)):
+				resource_harvested.emit(pid, sres)
+			return sres
+		"wild_patrol", "elite_bounty":
+			var is_el: bool = (htype == "elite_bounty") or bool(meta.get("is_elite", false))
+			var payload: Dictionary = WorldExpansionRegistry.build_wild_patrol_payload(p_state, gd, pid, is_el)
+			if bool(payload.get("ok", false)):
+				wild_patrol_requested.emit(pid, payload)
+			return payload
+		"crew_quest":
+			var qid: String = str(meta.get("quest_id", ""))
+			var sidx: int = int(roundf(float(meta.get("stage_index", 1))))
+			var qres: Dictionary = WorldExpansionRegistry.complete_crew_quest_stage(p_state, gd, qid, sidx, current_chapter, true)
+			if bool(qres.get("ok", false)):
+				crew_quest_stage_triggered.emit(qid, sidx, qres)
+			return qres
+		"exit":
+			if bool(meta.get("wild_portal", false)):
+				var wid: String = str(meta.get("wild_area_id", str(meta.get("target_area", ""))))
+				var ret_id: String = str(meta.get("return_area_id", area_id))
+				wild_expedition_requested.emit(pid, wid, ret_id)
+				return { "ok": true, "signal": "wild_expedition_requested", "planet_id": pid, "wild_area_id": wid, "return_area_id": ret_id }
+			return { "ok": true, "signal": "exit", "target_area": str(meta.get("target_area", "")) }
+		_:
+			return { "ok": false, "reason": "unhandled_expansion_type", "type": htype }
 
 
 func add_wall_rect(r: Rect2) -> void:
@@ -195,7 +398,13 @@ func place_player_at_spawn(
 	override_pos: Vector2 = Vector2(-1.0, -1.0)
 ) -> Vector2:
 	var target_pos: Vector2 = override_pos if override_pos.x >= 0.0 else get_spawn_position(sp_id)
+	if nav_pathfinder != null and nav_pathfinder.is_loaded() and not nav_pathfinder.is_point_walkable(target_pos):
+		target_pos = nav_pathfinder.find_nearest_walkable(target_pos)
 	if player_node != null and is_instance_valid(player_node):
+		if player_node.has_method("set_nav_pathfinder"):
+			player_node.call("set_nav_pathfinder", nav_pathfinder)
+		if player_node.has_method("set_map_bounds"):
+			player_node.call("set_map_bounds", Vector2(map_width, map_height))
 		if player_node.has_method("teleport_to"):
 			player_node.call("teleport_to", target_pos, facing)
 		else:
@@ -220,6 +429,8 @@ func add_actor(id: String, pos: Vector2, actor: PrologueMapActor) -> PrologueMap
 	actor.name = "Actor_" + id
 	actor.position = pos
 	y_sort_layer.add_child(actor)
+	if area_id != "":
+		actor.apply_region_context(area_id)
 	actors[id] = actor
 	return actor
 
@@ -461,6 +672,14 @@ func get_minimap_snapshot(p_state: PrologueStateManager) -> Dictionary:
 				kind = "puzzle"
 			"venus_crew":
 				kind = "npc"
+			"specialty_vein", "sealed_vein":
+				kind = "clue"
+			"wild_patrol", "elite_bounty":
+				kind = "battle_optional"
+			"merchant_beacon", "arcade_terminal":
+				kind = "shop"
+			"crew_quest", "crew_commission":
+				kind = "npc"
 			_:
 				kind = "npc"
 		poi_list.append({
@@ -482,7 +701,8 @@ func get_minimap_snapshot(p_state: PrologueStateManager) -> Dictionary:
 
 	return {
 		"area_id": area_id,
-		"size": Vector2(MAP_WIDTH, MAP_HEIGHT),
+		"bg_path": bg_path,
+		"size": Vector2(map_width, map_height),
 		"walls": get_wall_polygons(),
 		"portals": portal_list,
 		"pois": poi_list,
@@ -648,15 +868,15 @@ func _build_smooth_light_sprites() -> void:
 
 func _init_particles() -> void:
 	_particles = []
-	var count: int = 38
+	var count: int = 58 if particle_mode == "pink_crystal_spores" else 38
 	for _i: int in range(count):
 		_particles.append({
-			"x": _rng.randf_range(0.0, MAP_WIDTH),
-			"y": _rng.randf_range(0.0, MAP_HEIGHT),
+			"x": _rng.randf_range(0.0, map_width),
+			"y": _rng.randf_range(0.0, map_height),
 			"vx": _rng.randf_range(-12.0, 18.0),
 			"vy": _rng.randf_range(-16.0, -4.0),
-			"sz": _rng.randf_range(1.6, 4.2),
-			"a": _rng.randf_range(0.14, 0.44),
+			"sz": _rng.randf_range(2.2, 5.4) if particle_mode == "pink_crystal_spores" else _rng.randf_range(1.6, 4.2),
+			"a": _rng.randf_range(0.24, 0.62) if particle_mode == "pink_crystal_spores" else _rng.randf_range(0.14, 0.44),
 			"ph": _rng.randf_range(0.0, TAU),
 		})
 
@@ -678,8 +898,16 @@ func _process(delta: float) -> void:
 		elif particle_mode == "steam":
 			vx = 12.0 + sin(_atmo_t * 1.1 + float(pt["ph"])) * 10.0
 			vy = -22.0
-		pt["x"] = fposmod(float(pt["x"]) + vx * delta, MAP_WIDTH)
-		pt["y"] = fposmod(float(pt["y"]) + vy * delta, MAP_HEIGHT)
+		elif particle_mode == "slow_dust":
+			# LHS 1140 b：3–5 bar 稠密大气的斯托克斯阻力让细火山尘缓慢沉降
+			vx = sin(_atmo_t * 0.5 + float(pt["ph"])) * 4.0
+			vy = 7.0
+		elif particle_mode == "pink_crystal_spores":
+			# CH08 TOI-700 d 粉紫暮光晶星：柔和悬浮生物荧光紫晶孢子微光上升飘荡
+			vx = sin(_atmo_t * 0.85 + float(pt["ph"])) * 14.0 + 9.0
+			vy = -12.0 + cos(_atmo_t * 0.65 + float(pt["ph"])) * 5.0
+		pt["x"] = fposmod(float(pt["x"]) + vx * delta, map_width)
+		pt["y"] = fposmod(float(pt["y"]) + vy * delta, map_height)
 	if lighting_layer != null:
 		lighting_layer.queue_redraw()
 	if not portals.is_empty():
@@ -775,9 +1003,9 @@ func _draw_portal_labels() -> void:
 		var tsz: Vector2 = font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz)
 		var pw: float = tsz.x + 20.0 + icon_w
 		var ph: float = 26.0
-		var px: float = clampf(pos.x - pw * 0.5, 16.0, MAP_WIDTH - pw - 16.0)
+		var px: float = clampf(pos.x - pw * 0.5, 16.0, map_width - pw - 16.0)
 		var lift_y: float = 88.0 if dstr == "down" else 70.0
-		var py: float = clampf(pos.y - lift_y + bob, 16.0, MAP_HEIGHT - ph - 36.0)
+		var py: float = clampf(pos.y - lift_y + bob, 16.0, map_height - ph - 36.0)
 		var pill: Rect2 = Rect2(px, py, pw, ph)
 		portal_label_layer.draw_rect(pill, Color(0.045, 0.075, 0.13, 0.90 if near else 0.78))
 		portal_label_layer.draw_rect(pill, Color(col.r, col.g, col.b, 0.95 if near else 0.65), false, 1.5)
@@ -792,7 +1020,7 @@ func _draw_portal_labels() -> void:
 				var sfsz: int = 11
 				var stsz: Vector2 = font.get_string_size(lh, HORIZONTAL_ALIGNMENT_LEFT, -1, sfsz)
 				var spw: float = stsz.x + 14.0
-				var spx: float = clampf(pos.x - spw * 0.5, 16.0, MAP_WIDTH - spw - 16.0)
+				var spx: float = clampf(pos.x - spw * 0.5, 16.0, map_width - spw - 16.0)
 				var spy: float = py + ph + 3.0
 				var spill: Rect2 = Rect2(spx, spy, spw, 19.0)
 				portal_label_layer.draw_rect(spill, Color(0.10, 0.06, 0.08, 0.90))
@@ -838,6 +1066,24 @@ func _draw_lighting_and_particles() -> void:
 		pcol = Color(0.82, 0.93, 1.0)
 	elif particle_mode == "steam":
 		pcol = Color(0.95, 0.78, 0.44)
+	elif particle_mode == "slow_dust":
+		pcol = Color(0.78, 0.72, 0.90)
+	elif particle_mode == "pink_crystal_spores":
+		pcol = Color(0.95, 0.56, 0.90)
+
+	# 2a. Bespoke twilight amethyst-magenta aurora rim glow ribbons for CH08 TOI-700 d Pink-Purple Crystal Planet
+	if particle_mode == "pink_crystal_spores":
+		for rib: int in range(3):
+			var r_pts: PackedVector2Array = PackedVector2Array()
+			var base_y: float = 72.0 + float(rib) * 44.0
+			for seg: int in range(25):
+				var u: float = float(seg) / 24.0
+				var rx: float = u * map_width
+				var ry: float = base_y + sin(u * PI * 3.0 + _atmo_t * (0.45 + float(rib) * 0.14) + float(rib)) * (26.0 + float(rib) * 10.0)
+				r_pts.append(Vector2(rx, ry))
+			var aur_col: Color = Color(0.86, 0.34, 0.92, 0.14 - float(rib) * 0.03) if rib % 2 == 0 else Color(0.98, 0.52, 0.80, 0.12)
+			lighting_layer.draw_polyline(r_pts, aur_col, 14.0 - float(rib) * 3.0, true)
+			lighting_layer.draw_polyline(r_pts, Color(1.0, 0.78, 0.96, 0.20 - float(rib) * 0.04), 2.2, true)
 
 	for pt: Dictionary in _particles:
 		var pos: Vector2 = Vector2(float(pt["x"]), float(pt["y"]))
@@ -849,9 +1095,22 @@ func _draw_lighting_and_particles() -> void:
 			lighting_layer.draw_circle(pos, sz * 6.0, Color(pcol.r, pcol.g, pcol.b, a * 0.16))
 		elif particle_mode == "steam":
 			lighting_layer.draw_circle(pos, sz * 5.2, Color(pcol.r, pcol.g, pcol.b, a * 0.18))
+		elif particle_mode == "pink_crystal_spores":
+			var ph_v: float = float(pt["ph"])
+			var sp_col: Color = Color(0.96, 0.56, 0.90, a) if fmod(ph_v, 2.0) < 1.0 else Color(0.76, 0.44, 0.98, a)
+			if _light_tex != null:
+				var hr: float = sz * 3.4
+				lighting_layer.draw_texture_rect(_light_tex, Rect2(pos - Vector2(hr, hr), Vector2(hr * 2.0, hr * 2.0)), false, Color(sp_col.r, sp_col.g, sp_col.b, a * 0.36))
+			var dia: PackedVector2Array = PackedVector2Array([
+				pos + Vector2(0.0, -sz * 1.15),
+				pos + Vector2(sz * 0.72, 0.0),
+				pos + Vector2(0.0, sz * 1.15),
+				pos + Vector2(-sz * 0.72, 0.0),
+			])
+			lighting_layer.draw_colored_polygon(dia, sp_col)
 		else:
 			lighting_layer.draw_circle(pos, sz, Color(pcol.r, pcol.g, pcol.b, a))
 
 	# 3. Blackout darkness overlay (P1 after opening box_312)
 	if blackout_factor > 0.01:
-		lighting_layer.draw_rect(Rect2(0.0, 0.0, MAP_WIDTH, MAP_HEIGHT), Color(0.01, 0.02, 0.04, blackout_factor * 0.72))
+		lighting_layer.draw_rect(Rect2(0.0, 0.0, map_width, map_height), Color(0.01, 0.02, 0.04, blackout_factor * 0.72))

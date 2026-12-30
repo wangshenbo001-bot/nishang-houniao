@@ -173,12 +173,12 @@ func _test_heat_puzzle_and_save(gd: GameData, pd: PrologueData) -> void:
 	st.claim_ch3_radiation_unlock()
 	st.claim_ch3_phase_battery()
 
-	# Initial state (2,4,3) fails cleanly without locking
-	var fail_res: Dictionary = st.solve_teegarden_heat_loop({ "HF": 2, "CL": 4, "BP": 3 })
+	# Initial state (1,1,4) fails cleanly without locking
+	var fail_res: Dictionary = st.solve_teegarden_heat_loop({ "HF": 1, "CL": 1, "BP": 4 })
 	assert_eq(bool(fail_res.get("ok", true)), false, "initial valve combo overheats cleanly")
 	assert_eq(st.is_flag_true("ch5_heat_loop_solved"), false, "flag stays false on wrong combo")
 
-	# Verify uniqueness across all 64 combos: ONLY (4,2,1) yields all 3 temps in 48..52
+	# Verify uniqueness across all 64 combos: ONLY (4,3,2) yields all 3 temps in 48..52
 	var valid_count: int = 0
 	for hf: int in range(1, 5):
 		for cl: int in range(1, 5):
@@ -188,10 +188,10 @@ func _test_heat_puzzle_and_save(gd: GameData, pd: PrologueData) -> void:
 					valid_count += 1
 	assert_eq(valid_count, 1, "heat exchange puzzle has unique solution among 64 combos")
 
-	# Exact solution 4-2-1 solves cleanly
-	var ok_res: Dictionary = st.solve_teegarden_heat_loop({ "HF": 4, "CL": 2, "BP": 1 })
-	assert_eq(bool(ok_res.get("ok", false)), true, "4-2-1 solves heat exchange loop")
-	assert_eq(ok_res.get("temps", []), [50, 50, 50], "4-2-1 stabilizes all 3 columns at 50")
+	# Exact solution 4-3-2 solves cleanly
+	var ok_res: Dictionary = st.solve_teegarden_heat_loop({ "HF": 4, "CL": 3, "BP": 2 })
+	assert_eq(bool(ok_res.get("ok", false)), true, "4-3-2 solves heat exchange loop")
+	assert_eq(ok_res.get("temps", []), [50, 50, 50], "4-3-2 stabilizes all 3 columns at 50")
 	assert_true(st.is_flag_true("ch5_heat_loop_solved"), "ch5_heat_loop_solved flag set")
 
 	# Cooling room reward is idempotent and grants solar_mirror
@@ -378,7 +378,7 @@ func _test_bgm_sfx_and_voice_manifest() -> void:
 				breeze_count += 1
 			if str(item.get("speaker", "")) == "林砚":
 				linyan_count += 1
-				assert_eq(str(item.get("breeze_voice_id", "")), "voc_bhb3j9r3hjfx", "linyan reuses dedicated BreezeBlue personal voice_id")
+				assert_eq(str(item.get("breeze_voice_id", "")), "voc_mbxnyzdjwqv9", "linyan reuses dedicated BreezeBlue personal voice_id")
 			var mp3_path: String = str(item.get("path", ""))
 			assert_true(FileAccess.file_exists(mp3_path), "CH05 voice mp3 exists: %s" % mp3_path)
 	assert_eq(ch05_count, 42, "exactly 42 CH05 voice entries in voice_manifest.json")

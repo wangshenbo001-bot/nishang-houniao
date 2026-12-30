@@ -116,6 +116,7 @@ func _run_all() -> void:
 	st2.free()
 
 	# ---------------- 3. 磁选护目镜进入战斗模块 ----------------
+	st.free()
 	st = PrologueStateManager.new()
 	st.ensure_data_loaded(gd)
 	st.set_prologue_data(pd)

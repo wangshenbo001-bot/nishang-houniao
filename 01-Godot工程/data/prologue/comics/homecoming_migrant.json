@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "id": "homecoming_migrant",
+  "title": "归巢 · 候鸟",
+  "subtitle": "候鸟归巢",
+  "bgm": "res://assets/audio/bgm/homecoming_theme.ogg",
+  "source": "依据 CH12_CH14_BATCH4_BLUEPRINT.md §2.5（6 格《候鸟归巢》终章动态漫，含 10 条原生 BreezeBlue 配音；CH14 首次合法揭示「归巢」「守巢者」；Stage 3A 合入真实面板图后自动切真资产）。",
+  "scenes": [
+    {
+      "bg": "res://assets/prologue/comic/homecoming_migrant/panel_01.png",
+      "lines": [
+        {
+          "text": "新历四百零四年夏，K-7 穿过最后一跳。没有漆黑天幕，也没有相位井，蔚蓝海岸、白色古树林与真正的晴空在眼前展开。",
+          "voice": "res://assets/prologue/voice/comic/homecoming_migrant_01.mp3",
+          "hold": 0.35,
+          "speaker": "旁白"
+        },
+        {
+          "text": "这颗星没有井。它的逆熵静区让井主吃不到这里——我们终于到了「归巢」。",
+          "voice": "res://assets/prologue/voice/comic/homecoming_migrant_02.mp3",
+          "hold": 0.4,
+          "speaker": "418"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/homecoming_migrant/panel_02.png",
+      "lines": [
+        {
+          "text": "在无字几何石碑与旧城遗迹尽头，青铜星环缠绕的守巢者塔缓缓点亮温暖灯芯。",
+          "voice": "res://assets/prologue/voice/comic/homecoming_migrant_03.mp3",
+          "hold": 0.4,
+          "speaker": "旁白"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/homecoming_migrant/panel_03.png",
+      "lines": [
+        {
+          "text": "我是上一代候鸟留下的守巢者。你们带着七系火种和整颗星球的重量而来——把门打开，向我证明你们不是按名单挑选的人。",
+          "voice": "res://assets/prologue/voice/comic/homecoming_migrant_04.mp3",
+          "hold": 0.35,
+          "speaker": "守巢者"
+        },
+        {
+          "text": "三环信标已经配平，门锁全部放开。这一次不是三十个座位，我们要把夜城所有人带进来。",
+          "voice": "res://assets/prologue/voice/comic/homecoming_migrant_05.mp3",
+          "hold": 0.4,
+          "speaker": "417"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/homecoming_migrant/panel_04.png",
+      "lines": [
+        {
+          "text": "金色相位巨门在海岸广场上缓缓张开，另一端直连日光下的夜城废墟。无数人牵着手排成长队，一步步跨进风与阳光里。",
+          "voice": "res://assets/prologue/voice/comic/homecoming_migrant_06.mp3",
+          "hold": 0.35,
+          "speaker": "旁白"
+        },
+        {
+          "text": "走慢点，别挤着老人和孩子！前面全是平地，泥是暖的，水是甜的！",
+          "voice": "res://assets/prologue/voice/comic/homecoming_migrant_07.mp3",
+          "hold": 0.4,
+          "speaker": "老陈"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/homecoming_migrant/panel_05.png",
+      "lines": [
+        {
+          "text": "顾长明、陈守义的女儿、还有没来得及领号的人——我把《名字簿》从头念到尾，一个名字也没落下。",
+          "voice": "res://assets/prologue/voice/comic/homecoming_migrant_08.mp3",
+          "hold": 0.35,
+          "speaker": "418"
+        },
+        {
+          "text": "十二小时到了，最后一个人也过了门槛。爸爸，我回头看了一眼太阳——现在，我也回家了。",
+          "voice": "res://assets/prologue/voice/comic/homecoming_migrant_09.mp3",
+          "hold": 0.45,
+          "speaker": "417"
+        }
+      ]
+    },
+    {
+      "bg": "res://assets/prologue/comic/homecoming_migrant/panel_06.png",
+      "lines": [
+        {
+          "text": "成群候鸟掠过白色森林与晴朗海天。候鸟不是找到了一块陆地，它们是学会了把整片天空带在身上。",
+          "voice": "res://assets/prologue/voice/comic/homecoming_migrant_10.mp3",
+          "hold": 1.2,
+          "speaker": "旁白"
+        }
+      ]
+    }
+  ]
+}

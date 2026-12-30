@@ -2,7 +2,7 @@ shader_type canvas_item;
 
 // Living anatomical shader for subdivided 24x32 unit mesh (feet planted at UV.y = 1.0!)
 uniform vec2 sprite_size = vec2(180.0, 240.0);
-uniform int anim_profile = 1; // 0=417, 1=humanoid, 2=heavy_mech, 3=hovering, 4=obstacle
+uniform int anim_profile = 1; // 0=417, 1=humanoid, 2=heavy_mech, 3=hovering, 4=obstacle, 5=organic
 uniform float anim_phase = 0.0;
 uniform float wind_strength = 0.35;
 uniform float breathe_amp = 1.0;
@@ -23,6 +23,9 @@ uniform vec4 element_color : source_color = vec4(0.41, 0.71, 0.91, 1.0);
 uniform vec4 zone_rim_color : source_color = vec4(1.0, 0.72, 0.36, 1.0);
 uniform float zone_rim_dir = 1.0; // -1 left, +1 right
 uniform vec4 zone_bounce_color : source_color = vec4(0.95, 0.45, 0.16, 1.0);
+uniform vec4 ambient_tint : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform float ambient_tint_strength : hint_range(0.0, 0.35) = 0.08;
+uniform float depth_tint_cool : hint_range(0.0, 0.25) = 0.0;
 uniform float emissive_boost = 0.55;
 
 varying vec4 v_modulate;
@@ -109,11 +112,18 @@ void vertex() {
 		dx += fx;
 		float robe = smoothstep(0.50, 0.96, UV.y);
 		dx += sin(t * (3.4 + wind_strength * 2.2) - UV.y * 9.0) * 0.018 * (0.6 + 0.5 * wind_strength) * robe;
-	} else {
+	} else if (anim_profile == 4) {
 		// Obstacles (Barrel / Force Wall): firmly anchored, subtle pressurized throb
 		float throb = sin(t * 3.6) * 0.005 * smoothstep(0.85, 0.15, UV.y);
 		dx += (UV.x - 0.5) * throb;
 		dy -= throb * 0.6;
+	} else {
+		// Organic / Extremophile units (k218b_biomass, boss_d1): slow cellular pulse + gentle tendril sway, base firmly anchored!
+		float pulse = pow(0.5 + 0.5 * sin(t * 1.65), 1.4) * breathe_amp;
+		float body_m = smoothstep(0.92, 0.28, UV.y);
+		dx += (UV.x - 0.50) * pulse * 0.024 * body_m;
+		dy -= pulse * 0.016 * body_m;
+		dx += sin(t * (2.2 + wind_strength * 1.4) + UV.y * 10.0 + UV.x * 5.0) * 0.009 * upper_mask;
 	}
 
 	// Combat lunge / lean shear anchored at feet (0.0 at UV.y=1.0, full at UV.y=0.0)
@@ -161,13 +171,21 @@ void fragment() {
 
 		vec3 col = tex.rgb;
 
+		// v3.0.2 Scene environmental color harmony (6%-10% ambient tint + subtle back-row atmospheric depth)
+		col = mix(col, col * ambient_tint.rgb, ambient_tint_strength);
+		if (depth_tint_cool > 0.001) {
+			col = mix(col, col * vec3(0.88, 0.91, 0.98) + vec3(0.015, 0.018, 0.032), depth_tint_cool);
+		}
+
 		// Subtle warm/cool ambient integration from the stage floor bounce light (lower 34%)
 		float bounce_mask = smoothstep(0.60, 0.98, uv.y) * (1.0 - smoothstep(0.95, 1.0, uv.y));
 		col += zone_bounce_color.rgb * bounce_mask * 0.14 * (0.5 + 0.5 * (1.0 - a_bot));
 
-		// Soft foot contact ambient occlusion on very bottom 4%
-		float foot_ao = smoothstep(0.93, 1.0, uv.y);
-		col *= mix(1.0, 0.72, foot_ao);
+		// Ground-level boot rim shadow & subtle floor light bounce on bottom 12% so boots physically lock to the deck
+		float boot_ground_band = smoothstep(0.86, 0.985, uv.y);
+		col = mix(col, col * mix(vec3(0.76), ambient_tint.rgb * 0.84, 0.45), boot_ground_band * 0.55);
+		float foot_ao = smoothstep(0.935, 1.0, uv.y);
+		col *= mix(1.0, 0.68, foot_ao);
 
 		// Directional painterly rim light matching foundry light source (no cheap full neon outline!)
 		col += zone_rim_color.rgb * rim_mask * 0.42;

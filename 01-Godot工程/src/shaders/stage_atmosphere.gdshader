@@ -7,6 +7,7 @@ uniform float weather_overclock : hint_range(0.0, 1.0) = 0.0;
 uniform float overdrive_vig : hint_range(0.0, 1.0) = 0.0;
 uniform int zone_idx = 1;
 uniform vec2 camera_breath = vec2(0.0, 0.0);
+uniform float bg_y_shift = 0.0;
 uniform float light_ray_strength : hint_range(0.0, 1.0) = 0.35;
 uniform vec4 ray_color : source_color = vec4(1.0, 0.78, 0.42, 1.0);
 
@@ -34,8 +35,9 @@ float noise2(vec2 p) {
 }
 
 void fragment() {
-	// Slight zoom so breathing pan & heat shimmer never reveal edge clamping
-	vec2 uv = (UV - vec2(0.5)) * 0.965 + vec2(0.5) + camera_breath * 0.008;
+	// Slight zoom so breathing pan & heat shimmer never reveal edge clamping;
+	// bg_y_shift elevates high-curb decks so the painted foreground floor fills the battle band cleanly.
+	vec2 uv = (UV - vec2(0.5)) * 0.965 + vec2(0.5) + vec2(0.0, bg_y_shift) + camera_breath * 0.008;
 
 	// Localized rising heat-shimmer distortion (Heatwave, Rich Oxygen, Overdrive, or Smelter zone)
 	float heat_amt = 0.0;
@@ -110,9 +112,9 @@ void fragment() {
 	float vig = smoothstep(0.36, 0.98, dist);
 	col *= mix(1.0, 0.62, vig);
 
-	// Smooth floor ambient darkening for hand legibility (replaces ugly solid black bar!)
-	float dock_fade = smoothstep(0.56, 0.94, UV.y);
-	col *= mix(1.0, 0.28, dock_fade);
+	// Smooth floor ambient darkening behind bottom hand console (keeps floor deck at y=0.52..0.67 crisp & well-lit!)
+	float dock_fade = smoothstep(0.66, 0.96, UV.y);
+	col *= mix(1.0, 0.30, dock_fade);
 
 	// Warm foundry bounce glow along walkway horizon during Heatwave
 	if (weather_idx == 1) {

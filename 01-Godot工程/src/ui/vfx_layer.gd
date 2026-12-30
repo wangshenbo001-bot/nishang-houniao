@@ -467,7 +467,8 @@ func spawn_burst(global_pos: Vector2, count: int, color: Color, speed: float = 2
 	if not is_inside_tree():
 		return
 	var local_p: Vector2 = global_pos - global_position
-	var n: int = mini(48, maxi(6, count))
+	var scaled_count: int = int(roundf(float(count) * GameSettings.get_vfx_particle_scale()))
+	var n: int = mini(64, maxi(3, scaled_count))
 	for _i: int in range(n):
 		var ang: float = _rng.randf_range(0.0, TAU)
 		var dir: Vector2 = Vector2(cos(ang), sin(ang))
@@ -1043,7 +1044,7 @@ func _draw() -> void:
 				Vector2(w + x_slide - skew, band_cy + band_h * 0.5 - 6.0),
 				Vector2(x_slide + skew, band_cy + band_h * 0.5),
 			])
-			draw_colored_polygon(band, Color(0.05, 0.04, 0.07, 0.88 * rib_a))
+			CommercialUiTheme.safe_draw_polygon(self, band, Color(0.05, 0.04, 0.07, 0.88 * rib_a))
 			draw_line(band[0], band[1], Color(_intro_accent.r * 1.4, _intro_accent.g * 1.4, _intro_accent.b * 1.4, rib_a), 3.0, true)
 			draw_line(band[3], band[2], Color(_intro_accent.r * 1.4, _intro_accent.g * 1.4, _intro_accent.b * 1.4, rib_a), 3.0, true)
 			var font_i: Font = theme.default_font if (theme != null and theme.default_font != null) else UiTheme.get_ui_font()
@@ -1075,7 +1076,15 @@ func _draw_crescent_arc(center: Vector2, rad: float, ang0: float, ang1: float, m
 			center + Vector2(cos(a1), sin(a1)) * r_in1,
 			center + Vector2(cos(a0), sin(a0)) * r_in0,
 		])
-		draw_colored_polygon(q, col)
+		CommercialUiTheme.safe_draw_polygon(self, q, col)
+
+
+func clear_intro_overlay() -> void:
+	_intro_active = false
+	for ch: Node in get_children():
+		if ch is PanelContainer:
+			ch.queue_free()
+	queue_redraw()
 
 
 func _quad_bezier(p0: Vector2, p1: Vector2, p2: Vector2, t: float) -> Vector2:

@@ -10,6 +10,10 @@ const CH00_P3_DIALOGUES: Array[String] = [
 	"d_p3_scope",
 ]
 
+## v1.0.0: All 48 CH12-CH14 art assets & 8 enemies integrated — zero pending placeholders!
+const PENDING_STAGE3_ART: Array[String] = []
+const PENDING_STAGE3_ENEMIES: Array[String] = []
+
 
 func _initialize() -> void:
 	var tests: Array[String] = [
@@ -22,6 +26,8 @@ func _initialize() -> void:
 		"test_07_chapter_templates_and_real_art_resolution",
 		"test_08_area_base_reusable_helpers",
 		"test_09_bundled_font_glyph_coverage_and_cjk_wrap",
+		"test_10_all_enemies_render_and_ctex_gate",
+		"test_11_puzzle_anti_triviality_gate",
 	]
 	for t: String in tests:
 		if call(t) != true:
@@ -102,6 +108,24 @@ func _chapter_num_for_dialogue_id(did: String) -> int:
 		return 4
 	if did.begins_with("d_t5_"):
 		return 5
+	if did.begins_with("d_tp6_"):
+		return 6
+	if did.begins_with("d_l7_"):
+		return 7
+	if did.begins_with("d_n8_"):
+		return 8
+	if did.begins_with("d_k9_"):
+		return 9
+	if did.begins_with("d_k10_"):
+		return 10
+	if did.begins_with("d_k11_"):
+		return 11
+	if did.begins_with("d_k12_"):
+		return 12
+	if did.begins_with("d_e13_"):
+		return 13
+	if did.begins_with("d_h14_"):
+		return 14
 	return -1
 
 
@@ -191,6 +215,20 @@ func test_01_crew_voice_ids_and_invariants() -> bool:
 		if ppath != "":
 			assert_true(FileAccess.file_exists(ppath), "crew %s portrait exists: %s" % [cid, ppath])
 
+	# Verify CH13 Well Master antagonist entity voice_id matches generate_voice_breeze.py & voice_manifest.json
+	var clg_doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/ontology/crew_lore_graph.json")) as Dictionary
+	var wm_ent: Dictionary = {}
+	for ae_raw: Variant in (clg_doc.get("antagonist_entities", []) as Array):
+		var ae_d: Dictionary = ae_raw as Dictionary
+		if str(ae_d.get("id", "")) == "well_master":
+			wm_ent = ae_d
+			break
+	assert_true(not wm_ent.is_empty(), "crew_lore_graph registers antagonist_entities.well_master")
+	var wm_vid: String = str(wm_ent.get("voice_id", ""))
+	assert_eq(wm_vid, "voc_hbnv799kc7bz", "well_master voice_id is voc_hbnv799kc7bz")
+	assert_eq(py_voices.get("well_master", ""), wm_vid, "generate_voice_breeze.py VOICES[well_master] matches crew_lore_graph")
+	assert_true((speaker_breeze_ids.get("井主", []) as Array).has(wm_vid), "voice_manifest.json records voc_hbnv799kc7bz for 井主")
+
 	return true
 
 
@@ -226,7 +264,7 @@ func test_02_linyan_zero_lines_before_ch03() -> bool:
 				else:
 					post_join_linyan_lines += 1
 
-	assert_eq(unmapped_dlgs.size(), 0, "all dialogues mapped to chapter 0..5 (unmapped=%s)" % str(unmapped_dlgs))
+	assert_eq(unmapped_dlgs.size(), 0, "all dialogues mapped to chapter 0..11 (unmapped=%s)" % str(unmapped_dlgs))
 	assert_eq(early_linyan_lines, 0, "linyan has 0 spoken lines in CH00-CH02 (join_chapter=%d)" % join_ch)
 	assert_true(post_join_linyan_lines >= 10, "linyan has spoken lines in CH03-CH05 (%d)" % post_join_linyan_lines)
 	return true
@@ -274,6 +312,15 @@ func test_03_epistemic_spoiler_gates_and_banned_terms() -> bool:
 		"proxima_arrival": 3,
 		"tauceti_arrival": 4,
 		"teegarden_arrival": 5,
+		"trappist_arrival": 6,
+		"lhs1140_six_failures": 7,
+		"toi700_arrival": 8,
+		"k218b_split": 9,
+		"kepler186_arrival": 10,
+		"kepler442_arrival": 11,
+		"k452_truth": 12,
+		"earth_tide": 13,
+		"homecoming_migrant": 14,
 	}
 	var comic_violations: Array[String] = []
 	for cname_var: Variant in comic_map.keys():
@@ -292,14 +339,46 @@ func test_03_epistemic_spoiler_gates_and_banned_terms() -> bool:
 	assert_eq(comic_violations.size(), 0, "CH00-CH05 comics pass spoiler gates & banned terms (%s)" % str(comic_violations))
 
 	# 4. Negative checks: verify spoiler gate catches real leaks and allows non-spoiler compounds
-	assert_true(reg.validate_text_spoiler_gate("先遣队在这里留了标记", 5, true).size() > 0, "gate catches banned term '先遣队'")
-	assert_true(reg.validate_text_spoiler_gate("被删掉的第13颗星球叫归巢", 5, true).size() > 0, "gate catches ch08 spoiler in ch05")
-	assert_eq(reg.validate_text_spoiler_gate("第13颗星球的名字", 8, true).size(), 0, "gate allows ch08 term at ch08")
-	assert_true(reg.validate_text_spoiler_gate("他们把所有人都送进了那口相位井", 5, true).size() > 0, "gate catches ch11 '井' spoiler in ch05")
-	assert_eq(reg.validate_text_spoiler_gate("通风井下面的井水与重力井", 5, true).size(), 0, "gate allowlists non-spoiler compounds (通风井/井水/重力井)")
+	assert_true(reg.validate_text_spoiler_gate("先遣队在这里留了标记", 6, true).size() > 0, "gate catches banned term '先遣队'")
+	assert_true(reg.validate_text_spoiler_gate("被删掉的第13颗星球", 6, true).size() > 0, "gate catches ch08 spoiler in ch06")
+	assert_eq(reg.validate_text_spoiler_gate("档案里原来有十三颗，第十三颗被删掉了", 8, true).size(), 0, "gate allows ch08 deleted-13th term at ch08")
+	assert_true(reg.validate_text_spoiler_gate("第十三颗叫归巢", 8, true).size() > 0, "gate keeps '归巢' locked at ch08 until ch14")
+	assert_true(reg.validate_text_spoiler_gate("第十三颗叫归巢", 12, true).size() > 0, "gate keeps '归巢' locked at ch12 until ch14")
+	assert_true(reg.validate_text_spoiler_gate("第十三颗叫归巢", 13, true).size() > 0, "5-tier gate keeps '归巢' locked at ch13 until ch14")
+	assert_true(reg.validate_text_spoiler_gate("守巢者守护着归巢", 13, true).size() > 0, "5-tier gate keeps '守巢者' locked at ch13 until ch14")
+	assert_eq(reg.validate_text_spoiler_gate("守巢者守护着归巢", 14, true).size(), 0, "5-tier gate unlocks '归巢' and '守巢者' at ch14")
+	assert_true(reg.validate_text_spoiler_gate("他们把所有人都送进了那口相位井", 6, true).size() > 0, "gate catches ch11 '井' spoiler in ch06")
+	assert_eq(reg.validate_text_spoiler_gate("通风井下面的井水与重力井，矿井竖井配重井和深井", 7, true).size(), 0, "gate allowlists non-spoiler compounds (通风井/井水/重力井/矿井/竖井/配重井/深井)")
 	assert_true(reg.validate_text_spoiler_gate("井主与永生换体交易", 11, true).size() > 0, "gate catches ch12 spoiler in ch11")
-	assert_true(reg.validate_text_spoiler_gate("凡恩永生且每任王都是凡恩", 12, true).size() > 0, "gate catches ch13 spoiler in ch12")
-	assert_true(reg.validate_text_spoiler_gate("外方与牧者的保留地", 5, true).size() > 0, "gate catches pre-ch12 mainline restricted terms")
+	assert_eq(reg.validate_text_spoiler_gate("井主与永生换体与相位迁移和第13颗坐标，外方与牧者", 12, true).size(), 0, "5-tier gate unlocks ch12 terms at ch12")
+	assert_true(reg.validate_text_spoiler_gate("凡恩永生且每任王都是凡恩", 12, true).size() > 0, "5-tier gate catches ch13 spoiler in ch12")
+	assert_true(reg.validate_text_spoiler_gate("隐藏之王", 12, true).size() > 0, "5-tier gate keeps '隐藏之王' locked at ch12")
+	assert_eq(reg.validate_text_spoiler_gate("隐藏之王凡恩永生且每任王都是凡恩", 13, true).size(), 0, "5-tier gate unlocks ch13 terms at ch13")
+	assert_true(reg.validate_text_spoiler_gate("外星文明与先遣队", 14, true).size() > 0, "5-tier gate permanently bans old draft terms even at ch14")
+	assert_true(reg.validate_text_spoiler_gate("外方与牧者的保留地", 6, true).size() > 0, "gate catches pre-ch12 mainline restricted terms")
+	# CH07 LHS 1140 b: physical mining compounds allowlisted, lore 井 / 13th planet / 归巢 still locked
+	assert_true(reg.validate_text_spoiler_gate("档案里原来有第十三颗", 7, true).size() > 0, "gate catches ch08 '第十三颗' in ch07")
+	assert_eq(reg.validate_text_spoiler_gate("矿井、竖井、配重井、深井与深重力井", 7, true).size(), 0, "gate allowlists CH07 mining compounds (矿井/竖井/配重井/深井)")
+	assert_true(reg.validate_text_spoiler_gate("那口相位井", 7, true).size() > 0, "gate still catches '相位井/那口井' in ch07")
+	assert_true(reg.validate_text_spoiler_gate("井", 7, true).size() > 0, "gate still catches bare lore '井' in ch07")
+	assert_true(reg.validate_text_spoiler_gate("归巢", 7, true).size() > 0, "gate keeps '归巢' locked in ch07")
+	# CH09 K2-18b epistemic gate: 13th planet legal, lore 井 / CH12 / CH13 strictly locked
+	assert_eq(reg.validate_text_spoiler_gate("被删掉的第十三颗", 9, true).size(), 0, "gate allows deleted 13th planet at ch09")
+	assert_true(reg.validate_text_spoiler_gate("多了一口井", 9, true).size() > 0, "gate keeps lore '井' locked at ch09")
+	assert_true(reg.validate_text_spoiler_gate("井主与永生换体与第13颗坐标", 9, true).size() > 0, "gate keeps CH12 spoilers locked at ch09")
+	assert_true(reg.validate_text_spoiler_gate("归巢", 9, true).size() > 0, "gate keeps CH13 '归巢' locked at ch09")
+	# CH10 Kepler-186f epistemic gate: 13th planet & 地热钻井 legal, lore 井 / CH12 / CH13 strictly locked
+	assert_eq(reg.validate_text_spoiler_gate("被删掉的第十三颗与地热钻井", 10, true).size(), 0, "gate allows deleted 13th planet and allowlisted 地热钻井 at ch10")
+	assert_true(reg.validate_text_spoiler_gate("多了一口井", 10, true).size() > 0, "gate keeps lore '井' locked at ch10")
+	assert_true(reg.validate_text_spoiler_gate("井主与永生换体与第13颗坐标", 10, true).size() > 0, "gate keeps CH12 spoilers locked at ch10")
+	assert_true(reg.validate_text_spoiler_gate("归巢", 10, true).size() > 0, "gate keeps CH13 '归巢' locked at ch10")
+	# CH11 Kepler-442b epistemic gate flip: FIRST legal reveal of lore '井', while CH12 & CH13 & pre-CH12 mainline terms stay strictly locked
+	assert_eq(reg.validate_text_spoiler_gate("不是他们找到了家，是家和你们之间，多了一口井。", 11, true).size(), 0, "gate flips open for first legal lore '井' reveal at ch11")
+	assert_true(reg.validate_text_spoiler_gate("井主", 11, true).size() > 0, "gate keeps '井主' locked at ch11")
+	assert_true(reg.validate_text_spoiler_gate("永生换体与相位迁移", 11, true).size() > 0, "gate keeps '永生换体/相位迁移' locked at ch11")
+	assert_true(reg.validate_text_spoiler_gate("第13颗坐标与守巢者", 11, true).size() > 0, "gate keeps '第13颗坐标/守巢者' locked at ch11")
+	assert_true(reg.validate_text_spoiler_gate("归巢与隐藏之王", 11, true).size() > 0, "gate keeps CH13 '归巢/隐藏之王' locked at ch11")
+	assert_true(reg.validate_text_spoiler_gate("牧者、外方与保留地", 11, true).size() > 0, "gate keeps pre-CH12 mainline terms locked at ch11")
 	return true
 
 
@@ -319,6 +398,7 @@ func test_04_foreshadowing_ledger_ids_exist() -> bool:
 	for item: Dictionary in ledger:
 		var fid: String = str(item.get("id", ""))
 		assert_true(fid != "", "foreshadowing entry has id")
+		assert_eq(str(item.get("status", "")), "paid_off", "foreshadowing %s is paid_off in v1.0 finale" % fid)
 		for cid_raw: Variant in (item.get("character_ids", []) as Array):
 			assert_true(not reg.get_crew_entry(str(cid_raw)).is_empty(), "foreshadowing %s character exists: %s" % [fid, str(cid_raw)])
 
@@ -401,8 +481,8 @@ func test_05_combat_tags_coverage_and_vocabulary() -> bool:
 				assert_true(vocab.has(str(t_raw)), "weather %s %s tag '%s' in vocab" % [wid, tk, str(t_raw)])
 	assert_true(not reg.get_weather_synergies("hyper_pressure", gd).is_empty(), "overclock weather resolves via base_id")
 
-	# 6. Chapter deck prep for ch02..ch05
-	for chid: String in ["ch02", "ch03", "ch04", "ch05"]:
+	# 6. Chapter deck prep for ch02..ch14
+	for chid: String in ["ch02", "ch03", "ch04", "ch05", "ch06", "ch07", "ch08", "ch09", "ch10", "ch11", "ch12", "ch13", "ch14"]:
 		var prep: Dictionary = reg.get_chapter_deck_prep(chid)
 		assert_true(not prep.is_empty(), "chapter_deck_prep exists for %s" % chid)
 		var wp: String = str(prep.get("weather_pool", ""))
@@ -443,6 +523,16 @@ func test_06_chapter_boss_counter_synergy_cards() -> bool:
 		{ "id": "boss_b1", "flags": ["ch2_pressure_unlocked", "ch3_radiation_unlocked"] as Array[String] },
 		{ "id": "boss_c1", "flags": ["ch2_pressure_unlocked", "ch3_radiation_unlocked"] as Array[String] },
 		{ "id": "boss_t1", "flags": ["ch2_pressure_unlocked", "ch3_radiation_unlocked"] as Array[String] },
+		{ "id": "boss_e1", "flags": ["ch2_pressure_unlocked", "ch3_radiation_unlocked"] as Array[String] },
+		{ "id": "boss_l1", "flags": ["ch2_pressure_unlocked", "ch3_radiation_unlocked"] as Array[String] },
+		{ "id": "boss_n1", "flags": ["ch2_pressure_unlocked", "ch3_radiation_unlocked"] as Array[String] },
+		{ "id": "boss_d1", "flags": ["ch2_pressure_unlocked", "ch3_radiation_unlocked", "ch9_biochemical_unlocked"] as Array[String] },
+		{ "id": "boss_furnace", "flags": ["ch2_pressure_unlocked", "ch3_radiation_unlocked", "ch9_biochemical_unlocked"] as Array[String] },
+		{ "id": "boss_k11", "flags": ["ch2_pressure_unlocked", "ch3_radiation_unlocked", "ch9_biochemical_unlocked"] as Array[String] },
+		{ "id": "boss_p12", "flags": ["ch2_pressure_unlocked", "ch3_radiation_unlocked", "ch9_biochemical_unlocked"] as Array[String] },
+		{ "id": "boss_fann", "flags": ["ch2_pressure_unlocked", "ch3_radiation_unlocked", "ch9_biochemical_unlocked"] as Array[String] },
+		{ "id": "boss_shepherd", "flags": ["ch2_pressure_unlocked", "ch3_radiation_unlocked", "ch9_biochemical_unlocked"] as Array[String] },
+		{ "id": "boss_keeper", "flags": ["ch2_pressure_unlocked", "ch3_radiation_unlocked", "ch9_biochemical_unlocked"] as Array[String] },
 	]
 	for sc: Dictionary in boss_unlock_scenarios:
 		var bid: String = str(sc["id"])
@@ -486,8 +576,8 @@ func test_07_chapter_templates_and_real_art_resolution() -> bool:
 
 	var pm_text: String = FileAccess.get_file_as_string("res://src/prologue/scenes/prologue_main.gd")
 
-	var expected_chapters: Array[String] = ["ch00", "ch01", "ch02", "ch03", "ch04", "ch05"]
-	assert_eq(reg.get_chapter_ids().size(), expected_chapters.size(), "chapter_templates covers CH00-CH05 (6 chapters)")
+	var expected_chapters: Array[String] = ["ch00", "ch01", "ch02", "ch03", "ch04", "ch05", "ch06", "ch07", "ch08", "ch09", "ch10", "ch11", "ch12", "ch13", "ch14"]
+	assert_eq(reg.get_chapter_ids().size(), expected_chapters.size(), "chapter_templates covers CH00-CH14 (15 chapters)")
 
 	var total_art_checked: int = 0
 	for chid: String in expected_chapters:
@@ -514,6 +604,8 @@ func test_07_chapter_templates_and_real_art_resolution() -> bool:
 			assert_true(scenes.size() >= 6, "%s comic %s has >= 6 scenes" % [chid, comic_id])
 			for sc_raw: Variant in scenes:
 				var bg: String = str((sc_raw as Dictionary).get("bg", ""))
+				if PENDING_STAGE3_ART.has(bg):
+					continue
 				assert_true(bg != "" and FileAccess.file_exists(bg), "%s comic panel exists on disk: %s" % [chid, bg])
 
 		# BGM in PrologueAudio.BGM_PATHS and OGG file exists on disk
@@ -541,7 +633,8 @@ func test_07_chapter_templates_and_real_art_resolution() -> bool:
 		assert_true(worlds_by_id.has(nxt_pid), "%s next_planet_unlock planet exists: %s" % [chid, nxt_pid])
 		if worlds_by_id.has(nxt_pid):
 			var sw_entry: Dictionary = worlds_by_id[nxt_pid] as Dictionary
-			assert_eq(str(sw_entry.get("unlocked_by", "")), nxt_flag, "%s next_planet_unlock flag matches star_worlds.json" % chid)
+			var unlock_field: String = "revealed_by" if bool(nxt.get("is_finale", false)) else ("return_unlocked_by" if bool(nxt.get("return_route", false)) else "unlocked_by")
+			assert_eq(str(sw_entry.get(unlock_field, "")), nxt_flag, "%s next_planet_unlock flag matches star_worlds.json (%s)" % [chid, unlock_field])
 
 		# QA presets exist in prologue_main.gd
 		var presets: Array = tpl.get("qa_presets", []) as Array
@@ -565,16 +658,22 @@ func test_07_chapter_templates_and_real_art_resolution() -> bool:
 		for ap_raw: Variant in art_paths:
 			var ap: String = str(ap_raw)
 			total_art_checked += 1
+			if PENDING_STAGE3_ART.has(ap):
+				continue
 			assert_true(FileAccess.file_exists(ap), "%s required art exists on disk: %s" % [chid, ap])
 
 	assert_true(total_art_checked >= 80, "verified >= 80 required art paths on disk (%d)" % total_art_checked)
 
-	# All Star Map worlds unlocked through trappist_1e must have real sphere PNGs + .import sidecars
-	for wid: String in ["earth", "mars", "venus", "proxima_b", "tau_ceti_e", "teegarden_b", "trappist_1e"]:
+	# All 14 Star Map worlds (earth .. guichao) registered; 0 pending art or enemies in v1.0.0!
+	assert_eq(PENDING_STAGE3_ART.size(), 0, "PENDING_STAGE3_ART is empty (all 48 CH12-CH14 real art assets integrated)")
+	assert_eq(PENDING_STAGE3_ENEMIES.size(), 0, "PENDING_STAGE3_ENEMIES is empty (all 8 CH12-CH14 real enemy sprites integrated)")
+	for wid: String in ["earth", "mars", "venus", "proxima_b", "tau_ceti_e", "teegarden_b", "trappist_1e", "lhs_1140_b", "toi_700_d", "k2_18b", "kepler_186f", "kepler_442b", "kepler_452b", "guichao"]:
 		assert_true(worlds_by_id.has(wid), "star_worlds.json contains %s" % wid)
 		if worlds_by_id.has(wid):
 			var sp_path: String = str((worlds_by_id[wid] as Dictionary).get("sprite", ""))
 			assert_true(sp_path.ends_with(".png"), "star world %s has PNG sprite path: %s" % [wid, sp_path])
+			if PENDING_STAGE3_ART.has(sp_path):
+				continue
 			assert_true(FileAccess.file_exists(sp_path), "star world %s sphere PNG exists on disk: %s" % [wid, sp_path])
 			assert_true(FileAccess.file_exists(sp_path + ".import"), "star world %s sphere .import exists: %s.import" % [wid, sp_path])
 			assert_true(ResourceLoader.exists(sp_path), "star world %s sphere loadable via ResourceLoader: %s" % [wid, sp_path])
@@ -846,4 +945,526 @@ func test_09_bundled_font_glyph_coverage_and_cjk_wrap() -> bool:
 		var clines: PackedStringArray = wrapped_c.split("\n")
 		for li: int in range(clines.size()):
 			assert_true(clines[li] == "" or not UiTheme.CJK_NO_LINE_START.contains(clines[li][0]), "CH03 comic panel 2 line %d has no leading closing punctuation" % li)
+
+		# Verify [M] Star Map right-panel static overview has zero orphan leading '。'
+		var sm: PrologueStarMapOverlay = PrologueStarMapOverlay.new()
+		sm._load_worlds()
+		sm._build_ui()
+		sm.set_unlocked_flags({
+			"m5_complete": true,
+			"ch2_venus_complete": true,
+			"ch3_proxima_complete": true,
+			"ch4_tauceti_complete": true,
+			"ch5_teegarden_complete": true,
+			"ch6_trappist_complete": true,
+			"ch7_lhs1140_complete": true,
+			"ch8_toi700_complete": true,
+			"ch9_k218b_complete": true,
+			"ch10_kepler186_complete": true,
+			"ch11_kepler442_complete": true,
+			"ch12_kepler452_complete": true,
+			"ch13_earth_complete": true,
+			"ch14_guichao_named": true,
+		})
+		sm.open_map()
+		for lbl_txt: String in [sm._desc_lbl.text, sm._status_lbl.text]:
+			for sl: String in lbl_txt.split("\n"):
+				assert_true(sl == "" or not UiTheme.CJK_NO_LINE_START.contains(sl[0]), "Star Map right panel line has zero leading closing punctuation: '%s'" % sl.left(8))
+		sm.free()
+	return true
+
+
+func test_10_all_enemies_render_and_ctex_gate() -> bool:
+	var ctx: Dictionary = _load_core_and_registry()
+	var gd: GameData = ctx["gd"] as GameData
+	assert_true(bool(ctx["core_ok"]) and gd != null, "GameData loaded for All-Enemies Render & .ctex Gate")
+	if gd == null:
+		return true
+
+	# Load unit_layout.json
+	var ul_raw: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/art/units/unit_layout.json"))
+	assert_true(typeof(ul_raw) == TYPE_DICTIONARY, "unit_layout.json parses as Dictionary")
+	var unit_layout: Dictionary = ul_raw as Dictionary
+
+	# Collect all .ctex files in .godot/imported
+	var imported_dir: DirAccess = DirAccess.open("res://.godot/imported")
+	var ctex_files: Array[String] = []
+	if imported_dir != null:
+		imported_dir.list_dir_begin()
+		var fn: String = imported_dir.get_next()
+		while fn != "":
+			if fn.ends_with(".ctex"):
+				ctex_files.append(fn)
+			fn = imported_dir.get_next()
+		imported_dir.list_dir_end()
+	assert_true(ctex_files.size() >= 20, ".godot/imported contains compiled .ctex assets (%d)" % ctex_files.size())
+
+	# 1. Verify 100% of enemies across ALL chapters have ResourceLoader texture, .import, .ctex, and unit_layout bounds
+	var enemy_ids: Array[String] = []
+	for eid_var: Variant in gd.enemies.keys():
+		enemy_ids.append(str(eid_var))
+	enemy_ids.sort()
+	assert_true(enemy_ids.size() >= 52, "enemies.json defines >= 52 enemies across CH00-CH14 (%d)" % enemy_ids.size())
+
+	for eid: String in enemy_ids:
+		var res_path: String = "res://assets/art/units/%s.png" % eid
+		var tex: Texture2D = ArtRegistry.get_unit_texture("enemy", eid)
+		assert_true(tex != null and tex.get_size().x > 32.0 and tex.get_size().y > 32.0, "ArtRegistry resolves non-empty enemy texture: %s" % eid)
+		if PENDING_STAGE3_ENEMIES.has(eid):
+			continue
+		assert_true(ResourceLoader.exists(res_path), "enemy texture ResourceLoader.exists: %s" % res_path)
+		assert_true(FileAccess.file_exists(res_path + ".import"), "enemy .import sidecar exists: %s" % eid)
+		var has_ctex: bool = false
+		var ctex_prefix: String = "%s.png-" % eid
+		for cf: String in ctex_files:
+			if cf.begins_with(ctex_prefix):
+				has_ctex = true
+				break
+		assert_true(has_ctex, "enemy compiled .ctex exists in .godot/imported: %s" % eid)
+		assert_true(unit_layout.has(eid), "unit_layout.json contains entry for enemy: %s" % eid)
+		if unit_layout.has(eid):
+			var uentry: Dictionary = unit_layout[eid] as Dictionary
+			assert_true(int(uentry.get("width", 0)) > 64 and int(uentry.get("height", 0)) > 64, "unit_layout valid non-zero bbox for %s" % eid)
+			assert_true(float(uentry.get("aspect", 0.0)) > 0.2 and float(uentry.get("foot_row_norm", 0.0)) > 0.5, "unit_layout valid aspect/foot for %s" % eid)
+
+	# 1b. Multi-enemy stagger gate: every >=2-enemy chapter encounter uses distinct columns AND distinct rows
+	for pool_dict: Dictionary in [gd.mars_encounters, gd.venus_encounters, gd.proxima_encounters, gd.tauceti_encounters, gd.teegarden_encounters, gd.trappist_encounters, gd.lhs1140_encounters, gd.toi700_encounters, gd.k218b_encounters, gd.kepler186_encounters, gd.kepler442_encounters, gd.kepler452_encounters, gd.earth_final_encounters, gd.homecoming_encounters]:
+		for enc_id_var: Variant in pool_dict.keys():
+			var enc_d: Dictionary = pool_dict[enc_id_var] as Dictionary
+			var elist: Array = enc_d.get("enemies", []) as Array
+			if elist.size() < 2:
+				continue
+			var cols: Dictionary = {}
+			var rows: Dictionary = {}
+			for e_raw: Variant in elist:
+				var et: int = int((e_raw as Dictionary).get("tile", -1))
+				cols[et % 6] = true
+				rows[int(et / 6)] = true
+			assert_eq(cols.size(), elist.size(), "encounter %s multi-enemies occupy distinct columns" % str(enc_id_var))
+			assert_eq(rows.size(), elist.size(), "encounter %s multi-enemies occupy distinct rows" % str(enc_id_var))
+
+	# 2. Instantiate real BattleStage for encounters spanning Prologue + Mars S1-S3 + Venus + Proxima + Tau Ceti + Teegarden
+	var stage: BattleStage = BattleStage.new()
+	stage.size = Vector2(1280.0, 720.0)
+	root.add_child(stage)
+
+	var sample_encounters: Array[String] = [
+		"z1_riot_pair",
+		"m1_sweeper_pair",
+		"m2_maintenance",
+		"m3_seeder",
+		"v1_valve_pair",
+		"v2_boss_a1",
+		"p3_day_guards",
+		"p3_boss_b1",
+		"c4_sweepers",
+		"c4_boss_c1",
+		"t5_patrols",
+		"t5_boss_t1",
+		"e6_mag_guards",
+		"e6_boss_e1",
+		"l7_ore_haulers",
+		"l7_boss_l1",
+		"n8_night_guards",
+		"n8_boss_n1",
+		"d9_divers",
+		"d9_boss_d1",
+		"k10_coast_guards",
+		"k10_boss_furnace",
+		"k11_long_guards",
+		"k11_boss_k11",
+		"k12_guards",
+		"k12_boss_p12",
+		"e13_guards",
+		"e13_boss_fann",
+		"e13_boss_shepherd",
+		"h14_boss_keeper",
+	]
+	for enc_id: String in sample_encounters:
+		var eng: BattleEngine = BattleEngine.create_battle(gd, enc_id, "furnace", 41701)
+		assert_true(eng != null and eng.state != null, "BattleEngine created for %s" % enc_id)
+		stage.sync_from_state(eng.state, false, [], -1, 0, false)
+		var alive_enemies: Array[Dictionary] = eng.state.get_alive_enemies()
+		assert_true(alive_enemies.size() >= 1, "encounter %s spawns >= 1 enemy" % enc_id)
+		for e: Dictionary in alive_enemies:
+			var etile: int = int(e.get("tile", -1))
+			var tok: UnitToken = stage.get_token_for_tile(etile)
+			var eid: String = str(e.get("enemy_id", ""))
+			assert_true(tok != null, "BattleStage spawned UnitToken for %s/%s" % [enc_id, eid])
+			if tok != null:
+				assert_true(tok.visible, "UnitToken visible for %s/%s" % [enc_id, eid])
+				assert_true(tok.get_sprite_texture() != null, "UnitToken has non-null sprite texture for %s/%s" % [enc_id, eid])
+				assert_true(tok.size.x > 20.0 and tok.size.y > 20.0, "UnitToken has non-zero size for %s/%s" % [enc_id, eid])
+				assert_true(tok.scale.x > 0.0 and tok.scale.y > 0.0, "UnitToken has positive scale for %s/%s" % [enc_id, eid])
+				assert_true(tok.modulate.a > 0.5, "UnitToken modulate alpha > 0.5 for %s/%s" % [enc_id, eid])
+				var mr: Rect2 = tok.get_mesh_global_rect()
+				assert_true(mr.size.x > 16.0 and mr.size.y > 16.0, "UnitToken LivingMeshView non-zero rect for %s/%s" % [enc_id, eid])
+	stage.free()
+	return true
+
+
+func test_11_puzzle_anti_triviality_gate() -> bool:
+	var ctx: Dictionary = _load_core_and_registry()
+	var gd: GameData = ctx["gd"] as GameData
+	var pd: PrologueData = ctx["pd"] as PrologueData
+	assert_true(gd != null and pd != null, "GameData & PrologueData loaded for Puzzle Anti-Triviality Gate")
+	if gd == null or pd == null:
+		return true
+
+	# (a) Puzzle UI scripts & dialogues must NOT leak literal answer sequences or spoon-feed formulas
+	var banned_leaks: Array[String] = [
+		"4-2-1",
+		"4 - 2 - 1",
+		"4-3-2",
+		"2-1-3",
+		"2 - 1 - 3",
+		"3-2-4",
+		"D-L-D",
+		"先关 C，再开 A",
+		"红的是灯",
+		"红线→照明",
+		"红线接照明",
+		"417，你自己的编号",
+		"提示：你的编号",
+		"左直射 - 中折射 - 右直射",
+		"左镜=直射",
+		"得用重力来处理",
+		"得用动能来处理",
+		"得用热能来处理",
+		"3-4-2",
+		"3 - 4 - 2",
+		"X=3",
+		"Y=4",
+		"Z=2",
+		"4-2-3",
+		"4 - 2 - 3",
+		"A=4",
+		"B=2",
+		"C=3",
+		"2-4-3",
+		"2 - 4 - 3",
+		"W1=2",
+		"W2=4",
+		"W3=3",
+		"2-3-1",
+		"A2/B1/C3",
+		"4-1-3",
+		"4 - 1 - 3",
+		"V1=4",
+		"V2=1",
+		"V3=3",
+		"3-1-2-0",
+		"3-1-4-2",
+		"3 - 1 - 4 - 2",
+		"H=3",
+		"C=1",
+		"R=4",
+		"E=2",
+		"3-2-1",
+		"3-1-4",
+		"3 - 1 - 4",
+		"R1=3",
+		"R2=1",
+		"R3=4",
+		"2-4-1-3",
+		"2 - 4 - 1 - 3",
+		"A=2",
+		"B=4",
+		"C=1",
+		"D=3",
+		"2-3-4",
+		"2 - 3 - 4",
+		"DOME=2",
+		"LIST=3",
+		"SUN=4",
+		"4-3-1",
+		"4 - 3 - 1",
+		"P=4,",
+		" P=4",
+		"N=3",
+		"G=1",
+	]
+	var puzzle_scripts: Array[String] = [
+		"res://src/prologue/ui/wiring_puzzle_ui.gd",
+		"res://src/prologue/ui/terminal_puzzle_ui.gd",
+		"res://src/prologue/ui/venus_valve_puzzle_ui.gd",
+		"res://src/prologue/ui/proxima_mirror_puzzle_ui.gd",
+		"res://src/prologue/ui/tauceti_ballistic_puzzle_ui.gd",
+		"res://src/prologue/ui/teegarden_heat_puzzle_ui.gd",
+		"res://src/prologue/ui/trappist_antenna_puzzle_ui.gd",
+		"res://src/prologue/ui/lhs_counterweight_puzzle_ui.gd",
+		"res://src/prologue/ui/toi700_blade_puzzle_ui.gd",
+		"res://src/prologue/ui/k218b_biovat_puzzle_ui.gd",
+		"res://src/prologue/ui/k186_thermal_puzzle_ui.gd",
+		"res://src/prologue/ui/k442_lens_puzzle_ui.gd",
+		"res://src/prologue/ui/k452_well_puzzle_ui.gd",
+		"res://src/prologue/ui/earth_receiver_puzzle_ui.gd",
+		"res://src/prologue/ui/home_beacon_puzzle_ui.gd",
+		"res://src/prologue/scenes/prologue_main.gd",
+	]
+	for sp: String in puzzle_scripts:
+		var src: String = FileAccess.get_file_as_string(sp)
+		for leak: String in banned_leaks:
+			assert_eq(src.contains(leak), false, "puzzle script %s has zero literal leak '%s'" % [sp.get_file(), leak])
+
+	var puzzle_dlgs: Array[String] = [
+		"d_p4_wiring_intro", "d_p5_terminal_intro",
+		"d_m1_gear", "d_m1_intake", "d_m1_ice", "d_m3_bridge",
+		"d_v2_corridor", "d_v2_valves_intro",
+		"d_p3_mirror_clue", "d_p3_mirrors_intro",
+		"d_c4_deflector_log", "d_c4_puzzle_intro",
+		"d_t5_manual", "d_t5_puzzle_intro",
+		"d_tp6_geology", "d_tp6_coil_log", "d_tp6_puzzle_intro",
+		"d_l7_geology", "d_l7_manual", "d_l7_puzzle_intro",
+		"d_n8_windvane", "d_n8_blade_log", "d_n8_puzzle_intro",
+		"d_k9_atmo", "d_k9_miao_log", "d_k9_puzzle_intro",
+		"d_k10_survey", "d_k10_worker_log", "d_k10_puzzle_intro",
+		"d_k11_survey", "d_k11_lens_log", "d_k11_puzzle_intro",
+		"d_k12_survey", "d_k12_well_log", "d_k12_puzzle_intro",
+		"d_e13_receiver_log", "d_e13_puzzle_intro",
+		"d_h14_stele", "d_h14_puzzle_intro",
+	]
+	for did: String in puzzle_dlgs:
+		var dlg: Dictionary = pd.get_dialogue(did)
+		for n_raw: Variant in (dlg.get("nodes", []) as Array):
+			var txt: String = str((n_raw as Dictionary).get("text", ""))
+			for leak: String in banned_leaks:
+				assert_eq(txt.contains(leak), false, "dialogue %s has zero literal leak '%s'" % [did, leak])
+
+	# (b) ALL 4 Mars choice puzzles: index 0 is NEVER the winning answer
+	var mars_choice_checks: Array[Dictionary] = [
+		{ "dlg": "d_m1_gear", "winner": "gravity" },
+		{ "dlg": "d_m1_intake", "winner": "kinetic" },
+		{ "dlg": "d_m1_ice", "winner": "thermal" },
+		{ "dlg": "d_m3_bridge", "winner": "gravity" },
+	]
+	for mc: Dictionary in mars_choice_checks:
+		var did: String = str(mc["dlg"])
+		var winner: String = str(mc["winner"])
+		var dlg: Dictionary = pd.get_dialogue(did)
+		var choices: Array = dlg.get("choices", []) as Array
+		assert_true(choices.size() >= 3, "Mars choice puzzle %s has >= 3 choices" % did)
+		if not choices.is_empty():
+			var idx0_id: String = str((choices[0] as Dictionary).get("id", ""))
+			assert_true(idx0_id != winner, "Mars puzzle %s Option #0 ('%s') is NOT the winning answer ('%s')" % [did, idx0_id, winner])
+		var found_winner: bool = false
+		for ci: int in range(1, choices.size()):
+			if str((choices[ci] as Dictionary).get("id", "")) == winner:
+				found_winner = true
+				break
+		assert_true(found_winner, "Mars puzzle %s has winning answer '%s' at index >= 1" % [did, winner])
+
+	# (c) Interactive puzzle UIs: immediate Confirm / spamming index 0 fails, true solution succeeds
+	var st: PrologueStateManager = PrologueStateManager.new()
+	st.set_prologue_data(pd)
+	st.new_game(41799)
+
+	# 1. P4 Wiring
+	var wp: PrologueWiringPuzzle = PrologueWiringPuzzle.new()
+	wp._build_ui()
+	wp.open_puzzle(st)
+	assert_eq(bool(wp.verify_connections().get("ok", true)), false, "Wiring: immediate confirm fails")
+	wp.connect_wire("lighting", "red")
+	wp.connect_wire("power", "yellow")
+	wp.connect_wire("access", "blue")
+	assert_eq(bool(wp.verify_connections().get("ok", true)), false, "Wiring: straight top-to-top fails")
+	wp.connect_wire("lighting", "yellow")
+	wp.connect_wire("power", "blue")
+	wp.connect_wire("access", "red")
+	assert_true(bool(wp.verify_connections().get("ok", false)), "Wiring: voltage-matched cross-wire succeeds")
+	wp.free()
+
+	# 2. P5 Terminal
+	var tp: PrologueTerminalPuzzle = PrologueTerminalPuzzle.new()
+	tp._build_ui()
+	tp.open_terminal(st)
+	assert_eq(bool(tp.submit_password().get("ok", true)), false, "Terminal: empty confirm fails")
+	assert_eq(bool(tp.submit_password("111").get("ok", true)), false, "Terminal: spamming '1' fails")
+	assert_true(bool(tp.submit_password("417").get("ok", false)), "Terminal: deduced '417' succeeds")
+	tp.free()
+
+	# 3. CH02 Venus Three-Valve
+	var vp: VenusValvePuzzleUI = VenusValvePuzzleUI.new()
+	vp._build_ui()
+	vp.open_puzzle(st)
+	assert_eq(bool(vp.confirm_vent().get("ok", true)), false, "Venus: immediate confirm fails")
+	vp.set_valve("A", 0); vp.set_valve("B", 0); vp.set_valve("C", 0)
+	assert_eq(bool(vp.confirm_vent().get("ok", true)), false, "Venus: spamming index 0 fails")
+	vp.set_valve("A", 3); vp.set_valve("B", 1); vp.set_valve("C", 2)
+	assert_true(bool(vp.confirm_vent().get("ok", false)), "Venus: deduced (3,1,2) succeeds")
+	vp.free()
+
+	# 4. CH03 Proxima Mirror
+	var mp: ProximaMirrorPuzzleUI = ProximaMirrorPuzzleUI.new()
+	mp._build_ui()
+	mp.open_puzzle(st)
+	assert_eq(bool(mp.confirm_alignment().get("ok", true)), false, "Proxima: immediate confirm fails")
+	mp.set_mirror("L", 0); mp.set_mirror("M", 0); mp.set_mirror("R", 0)
+	assert_eq(bool(mp.confirm_alignment().get("ok", true)), false, "Proxima: spamming index 0 fails")
+	mp.set_mirror("L", 3); mp.set_mirror("M", 2); mp.set_mirror("R", 1)
+	assert_true(bool(mp.confirm_alignment().get("ok", false)), "Proxima: deduced (3,2,1) succeeds")
+	mp.free()
+
+	# 5. CH04 Tau Ceti Ballistic
+	var bp: TaucetiBallisticPuzzleUI = TaucetiBallisticPuzzleUI.new()
+	bp._build_ui()
+	bp.open_puzzle(st)
+	assert_eq(bool(bp.confirm_launch().get("ok", true)), false, "TauCeti: immediate launch fails")
+	bp.set_deflector("D1", 1); bp.set_deflector("D2", 1); bp.set_deflector("D3", 1)
+	assert_eq(bool(bp.confirm_launch().get("ok", true)), false, "TauCeti: spamming index 0 (1,1,1) fails")
+	bp.set_deflector("D1", 3); bp.set_deflector("D2", 2); bp.set_deflector("D3", 4)
+	assert_true(bool(bp.confirm_launch().get("ok", false)), "TauCeti: deduced (3,2,4) succeeds")
+	bp.free()
+
+	# 6. CH05 Teegarden Heat-Exchange
+	var hp: TeegardenHeatPuzzleUI = TeegardenHeatPuzzleUI.new()
+	hp._build_ui()
+	hp.open_puzzle(st)
+	assert_eq(bool(hp.confirm_loop().get("ok", true)), false, "Teegarden: immediate confirm fails")
+	hp.set_valve("HF", 1); hp.set_valve("CL", 1); hp.set_valve("BP", 1)
+	assert_eq(bool(hp.confirm_loop().get("ok", true)), false, "Teegarden: spamming index 0 (1,1,1) fails")
+	hp.set_valve("HF", 4); hp.set_valve("CL", 3); hp.set_valve("BP", 2)
+	assert_true(bool(hp.confirm_loop().get("ok", false)), "Teegarden: deduced (4,3,2) succeeds")
+	hp.free()
+
+	# 7. CH06 TRAPPIST-1e Magnetosphere Antenna
+	var ap: TrappistAntennaPuzzleUI = TrappistAntennaPuzzleUI.new()
+	ap._build_ui()
+	ap.open_puzzle(st)
+	assert_eq(bool(ap.confirm_alignment().get("ok", true)), false, "TRAPPIST-1e: immediate confirm fails")
+	ap.set_coil("X", 1); ap.set_coil("Y", 1); ap.set_coil("Z", 1)
+	assert_eq(bool(ap.confirm_alignment().get("ok", true)), false, "TRAPPIST-1e: spamming index 0 (1,1,1) fails")
+	ap.set_coil("X", 4); ap.set_coil("Y", 3); ap.set_coil("Z", 2)
+	assert_eq(bool(ap.confirm_alignment().get("ok", true)), false, "TRAPPIST-1e: decoy (4,3,2) fails")
+	ap.set_coil("X", 3); ap.set_coil("Y", 4); ap.set_coil("Z", 2)
+	assert_true(bool(ap.confirm_alignment().get("ok", false)), "TRAPPIST-1e: deduced (3,4,2) succeeds")
+	ap.free()
+
+	# 8. CH07 LHS 1140 b Counterweight Lift
+	var cw: LhsCounterweightPuzzleUI = LhsCounterweightPuzzleUI.new()
+	cw._build_ui()
+	cw.open_puzzle(st)
+	assert_eq(bool(cw.confirm_balance().get("ok", true)), false, "LHS 1140 b: immediate confirm fails")
+	cw.set_weight("A", 1); cw.set_weight("B", 1); cw.set_weight("C", 1)
+	assert_eq(bool(cw.confirm_balance().get("ok", true)), false, "LHS 1140 b: spamming index 0 (1,1,1) fails")
+	cw.set_weight("A", 3); cw.set_weight("B", 3); cw.set_weight("C", 4)
+	assert_eq(bool(cw.confirm_balance().get("ok", true)), false, "LHS 1140 b: static-load decoy (3,3,4) fails")
+	cw.reset_weights()
+	assert_eq(int(cw._weights.get("B", 0)), 4, "LHS 1140 b: Reset restores initial counterweights")
+	cw.set_weight("A", 4); cw.set_weight("B", 2); cw.set_weight("C", 3)
+	assert_true(bool(cw.confirm_balance().get("ok", false)), "LHS 1140 b: deduced (4,2,3) succeeds")
+	cw.free()
+
+	# 9. CH08 TOI-700 d Wind-Band Turbine Blades
+	var tb: Toi700BladePuzzleUI = Toi700BladePuzzleUI.new()
+	tb._build_ui()
+	tb.open_puzzle(st)
+	assert_eq(bool(tb.confirm_alignment().get("ok", true)), false, "TOI-700 d: immediate confirm fails")
+	tb.set_blade("W1", 1); tb.set_blade("W2", 1); tb.set_blade("W3", 1)
+	assert_eq(bool(tb.confirm_alignment().get("ok", true)), false, "TOI-700 d: spamming index 0 (1,1,1) fails")
+	tb.set_blade("W1", 3); tb.set_blade("W2", 3); tb.set_blade("W3", 4)
+	assert_eq(bool(tb.confirm_alignment().get("ok", true)), false, "TOI-700 d: pressure+rpm flutter decoy (3,3,4) fails")
+	tb.reset_blades()
+	assert_eq(int(tb._blades.get("W1", 0)), 4, "TOI-700 d: Reset restores initial blade pitch")
+	tb.set_blade("W1", 2); tb.set_blade("W2", 4); tb.set_blade("W3", 3)
+	assert_true(bool(tb.confirm_alignment().get("ok", false)), "TOI-700 d: deduced (2,4,3) succeeds")
+	tb.free()
+
+	# 10. CH09 K2-18b Three-Biovat Coupled Mix
+	var bv: K218bBiovatPuzzleUI = K218bBiovatPuzzleUI.new()
+	bv._build_ui()
+	bv.open_puzzle(st)
+	assert_eq(bool(bv.confirm_mix().get("ok", true)), false, "K2-18b: immediate confirm fails")
+	bv.set_vat("V1", 1); bv.set_vat("V2", 1); bv.set_vat("V3", 1)
+	assert_eq(bool(bv.confirm_mix().get("ok", true)), false, "K2-18b: spamming all-1s (1,1,1) fails")
+	bv.set_vat("V1", 3); bv.set_vat("V2", 4); bv.set_vat("V3", 2)
+	assert_eq(bool(bv.confirm_mix().get("ok", true)), false, "K2-18b: dual-green osmotic decoy (3,4,2) fails")
+	bv.reset_vats()
+	assert_eq(int(bv._vats.get("V2", 0)), 3, "K2-18b: Reset restores initial vat levels")
+	bv.set_vat("V1", 4); bv.set_vat("V2", 1); bv.set_vat("V3", 3)
+	assert_true(bool(bv.confirm_mix().get("ok", false)), "K2-18b: deduced (4,1,3) succeeds")
+	bv.free()
+
+	# 11. CH10 Kepler-186f Four-Valve Thermal Loop
+	var tl: K186ThermalPuzzleUI = K186ThermalPuzzleUI.new()
+	tl._build_ui()
+	tl.open_puzzle(st)
+	assert_eq(bool(tl.confirm_loop().get("ok", true)), false, "Kepler-186f: immediate confirm fails")
+	tl.set_valve("H", 1); tl.set_valve("C", 1); tl.set_valve("R", 1); tl.set_valve("E", 1)
+	assert_eq(bool(tl.confirm_loop().get("ok", true)), false, "Kepler-186f: spamming all-1s (1,1,1,1) fails")
+	tl.set_valve("H", 4); tl.set_valve("C", 1); tl.set_valve("R", 3); tl.set_valve("E", 1)
+	assert_eq(bool(tl.confirm_loop().get("ok", true)), false, "Kepler-186f: triple-green overflow decoy (4,1,3,1) fails")
+	tl.reset_valves()
+	assert_eq(int(tl._valves.get("C", 0)), 4, "Kepler-186f: Reset restores initial valve notches")
+	tl.set_valve("H", 3); tl.set_valve("C", 1); tl.set_valve("R", 4); tl.set_valve("E", 2)
+	assert_true(bool(tl.confirm_loop().get("ok", false)), "Kepler-186f: deduced (3,1,4,2) succeeds")
+	tl.free()
+
+	# 12. CH11 Kepler-442b Three-Ring Gravitational Lens Focus
+	var gl: K442LensPuzzleUI = K442LensPuzzleUI.new()
+	gl._build_ui()
+	gl.open_puzzle(st)
+	assert_eq(bool(gl.confirm_focus().get("ok", true)), false, "Kepler-442b: immediate confirm fails")
+	gl.set_ring("R1", 1); gl.set_ring("R2", 1); gl.set_ring("R3", 1)
+	assert_eq(bool(gl.confirm_focus().get("ok", true)), false, "Kepler-442b: spamming all-1s (1,1,1) fails")
+	gl.set_ring("R1", 2); gl.set_ring("R2", 2); gl.set_ring("R3", 3)
+	assert_eq(bool(gl.confirm_focus().get("ok", true)), false, "Kepler-442b: dual-green shear decoy (2,2,3) fails")
+	gl.set_ring("R1", 1); gl.set_ring("R2", 3); gl.set_ring("R3", 2)
+	assert_eq(bool(gl.confirm_focus().get("ok", true)), false, "Kepler-442b: dual-green shear decoy (1,3,2) fails")
+	gl.reset_rings()
+	assert_eq(int(gl._rings.get("R1", 0)), 4, "Kepler-442b: Reset restores initial lens ring positions")
+	gl.set_ring("R1", 3); gl.set_ring("R2", 1); gl.set_ring("R3", 4)
+	assert_true(bool(gl.confirm_focus().get("ok", false)), "Kepler-442b: deduced (3,1,4) succeeds")
+	gl.free()
+
+	# 13. CH12 Kepler-452b Phase Well Four-Channel Harmonic Analyzer
+	var kw: K452WellPuzzleUI = K452WellPuzzleUI.new()
+	kw._build_ui()
+	kw.open_puzzle(st)
+	assert_eq(bool(kw.confirm_harmonics().get("ok", true)), false, "Kepler-452b: immediate confirm fails")
+	kw.set_channel("A", 1); kw.set_channel("B", 1); kw.set_channel("C", 1); kw.set_channel("D", 1)
+	assert_eq(bool(kw.confirm_harmonics().get("ok", true)), false, "Kepler-452b: spamming all-1s (1,1,1,1) fails")
+	kw.set_channel("A", 1); kw.set_channel("B", 4); kw.set_channel("C", 2); kw.set_channel("D", 4)
+	assert_eq(bool(kw.confirm_harmonics().get("ok", true)), false, "Kepler-452b: triple-green recoil decoy (1,4,2,4) fails")
+	kw.reset_channels()
+	assert_eq(int(kw._channels.get("A", 0)), 4, "Kepler-452b: Reset restores initial channel notches")
+	kw.set_channel("A", 2); kw.set_channel("B", 4); kw.set_channel("C", 1); kw.set_channel("D", 3)
+	assert_true(bool(kw.confirm_harmonics().get("ok", false)), "Kepler-452b: deduced (2,4,1,3) succeeds")
+	kw.free()
+
+	# 14. CH13 Earth Return Receiver Anti-Phase 3-Node Override
+	var er: EarthReceiverPuzzleUI = EarthReceiverPuzzleUI.new()
+	er._build_ui()
+	er.open_puzzle(st)
+	assert_eq(bool(er.confirm_release().get("ok", true)), false, "Earth Return: immediate confirm fails")
+	er.set_node("DOME", 1); er.set_node("LIST", 1); er.set_node("SUN", 1)
+	assert_eq(bool(er.confirm_release().get("ok", true)), false, "Earth Return: spamming all-1s (1,1,1) fails")
+	er.set_node("DOME", 3); er.set_node("LIST", 3); er.set_node("SUN", 3)
+	assert_eq(bool(er.confirm_release().get("ok", true)), false, "Earth Return: dual-green decoy (3,3,3) fails")
+	er.set_node("DOME", 4); er.set_node("LIST", 3); er.set_node("SUN", 2)
+	assert_eq(bool(er.confirm_release().get("ok", true)), false, "Earth Return: dual-green decoy (4,3,2) fails")
+	er.reset_nodes()
+	assert_eq(int(er._nodes.get("DOME", 0)), 4, "Earth Return: Reset restores initial node notches")
+	er.set_node("DOME", 2); er.set_node("LIST", 3); er.set_node("SUN", 4)
+	assert_true(bool(er.confirm_release().get("ok", false)), "Earth Return: deduced (2,3,4) succeeds")
+	er.free()
+
+	# 15. CH14 Homecoming Migration Beacon Three-Ring Console
+	var hb: HomeBeaconPuzzleUI = HomeBeaconPuzzleUI.new()
+	hb._build_ui()
+	hb.open_puzzle(st)
+	assert_eq(bool(hb.confirm_beacon().get("ok", true)), false, "Homecoming: immediate confirm fails")
+	hb.set_ring("P", 1); hb.set_ring("N", 1); hb.set_ring("G", 1)
+	assert_eq(bool(hb.confirm_beacon().get("ok", true)), false, "Homecoming: spamming all-1s (1,1,1) fails")
+	hb.set_ring("P", 2); hb.set_ring("N", 2); hb.set_ring("G", 4)
+	assert_eq(bool(hb.confirm_beacon().get("ok", true)), false, "Homecoming: dual-green list-lock decoy (2,2,4) fails")
+	hb.set_ring("P", 3); hb.set_ring("N", 4); hb.set_ring("G", 1)
+	assert_eq(bool(hb.confirm_beacon().get("ok", true)), false, "Homecoming: dual-green decoy (3,4,1) fails")
+	hb.reset_rings()
+	assert_eq(int(hb._rings.get("G", 0)), 4, "Homecoming: Reset restores initial ring positions")
+	hb.set_ring("P", 4); hb.set_ring("N", 3); hb.set_ring("G", 1)
+	assert_true(bool(hb.confirm_beacon().get("ok", false)), "Homecoming: deduced (4,3,1) succeeds")
+	hb.free()
+
+	st.free()
 	return true
